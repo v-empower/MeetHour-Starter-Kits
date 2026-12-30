@@ -8,6 +8,11 @@ export class MeetHourError extends Error {
   constructor(message: string, public status = 502, public code?: number | string, public body?: unknown) {
     super(message);
   }
+
+  /** Meet Hour's "your plan does not include this feature" (HTTP 403, code 1181). */
+  get planMissing(): boolean {
+    return this.status === 403 && String(this.code) === '1181';
+  }
 }
 
 let token: { value: string; expiresAt: number } | null = null;
@@ -21,7 +26,7 @@ export function setFetch(f: Fetch) {
 }
 
 async function post(path: string, body: unknown, auth = true): Promise<any> {
-  const headers: Record<string, string> = { Accept: 'application/json', 'Content-Type': 'application/json', 'User-Agent': 'meethour-starter-kit-nextjs/1.0' };
+  const headers: Record<string, string> = { Accept: 'application/json', 'Content-Type': 'application/json', 'User-Agent': 'meethour-starter-kit-nextjs/1.1' };
   if (auth) headers.Authorization = `Bearer ${await accessToken()}`;
   const res = await fetcher(`${env.apiBase}/${path.replace(/^\//, '')}`, { method: 'POST', headers, body: JSON.stringify(body), cache: 'no-store' });
   let json: any = null;
@@ -62,11 +67,13 @@ function localDateTime(d: Date, timeZone: string): string {
   return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
 }
 
-export async function scheduleMeeting(o: { title: string; startsAt: Date; durationMin: number; passcode: string; options?: string[] }) {
+/** Schedule a meeting with no attendees (people join as app users). ghostOwner: the silent observer use case. */
+export async function scheduleMeeting(o: { title: string; startsAt: Date; durationMin: number; passcode: string; options?: string[]; ghostOwner?: boolean }) {
   const json = await post('api/v1.2/meeting/schedulemeeting', {
     meeting_name: o.title, agenda: o.title, passcode: o.passcode, ...scheduleParts(o.startsAt, env.timezone), timezone: env.timezone,
     duration_hr: Math.floor(o.durationMin / 60), duration_min: o.durationMin % 60,
     options: o.options?.length ? o.options : ['ALLOW_GUEST'], is_show_portal: 0, send_calendar_invite: 0,
+    ...(o.ghostOwner ? { ghost_owner: 1 } : {}),
   });
   return { meetingId: String(json.data?.meeting_id ?? ''), passcode: String(json.data?.passcode ?? o.passcode) };
 }
@@ -80,6 +87,8 @@ type Look = { ui?: Record<string, unknown>; config?: Record<string, unknown> };
  * Settings (ui_config) and, when the kit uses its own, Config Settings (config).
  */
 export async function joinToken(o: { meetingId: string; userId: string; name: string; email?: string; host: boolean } & Look): Promise<string> {
+  // The silent observer is a moderator too: its e-mail is the account's own, which Meet Hour hides when the meeting has
+  // ghost_owner (see service.observe).
   const json = await post('api/v1.2/getjwt', {
     meeting_id: o.meetingId, app_user_id: o.userId, app_user_name: o.name, app_user_email: o.email ?? '', is_host: o.host ? 1 : 0,
     role: o.host ? 'moderator' : 'participant',
@@ -117,7 +126,7 @@ export async function recordings(): Promise<{ name: string; date: string; durati
   return lists.map((r) => ({ name: r.recording_name ?? r.name ?? 'Recording', date: r.recording_date ?? '', duration: r.duration ?? '', meetingId: r.meeting_id ?? '' }));
 }
 
-const DEMO_OPTIONS = ['ALLOW_GUEST', 'ENABLE_LOBBY', 'WHITE_BOARD', 'LIVEPAD', 'ENABLE_BREAKOUT_ROOMS', 'DISABLE_SCREEN_SHARING_FOR_GUEST', 'MUTE_PARTICIPANTS'];
+const DEMO_OPTIONS = ['ALLOW_GUEST', 'ENABLE_LOBBY', 'WHITE_BOARD', 'LIVEPAD', 'ENABLE_BREAKOUT_ROOMS', 'DISABLE_SCREEN_SHARING_FOR_GUEST', 'MUTE_PARTICIPANTS', 'ENABLE_EMBEED_MEETING'];
 
 export interface DemoToken { meeting_id: string; passcode: string; jwt: string; domain: string; api_key: string | null; expires_at: string; starts_at: string }
 
@@ -125,7 +134,7 @@ export interface DemoToken { meeting_id: string; passcode: string; jwt: string; 
 export async function demoToken(o: { role: 'host' | 'guest'; name: string; meetingId?: string; lobby?: boolean; options?: string[] } & Look): Promise<DemoToken> {
   const res = await fetcher(env.demoUrl, {
     method: 'POST', cache: 'no-store',
-    headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'User-Agent': 'meethour-starter-kit-nextjs/1.0' },
+    headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'User-Agent': 'meethour-starter-kit-nextjs/1.1' },
     body: JSON.stringify({ role: o.role, name: o.name, meeting_id: o.meetingId, lobby: o.lobby ?? false, ui_config: o.ui, config: o.config,
       options: (o.options ?? []).filter((x) => DEMO_OPTIONS.includes(x)) }),
   });
