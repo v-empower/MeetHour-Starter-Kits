@@ -1,0 +1,42 @@
+{
+  "id": "react-native",
+  "kind": "mobile",
+  "label": "React Native",
+  "language": "TypeScript",
+  "version": "0.84",
+  "status": "available",
+  "kitDir": "kit",
+  "platforms": true,
+  "sdk": "react-native-meet-hour-sdk",
+  "run": [
+    "cd mobile",
+    "npm install",
+    "cd ios && pod install && cd ..",
+    "npx react-native run-ios      # or: npx react-native run-android"
+  ],
+  "runNote": "The app uses the Meet Hour React Native SDK (react-native-meet-hour-sdk) on React Native 0.84, the version the SDK is built for. The name on the phone comes from `mobile/kit.config.json` (`npm run set-app-name` runs after `npm install`). With Ruby's bundler you can use `bundle exec pod install` instead.",
+  "test": [
+    "cd mobile && npm test"
+  ],
+  "ci": {
+    "runner": "macos",
+    "steps": [
+      "npm ci",
+      "npx tsc --noEmit",
+      "npx jest --ci",
+      "cd ios && pod install && cd .. && xcodebuild -workspace ios/*.xcworkspace -scheme \"$(basename ios/*.xcworkspace .xcworkspace)\" -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build | tail -20"
+    ],
+    "android": [
+      "npm ci",
+      "cd android && ./gradlew assembleDebug --no-daemon"
+    ],
+    "tools": [
+      "node",
+      "java"
+    ]
+  },
+  "limits": [
+    "The Meet Hour React Native SDK binary is built for React Native 0.84.1 exactly; the app stays on 0.84 until the SDK is rebuilt.",
+    "Android: the Meet Hour Android SDK is pinned to 5.0.25 (5.0.27 crashes when the meeting opens)."
+  ]
+}

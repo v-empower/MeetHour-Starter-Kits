@@ -1,0 +1,7 @@
+{
+  "name": "meethour-kits-verify",
+  "private": true,
+  "type": "module",
+  "description": "Verification tools for the starter kits: overflow check (Chrome via playwright-core) and the demo-token stand-in.",
+  "dependencies": { "playwright-core": "^1.49.1" }
+}

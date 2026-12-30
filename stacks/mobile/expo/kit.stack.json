@@ -1,0 +1,13 @@
+{
+  "id": "expo",
+  "kind": "mobile",
+  "label": "React Native (Expo)",
+  "language": "TypeScript",
+  "status": "parked",
+  "kitDir": "kit",
+  "platforms": false,
+  "sdk": "react-native-meet-hour-sdk",
+  "run": ["cd mobile", "npm install", "npx expo run:ios"],
+  "test": ["cd mobile && npm test"],
+  "limits": ["Parked: the Meet Hour React Native SDK binary crashes at launch on Expo SDK 55/56 (React Native 0.83/0.85); see README."]
+}

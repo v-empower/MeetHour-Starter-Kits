@@ -1,6 +1,6 @@
 {
   "schema": "meethour-kit-catalog/1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "themes": [
     {
       "key": "education",
@@ -1879,6 +1879,34 @@
           "admit": "Admit",
           "join": "Start visit",
           "empty": "Nothing booked yet."
+        },
+        "pay": {
+          "title": "Payment",
+          "button": "Pay {amount}",
+          "test": "Test payment: no money is taken.",
+          "paid": "Paid",
+          "unpaid": "Not paid yet",
+          "required": "Please pay to join.",
+          "redirect": "Opening the secure payment page…",
+          "back": "Back from payment? Refresh to see it."
+        },
+        "shop": {
+          "title": "Shop",
+          "buy": "Buy",
+          "quantity": "Quantity",
+          "ordered": "Thank you! Your order is paid.",
+          "orders": "Orders",
+          "empty": "No orders yet."
+        },
+        "observer": {
+          "button": "Observe silently",
+          "title": "Observing",
+          "hint": "You watch without being shown.",
+          "visible": "Demo: the observer is visible to others."
+        },
+        "plan": {
+          "webinar": "Needs the Meet Hour Webinar plan in live mode",
+          "developer": "Needs the Meet Hour Developer plan in live mode"
         }
       },
       "session": {
@@ -1887,6 +1915,10 @@
         "durationMin": 30,
         "capacity": 1
       },
+      "payment": null,
+      "products": [],
+      "observer": false,
+      "whiteLabel": false,
       "conference": {
         "toolbar": [
           "microphone",
@@ -1986,6 +2018,34 @@
           "admit": "Admit",
           "join": "Start {noun}",
           "empty": "Nothing booked yet."
+        },
+        "pay": {
+          "title": "Payment",
+          "button": "Pay {amount}",
+          "test": "Test payment: no money is taken.",
+          "paid": "Paid",
+          "unpaid": "Not paid yet",
+          "required": "Please pay to join.",
+          "redirect": "Opening the secure payment page…",
+          "back": "Back from payment? Refresh to see it."
+        },
+        "shop": {
+          "title": "Shop",
+          "buy": "Buy",
+          "quantity": "Quantity",
+          "ordered": "Thank you! Your order is paid.",
+          "orders": "Orders",
+          "empty": "No orders yet."
+        },
+        "observer": {
+          "button": "Observe silently",
+          "title": "Observing",
+          "hint": "You watch without being shown.",
+          "visible": "Demo: the observer is visible to others."
+        },
+        "plan": {
+          "webinar": "Needs the Meet Hour Webinar plan in live mode",
+          "developer": "Needs the Meet Hour Developer plan in live mode"
         }
       },
       "session": {
@@ -1994,6 +2054,10 @@
         "durationMin": 30,
         "capacity": 1
       },
+      "payment": null,
+      "products": [],
+      "observer": false,
+      "whiteLabel": false,
       "conference": {
         "toolbar": [
           "microphone",
@@ -2089,6 +2153,34 @@
           "admit": "Let in",
           "join": "Start class",
           "empty": "No {nounPlural} scheduled."
+        },
+        "pay": {
+          "title": "Payment",
+          "button": "Pay {amount}",
+          "test": "Test payment: no money is taken.",
+          "paid": "Paid",
+          "unpaid": "Not paid yet",
+          "required": "Please pay to join.",
+          "redirect": "Opening the secure payment page…",
+          "back": "Back from payment? Refresh to see it."
+        },
+        "shop": {
+          "title": "Shop",
+          "buy": "Buy",
+          "quantity": "Quantity",
+          "ordered": "Thank you! Your order is paid.",
+          "orders": "Orders",
+          "empty": "No orders yet."
+        },
+        "observer": {
+          "button": "Observe silently",
+          "title": "Observing",
+          "hint": "You watch without being shown.",
+          "visible": "Demo: the observer is visible to others."
+        },
+        "plan": {
+          "webinar": "Needs the Meet Hour Webinar plan in live mode",
+          "developer": "Needs the Meet Hour Developer plan in live mode"
         }
       },
       "session": {
@@ -2097,6 +2189,10 @@
         "durationMin": 45,
         "capacity": 30
       },
+      "payment": null,
+      "products": [],
+      "observer": false,
+      "whiteLabel": false,
       "conference": {
         "toolbar": [
           "microphone",
@@ -2201,6 +2297,34 @@
           "admit": "Let in",
           "join": "Go live",
           "empty": "No registrations yet."
+        },
+        "pay": {
+          "title": "Payment",
+          "button": "Pay {amount}",
+          "test": "Test payment: no money is taken.",
+          "paid": "Paid",
+          "unpaid": "Not paid yet",
+          "required": "Please pay to join.",
+          "redirect": "Opening the secure payment page…",
+          "back": "Back from payment? Refresh to see it."
+        },
+        "shop": {
+          "title": "Shop",
+          "buy": "Buy",
+          "quantity": "Quantity",
+          "ordered": "Thank you! Your order is paid.",
+          "orders": "Orders",
+          "empty": "No orders yet."
+        },
+        "observer": {
+          "button": "Observe silently",
+          "title": "Observing",
+          "hint": "You watch without being shown.",
+          "visible": "Demo: the observer is visible to others."
+        },
+        "plan": {
+          "webinar": "Needs the Meet Hour Webinar plan in live mode",
+          "developer": "Needs the Meet Hour Developer plan in live mode"
         }
       },
       "session": {
@@ -2209,6 +2333,10 @@
         "durationMin": 60,
         "capacity": 500
       },
+      "payment": null,
+      "products": [],
+      "observer": false,
+      "whiteLabel": false,
       "conference": {
         "toolbar": [
           "microphone",
@@ -2303,6 +2431,34 @@
           "admit": "Pick up",
           "join": "Join call",
           "empty": "Nobody is waiting."
+        },
+        "pay": {
+          "title": "Payment",
+          "button": "Pay {amount}",
+          "test": "Test payment: no money is taken.",
+          "paid": "Paid",
+          "unpaid": "Not paid yet",
+          "required": "Please pay to join.",
+          "redirect": "Opening the secure payment page…",
+          "back": "Back from payment? Refresh to see it."
+        },
+        "shop": {
+          "title": "Shop",
+          "buy": "Buy",
+          "quantity": "Quantity",
+          "ordered": "Thank you! Your order is paid.",
+          "orders": "Orders",
+          "empty": "No orders yet."
+        },
+        "observer": {
+          "button": "Observe silently",
+          "title": "Observing",
+          "hint": "You watch without being shown.",
+          "visible": "Demo: the observer is visible to others."
+        },
+        "plan": {
+          "webinar": "Needs the Meet Hour Webinar plan in live mode",
+          "developer": "Needs the Meet Hour Developer plan in live mode"
         }
       },
       "session": {
@@ -2311,6 +2467,10 @@
         "durationMin": 20,
         "capacity": 1
       },
+      "payment": null,
+      "products": [],
+      "observer": false,
+      "whiteLabel": false,
       "conference": {
         "toolbar": [
           "microphone",
@@ -2318,7 +2478,9 @@
           "desktop",
           "chat",
           "fodeviceselection",
+          "select-background",
           "settings",
+          "videoquality",
           "hangup"
         ],
         "ui": {
@@ -2326,7 +2488,8 @@
         },
         "config": {
           "prejoinPageEnabled": true,
-          "requireDisplayName": true
+          "requireDisplayName": true,
+          "customResolution": "720"
         },
         "meeting_options": [
           "ALLOW_GUEST"
@@ -2404,6 +2567,34 @@
           "admit": "Admit",
           "join": "Start {noun}",
           "empty": "Nothing booked yet."
+        },
+        "pay": {
+          "title": "Payment",
+          "button": "Pay {amount}",
+          "test": "Test payment: no money is taken.",
+          "paid": "Paid",
+          "unpaid": "Not paid yet",
+          "required": "Please pay to join.",
+          "redirect": "Opening the secure payment page…",
+          "back": "Back from payment? Refresh to see it."
+        },
+        "shop": {
+          "title": "Shop",
+          "buy": "Buy",
+          "quantity": "Quantity",
+          "ordered": "Thank you! Your order is paid.",
+          "orders": "Orders",
+          "empty": "No orders yet."
+        },
+        "observer": {
+          "button": "Observe silently",
+          "title": "Observing",
+          "hint": "You watch without being shown.",
+          "visible": "Demo: the observer is visible to others."
+        },
+        "plan": {
+          "webinar": "Needs the Meet Hour Webinar plan in live mode",
+          "developer": "Needs the Meet Hour Developer plan in live mode"
         }
       },
       "session": {
@@ -2412,6 +2603,10 @@
         "durationMin": 45,
         "capacity": 1
       },
+      "payment": null,
+      "products": [],
+      "observer": false,
+      "whiteLabel": false,
       "conference": {
         "toolbar": [
           "microphone",
@@ -2420,6 +2615,8 @@
           "chat",
           "fodeviceselection",
           "select-background",
+          "noise-suppression",
+          "recording",
           "tileview",
           "settings",
           "videoquality",
@@ -2430,7 +2627,8 @@
         },
         "config": {
           "prejoinPageEnabled": true,
-          "requireDisplayName": true
+          "requireDisplayName": true,
+          "customResolution": "720"
         },
         "meeting_options": [
           "ALLOW_GUEST"
@@ -2505,6 +2703,34 @@
           "admit": "Let in",
           "join": "Start {noun}",
           "empty": "No {nounPlural} scheduled."
+        },
+        "pay": {
+          "title": "Payment",
+          "button": "Pay {amount}",
+          "test": "Test payment: no money is taken.",
+          "paid": "Paid",
+          "unpaid": "Not paid yet",
+          "required": "Please pay to join.",
+          "redirect": "Opening the secure payment page…",
+          "back": "Back from payment? Refresh to see it."
+        },
+        "shop": {
+          "title": "Shop",
+          "buy": "Buy",
+          "quantity": "Quantity",
+          "ordered": "Thank you! Your order is paid.",
+          "orders": "Orders",
+          "empty": "No orders yet."
+        },
+        "observer": {
+          "button": "Observe silently",
+          "title": "Observing",
+          "hint": "You watch without being shown.",
+          "visible": "Demo: the observer is visible to others."
+        },
+        "plan": {
+          "webinar": "Needs the Meet Hour Webinar plan in live mode",
+          "developer": "Needs the Meet Hour Developer plan in live mode"
         }
       },
       "session": {
@@ -2513,6 +2739,15 @@
         "durationMin": 60,
         "capacity": 20
       },
+      "payment": {
+        "mode": "booking",
+        "price": 2500,
+        "currency": "USD",
+        "label": "Seat"
+      },
+      "products": [],
+      "observer": false,
+      "whiteLabel": false,
       "conference": {
         "toolbar": [
           "microphone",
@@ -2532,7 +2767,9 @@
         },
         "config": {
           "prejoinPageEnabled": true,
-          "requireDisplayName": true
+          "requireDisplayName": true,
+          "customResolution": "720",
+          "startAudioMuted": 1
         },
         "meeting_options": [
           "ALLOW_GUEST"
@@ -2609,6 +2846,34 @@
           "admit": "Admit",
           "join": "Start {noun}",
           "empty": "Nothing booked yet."
+        },
+        "pay": {
+          "title": "Payment",
+          "button": "Pay {amount}",
+          "test": "Test payment: no money is taken.",
+          "paid": "Paid",
+          "unpaid": "Not paid yet",
+          "required": "Please pay to join.",
+          "redirect": "Opening the secure payment page…",
+          "back": "Back from payment? Refresh to see it."
+        },
+        "shop": {
+          "title": "Shop",
+          "buy": "Buy",
+          "quantity": "Quantity",
+          "ordered": "Thank you! Your order is paid.",
+          "orders": "Orders",
+          "empty": "No orders yet."
+        },
+        "observer": {
+          "button": "Observe silently",
+          "title": "Observing",
+          "hint": "You watch without being shown.",
+          "visible": "Demo: the observer is visible to others."
+        },
+        "plan": {
+          "webinar": "Needs the Meet Hour Webinar plan in live mode",
+          "developer": "Needs the Meet Hour Developer plan in live mode"
         }
       },
       "session": {
@@ -2617,6 +2882,10 @@
         "durationMin": 30,
         "capacity": 1
       },
+      "payment": null,
+      "products": [],
+      "observer": false,
+      "whiteLabel": false,
       "conference": {
         "toolbar": [
           "microphone",
@@ -2625,6 +2894,8 @@
           "chat",
           "fodeviceselection",
           "select-background",
+          "whiteboard",
+          "recording",
           "tileview",
           "settings",
           "videoquality",
@@ -2635,10 +2906,12 @@
         },
         "config": {
           "prejoinPageEnabled": true,
-          "requireDisplayName": true
+          "requireDisplayName": true,
+          "customResolution": "720"
         },
         "meeting_options": [
-          "ALLOW_GUEST"
+          "ALLOW_GUEST",
+          "WHITE_BOARD"
         ]
       }
     },
@@ -2708,6 +2981,34 @@
           "admit": "Let in",
           "join": "Go live",
           "empty": "No registrations yet."
+        },
+        "pay": {
+          "title": "Payment",
+          "button": "Pay {amount}",
+          "test": "Test payment: no money is taken.",
+          "paid": "Paid",
+          "unpaid": "Not paid yet",
+          "required": "Please pay to join.",
+          "redirect": "Opening the secure payment page…",
+          "back": "Back from payment? Refresh to see it."
+        },
+        "shop": {
+          "title": "Shop",
+          "buy": "Buy",
+          "quantity": "Quantity",
+          "ordered": "Thank you! Your order is paid.",
+          "orders": "Orders",
+          "empty": "No orders yet."
+        },
+        "observer": {
+          "button": "Observe silently",
+          "title": "Observing",
+          "hint": "You watch without being shown.",
+          "visible": "Demo: the observer is visible to others."
+        },
+        "plan": {
+          "webinar": "Needs the Meet Hour Webinar plan in live mode",
+          "developer": "Needs the Meet Hour Developer plan in live mode"
         }
       },
       "session": {
@@ -2716,6 +3017,10 @@
         "durationMin": 60,
         "capacity": 500
       },
+      "payment": null,
+      "products": [],
+      "observer": false,
+      "whiteLabel": false,
       "conference": {
         "toolbar": [
           "microphone",
@@ -2728,6 +3033,7 @@
           "participants-pane",
           "livestreaming",
           "recording",
+          "closedcaptions",
           "settings",
           "hangup"
         ],
@@ -2736,11 +3042,11 @@
         },
         "config": {
           "prejoinPageEnabled": true,
-          "requireDisplayName": true
+          "requireDisplayName": true,
+          "customResolution": "720",
+          "startAudioMuted": 1
         },
-        "meeting_options": [
-          "ALLOW_GUEST"
-        ]
+        "meeting_options": []
       }
     },
     "virtual-tours": {
@@ -2812,6 +3118,34 @@
           "admit": "Admit",
           "join": "Start {noun}",
           "empty": "Nothing booked yet."
+        },
+        "pay": {
+          "title": "Payment",
+          "button": "Pay {amount}",
+          "test": "Test payment: no money is taken.",
+          "paid": "Paid",
+          "unpaid": "Not paid yet",
+          "required": "Please pay to join.",
+          "redirect": "Opening the secure payment page…",
+          "back": "Back from payment? Refresh to see it."
+        },
+        "shop": {
+          "title": "Shop",
+          "buy": "Buy",
+          "quantity": "Quantity",
+          "ordered": "Thank you! Your order is paid.",
+          "orders": "Orders",
+          "empty": "No orders yet."
+        },
+        "observer": {
+          "button": "Observe silently",
+          "title": "Observing",
+          "hint": "You watch without being shown.",
+          "visible": "Demo: the observer is visible to others."
+        },
+        "plan": {
+          "webinar": "Needs the Meet Hour Webinar plan in live mode",
+          "developer": "Needs the Meet Hour Developer plan in live mode"
         }
       },
       "session": {
@@ -2820,6 +3154,10 @@
         "durationMin": 30,
         "capacity": 1
       },
+      "payment": null,
+      "products": [],
+      "observer": false,
+      "whiteLabel": false,
       "conference": {
         "toolbar": [
           "microphone",
@@ -2827,7 +3165,7 @@
           "desktop",
           "chat",
           "fodeviceselection",
-          "select-background",
+          "fullscreen",
           "tileview",
           "settings",
           "videoquality",
@@ -2838,7 +3176,8 @@
         },
         "config": {
           "prejoinPageEnabled": true,
-          "requireDisplayName": true
+          "requireDisplayName": true,
+          "customResolution": "720"
         },
         "meeting_options": [
           "ALLOW_GUEST"
@@ -2912,6 +3251,34 @@
           "admit": "Pick up",
           "join": "Join call",
           "empty": "Nobody is waiting."
+        },
+        "pay": {
+          "title": "Payment",
+          "button": "Pay {amount}",
+          "test": "Test payment: no money is taken.",
+          "paid": "Paid",
+          "unpaid": "Not paid yet",
+          "required": "Please pay to join.",
+          "redirect": "Opening the secure payment page…",
+          "back": "Back from payment? Refresh to see it."
+        },
+        "shop": {
+          "title": "Shop",
+          "buy": "Buy",
+          "quantity": "Quantity",
+          "ordered": "Thank you! Your order is paid.",
+          "orders": "Orders",
+          "empty": "No orders yet."
+        },
+        "observer": {
+          "button": "Observe silently",
+          "title": "Observing",
+          "hint": "You watch without being shown.",
+          "visible": "Demo: the observer is visible to others."
+        },
+        "plan": {
+          "webinar": "Needs the Meet Hour Webinar plan in live mode",
+          "developer": "Needs the Meet Hour Developer plan in live mode"
         }
       },
       "session": {
@@ -2920,6 +3287,10 @@
         "durationMin": 20,
         "capacity": 1
       },
+      "payment": null,
+      "products": [],
+      "observer": false,
+      "whiteLabel": false,
       "conference": {
         "toolbar": [
           "microphone",
@@ -2927,7 +3298,10 @@
           "desktop",
           "chat",
           "fodeviceselection",
+          "fullscreen",
+          "recording",
           "settings",
+          "videoquality",
           "hangup"
         ],
         "ui": {
@@ -2935,7 +3309,8 @@
         },
         "config": {
           "prejoinPageEnabled": true,
-          "requireDisplayName": true
+          "requireDisplayName": true,
+          "customResolution": "720"
         },
         "meeting_options": [
           "ALLOW_GUEST"
@@ -3008,6 +3383,34 @@
           "admit": "Let in",
           "join": "Go live",
           "empty": "No registrations yet."
+        },
+        "pay": {
+          "title": "Payment",
+          "button": "Pay {amount}",
+          "test": "Test payment: no money is taken.",
+          "paid": "Paid",
+          "unpaid": "Not paid yet",
+          "required": "Please pay to join.",
+          "redirect": "Opening the secure payment page…",
+          "back": "Back from payment? Refresh to see it."
+        },
+        "shop": {
+          "title": "Shop",
+          "buy": "Buy",
+          "quantity": "Quantity",
+          "ordered": "Thank you! Your order is paid.",
+          "orders": "Orders",
+          "empty": "No orders yet."
+        },
+        "observer": {
+          "button": "Observe silently",
+          "title": "Observing",
+          "hint": "You watch without being shown.",
+          "visible": "Demo: the observer is visible to others."
+        },
+        "plan": {
+          "webinar": "Needs the Meet Hour Webinar plan in live mode",
+          "developer": "Needs the Meet Hour Developer plan in live mode"
         }
       },
       "session": {
@@ -3016,13 +3419,51 @@
         "durationMin": 60,
         "capacity": 500
       },
+      "payment": {
+        "mode": "products"
+      },
+      "products": [
+        {
+          "id": "p_1",
+          "name": "Linen apron",
+          "description": "Stonewashed linen, adjustable straps.",
+          "price": 3200,
+          "currency": "USD",
+          "image": ""
+        },
+        {
+          "id": "p_2",
+          "name": "Ceramic mug",
+          "description": "Hand-glazed, 350 ml.",
+          "price": 1800,
+          "currency": "USD",
+          "image": ""
+        },
+        {
+          "id": "p_3",
+          "name": "Recipe card set",
+          "description": "24 cards from today's show.",
+          "price": 1200,
+          "currency": "USD",
+          "image": ""
+        },
+        {
+          "id": "p_4",
+          "name": "Gift card",
+          "description": "Spend it on anything in the shop.",
+          "price": 2500,
+          "currency": "USD",
+          "image": ""
+        }
+      ],
+      "observer": false,
+      "whiteLabel": false,
       "conference": {
         "toolbar": [
           "microphone",
           "camera",
           "desktop",
           "chat",
-          "raisehand",
           "reactions",
           "polls",
           "participants-pane",
@@ -3036,11 +3477,11 @@
         },
         "config": {
           "prejoinPageEnabled": true,
-          "requireDisplayName": true
+          "requireDisplayName": true,
+          "customResolution": "720",
+          "startAudioMuted": 1
         },
-        "meeting_options": [
-          "ALLOW_GUEST"
-        ]
+        "meeting_options": []
       }
     },
     "marketplace": {
@@ -3113,6 +3554,34 @@
           "admit": "Admit",
           "join": "Start {noun}",
           "empty": "Nothing booked yet."
+        },
+        "pay": {
+          "title": "Payment",
+          "button": "Pay {amount}",
+          "test": "Test payment: no money is taken.",
+          "paid": "Paid",
+          "unpaid": "Not paid yet",
+          "required": "Please pay to join.",
+          "redirect": "Opening the secure payment page…",
+          "back": "Back from payment? Refresh to see it."
+        },
+        "shop": {
+          "title": "Shop",
+          "buy": "Buy",
+          "quantity": "Quantity",
+          "ordered": "Thank you! Your order is paid.",
+          "orders": "Orders",
+          "empty": "No orders yet."
+        },
+        "observer": {
+          "button": "Observe silently",
+          "title": "Observing",
+          "hint": "You watch without being shown.",
+          "visible": "Demo: the observer is visible to others."
+        },
+        "plan": {
+          "webinar": "Needs the Meet Hour Webinar plan in live mode",
+          "developer": "Needs the Meet Hour Developer plan in live mode"
         }
       },
       "session": {
@@ -3121,6 +3590,15 @@
         "durationMin": 30,
         "capacity": 1
       },
+      "payment": {
+        "mode": "booking",
+        "price": 4900,
+        "currency": "USD",
+        "label": "Session"
+      },
+      "products": [],
+      "observer": false,
+      "whiteLabel": false,
       "conference": {
         "toolbar": [
           "microphone",
@@ -3139,7 +3617,8 @@
         },
         "config": {
           "prejoinPageEnabled": true,
-          "requireDisplayName": true
+          "requireDisplayName": true,
+          "customResolution": "720"
         },
         "meeting_options": [
           "ALLOW_GUEST"
@@ -3212,6 +3691,34 @@
           "admit": "Pick up",
           "join": "Join call",
           "empty": "Nobody is waiting."
+        },
+        "pay": {
+          "title": "Payment",
+          "button": "Pay {amount}",
+          "test": "Test payment: no money is taken.",
+          "paid": "Paid",
+          "unpaid": "Not paid yet",
+          "required": "Please pay to join.",
+          "redirect": "Opening the secure payment page…",
+          "back": "Back from payment? Refresh to see it."
+        },
+        "shop": {
+          "title": "Shop",
+          "buy": "Buy",
+          "quantity": "Quantity",
+          "ordered": "Thank you! Your order is paid.",
+          "orders": "Orders",
+          "empty": "No orders yet."
+        },
+        "observer": {
+          "button": "Observe silently",
+          "title": "Observing",
+          "hint": "You watch without being shown.",
+          "visible": "Demo: the observer is visible to others."
+        },
+        "plan": {
+          "webinar": "Needs the Meet Hour Webinar plan in live mode",
+          "developer": "Needs the Meet Hour Developer plan in live mode"
         }
       },
       "session": {
@@ -3220,13 +3727,17 @@
         "durationMin": 20,
         "capacity": 1
       },
+      "payment": null,
+      "products": [],
+      "observer": false,
+      "whiteLabel": false,
       "conference": {
         "toolbar": [
           "microphone",
           "camera",
-          "desktop",
           "chat",
           "fodeviceselection",
+          "closedcaptions",
           "settings",
           "hangup"
         ],
@@ -3235,10 +3746,13 @@
         },
         "config": {
           "prejoinPageEnabled": true,
-          "requireDisplayName": true
+          "requireDisplayName": true,
+          "customResolution": "720",
+          "disableEmail": true
         },
         "meeting_options": [
-          "ALLOW_GUEST"
+          "ALLOW_GUEST",
+          "DISABLE_SCREEN_SHARING_FOR_GUEST"
         ]
       }
     },
@@ -3309,6 +3823,34 @@
           "admit": "Let in",
           "join": "Start {noun}",
           "empty": "No {nounPlural} scheduled."
+        },
+        "pay": {
+          "title": "Payment",
+          "button": "Pay {amount}",
+          "test": "Test payment: no money is taken.",
+          "paid": "Paid",
+          "unpaid": "Not paid yet",
+          "required": "Please pay to join.",
+          "redirect": "Opening the secure payment page…",
+          "back": "Back from payment? Refresh to see it."
+        },
+        "shop": {
+          "title": "Shop",
+          "buy": "Buy",
+          "quantity": "Quantity",
+          "ordered": "Thank you! Your order is paid.",
+          "orders": "Orders",
+          "empty": "No orders yet."
+        },
+        "observer": {
+          "button": "Observe silently",
+          "title": "Observing",
+          "hint": "You watch without being shown.",
+          "visible": "Demo: the observer is visible to others."
+        },
+        "plan": {
+          "webinar": "Needs the Meet Hour Webinar plan in live mode",
+          "developer": "Needs the Meet Hour Developer plan in live mode"
         }
       },
       "session": {
@@ -3317,6 +3859,10 @@
         "durationMin": 15,
         "capacity": 25
       },
+      "payment": null,
+      "products": [],
+      "observer": false,
+      "whiteLabel": false,
       "conference": {
         "toolbar": [
           "microphone",
@@ -3325,7 +3871,9 @@
           "chat",
           "raisehand",
           "reactions",
+          "polls",
           "participants-pane",
+          "whiteboard",
           "tileview",
           "recording",
           "settings",
@@ -3336,10 +3884,12 @@
         },
         "config": {
           "prejoinPageEnabled": true,
-          "requireDisplayName": true
+          "requireDisplayName": true,
+          "customResolution": "720"
         },
         "meeting_options": [
-          "ALLOW_GUEST"
+          "ALLOW_GUEST",
+          "WHITE_BOARD"
         ]
       }
     },
@@ -3357,6 +3907,7 @@
         "home",
         "book",
         "visit",
+        "payments",
         "host",
         "webhooks"
       ],
@@ -3409,6 +3960,34 @@
           "admit": "Let in",
           "join": "Go live",
           "empty": "No registrations yet."
+        },
+        "pay": {
+          "title": "Payment",
+          "button": "Pay {amount}",
+          "test": "Test payment: no money is taken.",
+          "paid": "Paid",
+          "unpaid": "Not paid yet",
+          "required": "Please pay to join.",
+          "redirect": "Opening the secure payment page…",
+          "back": "Back from payment? Refresh to see it."
+        },
+        "shop": {
+          "title": "Give",
+          "buy": "Give",
+          "quantity": "Quantity",
+          "ordered": "Thank you for your gift!",
+          "orders": "Gifts",
+          "empty": "No gifts yet."
+        },
+        "observer": {
+          "button": "Observe silently",
+          "title": "Observing",
+          "hint": "You watch without being shown.",
+          "visible": "Demo: the observer is visible to others."
+        },
+        "plan": {
+          "webinar": "Needs the Meet Hour Webinar plan in live mode",
+          "developer": "Needs the Meet Hour Developer plan in live mode"
         }
       },
       "session": {
@@ -3417,6 +3996,45 @@
         "durationMin": 60,
         "capacity": 500
       },
+      "payment": {
+        "mode": "products"
+      },
+      "products": [
+        {
+          "id": "d_10",
+          "name": "Give $10",
+          "description": "Every gift helps.",
+          "price": 1000,
+          "currency": "USD",
+          "image": ""
+        },
+        {
+          "id": "d_25",
+          "name": "Give $25",
+          "description": "Our most common gift.",
+          "price": 2500,
+          "currency": "USD",
+          "image": ""
+        },
+        {
+          "id": "d_50",
+          "name": "Give $50",
+          "description": "Funds a full day of work.",
+          "price": 5000,
+          "currency": "USD",
+          "image": ""
+        },
+        {
+          "id": "d_100",
+          "name": "Give $100",
+          "description": "Makes the biggest difference.",
+          "price": 10000,
+          "currency": "USD",
+          "image": ""
+        }
+      ],
+      "observer": false,
+      "whiteLabel": false,
       "conference": {
         "toolbar": [
           "microphone",
@@ -3437,11 +4055,11 @@
         },
         "config": {
           "prejoinPageEnabled": true,
-          "requireDisplayName": true
+          "requireDisplayName": true,
+          "customResolution": "720",
+          "startAudioMuted": 1
         },
-        "meeting_options": [
-          "ALLOW_GUEST"
-        ]
+        "meeting_options": []
       }
     },
     "white-label": {
@@ -3513,6 +4131,34 @@
           "admit": "Admit",
           "join": "Start {noun}",
           "empty": "Nothing booked yet."
+        },
+        "pay": {
+          "title": "Payment",
+          "button": "Pay {amount}",
+          "test": "Test payment: no money is taken.",
+          "paid": "Paid",
+          "unpaid": "Not paid yet",
+          "required": "Please pay to join.",
+          "redirect": "Opening the secure payment page…",
+          "back": "Back from payment? Refresh to see it."
+        },
+        "shop": {
+          "title": "Shop",
+          "buy": "Buy",
+          "quantity": "Quantity",
+          "ordered": "Thank you! Your order is paid.",
+          "orders": "Orders",
+          "empty": "No orders yet."
+        },
+        "observer": {
+          "button": "Observe silently",
+          "title": "Observing",
+          "hint": "You watch without being shown.",
+          "visible": "Demo: the observer is visible to others."
+        },
+        "plan": {
+          "webinar": "Needs the Meet Hour Webinar plan in live mode",
+          "developer": "Needs the Meet Hour Developer plan in live mode"
         }
       },
       "session": {
@@ -3521,6 +4167,10 @@
         "durationMin": 30,
         "capacity": 1
       },
+      "payment": null,
+      "products": [],
+      "observer": false,
+      "whiteLabel": true,
       "conference": {
         "toolbar": [
           "microphone",
@@ -3535,14 +4185,20 @@
           "hangup"
         ],
         "ui": {
-          "DISABLE_TOURS": "true"
+          "DISABLE_TOURS": "true",
+          "SHOW_MEET_HOUR_WATERMARK": "false",
+          "SHOW_POWERED_BY": "true",
+          "HIDE_DEEP_LINKING_LOGO": "true",
+          "disablePrejoinFooter": "true"
         },
         "config": {
-          "prejoinPageEnabled": true,
-          "requireDisplayName": true
+          "prejoinPageEnabled": false,
+          "requireDisplayName": true,
+          "customResolution": "720"
         },
         "meeting_options": [
-          "ALLOW_GUEST"
+          "ALLOW_GUEST",
+          "ENABLE_EMBEED_MEETING"
         ]
       }
     },
@@ -3615,6 +4271,34 @@
           "admit": "Admit",
           "join": "Start {noun}",
           "empty": "Nothing booked yet."
+        },
+        "pay": {
+          "title": "Payment",
+          "button": "Pay {amount}",
+          "test": "Test payment: no money is taken.",
+          "paid": "Paid",
+          "unpaid": "Not paid yet",
+          "required": "Please pay to join.",
+          "redirect": "Opening the secure payment page…",
+          "back": "Back from payment? Refresh to see it."
+        },
+        "shop": {
+          "title": "Shop",
+          "buy": "Buy",
+          "quantity": "Quantity",
+          "ordered": "Thank you! Your order is paid.",
+          "orders": "Orders",
+          "empty": "No orders yet."
+        },
+        "observer": {
+          "button": "Observe silently",
+          "title": "Observing",
+          "hint": "You watch without being shown.",
+          "visible": "Demo: the observer is visible to others."
+        },
+        "plan": {
+          "webinar": "Needs the Meet Hour Webinar plan in live mode",
+          "developer": "Needs the Meet Hour Developer plan in live mode"
         }
       },
       "session": {
@@ -3623,6 +4307,10 @@
         "durationMin": 30,
         "capacity": 1
       },
+      "payment": null,
+      "products": [],
+      "observer": true,
+      "whiteLabel": false,
       "conference": {
         "toolbar": [
           "microphone",
@@ -3630,7 +4318,7 @@
           "desktop",
           "chat",
           "fodeviceselection",
-          "select-background",
+          "recording",
           "tileview",
           "settings",
           "videoquality",
@@ -3641,7 +4329,8 @@
         },
         "config": {
           "prejoinPageEnabled": true,
-          "requireDisplayName": true
+          "requireDisplayName": true,
+          "customResolution": "720"
         },
         "meeting_options": [
           "ALLOW_GUEST"

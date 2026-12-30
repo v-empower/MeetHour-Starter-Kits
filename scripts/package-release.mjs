@@ -1,66 +1,66 @@
 #!/usr/bin/env node
-// The release the Meet Hour portal's download serves (Developers › Starter kits; portal env STARTER_KITS_RELEASE_URL):
-//  - one archive per use case × web × mobile: <use_case>-<web>-<mobile>.zip, a complete kit with every theme inside
-//    (the portal writes the chosen theme into kit.config.json and .env.example: KIT_THEME, KIT_BRAND_*, KIT_USE_CASE);
-//  - manifest.json: a release index (use cases, stacks, kits with archive, size, sha256, files, run);
-//  - kit-catalog.json.
-//   node scripts/package-release.mjs [--out out/release] [--version 1.0.0]
+// The release the Meet Hour portal's download serves (Developers › Starter kits; portal env STARTER_KITS_RELEASE_URL).
+// Release format 2 (from 1.1.0): one archive per stack, because any web stack works with any mobile stack:
+//  - web-<id>.zip     web/ + README.md, .env.example, docker-compose.yml, kit.config.json, .gitignore (the kit's root)
+//  - mobile-<id>.zip  mobile/
+//  - manifest.json    release index, schema 2: stacks (archive, size, sha256, port, run, test, sdk, limits), use cases, themes
+//  - kit-catalog.json
+// A kit = web-<web>.zip and mobile-<mobile>.zip unzipped into one folder. The portal does that, writes the chosen theme,
+// use case and brand into kit.config.json and .env.example, and fills the README's <!-- kit:title/mobile/intro --> blocks.
+//   node scripts/package-release.mjs [--out out/release] [--version 1.1.0] [--stacks nextjs,flutter]
+// Only stacks with "status": "available" are packaged (or the ones named with --stacks).
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join, resolve } from 'node:path';
+import { STACKS, catalog, root, createWebPart, createMobilePart } from './create-kit.mjs';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : fallback; };
 const out = resolve(arg('out', join(root, 'out/release')));
 const portal = JSON.parse(readFileSync(join(root, 'catalog/manifest.json'), 'utf8'));
 const version = arg('version', portal.version);
-const stacks = Object.fromEntries(portal.stacks.map((s) => [s.key, s]));
+const only = arg('stacks') ? new Set(arg('stacks').split(',')) : null;
+const pick = (s) => (only ? only.has(s.id) : s.status === 'available');
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
-const kits = [];
-for (const kit of portal.kits) {
-  const theme = (portal.themes.find((t) => t.preferred_use_case === kit.use_case) ?? portal.themes.find((t) => t.default_use_case === kit.use_case))?.key ?? 'clinic';
-  for (const web of kit.web) for (const mobile of kit.mobile) {
-    const id = `${kit.use_case}-${web}-${mobile}`;
+
+const stacks = [];
+for (const kind of ['web', 'mobile', 'desktop']) {
+  for (const s of Object.values(STACKS[kind]).filter(pick)) {
+    const id = `${kind}-${s.id}`;
     const dir = join(out, id);
-    execFileSync('node', [join(root, 'scripts/create-kit.mjs'), '--theme', theme, '--use-case', kit.use_case, '--web', web, '--mobile', mobile, '--out', dir], { stdio: 'inherit' });
+    if (kind === 'web') createWebPart({ theme: 'clinic', useCase: 'telehealth', web: s.id, mobile: null, out: dir });
+    else createMobilePart({ theme: 'clinic', useCase: 'telehealth', web: null, mobile: s.id, out: dir });
     const files = execFileSync('find', ['.', '-type', 'f'], { cwd: dir, encoding: 'utf8' }).split('\n').filter(Boolean).map((f) => f.replace(/^\.\//, '')).sort();
     const archive = `${id}.zip`;
     execFileSync('zip', ['-qr', '-X', join(out, archive), '.'], { cwd: dir });
     rmSync(dir, { recursive: true, force: true });
     const bytes = readFileSync(join(out, archive));
-    kits.push({
-      id, use_case: kit.use_case, web, mobile, archive, join_flow: kit.join_flow ?? 'app_user',
-      size_bytes: statSync(join(out, archive)).size,
-      sha256: createHash('sha256').update(bytes).digest('hex'),
-      file_count: files.length,
-      files: files.filter((f) => !f.includes('/themes/') && !f.endsWith('.jpg')),
-      run: { web: stacks[web].dev ?? [], mobile: stacks[mobile].run ?? [], docker: 'docker compose up' },
+    stacks.push({
+      id: s.id, kind, name: s.version ? `${s.label} ${s.version}` : s.label, language: s.language, archive,
+      size_bytes: statSync(join(out, archive)).size, sha256: createHash('sha256').update(bytes).digest('hex'), file_count: files.length,
+      port: s.port ?? null, run: s.run, test: s.test, sdk: s.sdk ?? null, limits: s.limits ?? [],
+      files: files.filter((f) => !f.endsWith('.jpg') && !f.includes('/kit/catalog.json')),
     });
+    console.log(`${archive}: ${files.length} files, ${(statSync(join(out, archive)).size / 1e6).toFixed(1)} MB`);
   }
 }
 
-// Release index (schema 1): what each archive holds, with its checksum.
-const studio = {
-  schema: 1,
+const manifest = {
+  schema: 2,
   version,
   generated_at: new Date().toISOString(),
+  format: 'stacks',
+  assemble: 'unzip web-<web>.zip and mobile-<mobile>.zip into one folder; write theme, useCase, stacks and apiPort into kit.config.json (root, web/, mobile/) and KIT_THEME / KIT_USE_CASE / KIT_BRAND_* into .env.example; fill the README.md <!-- kit:title -->, <!-- kit:mobile --> and <!-- kit:intro --> blocks',
   themes: portal.themes.map((t) => ({ id: t.key, group: t.group, default_use_case: t.default_use_case, tagline: t.tagline })),
-  use_cases: portal.use_cases.map((u) => ({
-    id: u.key, name: u.name, summary: u.summary, icon: u.emoji, plan: u.plan, status: u.status,
-    pages: u.pages.map((p) => ({ id: p.key, label: p.name, default: p.default, plan: p.plan_badge ?? null })),
-    conference: u.conference,
+  use_cases: Object.values(catalog.useCases).map((u) => ({
+    id: u.key, name: u.name, summary: u.summary, flow: u.flow, plan: u.plan, status: u.status,
+    payment: u.payment, observer: u.observer, white_label: u.whiteLabel,
   })),
-  stacks: Object.fromEntries(['web', 'mobile', 'desktop'].map((kind) => [kind, portal.stacks.filter((s) => s.kind === kind).map((s) => ({
-    id: s.key, name: s.version ? `${s.name} ${s.version}`.replace(/ Expo SDK/, ' · Expo SDK') : s.name, language: s.language,
-    available: s.status === 'available', batch: s.batch, sdk: s.sdk,
-  }))])),
+  stacks,
   conference: portal.conference,
-  kits,
 };
-writeFileSync(join(out, 'manifest.json'), JSON.stringify(studio, null, 2) + '\n');
+writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
 cpSync(join(root, 'catalog/kit-catalog.json'), join(out, 'kit-catalog.json'));
-console.log(`Release ${version}: ${kits.length} kits in ${out}`);
+console.log(`Release ${version}: ${stacks.length} stack archives in ${out}`);

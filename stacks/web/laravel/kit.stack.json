@@ -1,0 +1,45 @@
+{
+  "id": "laravel",
+  "kind": "web",
+  "label": "Laravel",
+  "language": "PHP",
+  "version": "12",
+  "status": "available",
+  "port": 8000,
+  "kitDir": "kit",
+  "photos": "public/themes",
+  "sdk": "Meet Hour External API script (embed) + Meet Hour REST API (server)",
+  "embed": "the Meet Hour External API script (`external_api.min.js`)",
+  "run": [
+    "cd web",
+    "composer install",
+    "php artisan kit:setup",
+    "php artisan serve"
+  ],
+  "test": [
+    "cd web && php artisan test"
+  ],
+  "client": "web/app/Support/MeetHour.php",
+  "store": "SQLite (`web/database/data/kit.sqlite`)",
+  "compose": {
+    "volumes": [
+      "kit-data:/app/database/data"
+    ]
+  },
+  "dev": {
+    "start": "php artisan kit:setup >/dev/null && php artisan serve --port={port}"
+  },
+  "ci": {
+    "image": "php:8.3-cli-alpine",
+    "setup": [
+      "apk add --no-cache git unzip sqlite",
+      "curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer"
+    ],
+    "steps": [
+      "composer install --no-interaction --prefer-dist",
+      "php artisan kit:setup",
+      "php artisan test"
+    ]
+  },
+  "limits": []
+}
