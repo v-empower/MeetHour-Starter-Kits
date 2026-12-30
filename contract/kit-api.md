@@ -11,6 +11,12 @@ Errors: HTTP 4xx/5xx with `{ "error": "<code>", "message": "<human text>" }`.
   (`MEETHOUR_DEMO_TOKEN_URL`, default `https://api.meethour.io/api/v1.2/starter-kits/demo/token`): a 10-minute test meeting.
   In demo mode joining is allowed at any time (no start-time check) so the whole flow can be tried in a minute.
 
+## Theme and use case: the server decides
+The backend resolves the theme and use case: `KIT_THEME` / `KIT_USE_CASE` in `.env` (the Meet Hour Studio download
+writes `KIT_THEME` and, for "My brand", `KIT_BRAND_NAME`, `KIT_BRAND_PRIMARY`, `KIT_BRAND_ACCENT`, `KIT_BRAND_LOGO_URL`)
+over `kit.config.json`. Mobile apps read the result from `GET /api/kit/config` at start and use their bundled
+`kit.config.json` + catalog only while the server cannot be reached.
+
 ## Objects
 ```jsonc
 // Session: one meeting (a booked slot, a class, a webinar, a queue call)
