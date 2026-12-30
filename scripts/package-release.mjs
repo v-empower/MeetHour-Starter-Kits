@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// The release the Meet Hour portal serves (Developers › Starter kits):
+// The release the Meet Hour portal's download serves (Developers › Starter kits; portal env STARTER_KITS_RELEASE_URL):
 //  - one archive per use case × web × mobile: <use_case>-<web>-<mobile>.zip, a complete kit with every theme inside
-//    (the theme is KIT_THEME in .env, which the Studio sets on download; the portal's own download writes kit.config.json);
-//  - manifest.json in the Studio's schema 1 (use cases, stacks, theme extras, kits with archive, size, sha256, files, run);
+//    (the portal writes the chosen theme into kit.config.json and .env.example: KIT_THEME, KIT_BRAND_*, KIT_USE_CASE);
+//  - manifest.json: a release index (use cases, stacks, kits with archive, size, sha256, files, run);
 //  - kit-catalog.json.
 //   node scripts/package-release.mjs [--out out/release] [--version 1.0.0]
 import { execFileSync } from 'node:child_process';
@@ -43,7 +43,7 @@ for (const kit of portal.kits) {
   }
 }
 
-// The Studio's schema 1 (Developers › Starter kits reads it from STARTER_KITS_MANIFEST_URL).
+// Release index (schema 1): what each archive holds, with its checksum.
 const studio = {
   schema: 1,
   version,
