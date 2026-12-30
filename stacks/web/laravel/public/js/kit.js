@@ -1,5 +1,6 @@
-// Meet Hour starter kit: browser helpers shared by the pages (kit API calls, texts and times, a small DOM builder,
-// the light / dark switch, and the embedded Meet Hour meeting). No build step: plain JavaScript.
+// Meet Hour starter kit: browser helpers shared by the pages (kit API calls, texts, times and amounts, a small DOM
+// builder, the light / dark switch, the payment step of paid bookings, and the embedded Meet Hour meeting). No build
+// step: plain JavaScript.
 (function () {
   'use strict';
 
@@ -34,6 +35,23 @@
 
   function formatTime(isoTime, timeZone, locale = 'en-GB') {
     return new Intl.DateTimeFormat(locale, { timeZone, weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(isoTime));
+  }
+
+  /** An amount in minor units (cents) as the browser writes money: 2500 USD → "$25.00", 500 JPY → "¥500". */
+  function money(amount, currency) {
+    try {
+      const format = new Intl.NumberFormat(undefined, { style: 'currency', currency });
+      return format.format(Number(amount) / 10 ** format.resolvedOptions().maximumFractionDigits);
+    } catch (e) {
+      return `${(Number(amount) / 100).toFixed(2)} ${currency || ''}`.trim();
+    }
+  }
+
+  /** A feather icon the server rendered for the page (page data "icons"); trusted markup, never user input. */
+  function icon(markup, className) {
+    const span = h('span', { class: className || null, 'aria-hidden': 'true' });
+    if (markup) span.innerHTML = markup;
+    return span;
   }
 
   /** h('button', { class: 'btn', onclick }, 'Text', child, [more]): build an element. */
@@ -75,12 +93,62 @@
   /** Why the meeting could not open, and what to do about it. */
   function joinProblem(code, message) {
     const demo = code === 'demo_unavailable';
+    const title = demo ? 'Demo meetings are not available right now'
+      : code === 'too_early' ? 'It is a little early'
+        : code === 'plan_required' ? 'A Meet Hour plan is needed' : 'The meeting could not open';
     return h('div', { class: 'card', role: 'alert', style: { maxWidth: '680px' } },
-      h('h1', { style: { fontSize: '26px' } }, demo ? 'Demo meetings are not available right now' : code === 'too_early' ? 'It is a little early' : 'The meeting could not open'),
+      h('h1', { style: { fontSize: '26px' } }, title),
       h('p', { class: 'muted' }, message),
+      code === 'plan_required' ? h('p', { class: 'muted' }, 'The account in ', h('code', null, '.env'), ' needs that plan for this kind of meeting (Meet Hour dashboard › Plans). Demo mode works without it.') : null,
       demo ? h('p', { class: 'muted' }, 'Use your own Meet Hour account: put your Client ID, Client Secret, e-mail and password in ', h('code', null, '.env'),
         ' (Meet Hour dashboard › Developers) and restart the app. Everything else in this kit works the same.') : null,
       h('a', { class: 'btn ghost', href: '/' }, 'Back to home'));
+  }
+
+  // ---- Payment step (paid bookings) ---------------------------------------------------------------------------
+
+  /**
+   * The payment step of an unpaid booking: what it costs, "Pay {amount}", the test-payment notice (no Stripe key:
+   * nothing is charged and the booking is paid at once), and errors. With Stripe the page moves to Stripe Checkout;
+   * Stripe sends the guest back to returnPath (?checkout=1), where the page asks for the booking again.
+   * opts: { id, token, booking, copy (copy.pay), payments, icon, returnPath, onPaid(booking) }
+   */
+  function payStep(opts) {
+    const { id, token, booking, copy, payments } = opts;
+    const amount = money(booking.amount, booking.currency);
+    const message = h('div', { 'aria-live': 'polite' });
+    const button = h('button', { class: 'btn', type: 'button', 'data-pay': '' }, fill(copy.button, { amount }));
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      message.replaceChildren();
+      try {
+        const r = await api(`/api/kit/bookings/${id}/pay`, { method: 'POST', headers: { 'X-Booking-Token': token }, body: JSON.stringify({ returnUrl: location.origin + opts.returnPath }) });
+        if (r.checkoutUrl) {
+          message.replaceChildren(h('p', { class: 'muted', style: { margin: '0' } }, copy.redirect));
+          location.href = r.checkoutUrl;
+          return;
+        }
+        opts.onPaid(r.booking);
+      } catch (e) {
+        button.disabled = false;
+        message.replaceChildren(h('div', { class: 'alert error', role: 'alert', style: { margin: '0' } }, e.message));
+      }
+    });
+    return h('section', { class: 'pay-step', 'aria-label': copy.title, 'data-pay-step': '' },
+      h('div', { class: 'pay-head' },
+        icon(opts.icon, 'pay-tile'),
+        h('div', { class: 'pay-what' }, h('strong', null, copy.title), h('span', { class: 'muted' }, [payments && payments.label, amount].filter(Boolean).join(' · '))),
+        h('span', { class: 'badge wait' }, copy.unpaid)),
+      h('p', { class: 'muted', style: { margin: '0' } }, copy.required),
+      h('div', null, button),
+      payments && payments.provider === 'test' ? h('p', { class: 'pay-note' }, copy.test) : null,
+      param('checkout') ? h('p', { class: 'muted', style: { margin: '0', fontSize: '14px' } }, copy.back) : null,
+      message);
+  }
+
+  /** "Paid · $25.00" for a paid booking (waiting room, meeting page). */
+  function paidLine(booking, copy) {
+    return h('span', { class: 'badge live' }, `${copy.paid} · ${money(booking.amount, booking.currency)}`);
   }
 
   // ---- The embedded meeting (Meet Hour external API) ----------------------------------------------------------
@@ -162,6 +230,6 @@
     }
   }
 
-  window.Kit = { api, rememberBooking, bookingToken, fill, formatTime, h, data, param, joinProblem, meeting, closeMeeting };
+  window.Kit = { api, rememberBooking, bookingToken, fill, formatTime, money, icon, h, data, param, joinProblem, payStep, paidLine, meeting, closeMeeting };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initThemeToggle); else initThemeToggle();
 })();

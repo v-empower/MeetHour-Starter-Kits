@@ -8,7 +8,7 @@
   "port": 8000,
   "kitDir": "kit",
   "photos": "public/themes",
-  "sdk": "Meet Hour External API script (embed) + Meet Hour REST API (server)",
+  "sdk": "Meet Hour External API script (embed) + Meet Hour REST API and Stripe Checkout over HTTPS (server)",
   "embed": "the Meet Hour External API script (`external_api.min.js`)",
   "run": [
     "cd web",

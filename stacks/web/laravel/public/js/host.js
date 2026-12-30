@@ -1,14 +1,16 @@
 // Host dashboard: sign in with the host code, see who is waiting and admit them, start a session as host (moderator),
-// add sessions (classes, webinars), Meeting settings, and webhooks, contacts and recordings from Meet Hour.
-// ?tab=settings|webhooks|contacts|recordings opens a tab directly.
+// add sessions (classes, webinars), Meeting settings, and webhooks, contacts and recordings from Meet Hour. Use case
+// features: paid / unpaid bookings, the Orders tab (use cases that sell), Observe silently (quality review) and the
+// plan badge (use cases that need the Meet Hour Webinar plan in live mode).
+// ?tab=settings|orders|webhooks|contacts|recordings opens a tab directly.
 (function () {
   'use strict';
-  const { api, fill, formatTime, h, param } = window.Kit;
-  const p = window.Kit.data(); // { title, flow, admit, copy, vars, timezone, hint, hostLabel, guestLabel, session, live, colors }
+  const { api, fill, formatTime, h, money, param } = window.Kit;
+  const p = window.Kit.data(); // { title, flow, admit, copy, vars, timezone, hint, hostLabel, guestLabel, session, live, colors, planBadge, paidBookings, pay, shop, observer }
   const f = (s, extra = {}) => fill(s, { ...p.vars, ...extra });
   const root = document.getElementById('host');
 
-  const TAB_NAMES = { today: '', settings: 'Meeting settings', webhooks: 'Webhooks', contacts: 'Contacts', recordings: 'Recordings' };
+  const TAB_NAMES = { today: '', settings: 'Meeting settings', ...(p.shop ? { orders: f(p.shop.orders || 'Orders') } : {}), webhooks: 'Webhooks', contacts: 'Contacts', recordings: 'Recordings' };
   const initial = param('tab');
   let tab = initial && Object.prototype.hasOwnProperty.call(TAB_NAMES, initial) ? initial : 'today';
   let signedIn = null;
@@ -90,7 +92,8 @@
   function renderDashboard() {
     const head = h('div', { class: 'page-head' },
       h('div', null, h('h1', null, p.title),
-        h('p', { class: 'muted', style: { margin: '6px 0 0' } }, data.mode === 'demo' ? 'Demo mode: sample data and 10-minute test meetings.' : 'Live: meetings on your Meet Hour account.')),
+        h('p', { class: 'muted', style: { margin: '6px 0 0' } }, data.mode === 'demo' ? 'Demo mode: sample data and 10-minute test meetings.' : 'Live: meetings on your Meet Hour account.'),
+        p.planBadge ? h('p', { style: { margin: '8px 0 0' } }, h('span', { class: 'badge plan', 'data-plan': p.plan }, p.planBadge)) : null),
       h('button', { class: 'btn ghost small', type: 'button', onclick: () => act(async () => { await api('/api/kit/host/logout', { method: 'POST' }); signedIn = false; }) }, 'Sign out'));
     const alerts = h('div', { 'data-alerts': '' });
     const tabs = h('div', { class: 'tabs', role: 'tablist' }, Object.keys(TAB_NAMES).map((t) => h('button', {
@@ -122,7 +125,7 @@
   }
 
   function renderPanel() {
-    const make = { today: todayPanel, settings: settingsPanel, webhooks: webhooksPanel, contacts: () => listPanel('contacts'), recordings: () => listPanel('recordings') }[tab];
+    const make = { today: todayPanel, settings: settingsPanel, orders: ordersPanel, webhooks: webhooksPanel, contacts: () => listPanel('contacts'), recordings: () => listPanel('recordings') }[tab];
     dash.panel = make();
     dash.panelHost.replaceChildren(dash.panel.el);
   }
@@ -130,6 +133,16 @@
   // ---- Today: waiting, upcoming, new session -----------------------------------------------------------------------
 
   const goToSession = (id) => { location.href = `/host/session/${id}`; };
+  const observeSession = (id) => { location.href = `/host/session/${id}/observe`; };
+
+  /** "Paid" / "Not paid yet" for one booking, "Paid 2" / "Not paid yet 1" for a session's bookings (paid use cases). */
+  function paymentBadges(bookings) {
+    if (!p.paidBookings || !p.pay || !bookings.length) return null;
+    const paid = bookings.filter((b) => b.paymentStatus === 'paid').length;
+    const unpaid = bookings.filter((b) => b.paymentStatus === 'unpaid').length;
+    const n = (count) => (bookings.length > 1 ? ` ${count}` : '');
+    return [paid ? h('span', { class: 'badge live' }, `${p.pay.paid}${n(paid)}`) : null, unpaid ? h('span', { class: 'badge wait' }, `${p.pay.unpaid}${n(unpaid)}`) : null];
+  }
 
   function todayPanel() {
     const left = h('div', { class: 'list' });
@@ -155,19 +168,56 @@
         h('h2', { id: 'waiting-title', style: { fontSize: '20px' } }, f(p.copy.waiting), ' ', h('span', { class: 'badge wait' }, String(data.waiting.length))),
         data.waiting.length === 0 ? h('p', { class: 'muted' }, 'Nobody is waiting.') : h('div', { class: 'list' }, data.waiting.map(({ booking, session }) => h('div', { class: 'row' },
           h('span', { class: 'who' }, h('strong', null, booking.name), h('span', { class: 'muted' }, `${session.title} · ${formatTime(session.startsAt, p.timezone)}`)),
-          h('span', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap' } },
+          h('span', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' } },
+            paymentBadges([booking]),
             h('button', { class: 'btn small', type: 'button', onclick: () => act(() => api(`/api/kit/host/bookings/${booking.id}/admit`, { method: 'POST' })) }, f(p.copy.admit)),
-            h('button', { class: 'btn ghost small', type: 'button', onclick: () => goToSession(session.id) }, f(p.copy.join))))))));
+            h('button', { class: 'btn ghost small', type: 'button', onclick: () => goToSession(session.id) }, f(p.copy.join)),
+            p.observer ? h('button', { class: 'btn ghost small', type: 'button', 'data-observe': session.id, onclick: () => observeSession(session.id) }, p.observer.button) : null))))));
     }
     out.push(h('section', { class: 'card', 'aria-labelledby': 'upcoming-title' },
       h('h2', { id: 'upcoming-title', style: { fontSize: '20px' } }, f(p.copy.upcoming)),
+      p.observer ? h('p', { class: 'muted', style: { marginTop: '-4px', fontSize: '14px' } }, `${p.observer.button}: ${p.observer.hint}`) : null,
       data.upcoming.length === 0 ? h('p', { class: 'muted' }, f(p.copy.empty)) : h('div', { class: 'list' }, data.upcoming.map(({ session, bookings }) => h('div', { class: 'row' },
         h('span', { class: 'who' }, h('strong', null, session.title),
           h('span', { class: 'muted' }, `${formatTime(session.startsAt, p.timezone)} · ${session.durationMin} min · ${bookings.length ? bookings.map((b) => b.name).join(', ') : `No ${p.guestLabel.toLowerCase()}s yet`}`)),
         h('span', { style: { display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' } },
           session.status === 'live' ? h('span', { class: 'badge live' }, 'Live') : null,
-          h('button', { class: 'btn small', type: 'button', onclick: () => goToSession(session.id) }, f(p.copy.join))))))));
+          paymentBadges(bookings),
+          h('button', { class: 'btn small', type: 'button', onclick: () => goToSession(session.id) }, f(p.copy.join)),
+          p.observer ? h('button', { class: 'btn ghost small', type: 'button', 'data-observe': session.id, onclick: () => observeSession(session.id) }, p.observer.button) : null))))));
     return out;
+  }
+
+  // ---- Orders (use cases that sell or take gifts) ----------------------------------------------------------------
+
+  function ordersPanel() {
+    let list = ordersList();
+    const section = h('section', { class: 'card' },
+      h('h2', { style: { fontSize: '20px' } }, f(p.shop.orders || 'Orders')),
+      h('p', { class: 'muted' }, 'The latest 20. Buyers pay on the home and meeting pages',
+        p.payProvider === 'stripe' ? ' with Stripe Checkout.' : [': test payments, nothing is charged (set ', h('code', null, 'STRIPE_SECRET_KEY'), ' for real ones).']),
+      list);
+    let shown = JSON.stringify(data.orders);
+    const update = () => {
+      const key = JSON.stringify(data.orders);
+      if (key === shown) return;
+      shown = key;
+      const next = ordersList();
+      list.replaceWith(next);
+      list = next;
+    };
+    return { el: section, update };
+  }
+
+  function ordersList() {
+    const orders = data.orders || [];
+    if (orders.length === 0) return h('p', { class: 'muted' }, f(p.shop.empty || 'No orders yet.'));
+    return h('div', { class: 'list' }, orders.map((o) => h('div', { class: 'row' },
+      h('span', { class: 'who' }, h('strong', null, o.buyerName), h('span', { class: 'muted' }, `${o.productName} × ${o.quantity} · ${o.buyerEmail}`)),
+      h('span', { style: { display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' } },
+        h('strong', null, money(o.amount, o.currency)),
+        h('span', { class: o.status === 'paid' ? 'badge live' : 'badge wait' }, o.status === 'paid' ? (p.pay ? p.pay.paid : 'Paid') : (p.pay ? p.pay.unpaid : 'Not paid yet')),
+        h('span', { class: 'muted', style: { fontSize: '14px' } }, formatTime(o.createdAt, p.timezone))))));
   }
 
   function addSessionForm() {

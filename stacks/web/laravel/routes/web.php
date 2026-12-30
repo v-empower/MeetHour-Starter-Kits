@@ -14,3 +14,4 @@ Route::get('/visit/{id}/waiting', [PageController::class, 'waiting'])->where('id
 Route::get('/visit/{id}', [PageController::class, 'visit'])->where('id', $id);
 Route::get('/host', [PageController::class, 'host']);
 Route::get('/host/session/{id}', [PageController::class, 'hostSession'])->where('id', $id);
+Route::get('/host/session/{id}/observe', [PageController::class, 'hostObserve'])->where('id', $id);

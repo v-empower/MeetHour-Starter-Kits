@@ -19,6 +19,9 @@ final class Conference
 {
     private const HEX = '/^#[0-9a-f]{6}$/i';
 
+    /** The silent observer's read-only toolbar (contract › Silent observer): no microphone, camera, chat or sharing. */
+    public const GHOST_TOOLBAR = ['closedcaptions', 'filmstrip', 'fullscreen', 'hangup', 'horizontalstrip', 'stage', 'stageview', 'tileview', 'videoquality'];
+
     /** The theme's colours as Conference UI Settings. */
     public static function themeUi(): array
     {
@@ -88,6 +91,14 @@ final class Conference
             'themeColors' => $themeColors,
             'configSource' => $configSource,
         ];
+    }
+
+    /** The settings for the silent observer: the ghost toolbar (sent as ui_config.TOOLBAR_BUTTONS too). */
+    public static function forObserver(?array $s = null): array
+    {
+        $s ??= self::settings();
+
+        return array_merge($s, ['toolbar' => self::GHOST_TOOLBAR]);
     }
 
     /** ui_config for Generate JWT / the demo token. */

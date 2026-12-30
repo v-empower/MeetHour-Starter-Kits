@@ -1,4 +1,5 @@
-{{-- Page frame: theme colours (light and dark), header with the brand and links, footer with credits. --}}
+{{-- Page frame: theme colours (light and dark), header with the brand and links, footer with credits (no "Video
+     meetings by Meet Hour" line for white-label kits). --}}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,7 +32,12 @@
 <footer class="footer">
     <div class="wrap">
         <span>© {{ date('Y') }} {{ $appName }}{{ $mode === 'demo' ? ' · Demo mode' : '' }}</span>
-        <span>Video meetings by <a href="https://meethour.io" rel="noopener">Meet Hour</a> · Photo: Unsplash</span>
+        {{-- White-label kits name no video provider on their own pages. --}}
+        @if (empty($kitUseCase['whiteLabel']))
+            <span>Video meetings by <a href="https://meethour.io" rel="noopener">Meet Hour</a> · Photo: Unsplash</span>
+        @else
+            <span>Photo: Unsplash</span>
+        @endif
     </div>
 </footer>
 @isset($page)

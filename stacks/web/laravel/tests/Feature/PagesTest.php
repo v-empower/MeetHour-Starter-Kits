@@ -9,9 +9,11 @@ use Tests\TestCase;
 /** Every page renders with the theme and the use case's texts. */
 class PagesTest extends TestCase
 {
+    /** All 18 use cases of the catalog (each flow, and the paid, shop, white-label and observer ones). */
     public static function useCases(): array
     {
-        return [['telehealth'], ['booking'], ['classroom'], ['webinar'], ['support']];
+        return array_map(fn ($k) => [$k], ['telehealth', 'booking', 'classroom', 'webinar', 'support', 'interviews', 'paid-sessions', 'sales-demos', 'town-hall',
+            'virtual-tours', 'field-help', 'live-shopping', 'marketplace', 'citizen-services', 'team-meetings', 'fundraising', 'white-label', 'quality-review']);
     }
 
     #[DataProvider('useCases')]

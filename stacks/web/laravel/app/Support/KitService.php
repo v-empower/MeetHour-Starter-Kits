@@ -6,6 +6,7 @@ use App\Exceptions\KitError;
 use App\Exceptions\MeetHourError;
 use App\Models\Booking;
 use App\Models\KitSession;
+use App\Models\Order;
 use App\Models\Setting;
 use App\Models\WebhookEvent;
 use Illuminate\Http\Client\ConnectionException;
@@ -14,8 +15,9 @@ use Illuminate\Support\Facades\Http;
 use JsonException;
 
 /**
- * The kit API's logic (contract/kit-api.md): slots, sessions, bookings, waiting room, joining, host dashboard,
- * webhooks. The controllers in app/Http/Controllers call these methods; nothing here knows about HTTP requests.
+ * The kit API's logic (contract/kit-api.md): slots, sessions, bookings, waiting room, joining, payments (paid
+ * bookings, products and orders), the silent observer, host dashboard, webhooks. The controllers in
+ * app/Http/Controllers call these methods; nothing here knows about HTTP requests.
  */
 class KitService
 {
@@ -23,7 +25,7 @@ class KitService
 
     private const EMAIL = '/^[^\s@]+@[^\s@]+\.[^\s@]+$/u';
 
-    public function __construct(private readonly MeetHour $meethour) {}
+    public function __construct(private readonly MeetHour $meethour, private readonly Stripe $stripe) {}
 
     // ---- Helpers ---------------------------------------------------------------------------------------------------
 
@@ -80,9 +82,13 @@ class KitService
                 'id' => self::id('s'), 'title' => $title, 'kind' => $kind, 'starts_at' => $start($minutes),
                 'duration_min' => $u['session']['durationMin'], 'capacity' => $u['session']['capacity'], 'status' => 'scheduled', 'created_at' => Time::iso($now),
             ]);
+            // Sample bookings of paid use cases are paid already.
+            $payment = Kit::paidBookings() ? Kit::payment() : null;
             $book = fn (KitSession $s, string $name, string $status) => Booking::query()->create([
                 'id' => self::id('b'), 'session_id' => $s->id, 'name' => $name, 'email' => mb_strtolower(explode(' ', $name)[0]).'@example.com', 'notes' => '',
                 'status' => $status, 'created_at' => Time::iso($now), 'updated_at' => Time::iso($now), 'token_hash' => self::hash(self::base64url(random_bytes(24))),
+                'payment_status' => $payment ? 'paid' : 'none', 'amount' => $payment['price'] ?? null, 'currency' => $payment['currency'] ?? null,
+                'paid_at' => $payment ? Time::iso($now) : null,
             ]);
             if (Kit::mode() === 'demo') {
                 if ($kind === 'group' || $kind === 'webinar') {
@@ -96,6 +102,16 @@ class KitService
                     $later = $mk($u['shortName'], 26 * 60);
                     $book($visit, self::SAMPLE_NAMES[0], $u['admit'] ? 'waiting' : 'booked');
                     $book($later, self::SAMPLE_NAMES[1], 'booked');
+                }
+                // Two paid sample orders for the host's Orders tab (live shopping, fundraising).
+                foreach (array_slice(Kit::products(), 0, 2) as $i => $product) {
+                    $name = self::SAMPLE_NAMES[3 + $i];
+                    Order::query()->create([
+                        'id' => self::id('o'), 'product_id' => $product['id'], 'product_name' => $product['name'], 'quantity' => 1, 'amount' => $product['price'],
+                        'currency' => $product['currency'], 'buyer_name' => $name, 'buyer_email' => mb_strtolower(explode(' ', $name)[0]).'@example.com',
+                        'status' => 'paid', 'created_at' => Time::iso($now - (2 - $i) * 60_000), 'paid_at' => Time::iso($now - (2 - $i) * 60_000),
+                        'token_hash' => self::hash(self::base64url(random_bytes(24))),
+                    ]);
                 }
             }
             Setting::write('seeded', Time::iso($now));
@@ -158,8 +174,10 @@ class KitService
             throw new KitError('invalid', 'Please enter a valid e-mail address.', 422);
         }
         $guestToken = self::base64url(random_bytes(32));
+        // Paid use cases: the booking holds its place unpaid; joining needs it paid (contract › Payments).
+        $payment = Kit::paidBookings() ? Kit::payment() : null;
 
-        [$booking, $session] = $this->write(function () use ($input, $u, $kind, $name, $email, $guestToken) {
+        [$booking, $session] = $this->write(function () use ($input, $u, $kind, $name, $email, $guestToken, $payment) {
             $now = Time::nowMs();
             if ($kind === 'slot') {
                 $ms = Time::parse($input['startsAt'] ?? null);
@@ -195,6 +213,7 @@ class KitService
                 'notes' => mb_substr(trim(self::str($input['notes'] ?? '')), 0, 500),
                 'status' => $kind === 'queue' ? 'waiting' : 'booked', 'created_at' => Time::iso($now), 'updated_at' => Time::iso($now),
                 'token_hash' => self::hash($guestToken),
+                'payment_status' => $payment ? 'unpaid' : 'none', 'amount' => $payment['price'] ?? null, 'currency' => $payment['currency'] ?? null,
             ]);
 
             return [$booking, $session];
@@ -239,6 +258,7 @@ class KitService
     public function getBooking(string $bookingId, ?string $token): array
     {
         $b = $this->guestBooking($bookingId, $token);
+        $this->syncBookingPayment($b);
 
         return ['booking' => $b->toPublic(), 'session' => $b->session->toPublic()];
     }
@@ -261,6 +281,10 @@ class KitService
         $now = Time::nowMs();
         if ($b->status === 'cancelled') {
             throw new KitError('cancelled', 'This booking was cancelled.', 409);
+        }
+        $this->syncBookingPayment($b);
+        if ($b->payment_status === 'unpaid') {
+            throw new KitError('payment_required', $u['copy']['pay']['required'] ?? 'Please pay to join.', 402);
         }
         if ($u['admit'] && ! in_array($b->status, ['admitted', 'joined'], true)) {
             throw new KitError('not_admitted', 'Please wait to be let in.', 409);
@@ -289,47 +313,235 @@ class KitService
         $passcode = substr(preg_replace('/[^A-Za-z0-9]/', 'x', self::base64url(random_bytes(6))), 0, 8);
         $created = $s->kind === 'webinar'
             ? $this->meethour->scheduleWebinar($s->title, $s->startsAtMs(), $s->duration_min)
-            : $this->meethour->scheduleMeeting($s->title, $s->startsAtMs(), $s->duration_min, $passcode, Conference::settings()['meetingOptions']);
+            : $this->meethour->scheduleMeeting($s->title, $s->startsAtMs(), $s->duration_min, $passcode, Conference::settings()['meetingOptions'], self::observerUseCase());
         $s->update(['meeting_id' => $created['meetingId'], 'passcode' => $created['passcode'] ?: $passcode]);
     }
 
-    /** The SDK join payload for a session: the demo token in demo mode, the account's own meeting in live mode. */
+    /**
+     * The SDK join payload for a session: the demo token in demo mode, the account's own meeting in live mode. Roles:
+     * host (moderator), guest (participant) and observer (the silent observer: the ghost toolbar; live: the owner's own
+     * e-mail on a ghost_owner meeting, so Meet Hour hides them; demo: a visible guest named "<name> (observer)").
+     */
     private function meetingJoin(string $sessionId, string $role, string $name, ?string $email, string $userId): array
     {
-        $conf = Conference::settings();
+        $observer = $role === 'observer';
+        $conf = $observer ? Conference::forObserver() : Conference::settings();
         $ui = Conference::uiConfig($conf);
         $config = Conference::configFor($conf);
+        $conference = Conference::forJoin($conf);
+        if ($observer) {
+            // In the meeting itself: microphone and camera off from the start (the ghost toolbar has no buttons for them).
+            $conference['config'] = (object) array_merge($conf['config'], ['startWithAudioMuted' => true, 'startWithVideoMuted' => true]);
+            $name = Kit::mode() === 'demo' ? $name.' (observer)' : $name;
+        }
         $base = [
             'domain' => Kit::domain(), 'displayName' => $name, 'role' => $role,
             'scriptUrl' => Kit::apiBase().'/libs/'.Kit::sdkRelease().'/external_api.min.js', 'apiBase' => Kit::apiBase(),
-            'conference' => Conference::forJoin($conf),
+            'conference' => $conference,
         ];
         if (Kit::mode() === 'demo') {
+            // The demo token knows host and guest only (no ghost mode): the observer joins as a guest and is visible.
+            $demoRole = $role === 'host' ? 'host' : 'guest';
             $s = $this->session($sessionId);
             $valid = $s->meeting_id && $s->demo_expires_at && Time::ms($s->demo_expires_at) > Time::nowMs() + 30_000;
             try {
-                $t = $this->meethour->demoToken($role, $name, $valid ? $s->meeting_id : null, false, $conf['meetingOptions'], $ui, $conf['config']);
+                $t = $this->meethour->demoToken($demoRole, $name, $valid ? $s->meeting_id : null, false, $conf['meetingOptions'], $ui, $conf['config']);
             } catch (MeetHourError $e) {
                 if ($e->reason !== 'unknown_meeting') {
                     throw $e;
                 }
-                $t = $this->meethour->demoToken($role, $name, null, false, $conf['meetingOptions'], $ui, $conf['config']);
+                $t = $this->meethour->demoToken($demoRole, $name, null, false, $conf['meetingOptions'], $ui, $conf['config']);
             }
             $s->update(['meeting_id' => $t['meeting_id'], 'passcode' => $t['passcode'], 'demo_expires_at' => $t['expires_at']]);
 
             return [...$base, 'domain' => $t['domain'] ?: Kit::domain(), 'meetingId' => $t['meeting_id'], 'jwt' => $t['jwt'], 'passcode' => $t['passcode'],
                 'apiKey' => $t['api_key'] ?? '', 'demo' => true, 'expiresAt' => $t['expires_at'],
-                'joinUrl' => self::joinUrl($t['domain'] ?: Kit::domain(), $t['meeting_id'], (string) $t['passcode'], $t['jwt'])];
+                'joinUrl' => self::joinUrl($t['domain'] ?: Kit::domain(), $t['meeting_id'], (string) $t['passcode'], $t['jwt']),
+                ...($observer ? ['observerVisible' => true] : [])];
         }
         $this->ensureMeeting($sessionId);
         $s = $this->session($sessionId);
-        $jwt = $s->kind === 'webinar'
-            ? $this->meethour->webinarToken($s->meeting_id, $role === 'host', $name, $email, $userId)
-            : $this->meethour->joinToken($s->meeting_id, $userId, $name, $email, $role === 'host', $ui, $config);
+        $jwt = match (true) {
+            $observer => $this->meethour->observerToken($s->meeting_id, $name, $ui, $config),
+            $s->kind === 'webinar' => $this->meethour->webinarToken($s->meeting_id, $role === 'host', $name, $email, $userId),
+            default => $this->meethour->joinToken($s->meeting_id, $userId, $name, $email, $role === 'host', $ui, $config),
+        };
 
         return [...$base, 'meetingId' => $s->meeting_id, 'jwt' => $jwt, 'passcode' => (string) $s->passcode, 'apiKey' => Kit::apiKey(),
             'demo' => false, 'expiresAt' => Time::iso($s->endsAtMs()),
-            'joinUrl' => self::joinUrl(Kit::domain(), $s->meeting_id, (string) $s->passcode, $jwt)];
+            'joinUrl' => self::joinUrl(Kit::domain(), $s->meeting_id, (string) $s->passcode, $jwt),
+            ...($observer ? ['observerVisible' => false] : [])];
+    }
+
+    private static function observerUseCase(): bool
+    {
+        return (bool) (Kit::useCase()['observer'] ?? false);
+    }
+
+    // ---- Payments (contract › Use case features › Payments) ----------------------------------------------------
+
+    /**
+     * Pay for a booking: test payments mark it paid at once; with Stripe, a Checkout Session whose url the guest opens
+     * (checkoutUrl). Already paid: the booking as it is, no new checkout.
+     */
+    public function pay(string $bookingId, ?string $token, mixed $returnUrl, string $origin): array
+    {
+        $b = $this->guestBooking($bookingId, $token);
+        if ($b->payment_status === 'none' || ! $b->payment_status) {
+            throw new KitError('no_payment', 'This booking needs no payment.', 409);
+        }
+        $this->syncBookingPayment($b);
+        if ($b->payment_status === 'paid') {
+            return ['booking' => $b->toPublic()];
+        }
+        if (Kit::paymentProvider() === 'test') {
+            $this->markBookingPaid($b);
+
+            return ['booking' => $b->refresh()->toPublic()];
+        }
+        $label = (string) (Kit::payment()['label'] ?? '');
+        $title = (string) $b->session->title;
+        $checkout = $this->stripe->createCheckout([
+            'reference' => $b->id, 'metadataKey' => 'booking_id', 'name' => $label !== '' ? "$label: $title" : $title,
+            'unitAmount' => (int) $b->amount, 'currency' => (string) $b->currency, 'quantity' => 1, 'email' => (string) $b->email,
+            'returnUrl' => self::returnUrl($returnUrl, $origin, "/visit/{$b->id}/waiting"),
+        ]);
+        $b->update(['checkout_id' => $checkout['id'], 'updated_at' => Time::now()]);
+
+        return ['booking' => $b->toPublic(), 'checkoutUrl' => $checkout['url']];
+    }
+
+    /** GET /api/kit/products: the products for sale (use cases with payment.mode "products", else none). */
+    public function products(string $origin): array
+    {
+        return ['products' => array_map(fn ($p) => [...$p, 'imageUrl' => str_starts_with($p['imageUrl'], '/') ? rtrim($origin, '/').$p['imageUrl'] : $p['imageUrl']], Kit::products())];
+    }
+
+    /** Buy a product (or give): amount = price × quantity; the buyer reads the order back with its orderToken. */
+    public function createOrder(array $input, string $origin): array
+    {
+        $productId = self::str($input['productId'] ?? '');
+        $product = collect(Kit::products())->first(fn ($p) => $productId !== '' && $p['id'] === $productId);
+        if (! $product) {
+            throw new KitError('not_found', 'This product was not found.', 404);
+        }
+        $quantity = ($input['quantity'] ?? null) === null ? 1 : filter_var($input['quantity'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 10]]);
+        if ($quantity === false || is_bool($input['quantity'] ?? null)) {
+            throw new KitError('invalid', 'Please choose a quantity from 1 to 10.', 422);
+        }
+        $name = mb_substr(trim(self::str($input['name'] ?? '')), 0, 60);
+        $email = mb_strtolower(trim(self::str($input['email'] ?? '')));
+        if ($name === '') {
+            throw new KitError('invalid', 'Please enter your name.', 422);
+        }
+        if (! preg_match(self::EMAIL, $email)) {
+            throw new KitError('invalid', 'Please enter a valid e-mail address.', 422);
+        }
+        $orderToken = self::base64url(random_bytes(32));
+        $order = Order::query()->create([
+            'id' => self::id('o'), 'product_id' => $product['id'], 'product_name' => $product['name'], 'quantity' => $quantity,
+            'amount' => $product['price'] * $quantity, 'currency' => $product['currency'], 'buyer_name' => $name, 'buyer_email' => $email,
+            'status' => 'unpaid', 'created_at' => Time::now(), 'token_hash' => self::hash($orderToken),
+        ]);
+        if (Kit::paymentProvider() === 'test') {
+            $this->markOrderPaid($order);
+
+            return ['order' => $order->refresh()->toPublic(), 'orderToken' => $orderToken];
+        }
+        $checkout = $this->stripe->createCheckout([
+            'reference' => $order->id, 'metadataKey' => 'order_id', 'name' => $product['name'], 'unitAmount' => $product['price'],
+            'currency' => $product['currency'], 'quantity' => $quantity, 'email' => $email,
+            'returnUrl' => self::returnUrl($input['returnUrl'] ?? null, $origin, "/?order={$order->id}"),
+        ]);
+        $order->update(['checkout_id' => $checkout['id']]);
+
+        return ['order' => $order->toPublic(), 'orderToken' => $orderToken, 'checkoutUrl' => $checkout['url']];
+    }
+
+    public function getOrder(string $orderId, ?string $token): array
+    {
+        $o = Order::query()->find($orderId);
+        if (! $o || $token === null || $token === '' || ! hash_equals($o->token_hash, self::hash($token))) {
+            throw new KitError('not_found', 'This order was not found.', 404);
+        }
+        if ($o->status === 'unpaid' && $o->checkout_id && Kit::paymentProvider() === 'stripe') {
+            if ($this->checkoutPaid($o->checkout_id)) {
+                $this->markOrderPaid($o);
+                $o->refresh();
+            }
+        }
+
+        return ['order' => $o->toPublic()];
+    }
+
+    /**
+     * POST /api/webhooks/stripe: Stripe-Signature checked first (400 and nothing changed when it is wrong); a paid
+     * checkout.session.completed marks its booking (metadata.booking_id) or order (metadata.order_id) paid.
+     */
+    public function receiveStripeWebhook(string $raw, ?string $signature): array
+    {
+        if (! Stripe::verifySignature($raw, $signature, Kit::stripeWebhookSecret(), intdiv(Time::nowMs(), 1000))) {
+            throw new KitError('bad_signature', 'The Stripe signature does not match.', 400);
+        }
+        $event = json_decode($raw, true);
+        if (! is_array($event)) {
+            throw new KitError('invalid', 'The webhook body is not JSON.', 400);
+        }
+        $object = is_array($event['data']['object'] ?? null) ? $event['data']['object'] : [];
+        $type = $event['type'] ?? '';
+        if (in_array($type, ['checkout.session.completed', 'checkout.session.async_payment_succeeded'], true) && ($object['payment_status'] ?? null) === 'paid') {
+            $meta = is_array($object['metadata'] ?? null) ? $object['metadata'] : [];
+            if (is_string($meta['booking_id'] ?? null) && ($b = Booking::query()->find($meta['booking_id']))) {
+                $this->markBookingPaid($b);
+            }
+            if (is_string($meta['order_id'] ?? null) && ($o = Order::query()->find($meta['order_id']))) {
+                $this->markOrderPaid($o);
+            }
+        }
+
+        return ['received' => true];
+    }
+
+    /** Without webhooks (local development): ask Stripe whether the booking's Checkout Session is paid. */
+    private function syncBookingPayment(Booking $b): void
+    {
+        if ($b->payment_status === 'unpaid' && $b->checkout_id && Kit::paymentProvider() === 'stripe' && $this->checkoutPaid($b->checkout_id)) {
+            $this->markBookingPaid($b);
+            $b->refresh();
+        }
+    }
+
+    private function checkoutPaid(string $checkoutId): bool
+    {
+        try {
+            return ($this->stripe->session($checkoutId)['payment_status'] ?? null) === 'paid';
+        } catch (KitError) {
+            return false; // Stripe not reachable: still unpaid; the next look asks again.
+        }
+    }
+
+    private function markBookingPaid(Booking $b): void
+    {
+        Booking::query()->whereKey($b->id)->where('payment_status', 'unpaid')->update(['payment_status' => 'paid', 'paid_at' => Time::now(), 'updated_at' => Time::now()]);
+    }
+
+    private function markOrderPaid(Order $o): void
+    {
+        Order::query()->whereKey($o->id)->where('status', 'unpaid')->update(['status' => 'paid', 'paid_at' => Time::now()]);
+    }
+
+    /**
+     * Where Stripe sends the buyer back: returnUrl when it is on this kit (KIT_PUBLIC_URL, else the address the
+     * request came in on), otherwise the kit's own page for that booking or order.
+     */
+    private static function returnUrl(mixed $returnUrl, string $origin, string $fallbackPath): string
+    {
+        $base = Kit::publicUrl() ?: rtrim($origin, '/');
+        if (is_string($returnUrl) && strlen($returnUrl) <= 2000 && ($returnUrl === $base || str_starts_with($returnUrl, $base.'/') || str_starts_with($returnUrl, $base.'?'))) {
+            return $returnUrl;
+        }
+
+        return $base.$fallbackPath;
     }
 
     /** This person's own link to the meeting (browser or Meet Hour app): never share it, it carries their token. */
@@ -372,8 +584,9 @@ class KitService
                 'bookings' => $s->bookings()->where('status', '!=', 'cancelled')->orderBy('created_at')->get()->map(fn (Booking $b) => $b->toPublic())->all(),
             ])->values()->all();
         $events = WebhookEvent::query()->orderByDesc('seq')->limit(20)->get()->map(fn (WebhookEvent $e) => $e->toPublic())->all();
+        $orders = Order::query()->orderByDesc('created_at')->orderByDesc('id')->limit(20)->get()->map(fn (Order $o) => $o->toPublic())->all();
 
-        return ['waiting' => $waiting, 'upcoming' => $upcoming, 'events' => $events, 'mode' => Kit::mode()];
+        return ['waiting' => $waiting, 'upcoming' => $upcoming, 'events' => $events, 'orders' => $orders, 'mode' => Kit::mode()];
     }
 
     public function createSession(array $input): array
@@ -423,6 +636,21 @@ class KitService
         $s->refresh()->update(['status' => 'live']);
 
         return ['join' => $join];
+    }
+
+    /** Observe silently (use cases with observer: true): a join with the read-only ghost toolbar. */
+    public function hostObserve(string $sessionId, mixed $name = null): array
+    {
+        if (! self::observerUseCase()) {
+            throw new KitError('not_found', 'This kit has no silent observer.', 404);
+        }
+        $s = $this->session($sessionId);
+        if (! $s) {
+            throw new KitError('not_found', 'This session was not found.', 404);
+        }
+        $display = mb_substr(self::str($name) ?: Kit::useCase()['hostLabel'], 0, 48);
+
+        return ['join' => $this->meetingJoin($s->id, 'observer', $display, Kit::username(), 'observer')];
     }
 
     public function hostContacts(): array
