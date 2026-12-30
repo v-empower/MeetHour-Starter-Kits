@@ -28,7 +28,8 @@ over `kit.config.json`. Mobile apps read the result from `GET /api/kit/config` a
 // Join: what the Meet Hour SDKs need
 { "domain": "meethour.io", "meetingId": "MHR261230981", "jwt": "eyJ...", "passcode": "k3Q9xT2mPa",
   "apiKey": "a1b2...", "displayName": "Jordan Reyes", "role": "host|guest", "demo": true,
-  "expiresAt": "2026-12-30T10:10:00Z", "scriptUrl": "https://api.meethour.io/libs/v2.4.6/external_api.min.js" }
+  "expiresAt": "2026-12-30T10:10:00Z", "scriptUrl": "https://api.meethour.io/libs/v2.4.6/external_api.min.js",
+  "apiBase": "https://api.meethour.io", "conference": { "toolbar": [], "config": {}, "featureFlags": {} } }
 // WebhookEvent (received from Meet Hour)
 { "id": "e_1", "type": "join_meeting|exit_meeting|save_meeting_recording|test", "meetingId": "...",
   "receivedAt": "...", "verified": true, "data": { } }
@@ -39,7 +40,7 @@ Ids are opaque strings. Times are ISO-8601 UTC. `seatsLeft` = capacity minus act
 | Method, path | Body / query | Answer |
 |---|---|---|
 | `GET /api/kit/health` | | `{ ok, mode, theme, useCase, version }` |
-| `GET /api/kit/config` | | `{ mode, theme, useCase, brand, conference: { domain }, hostCodeHint }` (theme = full kit-catalog theme with `photoUrl` absolute; `hostCodeHint` is `"demo"` in demo mode, else null) |
+| `GET /api/kit/config` | | `{ mode, appName, theme, useCase, brand, conference: { domain }, hostCodeHint }` (theme = the resolved theme with `photoUrl` absolute; `brand` = the brand used for my-brand kits, else null; `hostCodeHint` is `"demo"` in demo mode, else null) |
 | `GET /api/kit/slots?date=YYYY-MM-DD` | one_to_one flows | `{ date, timezone, slots: [{ startsAt, available }] }`: every `durationMin` from 09:00 to 17:00 in `KIT_TIMEZONE`, weekdays, future only, taken slots `available:false` |
 | `GET /api/kit/sessions` | group / webinar flows | `{ sessions: [Session] }` upcoming and live, soonest first |
 | `POST /api/kit/bookings` | `{ name, email, notes?, startsAt? , sessionId? }` | `201 { booking, session, guestToken }` |

@@ -22,7 +22,8 @@ export const STACKS = {
   mobile: { 'react-native': { dir: 'stacks/mobile/expo', kitDir: 'kit', label: 'React Native (Expo)' },
             flutter: { dir: 'stacks/mobile/flutter', kitDir: 'kit', label: 'Flutter' } },
 };
-const SKIP = new Set(['node_modules', '.next', 'vendor', '.expo', 'build', '.dart_tool', '.gradle', 'Pods', 'DerivedData', '.idea', '.turbo', 'coverage', 'ios', 'android', '.env', '.env.local', 'kit-store.json', 'database.sqlite', 'test-results', 'next-env.d.ts', 'tsconfig.tsbuildinfo']);
+const SKIP = new Set(['node_modules', '.next', 'vendor', '.expo', 'build', '.dart_tool', '.gradle', 'Pods', 'DerivedData', '.idea', '.turbo', 'coverage', 'ios', 'android', '.env', '.env.local', 'kit-store.json', 'database.sqlite', 'test-results', 'next-env.d.ts', 'tsconfig.tsbuildinfo',
+  'kit.sqlite', 'kit.sqlite-journal', 'kit.sqlite-wal', 'kit.sqlite-shm', '.phpunit.result.cache', '.phpunit.cache']);
 // ios/ and android/ are generated (expo prebuild); Flutter keeps its own platform folders, copied below.
 
 function copyStack(from, to, keepPlatforms = false) {
@@ -37,6 +38,7 @@ function copyStack(from, to, keepPlatforms = false) {
       if (parts.some((p) => SKIP.has(p))) return false;
       if (top === 'kit' || (parts[0] === 'public' && parts[1] === 'themes')) return false;
       if (top === 'storage' && parts.length > 2 && !rel.endsWith('.gitignore')) return false;
+      if (rel.startsWith('bootstrap/cache/') && !rel.endsWith('.gitignore')) return false;
       return true;
     },
   });

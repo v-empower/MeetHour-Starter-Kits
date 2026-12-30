@@ -1,0 +1,183 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Support\Kit;
+use App\Support\KitEnv;
+use App\Support\Theme;
+use Tests\TestCase;
+
+class ThemeTest extends TestCase
+{
+    public function test_reads_all_22_dashboard_themes(): void
+    {
+        $this->assertCount(22, Kit::catalog()['themes']);
+        $this->assertSame('clinic', Kit::theme()['key']);
+    }
+
+    public function test_keeps_buttons_and_text_readable_in_every_theme_light_and_dark(): void
+    {
+        foreach (Kit::catalog()['themes'] as $t) {
+            ['light' => $light, 'dark' => $dark] = Theme::tokens($t);
+            $this->assertGreaterThanOrEqual(4.5, Theme::contrast($light['--primary'], $light['--on-primary']), $t['key']);
+            $this->assertGreaterThanOrEqual(7, Theme::contrast($light['--text'], $light['--bg']), $t['key']);
+            $this->assertGreaterThanOrEqual(7, Theme::contrast($dark['--text'], $dark['--bg']), $t['key']);
+            $this->assertGreaterThanOrEqual(4.5, Theme::contrast($light['--band-text'], $light['--band-bg']), $t['key']);
+            $this->assertGreaterThanOrEqual(4.5, Theme::contrast($light['--link'], $light['--bg']), $t['key']);
+        }
+    }
+
+    public function test_computes_the_same_tokens_as_the_other_kit_stacks(): void
+    {
+        // tests/fixtures/theme-tokens.json: the Next.js kit's lib/theme.ts output for the 22 themes.
+        $expected = json_decode((string) file_get_contents(base_path('tests/fixtures/theme-tokens.json')), true);
+        foreach (Kit::catalog()['themes'] as $t) {
+            $this->assertSame($expected[$t['key']], Theme::tokens($t), $t['key']);
+        }
+    }
+
+    public function test_colour_maths(): void
+    {
+        $this->assertSame([255, 136, 0], Theme::hexToRgb('#f80'));
+        $this->assertSame([0, 0, 0], Theme::hexToRgb('nothing'));
+        $this->assertSame('#808080', Theme::mix('#000000', '#ffffff', 0.5));
+        $this->assertEqualsWithDelta(21.0, Theme::contrast('#000000', '#ffffff'), 0.001);
+        $this->assertGreaterThanOrEqual(4.5, Theme::contrast(Theme::readableOn('#ffcc00', '#ffffff'), '#ffffff'));
+        $this->assertSame('#000000', Theme::safe('red;}</style>'));
+    }
+
+    public function test_kit_theme_overrides_kit_config_and_unknown_keys_fall_back_to_clinic(): void
+    {
+        $this->theme('legal');
+        $this->assertSame('legal', Kit::theme()['key']);
+        $this->theme('no-such-theme');
+        $this->assertSame('clinic', Kit::theme()['key']);
+    }
+
+    public function test_use_case_comes_from_kit_use_case_then_kit_config_then_the_theme_default(): void
+    {
+        $this->writeKitConfig(['theme' => 'education']);
+        $this->assertSame('classroom', Kit::useCase()['key']);
+        $this->writeKitConfig(['theme' => 'education', 'useCase' => 'webinar']);
+        $this->assertSame('webinar', Kit::useCase()['key']);
+        $this->useCase('booking');
+        $this->assertSame('booking', Kit::useCase()['key']);
+    }
+
+    public function test_my_brand_kits_use_the_brand_over_the_corporate_theme(): void
+    {
+        $this->writeKitConfig(['theme' => 'my-brand', 'useCase' => 'telehealth', 'brand' => [
+            'name' => 'Acme Care', 'logo' => 'https://example.com/logo.png', 'colors' => ['primary' => '#7c3aed'],
+            'texts' => ['text1' => 'Care from home', 'text2' => ''],
+        ]]);
+        $t = Kit::theme();
+        $this->assertSame('my-brand', $t['key']);
+        $this->assertSame('#7c3aed', $t['colors']['primary']);
+        $this->assertNotEmpty($t['colors']['dark']);
+        $this->assertSame('Care from home', $t['texts']['text1']);
+        $this->assertNotSame('', $t['texts']['text2']);
+        $this->assertSame('Acme Care', Kit::appName());
+    }
+
+    public function test_my_brand_from_the_environment_over_the_corporate_theme(): void
+    {
+        $this->theme('my-brand');
+        config(['kit.brand' => ['name' => 'Bright Dental', 'primary' => ' #0EA5E9 ', 'accent' => '#f59e0b', 'logo_url' => 'https://example.com/bright.svg']]);
+        $corporate = collect(Kit::catalog()['themes'])->firstWhere('key', 'corporate');
+        $t = Kit::theme();
+        $this->assertSame('my-brand', $t['key']);
+        $this->assertSame('Bright Dental', $t['name']);
+        $this->assertSame('Bright Dental', Kit::appName());
+        // dark = primary x 0.45 per channel: 0e a5 e9 -> 06 4a 69
+        $this->assertSame(['primary' => '#0ea5e9', 'primary_hover' => '#0ea5e9', 'dark' => '#064a69', 'accent' => '#f59e0b', 'on_primary' => '#ffffff'], $t['colors']);
+        $this->assertSame('https://example.com/bright.svg', $t['logo']);
+        $this->assertSame($corporate['texts'], $t['texts']);
+        $this->assertSame($corporate['photo'], $t['photo']);
+        $this->assertSame($corporate['featureIcons'], $t['featureIcons']);
+        ['light' => $light] = Theme::tokens($t);
+        $this->assertGreaterThanOrEqual(4.5, Theme::contrast($light['--primary'], '#ffffff'));
+
+        $this->getJson('/api/kit/config')->assertOk()
+            ->assertJsonPath('theme.key', 'my-brand')->assertJsonPath('theme.name', 'Bright Dental')->assertJsonPath('appName', 'Bright Dental')
+            ->assertJsonPath('theme.colors.primary', '#0ea5e9')->assertJsonPath('theme.colors.dark', '#064a69')->assertJsonPath('theme.logo', 'https://example.com/bright.svg')
+            ->assertJsonPath('theme.photoUrl', 'http://kit.test/'.$corporate['photo'])
+            ->assertJsonPath('brand.name', 'Bright Dental')->assertJsonPath('brand.colors.accent', '#f59e0b');
+        $this->get('/')->assertOk()->assertSee('<img src="https://example.com/bright.svg"', false)->assertSee('<title>Bright Dental</title>', false);
+    }
+
+    public function test_my_brand_env_wins_over_kit_config_brand_which_wins_over_corporate(): void
+    {
+        $this->writeKitConfig(['theme' => 'my-brand', 'useCase' => 'telehealth', 'brand' => [
+            'name' => 'Config Co', 'logo' => 'https://example.com/config.png', 'colors' => ['primary' => '#111827', 'accent' => '#22c55e', 'dark' => '#030712'],
+            'texts' => ['text1' => 'From the config', 'text2' => ''],
+        ]]);
+        $corporate = collect(Kit::catalog()['themes'])->firstWhere('key', 'corporate');
+        $t = Kit::theme();
+        $this->assertSame('Config Co', $t['name']);
+        $this->assertSame(['#111827', '#22c55e', '#030712'], [$t['colors']['primary'], $t['colors']['accent'], $t['colors']['dark']]);
+        $this->assertSame($corporate['colors']['primary_hover'], $t['colors']['primary_hover']);
+        $this->assertSame('From the config', $t['texts']['text1']);
+        $this->assertSame($corporate['texts']['text2'], $t['texts']['text2']);
+        $this->assertSame('https://example.com/config.png', $t['logo']);
+
+        // Only six-digit hex colours and https logos count from .env; an empty name leaves the config's.
+        config(['kit.brand' => ['name' => '', 'primary' => '#abc', 'accent' => '#7c3aed', 'logo_url' => 'http://insecure.example.com/l.png']]);
+        $t = Kit::theme();
+        $this->assertSame('Config Co', $t['name']);
+        $this->assertSame('#111827', $t['colors']['primary']);
+        $this->assertSame('#030712', $t['colors']['dark']);
+        $this->assertSame('#7c3aed', $t['colors']['accent']);
+        $this->assertSame('https://example.com/config.png', $t['logo']);
+
+        // A KIT_BRAND_PRIMARY sets all the colours (the config's dark no longer applies).
+        config(['kit.brand.primary' => '#7C3AED', 'kit.brand.accent' => 'not-a-colour']);
+        $t = Kit::theme();
+        $this->assertSame(['primary' => '#7c3aed', 'primary_hover' => '#7c3aed', 'dark' => Kit::mixDark('#7c3aed'), 'accent' => '#22c55e', 'on_primary' => '#ffffff'], $t['colors']);
+        $this->assertSame('#381a6b', Kit::mixDark('#7c3aed'));
+        $this->assertSame('Config Co', Kit::appName());
+        config(['kit.brand.name' => 'Env Co']);
+        $this->assertSame('Env Co', Kit::appName());
+    }
+
+    public function test_my_brand_without_any_brand_is_the_corporate_look(): void
+    {
+        $this->theme('my-brand');
+        $corporate = collect(Kit::catalog()['themes'])->firstWhere('key', 'corporate');
+        $t = Kit::theme();
+        $this->assertSame('my-brand', $t['key']);
+        $this->assertSame($corporate['name'], $t['name']);
+        $this->assertSame($corporate['colors'], $t['colors']);
+        $this->assertNull($t['logo']);
+    }
+
+    public function test_the_kit_folder_env_is_read_like_docker_compose_reads_it(): void
+    {
+        $parsed = KitEnv::parse(implode("\n", [
+            '# The look', 'KIT_THEME=my-brand', 'KIT_BRAND_NAME=Bright Dental', 'KIT_BRAND_PRIMARY=#0ea5e9', 'KIT_BRAND_ACCENT="#f59e0b"',
+            "KIT_BRAND_LOGO_URL='https://example.com/l.svg'", 'KIT_USE_CASE=', 'HOST_ACCESS_CODE=abc # the host code', 'export KIT_TIMEZONE=Europe/Berlin',
+            'not a setting', '  ', 'KIT_JOIN_EARLY_MINUTES = 15',
+        ]));
+        $this->assertSame([
+            'KIT_THEME' => 'my-brand', 'KIT_BRAND_NAME' => 'Bright Dental', 'KIT_BRAND_PRIMARY' => '#0ea5e9', 'KIT_BRAND_ACCENT' => '#f59e0b',
+            'KIT_BRAND_LOGO_URL' => 'https://example.com/l.svg', 'KIT_USE_CASE' => '', 'HOST_ACCESS_CODE' => 'abc', 'KIT_TIMEZONE' => 'Europe/Berlin',
+            'KIT_JOIN_EARLY_MINUTES' => '15',
+        ], $parsed);
+
+        $file = storage_path('framework/testing/kit-env-'.getmypid());
+        file_put_contents($file, "KIT_TEST_ONLY_VALUE=from the kit folder\nPATH=/not/this\n");
+        KitEnv::load($file);
+        @unlink($file);
+        $this->assertSame('from the kit folder', env('KIT_TEST_ONLY_VALUE'));
+        $this->assertNotSame('/not/this', env('PATH')); // what is set already wins
+    }
+
+    public function test_pages_carry_the_theme_css_variables_for_light_and_dark(): void
+    {
+        $tokens = Theme::tokens(Kit::theme());
+        $this->get('/')->assertOk()
+            ->assertSee(':root{--primary:'.$tokens['light']['--primary'], false)
+            ->assertSee(':root[data-scheme="dark"]{--primary:', false)
+            ->assertSee('--bg:'.$tokens['dark']['--bg'], false)
+            ->assertSee('prefers-color-scheme: dark', false);
+    }
+}

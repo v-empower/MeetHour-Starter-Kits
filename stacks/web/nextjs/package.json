@@ -11,6 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@next/env": "^16.5.3",
     "feather-icons": "^4.29.2",
     "meet-hour-react-web-sdk": "^2.0.5",
     "next": "^16.5.3",
