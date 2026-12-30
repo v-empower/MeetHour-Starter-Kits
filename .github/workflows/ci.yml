@@ -89,7 +89,7 @@ jobs:
             echo "✓ $theme"; kill $pid; wait $pid 2>/dev/null || true
           done
 
-  expo-android:
+  react-native-android:
     needs: catalog
     runs-on: ubuntu-latest
     steps:
@@ -107,12 +107,10 @@ jobs:
           npx tsc --noEmit
           npx jest --ci
       - name: Build the Android app
-        working-directory: out/kit/mobile
-        run: |
-          npx expo prebuild --platform android --no-install
-          cd android && ./gradlew assembleDebug --no-daemon
+        working-directory: out/kit/mobile/android
+        run: ./gradlew assembleDebug --no-daemon
 
-  expo-ios:
+  react-native-ios:
     needs: catalog
     runs-on: macos-15
     steps:
@@ -125,7 +123,7 @@ jobs:
         working-directory: out/kit/mobile
         run: |
           npm ci
-          npx expo prebuild --platform ios
+          cd ios && pod install && cd ..
           xcodebuild -workspace ios/*.xcworkspace -scheme "$(basename ios/*.xcworkspace .xcworkspace)" -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build | tail -20
 
   flutter-android:
@@ -164,7 +162,7 @@ jobs:
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [web, themes, expo-android, expo-ios, flutter-android, flutter-ios]
+    needs: [web, themes, react-native-android, react-native-ios, flutter-android, flutter-ios]
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:

@@ -19,8 +19,8 @@ const catalog = JSON.parse(readFileSync(join(root, 'catalog/kit-catalog.json'), 
 export const STACKS = {
   web: { nextjs: { dir: 'stacks/web/nextjs', port: 3000, kitDir: 'kit', photos: 'public/themes', label: 'Next.js' },
          laravel: { dir: 'stacks/web/laravel', port: 8000, kitDir: 'kit', photos: 'public/themes', label: 'Laravel' } },
-  mobile: { 'react-native': { dir: 'stacks/mobile/expo', kitDir: 'kit', label: 'React Native (Expo)' },
-            flutter: { dir: 'stacks/mobile/flutter', kitDir: 'kit', label: 'Flutter' } },
+  mobile: { 'react-native': { dir: 'stacks/mobile/react-native', kitDir: 'kit', label: 'React Native', platforms: true },
+            flutter: { dir: 'stacks/mobile/flutter', kitDir: 'kit', label: 'Flutter', platforms: true } },
 };
 const SKIP = new Set(['node_modules', '.next', 'vendor', '.expo', 'build', '.dart_tool', '.gradle', 'Pods', 'DerivedData', '.idea', '.turbo', 'coverage', 'ios', 'android', '.env', '.env.local', 'kit-store.json', 'database.sqlite', 'test-results', 'next-env.d.ts', 'tsconfig.tsbuildinfo',
   'kit.sqlite', 'kit.sqlite-journal', 'kit.sqlite-wal', 'kit.sqlite-shm', '.phpunit.result.cache', '.phpunit.cache']);
@@ -119,7 +119,7 @@ function readme({ theme, useCase, web, mobile }) {
   const w = STACKS.web[web];
   const port = w.port;
   const mobileRun = mobile === 'react-native'
-    ? '```bash\ncd mobile\nnpm install\nnpx expo run:ios      # or: npx expo run:android\n```\nThe app uses the Meet Hour React Native SDK (native code), so it runs as a development build, not in Expo Go.'
+    ? '```bash\ncd mobile\nnpm install\ncd ios && pod install && cd ..\nnpx react-native run-ios      # or: npx react-native run-android\n```\nThe app uses the Meet Hour React Native SDK (react-native-meet-hour-sdk) on React Native 0.84, the version the SDK is built for.'
     : '```bash\ncd mobile\nflutter pub get\nflutter run\n```\nThe app uses the Meet Hour Flutter SDK (`meet_hour` on pub.dev).';
   return `# ${t.name} · ${u.name}
 
@@ -148,7 +148,7 @@ Start the web app first (the mobile app uses its API), then:
 ${mobileRun}
 
 The mobile app finds the backend at \`http://localhost:${port}\` (iOS Simulator) or \`http://10.0.2.2:${port}\` (Android emulator).
-On a phone, set \`KIT_API_URL\` in \`mobile/kit.config.json\` (\`apiUrl\`) to your computer's address.
+On a phone, set \`apiUrl\` in \`mobile/kit.config.json\` to your computer's address (for example \`http://192.168.1.20:${port}\`). The app name and icon colour on the phone come from \`mobile/kit.config.json\` when the app is built; the screens follow the server's theme.
 
 ## What's inside
 | Folder | What |
@@ -196,7 +196,7 @@ function create({ theme, useCase, web, mobile, out }) {
   mkdirSync(out, { recursive: true });
   const config = { theme, useCase, stacks: { web, mobile } };
   copyStack(STACKS.web[web].dir, join(out, 'web'));
-  copyStack(STACKS.mobile[mobile].dir, join(out, 'mobile'), mobile === 'flutter');
+  copyStack(STACKS.mobile[mobile].dir, join(out, 'mobile'), Boolean(STACKS.mobile[mobile].platforms));
   writeKitFiles(join(out, 'web'), STACKS.web[web], config);
   writeKitFiles(join(out, 'mobile'), STACKS.mobile[mobile], config);
   writeFileSync(join(out, 'kit.config.json'), JSON.stringify(config, null, 2) + '\n');
