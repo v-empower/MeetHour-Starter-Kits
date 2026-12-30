@@ -36,7 +36,7 @@ const themes = manifest.themes.map((t) => ({
 
 const useCases = {};
 for (const u of manifest.use_cases) {
-  const copy = merge(texts.flows[u.flow] ?? {}, texts.use_cases[u.key] ?? {});
+  const copy = merge(merge(texts.common ?? {}, texts.flows[u.flow] ?? {}), texts.use_cases[u.key] ?? {});
   useCases[u.key] = {
     key: u.key,
     name: u.name,
@@ -50,8 +50,14 @@ for (const u of manifest.use_cases) {
     pages: u.pages.map((p) => p.key),
     // admit: the guest waits until the host lets them in (waiting room); otherwise people join at the start time.
     admit: copy.waitingRoom ?? u.flow === 'queue',
-    copy: { cta: copy.cta, steps: copy.steps, book: copy.book, waiting: copy.waiting, visit: copy.visit, host: copy.host },
+    copy: { cta: copy.cta, steps: copy.steps, book: copy.book, waiting: copy.waiting, visit: copy.visit, host: copy.host,
+      pay: copy.pay, shop: copy.shop, observer: copy.observer, plan: copy.plan },
     session: copy.session,
+    // Features (contract/kit-api.md "Use case features"): payments, products, silent observer, white-label.
+    payment: copy.payment ?? null,
+    products: copy.products ?? [],
+    observer: Boolean(texts.use_cases[u.key]?.silentObserver),
+    whiteLabel: Boolean(texts.use_cases[u.key]?.whiteLabel),
     // Conference UI Settings (toolbar, ui) and Config Settings (config) preset, and Schedule Meeting options.
     conference: u.conference,
   };

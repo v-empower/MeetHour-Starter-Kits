@@ -6,3 +6,7 @@ out/
 stacks/*/*/kit/
 stacks/*/*/kit.config.json
 stacks/web/*/public/themes/
+# Same files wherever a stack keeps them (kitCopies, other photo folders)
+stacks/*/*/**/themes/*.jpg
+stacks/*/*/**/themes/CREDITS.md
+stacks/*/*/**/kit/catalog.json

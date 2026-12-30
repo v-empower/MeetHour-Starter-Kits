@@ -1,0 +1,40 @@
+{
+  "id": "flutter",
+  "kind": "mobile",
+  "label": "Flutter",
+  "language": "Dart",
+  "version": "3",
+  "status": "available",
+  "kitDir": "kit",
+  "platforms": true,
+  "sdk": "meet_hour (pub.dev)",
+  "run": [
+    "cd mobile",
+    "flutter pub get",
+    "flutter run"
+  ],
+  "runNote": "The app uses the Meet Hour Flutter SDK (`meet_hour` on pub.dev).",
+  "test": [
+    "cd mobile && flutter test"
+  ],
+  "ci": {
+    "runner": "macos",
+    "steps": [
+      "flutter pub get",
+      "flutter analyze",
+      "flutter test",
+      "flutter build ios --simulator --debug --no-codesign"
+    ],
+    "android": [
+      "flutter pub get",
+      "flutter build apk --debug"
+    ],
+    "tools": [
+      "flutter",
+      "java"
+    ]
+  },
+  "limits": [
+    "Android: the Meet Hour Android SDK is pinned to 5.0.25 (5.0.27 crashes when the meeting opens)."
+  ]
+}

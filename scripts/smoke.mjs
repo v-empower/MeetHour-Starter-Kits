@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// Smoke test for a running kit (any web stack): health, config, every page, the booking flow of its use case, the host
-// dashboard (sign in, overview, admit, Meeting settings), the webhook path, and joining (a demo token answer or a
-// clean demo_unavailable when the portal's demo endpoint is not reachable).
+// Smoke test for a running kit (any web stack, contract 1.1): health, config, every page, the booking flow of its use
+// case, payments (test payments: paid bookings, products and orders, the Stripe webhook check), the host dashboard (sign
+// in, overview, admit, Meeting settings, silent observer), the webhook path, and joining (a demo token answer, or a clean
+// demo_unavailable when the portal's demo endpoint is not reachable). Run it for every use case: KIT_USE_CASE=<key>.
 //   node scripts/smoke.mjs http://localhost:3000 [hostCode]
 const base = (process.argv[2] || 'http://localhost:3000').replace(/\/$/, '');
 const hostCode = process.argv[3] || 'demo';
@@ -65,6 +66,34 @@ if (u.flow === 'one_to_one') {
 ok(booking.status === 201 && booking.json?.guestToken, `booking created (${booking.status})`);
 const bid = booking.json?.booking?.id;
 const tokenHeader = { 'X-Booking-Token': booking.json?.guestToken ?? '' };
+const pay = config.json.payments ?? null;
+ok(u.payment ? pay?.provider === 'test' && pay?.mode === u.payment.mode : pay == null || pay.mode == null, `config.payments ${pay ? `${pay.provider}/${pay.mode}` : 'none'}`);
+const paidBooking = u.payment?.mode === 'booking';
+ok(booking.json?.booking?.paymentStatus === (paidBooking ? 'unpaid' : 'none'), `booking paymentStatus ${booking.json?.booking?.paymentStatus}`);
+if (paidBooking) {
+  ok(booking.json.booking.amount > 0 && booking.json.booking.currency, `booking amount ${booking.json.booking.amount} ${booking.json.booking.currency}`);
+  if (!u.admit) {
+    const unpaid = await call('POST', `/api/kit/bookings/${bid}/join`, null, tokenHeader);
+    ok(unpaid.status === 402 && unpaid.json?.error === 'payment_required', `an unpaid booking cannot join (${unpaid.status})`);
+  }
+  ok((await call('POST', `/api/kit/bookings/${bid}/pay`, {}, { 'X-Booking-Token': 'wrong' })).status === 404, 'pay needs the booking token');
+  const paid = await call('POST', `/api/kit/bookings/${bid}/pay`, {}, tokenHeader);
+  ok(paid.status === 200 && paid.json?.booking?.paymentStatus === 'paid' && !paid.json?.checkoutUrl, 'test payment marks the booking paid');
+}
+const products = await call('GET', '/api/kit/products');
+ok(products.status === 200 && Array.isArray(products.json?.products) && (u.payment?.mode === 'products' ? products.json.products.length > 0 : products.json.products.length === 0), `products (${products.json?.products?.length})`);
+let orderId = null;
+if (u.payment?.mode === 'products') {
+  const p0 = products.json.products[0];
+  ok(p0.id && p0.name && p0.price > 0 && p0.currency && 'imageUrl' in p0, 'product shape');
+  ok((await call('POST', '/api/kit/orders', { productId: 'nope', name: 'Smoke Test', email: 'smoke@example.com' })).status === 404, 'unknown product refused');
+  const order = await call('POST', '/api/kit/orders', { productId: p0.id, quantity: 2, name: 'Smoke Test', email: 'smoke@example.com' });
+  ok(order.status === 201 && order.json?.orderToken && order.json?.order?.status === 'paid' && order.json.order.amount === p0.price * 2, `test order paid (${order.status})`);
+  orderId = order.json?.order?.id;
+  ok((await call('GET', `/api/kit/orders/${orderId}`, null, { 'X-Order-Token': 'wrong' })).status === 404, 'a wrong order token is refused');
+  ok((await call('GET', `/api/kit/orders/${orderId}`, null, { 'X-Order-Token': order.json?.orderToken ?? '' })).json?.order?.id === orderId, 'order readable with its token');
+}
+ok((await call('POST', '/api/webhooks/stripe', { type: 'checkout.session.completed' }, { 'Stripe-Signature': 't=1,v1=bad' })).status === 400, 'unsigned Stripe webhook refused');
 ok((await call('GET', `/api/kit/bookings/${bid}`, null, { 'X-Booking-Token': 'wrong' })).status === 404, 'a wrong booking token is refused');
 ok((await call('GET', `/api/kit/bookings/${bid}`, null, tokenHeader)).status === 200, 'booking readable with its token');
 for (const page of [`/visit/${bid}/waiting?t=${booking.json?.guestToken}`, `/visit/${bid}?t=${booking.json?.guestToken}`]) {
@@ -90,6 +119,16 @@ const saved = await call('POST', '/api/kit/host/conference', { toolbar: ['microp
 ok(JSON.stringify(saved.json?.settings?.toolbar) === JSON.stringify(['microphone', 'camera', 'hangup']), 'meeting settings saved (unknown buttons dropped)');
 ok((await call('POST', '/api/kit/host/conference/reset')).json?.settings?.toolbar?.length === conf.json.settings.toolbar.length, 'meeting settings reset to the use case');
 for (const tab of ['contacts', 'recordings']) ok((await call('GET', `/api/kit/host/${tab}`)).status === 200, `host ${tab}`);
+if (u.whiteLabel) ok(conf.json.settings.ui?.SHOW_MEET_HOUR_WATERMARK === 'false' && conf.json.settings.ui?.SHOW_POWERED_BY === 'true', 'white-label: no Meet Hour branding in the meeting');
+if (orderId) ok((await call('GET', '/api/kit/host/overview')).json?.orders?.some((o) => o.id === orderId), 'host sees the order');
+const sid = booking.json?.session?.id;
+const observe = await call('POST', `/api/kit/host/sessions/${sid}/observe`, {});
+if (u.observer) {
+  if (observe.status === 200) ok(observe.json.join.role === 'observer' && observe.json.join.conference.toolbar.includes('hangup') && !observe.json.join.conference.toolbar.includes('microphone') && observe.json.join.observerVisible === true, 'observer joins with the ghost toolbar (demo: visible)');
+  else ok(observe.status === 503 && observe.json?.error === 'demo_unavailable', `observe answered ${observe.status} ${observe.json?.error} (demo endpoint not reachable)`);
+} else {
+  ok(observe.status === 404, 'no silent observer for this use case');
+}
 const hook = await call('POST', '/api/kit/host/webhook-test');
 ok(hook.status === 200 && hook.json?.event?.type === 'test', 'signed test webhook received');
 ok((await call('POST', '/api/webhooks/meethour', { event_type: 'join_meeting' }, { 'X-Signature': 'bad' })).status === 401, 'unsigned webhook refused');
@@ -97,7 +136,7 @@ ok((await call('POST', '/api/webhooks/meethour', { event_type: 'join_meeting' },
 // Join: a demo meeting, or a clean "demo unavailable" while the portal endpoint is not deployed.
 const join = await call('POST', `/api/kit/bookings/${bid}/join`, null, tokenHeader);
 if (join.status === 200) {
-  ok(join.json.join.jwt && join.json.join.meetingId && join.json.join.conference?.toolbar?.length, `guest joined ${join.json.join.meetingId}`);
+  ok(typeof join.json.join.jwt === 'string' && join.json.join.meetingId && join.json.join.conference?.toolbar?.length && join.json.join.role === 'guest', `guest joined ${join.json.join.meetingId}`);
 } else {
   ok(join.status === 503 && join.json?.error === 'demo_unavailable', `join answered ${join.status} ${join.json?.error} (demo endpoint not reachable)`);
 }

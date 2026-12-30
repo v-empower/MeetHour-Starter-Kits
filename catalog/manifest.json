@@ -1,8 +1,8 @@
 {
     "schema": "meethour-starter-kits/1",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "locale": "en",
-    "repository": null,
+    "repository": "https://github.com/v-empower/MeetHour-Starter-Kits",
     "groups": [
         {
             "key": "healthcare",
@@ -71,8 +71,8 @@
                     "tile_text": "#475569"
                 }
             },
-            "photo": "https://portal.meethour.io/images/branded/photos/education.jpg",
-            "thumb": "https://portal.meethour.io/images/branded/photos/education-thumb.jpg",
+            "photo": "http://localhost/images/branded/photos/education.jpg",
+            "thumb": "http://localhost/images/branded/photos/education-thumb.jpg",
             "default_use_case": "classroom",
             "preferred_use_case": "classroom",
             "texts": {
@@ -168,8 +168,8 @@
                     "tile_text": "#4b5563"
                 }
             },
-            "photo": "https://portal.meethour.io/images/branded/photos/elearning.jpg",
-            "thumb": "https://portal.meethour.io/images/branded/photos/elearning-thumb.jpg",
+            "photo": "http://localhost/images/branded/photos/elearning.jpg",
+            "thumb": "http://localhost/images/branded/photos/elearning-thumb.jpg",
             "default_use_case": "classroom",
             "preferred_use_case": "classroom",
             "texts": {
@@ -265,8 +265,8 @@
                     "tile_text": "#475569"
                 }
             },
-            "photo": "https://portal.meethour.io/images/branded/photos/hospital.jpg",
-            "thumb": "https://portal.meethour.io/images/branded/photos/hospital-thumb.jpg",
+            "photo": "http://localhost/images/branded/photos/hospital.jpg",
+            "thumb": "http://localhost/images/branded/photos/hospital-thumb.jpg",
             "default_use_case": "telehealth",
             "preferred_use_case": "telehealth",
             "texts": {
@@ -362,8 +362,8 @@
                     "tile_text": "#475569"
                 }
             },
-            "photo": "https://portal.meethour.io/images/branded/photos/clinic.jpg",
-            "thumb": "https://portal.meethour.io/images/branded/photos/clinic-thumb.jpg",
+            "photo": "http://localhost/images/branded/photos/clinic.jpg",
+            "thumb": "http://localhost/images/branded/photos/clinic-thumb.jpg",
             "default_use_case": "telehealth",
             "preferred_use_case": "telehealth",
             "texts": {
@@ -459,8 +459,8 @@
                     "tile_text": "#475569"
                 }
             },
-            "photo": "https://portal.meethour.io/images/branded/photos/dental.jpg",
-            "thumb": "https://portal.meethour.io/images/branded/photos/dental-thumb.jpg",
+            "photo": "http://localhost/images/branded/photos/dental.jpg",
+            "thumb": "http://localhost/images/branded/photos/dental-thumb.jpg",
             "default_use_case": "telehealth",
             "preferred_use_case": "telehealth",
             "texts": {
@@ -556,8 +556,8 @@
                     "tile_text": "#4b5563"
                 }
             },
-            "photo": "https://portal.meethour.io/images/branded/photos/therapy.jpg",
-            "thumb": "https://portal.meethour.io/images/branded/photos/therapy-thumb.jpg",
+            "photo": "http://localhost/images/branded/photos/therapy.jpg",
+            "thumb": "http://localhost/images/branded/photos/therapy-thumb.jpg",
             "default_use_case": "booking",
             "preferred_use_case": "booking",
             "texts": {
@@ -653,8 +653,8 @@
                     "tile_text": "#57534e"
                 }
             },
-            "photo": "https://portal.meethour.io/images/branded/photos/yoga.jpg",
-            "thumb": "https://portal.meethour.io/images/branded/photos/yoga-thumb.jpg",
+            "photo": "http://localhost/images/branded/photos/yoga.jpg",
+            "thumb": "http://localhost/images/branded/photos/yoga-thumb.jpg",
             "default_use_case": "classroom",
             "preferred_use_case": "paid-sessions",
             "texts": {
@@ -750,8 +750,8 @@
                     "tile_text": "#d1d5db"
                 }
             },
-            "photo": "https://portal.meethour.io/images/branded/photos/fitness.jpg",
-            "thumb": "https://portal.meethour.io/images/branded/photos/fitness-thumb.jpg",
+            "photo": "http://localhost/images/branded/photos/fitness.jpg",
+            "thumb": "http://localhost/images/branded/photos/fitness-thumb.jpg",
             "default_use_case": "classroom",
             "preferred_use_case": "paid-sessions",
             "texts": {
@@ -847,8 +847,8 @@
                     "tile_text": "#cbd5e1"
                 }
             },
-            "photo": "https://portal.meethour.io/images/branded/photos/corporate.jpg",
-            "thumb": "https://portal.meethour.io/images/branded/photos/corporate-thumb.jpg",
+            "photo": "http://localhost/images/branded/photos/corporate.jpg",
+            "thumb": "http://localhost/images/branded/photos/corporate-thumb.jpg",
             "default_use_case": "booking",
             "preferred_use_case": "team-meetings",
             "texts": {
@@ -944,8 +944,8 @@
                     "tile_text": "#57534e"
                 }
             },
-            "photo": "https://portal.meethour.io/images/branded/photos/coaching.jpg",
-            "thumb": "https://portal.meethour.io/images/branded/photos/coaching-thumb.jpg",
+            "photo": "http://localhost/images/branded/photos/coaching.jpg",
+            "thumb": "http://localhost/images/branded/photos/coaching-thumb.jpg",
             "default_use_case": "booking",
             "preferred_use_case": "booking",
             "texts": {
@@ -1041,8 +1041,8 @@
                     "tile_text": "#57534e"
                 }
             },
-            "photo": "https://portal.meethour.io/images/branded/photos/legal.jpg",
-            "thumb": "https://portal.meethour.io/images/branded/photos/legal-thumb.jpg",
+            "photo": "http://localhost/images/branded/photos/legal.jpg",
+            "thumb": "http://localhost/images/branded/photos/legal-thumb.jpg",
             "default_use_case": "booking",
             "preferred_use_case": "booking",
             "texts": {
@@ -1138,8 +1138,8 @@
                     "tile_text": "#57534e"
                 }
             },
-            "photo": "https://portal.meethour.io/images/branded/photos/nonprofit.jpg",
-            "thumb": "https://portal.meethour.io/images/branded/photos/nonprofit-thumb.jpg",
+            "photo": "http://localhost/images/branded/photos/nonprofit.jpg",
+            "thumb": "http://localhost/images/branded/photos/nonprofit-thumb.jpg",
             "default_use_case": "webinar",
             "preferred_use_case": "fundraising",
             "texts": {
@@ -1235,8 +1235,8 @@
                     "tile_text": "#57534e"
                 }
             },
-            "photo": "https://portal.meethour.io/images/branded/photos/faith.jpg",
-            "thumb": "https://portal.meethour.io/images/branded/photos/faith-thumb.jpg",
+            "photo": "http://localhost/images/branded/photos/faith.jpg",
+            "thumb": "http://localhost/images/branded/photos/faith-thumb.jpg",
             "default_use_case": "webinar",
             "preferred_use_case": "town-hall",
             "texts": {
@@ -1332,8 +1332,8 @@
                     "tile_text": "#c7d2fe"
                 }
             },
-            "photo": "https://portal.meethour.io/images/branded/photos/events.jpg",
-            "thumb": "https://portal.meethour.io/images/branded/photos/events-thumb.jpg",
+            "photo": "http://localhost/images/branded/photos/events.jpg",
+            "thumb": "http://localhost/images/branded/photos/events-thumb.jpg",
             "default_use_case": "webinar",
             "preferred_use_case": "webinar",
             "texts": {
@@ -1429,8 +1429,8 @@
                     "tile_text": "#d6d3d1"
                 }
             },
-            "photo": "https://portal.meethour.io/images/branded/photos/restaurant.jpg",
-            "thumb": "https://portal.meethour.io/images/branded/photos/restaurant-thumb.jpg",
+            "photo": "http://localhost/images/branded/photos/restaurant.jpg",
+            "thumb": "http://localhost/images/branded/photos/restaurant-thumb.jpg",
             "default_use_case": "classroom",
             "preferred_use_case": "paid-sessions",
             "texts": {
@@ -1526,8 +1526,8 @@
                     "tile_text": "#475569"
                 }
             },
-            "photo": "https://portal.meethour.io/images/branded/photos/realestate.jpg",
-            "thumb": "https://portal.meethour.io/images/branded/photos/realestate-thumb.jpg",
+            "photo": "http://localhost/images/branded/photos/realestate.jpg",
+            "thumb": "http://localhost/images/branded/photos/realestate-thumb.jpg",
             "default_use_case": "booking",
             "preferred_use_case": "virtual-tours",
             "texts": {
@@ -1623,8 +1623,8 @@
                     "tile_text": "#57534e"
                 }
             },
-            "photo": "https://portal.meethour.io/images/branded/photos/salon.jpg",
-            "thumb": "https://portal.meethour.io/images/branded/photos/salon-thumb.jpg",
+            "photo": "http://localhost/images/branded/photos/salon.jpg",
+            "thumb": "http://localhost/images/branded/photos/salon-thumb.jpg",
             "default_use_case": "booking",
             "preferred_use_case": "booking",
             "texts": {
@@ -1720,8 +1720,8 @@
                     "tile_text": "#475569"
                 }
             },
-            "photo": "https://portal.meethour.io/images/branded/photos/travel.jpg",
-            "thumb": "https://portal.meethour.io/images/branded/photos/travel-thumb.jpg",
+            "photo": "http://localhost/images/branded/photos/travel.jpg",
+            "thumb": "http://localhost/images/branded/photos/travel-thumb.jpg",
             "default_use_case": "booking",
             "preferred_use_case": "virtual-tours",
             "texts": {
@@ -1817,8 +1817,8 @@
                     "tile_text": "#57534e"
                 }
             },
-            "photo": "https://portal.meethour.io/images/branded/photos/petcare.jpg",
-            "thumb": "https://portal.meethour.io/images/branded/photos/petcare-thumb.jpg",
+            "photo": "http://localhost/images/branded/photos/petcare.jpg",
+            "thumb": "http://localhost/images/branded/photos/petcare-thumb.jpg",
             "default_use_case": "telehealth",
             "preferred_use_case": "telehealth",
             "texts": {
@@ -1914,8 +1914,8 @@
                     "tile_text": "#d4d4d8"
                 }
             },
-            "photo": "https://portal.meethour.io/images/branded/photos/music.jpg",
-            "thumb": "https://portal.meethour.io/images/branded/photos/music-thumb.jpg",
+            "photo": "http://localhost/images/branded/photos/music.jpg",
+            "thumb": "http://localhost/images/branded/photos/music-thumb.jpg",
             "default_use_case": "booking",
             "preferred_use_case": "booking",
             "texts": {
@@ -2011,8 +2011,8 @@
                     "tile_text": "#57534e"
                 }
             },
-            "photo": "https://portal.meethour.io/images/branded/photos/kids.jpg",
-            "thumb": "https://portal.meethour.io/images/branded/photos/kids-thumb.jpg",
+            "photo": "http://localhost/images/branded/photos/kids.jpg",
+            "thumb": "http://localhost/images/branded/photos/kids-thumb.jpg",
             "default_use_case": "classroom",
             "preferred_use_case": "classroom",
             "texts": {
@@ -2108,8 +2108,8 @@
                     "tile_text": "#cbd5e1"
                 }
             },
-            "photo": "https://portal.meethour.io/images/branded/photos/tech.jpg",
-            "thumb": "https://portal.meethour.io/images/branded/photos/tech-thumb.jpg",
+            "photo": "http://localhost/images/branded/photos/tech.jpg",
+            "thumb": "http://localhost/images/branded/photos/tech-thumb.jpg",
             "default_use_case": "booking",
             "preferred_use_case": "team-meetings",
             "texts": {
@@ -2166,7 +2166,7 @@
         "name": "My brand",
         "summary": "Your own branded site: colours, logo and texts from Branded Conference › Custom Settings.",
         "requires_sign_in": true,
-        "endpoint": "https://portal.meethour.io/developers/starter-kits/my-brand.json"
+        "endpoint": "http://localhost/developers/starter-kits/my-brand.json"
     },
     "use_cases": [
         {
@@ -2261,7 +2261,8 @@
                     "ALLOW_GUEST",
                     "DISABLE_SCREEN_SHARING_FOR_GUEST"
                 ]
-            }
+            },
+            "features": {}
         },
         {
             "key": "booking",
@@ -2348,7 +2349,8 @@
                 "meeting_options": [
                     "ALLOW_GUEST"
                 ]
-            }
+            },
+            "features": {}
         },
         {
             "key": "classroom",
@@ -2444,7 +2446,8 @@
                     "LIVEPAD",
                     "ENABLE_BREAKOUT_ROOMS"
                 ]
-            }
+            },
+            "features": {}
         },
         {
             "key": "webinar",
@@ -2529,7 +2532,8 @@
                     "customResolution": "720"
                 },
                 "meeting_options": []
-            }
+            },
+            "features": {}
         },
         {
             "key": "support",
@@ -2587,7 +2591,9 @@
                     "desktop",
                     "chat",
                     "fodeviceselection",
+                    "select-background",
                     "settings",
+                    "videoquality",
                     "hangup"
                 ],
                 "ui": {
@@ -2595,12 +2601,14 @@
                 },
                 "config": {
                     "prejoinPageEnabled": true,
-                    "requireDisplayName": true
+                    "requireDisplayName": true,
+                    "customResolution": "720"
                 },
                 "meeting_options": [
                     "ALLOW_GUEST"
                 ]
-            }
+            },
+            "features": {}
         },
         {
             "key": "interviews",
@@ -2674,6 +2682,8 @@
                     "chat",
                     "fodeviceselection",
                     "select-background",
+                    "noise-suppression",
+                    "recording",
                     "tileview",
                     "settings",
                     "videoquality",
@@ -2684,12 +2694,14 @@
                 },
                 "config": {
                     "prejoinPageEnabled": true,
-                    "requireDisplayName": true
+                    "requireDisplayName": true,
+                    "customResolution": "720"
                 },
                 "meeting_options": [
                     "ALLOW_GUEST"
                 ]
-            }
+            },
+            "features": {}
         },
         {
             "key": "paid-sessions",
@@ -2773,11 +2785,16 @@
                 },
                 "config": {
                     "prejoinPageEnabled": true,
-                    "requireDisplayName": true
+                    "requireDisplayName": true,
+                    "customResolution": "720",
+                    "startAudioMuted": 1
                 },
                 "meeting_options": [
                     "ALLOW_GUEST"
                 ]
+            },
+            "features": {
+                "payments": "booking"
             }
         },
         {
@@ -2846,6 +2863,8 @@
                     "chat",
                     "fodeviceselection",
                     "select-background",
+                    "whiteboard",
+                    "recording",
                     "tileview",
                     "settings",
                     "videoquality",
@@ -2856,12 +2875,15 @@
                 },
                 "config": {
                     "prejoinPageEnabled": true,
-                    "requireDisplayName": true
+                    "requireDisplayName": true,
+                    "customResolution": "720"
                 },
                 "meeting_options": [
-                    "ALLOW_GUEST"
+                    "ALLOW_GUEST",
+                    "WHITE_BOARD"
                 ]
-            }
+            },
+            "features": {}
         },
         {
             "key": "town-hall",
@@ -2924,6 +2946,7 @@
                     "participants-pane",
                     "livestreaming",
                     "recording",
+                    "closedcaptions",
                     "settings",
                     "hangup"
                 ],
@@ -2932,12 +2955,13 @@
                 },
                 "config": {
                     "prejoinPageEnabled": true,
-                    "requireDisplayName": true
+                    "requireDisplayName": true,
+                    "customResolution": "720",
+                    "startAudioMuted": 1
                 },
-                "meeting_options": [
-                    "ALLOW_GUEST"
-                ]
-            }
+                "meeting_options": []
+            },
+            "features": {}
         },
         {
             "key": "virtual-tours",
@@ -2996,7 +3020,7 @@
                     "desktop",
                     "chat",
                     "fodeviceselection",
-                    "select-background",
+                    "fullscreen",
                     "tileview",
                     "settings",
                     "videoquality",
@@ -3007,12 +3031,14 @@
                 },
                 "config": {
                     "prejoinPageEnabled": true,
-                    "requireDisplayName": true
+                    "requireDisplayName": true,
+                    "customResolution": "720"
                 },
                 "meeting_options": [
                     "ALLOW_GUEST"
                 ]
-            }
+            },
+            "features": {}
         },
         {
             "key": "field-help",
@@ -3078,7 +3104,10 @@
                     "desktop",
                     "chat",
                     "fodeviceselection",
+                    "fullscreen",
+                    "recording",
                     "settings",
+                    "videoquality",
                     "hangup"
                 ],
                 "ui": {
@@ -3086,12 +3115,14 @@
                 },
                 "config": {
                     "prejoinPageEnabled": true,
-                    "requireDisplayName": true
+                    "requireDisplayName": true,
+                    "customResolution": "720"
                 },
                 "meeting_options": [
                     "ALLOW_GUEST"
                 ]
-            }
+            },
+            "features": {}
         },
         {
             "key": "live-shopping",
@@ -3148,7 +3179,6 @@
                     "camera",
                     "desktop",
                     "chat",
-                    "raisehand",
                     "reactions",
                     "polls",
                     "participants-pane",
@@ -3162,11 +3192,14 @@
                 },
                 "config": {
                     "prejoinPageEnabled": true,
-                    "requireDisplayName": true
+                    "requireDisplayName": true,
+                    "customResolution": "720",
+                    "startAudioMuted": 1
                 },
-                "meeting_options": [
-                    "ALLOW_GUEST"
-                ]
+                "meeting_options": []
+            },
+            "features": {
+                "payments": "products"
             }
         },
         {
@@ -3243,11 +3276,15 @@
                 },
                 "config": {
                     "prejoinPageEnabled": true,
-                    "requireDisplayName": true
+                    "requireDisplayName": true,
+                    "customResolution": "720"
                 },
                 "meeting_options": [
                     "ALLOW_GUEST"
                 ]
+            },
+            "features": {
+                "payments": "booking"
             }
         },
         {
@@ -3304,9 +3341,9 @@
                 "toolbar": [
                     "microphone",
                     "camera",
-                    "desktop",
                     "chat",
                     "fodeviceselection",
+                    "closedcaptions",
                     "settings",
                     "hangup"
                 ],
@@ -3315,12 +3352,16 @@
                 },
                 "config": {
                     "prejoinPageEnabled": true,
-                    "requireDisplayName": true
+                    "requireDisplayName": true,
+                    "customResolution": "720",
+                    "disableEmail": true
                 },
                 "meeting_options": [
-                    "ALLOW_GUEST"
+                    "ALLOW_GUEST",
+                    "DISABLE_SCREEN_SHARING_FOR_GUEST"
                 ]
-            }
+            },
+            "features": {}
         },
         {
             "key": "team-meetings",
@@ -3389,7 +3430,9 @@
                     "chat",
                     "raisehand",
                     "reactions",
+                    "polls",
                     "participants-pane",
+                    "whiteboard",
                     "tileview",
                     "recording",
                     "settings",
@@ -3400,12 +3443,15 @@
                 },
                 "config": {
                     "prejoinPageEnabled": true,
-                    "requireDisplayName": true
+                    "requireDisplayName": true,
+                    "customResolution": "720"
                 },
                 "meeting_options": [
-                    "ALLOW_GUEST"
+                    "ALLOW_GUEST",
+                    "WHITE_BOARD"
                 ]
-            }
+            },
+            "features": {}
         },
         {
             "key": "fundraising",
@@ -3437,6 +3483,12 @@
                     "name": "Live event",
                     "default": true,
                     "required": true
+                },
+                {
+                    "key": "payments",
+                    "name": "Payments before joining",
+                    "default": true,
+                    "required": false
                 },
                 {
                     "key": "host",
@@ -3476,11 +3528,14 @@
                 },
                 "config": {
                     "prejoinPageEnabled": true,
-                    "requireDisplayName": true
+                    "requireDisplayName": true,
+                    "customResolution": "720",
+                    "startAudioMuted": 1
                 },
-                "meeting_options": [
-                    "ALLOW_GUEST"
-                ]
+                "meeting_options": []
+            },
+            "features": {
+                "payments": "products"
             }
         },
         {
@@ -3546,15 +3601,24 @@
                     "hangup"
                 ],
                 "ui": {
-                    "DISABLE_TOURS": "true"
+                    "DISABLE_TOURS": "true",
+                    "SHOW_MEET_HOUR_WATERMARK": "false",
+                    "SHOW_POWERED_BY": "true",
+                    "HIDE_DEEP_LINKING_LOGO": "true",
+                    "disablePrejoinFooter": "true"
                 },
                 "config": {
-                    "prejoinPageEnabled": true,
-                    "requireDisplayName": true
+                    "prejoinPageEnabled": false,
+                    "requireDisplayName": true,
+                    "customResolution": "720"
                 },
                 "meeting_options": [
-                    "ALLOW_GUEST"
+                    "ALLOW_GUEST",
+                    "ENABLE_EMBEED_MEETING"
                 ]
+            },
+            "features": {
+                "white_label": true
             }
         },
         {
@@ -3613,7 +3677,7 @@
                     "desktop",
                     "chat",
                     "fodeviceselection",
-                    "select-background",
+                    "recording",
                     "tileview",
                     "settings",
                     "videoquality",
@@ -3624,11 +3688,15 @@
                 },
                 "config": {
                     "prejoinPageEnabled": true,
-                    "requireDisplayName": true
+                    "requireDisplayName": true,
+                    "customResolution": "720"
                 },
                 "meeting_options": [
                     "ALLOW_GUEST"
                 ]
+            },
+            "features": {
+                "observer": true
             }
         }
     ],
@@ -4805,10 +4873,10 @@
                 "label": "Video quality"
             }
         ],
-        "account_settings_endpoint": "https://portal.meethour.io/developers/starter-kits/my-brand.json"
+        "account_settings_endpoint": "http://localhost/developers/starter-kits/my-brand.json"
     },
     "download": {
-        "endpoint": "https://portal.meethour.io/developers/starter-kits/download",
+        "endpoint": "http://localhost/developers/starter-kits/download",
         "available": false,
         "file_name": "{theme}-{use_case}.zip",
         "params": [
@@ -4820,7 +4888,7 @@
     },
     "demo": {
         "available": false,
-        "token_endpoint": "https://portal.meethour.io/api/v1.2/starter-kits/demo/token",
+        "token_endpoint": "http://localhost/api/v1.2/starter-kits/demo/token",
         "meeting_minutes": 10
     }
 }
