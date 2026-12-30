@@ -1,0 +1,83 @@
+{
+  "$comment": "Kit UI copy. flows.<flow> is the default for every use case of that flow; use_cases.<key> overrides any part. {guest}, {host}, {noun}, {email}, {time} are filled in by the apps.",
+  "flows": {
+    "one_to_one": {
+      "cta": "Book a video {noun}",
+      "steps": [["Pick a time", "Choose a slot that suits you. No account needed."], ["Get your link", "We confirm by e-mail with a private link."], ["Join by video", "Open the link at the time, allow the camera, done."]],
+      "book": { "title": "Book a video {noun}", "intro": "Pick a time and tell us who you are. You will get a private link to join.", "slots": "Choose a time", "noSlots": "No free times on this day. Try another day.", "name": "Your name", "email": "E-mail", "notes": "Anything we should know? (optional)", "submit": "Book {noun}", "done": "Your {noun} is booked", "doneText": "We saved your {noun} for {time}. Keep this page: you join from here." },
+      "waiting": { "title": "Waiting room", "text": "Please wait, your {host} will let you in shortly.", "admitted": "You're in. Joining now…", "checkin": "I'm here", "tips": ["Use headphones for the best sound.", "Find a quiet, well-lit spot.", "Keep this page open."] },
+      "visit": { "title": "Video {noun}", "leave": "Leave", "ended": "The {noun} has ended. Thank you." },
+      "host": { "title": "{host} dashboard", "waiting": "Waiting now", "upcoming": "Upcoming {nounPlural}", "admit": "Admit", "join": "Start {noun}", "empty": "Nothing booked yet." },
+      "session": { "noun": "appointment", "nounPlural": "appointments", "durationMin": 30, "capacity": 1 }
+    },
+    "queue": {
+      "cta": "Talk to us now",
+      "steps": [["Tap Talk to us", "No form, no account."], ["Wait a moment", "The next free {host} picks up."], ["Talk face to face", "Show the problem, get it solved."]],
+      "book": { "title": "Talk to us now", "intro": "Tell us your name and we connect you with the next free {host}.", "name": "Your name", "email": "E-mail (optional)", "notes": "What can we help with? (optional)", "submit": "Join the queue", "done": "You're in the queue", "doneText": "Stay on this page." },
+      "waiting": { "title": "You're in the queue", "text": "A {host} will pick up soon.", "admitted": "Connecting you now…", "checkin": "I'm here", "tips": ["Keep this page open.", "Allow the camera and microphone when asked."] },
+      "visit": { "title": "Video call", "leave": "Hang up", "ended": "The call has ended. Thank you." },
+      "host": { "title": "{host} queue", "waiting": "In the queue", "upcoming": "Recent calls", "admit": "Pick up", "join": "Join call", "empty": "Nobody is waiting." },
+      "session": { "noun": "call", "nounPlural": "calls", "durationMin": 20, "capacity": 1 }
+    },
+    "group": {
+      "cta": "See the timetable",
+      "steps": [["Pick a {noun}", "See what's on and save your seat."], ["Get a reminder", "Your seat and join link stay on this device."], ["Join live", "Join from any device at the start time."]],
+      "book": { "title": "Timetable", "intro": "Choose a {noun} and save your seat.", "seats": "{count} seats left", "full": "Full", "name": "Your name", "email": "E-mail", "submit": "Save my seat", "done": "Your seat is saved", "doneText": "{title} starts {time}. Join from this page." },
+      "waiting": { "title": "Starting soon", "text": "The {noun} starts at {time}. This page opens it for you.", "admitted": "Joining now…", "checkin": "Join now", "tips": ["Mute your microphone when you're not speaking."] },
+      "visit": { "title": "Live {noun}", "leave": "Leave", "ended": "The {noun} has ended." },
+      "host": { "title": "{host} dashboard", "waiting": "Starting soon", "upcoming": "Your {nounPlural}", "admit": "Let in", "join": "Start {noun}", "empty": "No {nounPlural} scheduled." },
+      "session": { "noun": "session", "nounPlural": "sessions", "durationMin": 60, "capacity": 30 }
+    },
+    "webinar": {
+      "cta": "Register now",
+      "steps": [["Register", "Name and e-mail, that's all."], ["Get your link", "Your personal join link is ready right away."], ["Watch live", "Join from any browser or phone, ask questions in the chat."]],
+      "book": { "title": "Register", "intro": "Save your place. You'll get a personal link to join.", "name": "Your name", "email": "E-mail", "submit": "Register", "done": "You're registered", "doneText": "{title} starts {time}. Join from this page.", "full": "Registration is full" },
+      "waiting": { "title": "Starting soon", "text": "{title} starts at {time}. Stay on this page.", "admitted": "Joining now…", "checkin": "Join now", "tips": ["Use the chat to ask questions.", "Headphones help with sound."] },
+      "visit": { "title": "Live {noun}", "leave": "Leave", "ended": "The {noun} has ended. Thank you for joining." },
+      "host": { "title": "{host} dashboard", "waiting": "Registrants", "upcoming": "Your {nounPlural}", "admit": "Let in", "join": "Go live", "empty": "No registrations yet." },
+      "session": { "noun": "webinar", "nounPlural": "webinars", "durationMin": 60, "capacity": 500 }
+    }
+  },
+  "use_cases": {
+    "telehealth": {
+      "cta": "Book a video visit",
+      "steps": [["Book a visit", "Pick a time with your clinician."], ["Check in", "Wait in the private waiting room."], ["See your clinician", "Your clinician admits you to the video visit."]],
+      "book": { "title": "Book a video visit", "notes": "Reason for the visit (optional)", "submit": "Book visit", "done": "Your visit is booked" },
+      "waiting": { "title": "Patient waiting room", "text": "Your clinician will admit you shortly. Please stay on this page." },
+      "visit": { "title": "Video visit", "ended": "Your visit has ended. Take care." },
+      "host": { "title": "Clinician dashboard", "waiting": "Patients waiting", "upcoming": "Today's visits", "join": "Start visit" },
+      "session": { "noun": "visit", "nounPlural": "visits", "durationMin": 30 },
+      "waitingRoom": true
+    },
+    "booking": {
+      "book": { "submit": "Book appointment" },
+      "host": { "title": "Appointments" },
+      "session": { "noun": "appointment", "nounPlural": "appointments", "durationMin": 30 },
+      "waitingRoom": false
+    },
+    "classroom": {
+      "cta": "See the timetable",
+      "book": { "title": "Class timetable", "intro": "Pick a class and save your seat.", "submit": "Enrol" },
+      "host": { "title": "Teacher dashboard", "upcoming": "Your classes", "join": "Start class" },
+      "session": { "noun": "class", "nounPlural": "classes", "durationMin": 45, "capacity": 30 }
+    },
+    "webinar": {
+      "host": { "title": "Organiser dashboard", "join": "Go live" },
+      "session": { "noun": "webinar", "nounPlural": "webinars", "durationMin": 60, "capacity": 500 }
+    },
+    "support": { "session": { "noun": "call", "nounPlural": "calls" } },
+    "citizen-services": { "cta": "Get a queue ticket", "session": { "noun": "appointment", "nounPlural": "appointments" } },
+    "field-help": { "cta": "Get expert help", "session": { "noun": "inspection", "nounPlural": "inspections" } },
+    "interviews": { "cta": "Book your interview", "session": { "noun": "interview", "nounPlural": "interviews", "durationMin": 45 }, "waitingRoom": true },
+    "sales-demos": { "cta": "Book a demo", "session": { "noun": "demo", "nounPlural": "demos", "durationMin": 30 } },
+    "virtual-tours": { "cta": "Book a viewing", "session": { "noun": "viewing", "nounPlural": "viewings", "durationMin": 30 } },
+    "marketplace": { "cta": "Find an expert", "session": { "noun": "consultation", "nounPlural": "consultations" } },
+    "white-label": { "session": { "noun": "meeting", "nounPlural": "meetings" } },
+    "quality-review": { "session": { "noun": "call", "nounPlural": "calls" } },
+    "paid-sessions": { "session": { "noun": "class", "nounPlural": "classes", "capacity": 20 } },
+    "team-meetings": { "cta": "See this week's meetings", "session": { "noun": "meeting", "nounPlural": "meetings", "durationMin": 15, "capacity": 25 } },
+    "town-hall": { "session": { "noun": "town hall", "nounPlural": "town halls" } },
+    "fundraising": { "session": { "noun": "event", "nounPlural": "events" } },
+    "live-shopping": { "session": { "noun": "show", "nounPlural": "shows" } }
+  }
+}

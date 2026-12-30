@@ -1,0 +1,8 @@
+node_modules/
+out/
+.DS_Store
+.env
+# Generated into each stack by scripts/create-kit.mjs --in-place (the kit packager copies them into every kit)
+stacks/*/*/kit/
+stacks/*/*/kit.config.json
+stacks/web/*/public/themes/

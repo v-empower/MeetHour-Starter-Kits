@@ -1,0 +1,4264 @@
+{
+    "schema": "meethour-starter-kits/1",
+    "version": "1.0.0",
+    "locale": "en",
+    "repository": null,
+    "groups": [
+        {
+            "key": "healthcare",
+            "name": "Healthcare"
+        },
+        {
+            "key": "education",
+            "name": "Education"
+        },
+        {
+            "key": "business",
+            "name": "Business"
+        },
+        {
+            "key": "community",
+            "name": "Community"
+        },
+        {
+            "key": "lifestyle",
+            "name": "Lifestyle"
+        }
+    ],
+    "themes": [
+        {
+            "key": "education",
+            "name": "Education",
+            "group": "education",
+            "summary": "Schools and colleges: classes, parent meetings and staff briefings.",
+            "tagline": "Live classes and parent meetings",
+            "icon": "book-open",
+            "art": [
+                "#0b1f4d",
+                "#1e3a8a",
+                "#f59e0b"
+            ],
+            "colors": {
+                "primary": "#1e3a8a",
+                "primary_hover": "#2563eb",
+                "dark": "#0b1f4d",
+                "accent": "#f59e0b",
+                "on_primary": "#ffffff"
+            },
+            "sections": {
+                "features": {
+                    "bg": "#f8fafc",
+                    "title": "#0f172a",
+                    "text": "#475569",
+                    "tile": "#ffffff",
+                    "tile_title": "#1e3a8a",
+                    "tile_text": "#475569"
+                },
+                "videofeatures": {
+                    "bg": "#1e3a8a",
+                    "title": "#ffffff",
+                    "text": "#dbeafe",
+                    "tile": "#ffffff",
+                    "tile_title": "#1e3a8a",
+                    "tile_text": "#475569"
+                }
+            },
+            "photo": "https://portal.meethour.io/images/branded/photos/education.jpg",
+            "thumb": "https://portal.meethour.io/images/branded/photos/education-thumb.jpg",
+            "default_use_case": "classroom",
+            "preferred_use_case": "classroom",
+            "texts": {
+                "title": "Live classes",
+                "text1": "Learning that reaches every student",
+                "text2": "Join your classes, parent meetings and staff briefings from any device, with one click.",
+                "features_title": "Why families choose us",
+                "features_text": "Everything your school needs to keep teaching, together.",
+                "video_title": "In every class",
+                "video_text": "Tools that make an online lesson feel like the classroom.",
+                "features": [
+                    [
+                        "Small, focused groups",
+                        "Teachers see and hear every student, so no one is left behind."
+                    ],
+                    [
+                        "Your timetable, online",
+                        "Classes start on time with links that never change."
+                    ],
+                    [
+                        "Recognised learning",
+                        "Lessons follow the same curriculum as in school."
+                    ]
+                ],
+                "videofeatures": [
+                    [
+                        "HD video and audio",
+                        "Clear sound and picture, even on a weak connection."
+                    ],
+                    [
+                        "Shared whiteboard",
+                        "Draw, write and solve problems together."
+                    ],
+                    [
+                        "Recorded lessons",
+                        "Watch a missed class again, any time."
+                    ]
+                ]
+            },
+            "feature_icons": [
+                "users",
+                "calendar",
+                "award"
+            ],
+            "videofeature_icons": [
+                "video",
+                "edit-3",
+                "play-circle"
+            ]
+        },
+        {
+            "key": "elearning",
+            "name": "E-Learning",
+            "group": "education",
+            "summary": "Online courses, academies and training platforms.",
+            "tagline": "Course sessions and recordings",
+            "icon": "monitor",
+            "art": [
+                "#2e1065",
+                "#6d28d9",
+                "#22d3ee"
+            ],
+            "colors": {
+                "primary": "#6d28d9",
+                "primary_hover": "#7c3aed",
+                "dark": "#2e1065",
+                "accent": "#22d3ee",
+                "on_primary": "#ffffff"
+            },
+            "sections": {
+                "features": {
+                    "bg": "#faf5ff",
+                    "title": "#2e1065",
+                    "text": "#5b21b6",
+                    "tile": "#ffffff",
+                    "tile_title": "#6d28d9",
+                    "tile_text": "#4b5563"
+                },
+                "videofeatures": {
+                    "bg": "#6d28d9",
+                    "title": "#ffffff",
+                    "text": "#ede9fe",
+                    "tile": "#ffffff",
+                    "tile_title": "#6d28d9",
+                    "tile_text": "#4b5563"
+                }
+            },
+            "photo": "https://portal.meethour.io/images/branded/photos/elearning.jpg",
+            "thumb": "https://portal.meethour.io/images/branded/photos/elearning-thumb.jpg",
+            "default_use_case": "classroom",
+            "preferred_use_case": "classroom",
+            "texts": {
+                "title": "Online academy",
+                "text1": "Learn new skills, live and on demand",
+                "text2": "Expert-led sessions, practical exercises and a community that keeps you going.",
+                "features_title": "How our courses work",
+                "features_text": "Short lessons, real practice and progress you can see.",
+                "video_title": "Live sessions",
+                "video_text": "Learn with your instructor and classmates in real time.",
+                "features": [
+                    [
+                        "Bite-sized lessons",
+                        "Learn in 20-minute sessions that fit around your day."
+                    ],
+                    [
+                        "Hands-on exercises",
+                        "Practise what you learn with guided assignments."
+                    ],
+                    [
+                        "Track your progress",
+                        "See how far you have come and what is next."
+                    ]
+                ],
+                "videofeatures": [
+                    [
+                        "Interactive sessions",
+                        "Ask questions and get answers while you learn."
+                    ],
+                    [
+                        "Chat and Q&A",
+                        "Discuss topics with classmates during the session."
+                    ],
+                    [
+                        "Replays included",
+                        "Every live session is recorded for later."
+                    ]
+                ]
+            },
+            "feature_icons": [
+                "play-circle",
+                "clipboard",
+                "trending-up"
+            ],
+            "videofeature_icons": [
+                "monitor",
+                "message-circle",
+                "film"
+            ]
+        },
+        {
+            "key": "hospital",
+            "name": "Hospital",
+            "group": "healthcare",
+            "summary": "Hospitals and health systems: teleconsultations and care teams.",
+            "tagline": "Teleconsult with a waiting room",
+            "icon": "plus-square",
+            "art": [
+                "#082f49",
+                "#0369a1",
+                "#10b981"
+            ],
+            "colors": {
+                "primary": "#0369a1",
+                "primary_hover": "#0284c7",
+                "dark": "#082f49",
+                "accent": "#10b981",
+                "on_primary": "#ffffff"
+            },
+            "sections": {
+                "features": {
+                    "bg": "#f0f9ff",
+                    "title": "#082f49",
+                    "text": "#0c4a6e",
+                    "tile": "#ffffff",
+                    "tile_title": "#0369a1",
+                    "tile_text": "#475569"
+                },
+                "videofeatures": {
+                    "bg": "#0369a1",
+                    "title": "#ffffff",
+                    "text": "#e0f2fe",
+                    "tile": "#ffffff",
+                    "tile_title": "#0369a1",
+                    "tile_text": "#475569"
+                }
+            },
+            "photo": "https://portal.meethour.io/images/branded/photos/hospital.jpg",
+            "thumb": "https://portal.meethour.io/images/branded/photos/hospital-thumb.jpg",
+            "default_use_case": "telehealth",
+            "preferred_use_case": "telehealth",
+            "texts": {
+                "title": "Virtual care",
+                "text1": "Expert care, wherever you are",
+                "text2": "See a specialist by video, follow up after treatment and keep care teams connected.",
+                "features_title": "Our virtual services",
+                "features_text": "The care you trust, without the waiting room.",
+                "video_title": "Secure consultations",
+                "video_text": "Private video visits built for healthcare.",
+                "features": [
+                    [
+                        "Same-day appointments",
+                        "Book a video visit and be seen sooner."
+                    ],
+                    [
+                        "Specialist teams",
+                        "Consult doctors across departments in one place."
+                    ],
+                    [
+                        "Follow-up care",
+                        "Review results and plans without travelling."
+                    ]
+                ],
+                "videofeatures": [
+                    [
+                        "Face-to-face by video",
+                        "Talk to your doctor as if you were in the room."
+                    ],
+                    [
+                        "Private and secure",
+                        "Visits are protected with a passcode and waiting room."
+                    ],
+                    [
+                        "Join from your phone",
+                        "No software to install: open the link and join."
+                    ]
+                ]
+            },
+            "feature_icons": [
+                "clock",
+                "users",
+                "file-text"
+            ],
+            "videofeature_icons": [
+                "video",
+                "lock",
+                "smartphone"
+            ]
+        },
+        {
+            "key": "clinic",
+            "name": "Clinic",
+            "group": "healthcare",
+            "summary": "Medical practices and health clinics.",
+            "tagline": "Book a visit, join by link",
+            "icon": "heart",
+            "art": [
+                "#042f2e",
+                "#0f766e",
+                "#fb923c"
+            ],
+            "colors": {
+                "primary": "#0f766e",
+                "primary_hover": "#0d9488",
+                "dark": "#042f2e",
+                "accent": "#fb923c",
+                "on_primary": "#ffffff"
+            },
+            "sections": {
+                "features": {
+                    "bg": "#f0fdfa",
+                    "title": "#042f2e",
+                    "text": "#115e59",
+                    "tile": "#ffffff",
+                    "tile_title": "#0f766e",
+                    "tile_text": "#475569"
+                },
+                "videofeatures": {
+                    "bg": "#0f766e",
+                    "title": "#ffffff",
+                    "text": "#ccfbf1",
+                    "tile": "#ffffff",
+                    "tile_title": "#0f766e",
+                    "tile_text": "#475569"
+                }
+            },
+            "photo": "https://portal.meethour.io/images/branded/photos/clinic.jpg",
+            "thumb": "https://portal.meethour.io/images/branded/photos/clinic-thumb.jpg",
+            "default_use_case": "telehealth",
+            "preferred_use_case": "telehealth",
+            "texts": {
+                "title": "Your local clinic, online",
+                "text1": "Care that fits your day",
+                "text2": "Book a video appointment with our doctors and nurses, and get advice without the wait.",
+                "features_title": "What we offer",
+                "features_text": "Friendly, professional care for the whole family.",
+                "video_title": "Video appointments",
+                "video_text": "Simple, private visits from home.",
+                "features": [
+                    [
+                        "Easy booking",
+                        "Choose a time that suits you and get a reminder."
+                    ],
+                    [
+                        "Family care",
+                        "Advice for every age, from children to grandparents."
+                    ],
+                    [
+                        "Prescriptions and notes",
+                        "Get what you need after your appointment."
+                    ]
+                ],
+                "videofeatures": [
+                    [
+                        "Visits from home",
+                        "Join your appointment from your phone or computer."
+                    ],
+                    [
+                        "Your privacy first",
+                        "Every visit is private and protected."
+                    ],
+                    [
+                        "Reminders",
+                        "We remind you before every appointment."
+                    ]
+                ]
+            },
+            "feature_icons": [
+                "calendar",
+                "heart",
+                "clipboard"
+            ],
+            "videofeature_icons": [
+                "video",
+                "shield",
+                "bell"
+            ]
+        },
+        {
+            "key": "dental",
+            "name": "Dental care",
+            "group": "healthcare",
+            "summary": "Dental practices: consultations, check-ins and treatment plans.",
+            "tagline": "Consults and follow-ups",
+            "icon": "smile",
+            "art": [
+                "#0c4a6e",
+                "#0284c7",
+                "#a5f3fc"
+            ],
+            "colors": {
+                "primary": "#0284c7",
+                "primary_hover": "#0ea5e9",
+                "dark": "#0c4a6e",
+                "accent": "#a5f3fc",
+                "on_primary": "#ffffff"
+            },
+            "sections": {
+                "features": {
+                    "bg": "#f0f9ff",
+                    "title": "#0c4a6e",
+                    "text": "#075985",
+                    "tile": "#ffffff",
+                    "tile_title": "#0284c7",
+                    "tile_text": "#475569"
+                },
+                "videofeatures": {
+                    "bg": "#0284c7",
+                    "title": "#ffffff",
+                    "text": "#e0f2fe",
+                    "tile": "#ffffff",
+                    "tile_title": "#0284c7",
+                    "tile_text": "#475569"
+                }
+            },
+            "photo": "https://portal.meethour.io/images/branded/photos/dental.jpg",
+            "thumb": "https://portal.meethour.io/images/branded/photos/dental-thumb.jpg",
+            "default_use_case": "telehealth",
+            "preferred_use_case": "telehealth",
+            "texts": {
+                "title": "Dental care",
+                "text1": "Healthy smiles start with a conversation",
+                "text2": "Talk to our dentists by video about pain, treatment options and aftercare.",
+                "features_title": "Our services",
+                "features_text": "Gentle, modern dentistry for the whole family.",
+                "video_title": "Virtual dental visits",
+                "video_text": "Quick advice before and after your treatment.",
+                "features": [
+                    [
+                        "Check-ups and cleaning",
+                        "Keep your teeth healthy with regular care."
+                    ],
+                    [
+                        "Flexible appointments",
+                        "Early, late and weekend times available."
+                    ],
+                    [
+                        "Clear treatment plans",
+                        "Know your options and costs before you start."
+                    ]
+                ],
+                "videofeatures": [
+                    [
+                        "Video consultations",
+                        "Show us what is wrong and get advice quickly."
+                    ],
+                    [
+                        "Share photos",
+                        "Send pictures so we can see what you see."
+                    ],
+                    [
+                        "Aftercare check-ins",
+                        "Ask questions after your treatment."
+                    ]
+                ]
+            },
+            "feature_icons": [
+                "smile",
+                "calendar",
+                "shield"
+            ],
+            "videofeature_icons": [
+                "video",
+                "image",
+                "message-circle"
+            ]
+        },
+        {
+            "key": "therapy",
+            "name": "Therapy and counselling",
+            "group": "healthcare",
+            "summary": "Therapists, counsellors and mental health services.",
+            "tagline": "Private one-to-one sessions",
+            "icon": "message-circle",
+            "art": [
+                "#1e1b4b",
+                "#6366f1",
+                "#f9a8d4"
+            ],
+            "colors": {
+                "primary": "#6366f1",
+                "primary_hover": "#818cf8",
+                "dark": "#1e1b4b",
+                "accent": "#f9a8d4",
+                "on_primary": "#ffffff"
+            },
+            "sections": {
+                "features": {
+                    "bg": "#f5f3ff",
+                    "title": "#1e1b4b",
+                    "text": "#4338ca",
+                    "tile": "#ffffff",
+                    "tile_title": "#4f46e5",
+                    "tile_text": "#4b5563"
+                },
+                "videofeatures": {
+                    "bg": "#6366f1",
+                    "title": "#ffffff",
+                    "text": "#e0e7ff",
+                    "tile": "#ffffff",
+                    "tile_title": "#4f46e5",
+                    "tile_text": "#4b5563"
+                }
+            },
+            "photo": "https://portal.meethour.io/images/branded/photos/therapy.jpg",
+            "thumb": "https://portal.meethour.io/images/branded/photos/therapy-thumb.jpg",
+            "default_use_case": "booking",
+            "preferred_use_case": "booking",
+            "texts": {
+                "title": "Counselling online",
+                "text1": "A safe space to talk, wherever you are",
+                "text2": "Confidential sessions with qualified therapists, from the comfort of your home.",
+                "features_title": "How we can help",
+                "features_text": "Support for anxiety, stress, relationships and more.",
+                "video_title": "Private sessions",
+                "video_text": "Calm, confidential video sessions.",
+                "features": [
+                    [
+                        "Someone to listen",
+                        "Talk openly with a therapist who understands."
+                    ],
+                    [
+                        "Confidential",
+                        "What you share stays between you and your therapist."
+                    ],
+                    [
+                        "Feel better, step by step",
+                        "Practical tools for everyday life."
+                    ]
+                ],
+                "videofeatures": [
+                    [
+                        "Video or audio only",
+                        "Choose how you feel most comfortable."
+                    ],
+                    [
+                        "Quiet, private rooms",
+                        "Only you and your therapist in the session."
+                    ],
+                    [
+                        "Evening sessions",
+                        "Times that work around your day."
+                    ]
+                ]
+            },
+            "feature_icons": [
+                "message-circle",
+                "lock",
+                "sun"
+            ],
+            "videofeature_icons": [
+                "video",
+                "headphones",
+                "moon"
+            ]
+        },
+        {
+            "key": "yoga",
+            "name": "Yoga and wellness",
+            "group": "lifestyle",
+            "summary": "Yoga studios, meditation and wellness teachers.",
+            "tagline": "Live classes from home",
+            "icon": "sun",
+            "art": [
+                "#1c2b22",
+                "#4d7c5f",
+                "#f4a261"
+            ],
+            "colors": {
+                "primary": "#4d7c5f",
+                "primary_hover": "#5f9573",
+                "dark": "#1c2b22",
+                "accent": "#f4a261",
+                "on_primary": "#ffffff"
+            },
+            "sections": {
+                "features": {
+                    "bg": "#f7f5ef",
+                    "title": "#1c2b22",
+                    "text": "#3f5f4a",
+                    "tile": "#ffffff",
+                    "tile_title": "#4d7c5f",
+                    "tile_text": "#57534e"
+                },
+                "videofeatures": {
+                    "bg": "#4d7c5f",
+                    "title": "#ffffff",
+                    "text": "#ecfdf5",
+                    "tile": "#ffffff",
+                    "tile_title": "#4d7c5f",
+                    "tile_text": "#57534e"
+                }
+            },
+            "photo": "https://portal.meethour.io/images/branded/photos/yoga.jpg",
+            "thumb": "https://portal.meethour.io/images/branded/photos/yoga-thumb.jpg",
+            "default_use_case": "classroom",
+            "preferred_use_case": "paid-sessions",
+            "texts": {
+                "title": "Yoga studio",
+                "text1": "Breathe, move and find your balance",
+                "text2": "Live yoga and meditation classes for every level, from your own mat at home.",
+                "features_title": "Our classes",
+                "features_text": "Gentle flows, strong practices and quiet meditation.",
+                "video_title": "Practise together",
+                "video_text": "Live classes with a teacher who sees you.",
+                "features": [
+                    [
+                        "Morning flow",
+                        "Start your day with energy and focus."
+                    ],
+                    [
+                        "Breathwork",
+                        "Calm your mind with guided breathing."
+                    ],
+                    [
+                        "Classes for every level",
+                        "Beginners welcome, with options to go deeper."
+                    ]
+                ],
+                "videofeatures": [
+                    [
+                        "Live with your teacher",
+                        "Get cues and corrections in real time."
+                    ],
+                    [
+                        "Music and guidance",
+                        "Clear sound for music and instructions."
+                    ],
+                    [
+                        "Evening meditation",
+                        "Wind down with a calm, guided session."
+                    ]
+                ]
+            },
+            "feature_icons": [
+                "sunrise",
+                "wind",
+                "users"
+            ],
+            "videofeature_icons": [
+                "video",
+                "music",
+                "moon"
+            ]
+        },
+        {
+            "key": "fitness",
+            "name": "Fitness and gym",
+            "group": "lifestyle",
+            "summary": "Gyms, personal trainers and fitness classes.",
+            "tagline": "Live training and replays",
+            "icon": "activity",
+            "art": [
+                "#111827",
+                "#dc2626",
+                "#facc15"
+            ],
+            "colors": {
+                "primary": "#dc2626",
+                "primary_hover": "#ef4444",
+                "dark": "#111827",
+                "accent": "#facc15",
+                "on_primary": "#ffffff"
+            },
+            "sections": {
+                "features": {
+                    "bg": "#f9fafb",
+                    "title": "#111827",
+                    "text": "#374151",
+                    "tile": "#ffffff",
+                    "tile_title": "#dc2626",
+                    "tile_text": "#4b5563"
+                },
+                "videofeatures": {
+                    "bg": "#111827",
+                    "title": "#ffffff",
+                    "text": "#e5e7eb",
+                    "tile": "#1f2937",
+                    "tile_title": "#ffffff",
+                    "tile_text": "#d1d5db"
+                }
+            },
+            "photo": "https://portal.meethour.io/images/branded/photos/fitness.jpg",
+            "thumb": "https://portal.meethour.io/images/branded/photos/fitness-thumb.jpg",
+            "default_use_case": "classroom",
+            "preferred_use_case": "paid-sessions",
+            "texts": {
+                "title": "Train live",
+                "text1": "Stronger every week",
+                "text2": "Live workouts and personal training sessions that keep you moving and motivated.",
+                "features_title": "Your training",
+                "features_text": "Programmes built around your goals.",
+                "video_title": "Live workouts",
+                "video_text": "Train with a coach and a group that pushes you.",
+                "features": [
+                    [
+                        "High-energy classes",
+                        "HIIT, strength and cardio sessions every day."
+                    ],
+                    [
+                        "Set your goals",
+                        "A plan that matches where you want to be."
+                    ],
+                    [
+                        "See your progress",
+                        "Track your results week by week."
+                    ]
+                ],
+                "videofeatures": [
+                    [
+                        "Coach on screen",
+                        "Follow every move with a clear view."
+                    ],
+                    [
+                        "On your schedule",
+                        "Morning, lunch and evening sessions."
+                    ],
+                    [
+                        "Challenges",
+                        "Monthly challenges to keep you going."
+                    ]
+                ]
+            },
+            "feature_icons": [
+                "activity",
+                "target",
+                "trending-up"
+            ],
+            "videofeature_icons": [
+                "video",
+                "clock",
+                "award"
+            ]
+        },
+        {
+            "key": "corporate",
+            "name": "Business",
+            "group": "business",
+            "summary": "Companies: team meetings, clients and all-hands.",
+            "tagline": "Team meetings and standups",
+            "icon": "briefcase",
+            "art": [
+                "#0f172a",
+                "#1d4ed8",
+                "#38bdf8"
+            ],
+            "colors": {
+                "primary": "#1d4ed8",
+                "primary_hover": "#2563eb",
+                "dark": "#0f172a",
+                "accent": "#38bdf8",
+                "on_primary": "#ffffff"
+            },
+            "sections": {
+                "features": {
+                    "bg": "#f8fafc",
+                    "title": "#0f172a",
+                    "text": "#334155",
+                    "tile": "#ffffff",
+                    "tile_title": "#1d4ed8",
+                    "tile_text": "#475569"
+                },
+                "videofeatures": {
+                    "bg": "#0f172a",
+                    "title": "#ffffff",
+                    "text": "#cbd5e1",
+                    "tile": "#1e293b",
+                    "tile_title": "#ffffff",
+                    "tile_text": "#cbd5e1"
+                }
+            },
+            "photo": "https://portal.meethour.io/images/branded/photos/corporate.jpg",
+            "thumb": "https://portal.meethour.io/images/branded/photos/corporate-thumb.jpg",
+            "default_use_case": "booking",
+            "preferred_use_case": "team-meetings",
+            "texts": {
+                "title": "Meet with us",
+                "text1": "Meetings that move your business forward",
+                "text2": "Talk to our team, meet clients and run company updates, all in one secure place.",
+                "features_title": "Working together",
+                "features_text": "Everything your teams need to stay aligned.",
+                "video_title": "Professional meetings",
+                "video_text": "Reliable video meetings for teams and clients.",
+                "features": [
+                    [
+                        "Client meetings",
+                        "Present, discuss and decide with your clients."
+                    ],
+                    [
+                        "Team collaboration",
+                        "Share screens and documents in real time."
+                    ],
+                    [
+                        "Insights",
+                        "See who attended and for how long."
+                    ]
+                ],
+                "videofeatures": [
+                    [
+                        "HD meetings",
+                        "Clear video and sound for every participant."
+                    ],
+                    [
+                        "Screen sharing",
+                        "Show slides, documents and demos."
+                    ],
+                    [
+                        "Secure by design",
+                        "Passcodes, waiting rooms and host controls."
+                    ]
+                ]
+            },
+            "feature_icons": [
+                "users",
+                "layers",
+                "bar-chart-2"
+            ],
+            "videofeature_icons": [
+                "video",
+                "monitor",
+                "shield"
+            ]
+        },
+        {
+            "key": "coaching",
+            "name": "Coaching and consulting",
+            "group": "business",
+            "summary": "Coaches, consultants and advisers.",
+            "tagline": "Booking and coaching sessions",
+            "icon": "target",
+            "art": [
+                "#422006",
+                "#b45309",
+                "#0ea5e9"
+            ],
+            "colors": {
+                "primary": "#b45309",
+                "primary_hover": "#d97706",
+                "dark": "#422006",
+                "accent": "#0ea5e9",
+                "on_primary": "#ffffff"
+            },
+            "sections": {
+                "features": {
+                    "bg": "#fffbeb",
+                    "title": "#422006",
+                    "text": "#78350f",
+                    "tile": "#ffffff",
+                    "tile_title": "#b45309",
+                    "tile_text": "#57534e"
+                },
+                "videofeatures": {
+                    "bg": "#b45309",
+                    "title": "#ffffff",
+                    "text": "#fef3c7",
+                    "tile": "#ffffff",
+                    "tile_title": "#b45309",
+                    "tile_text": "#57534e"
+                }
+            },
+            "photo": "https://portal.meethour.io/images/branded/photos/coaching.jpg",
+            "thumb": "https://portal.meethour.io/images/branded/photos/coaching-thumb.jpg",
+            "default_use_case": "booking",
+            "preferred_use_case": "booking",
+            "texts": {
+                "title": "Coaching",
+                "text1": "Clear goals. Real progress.",
+                "text2": "One-to-one and group coaching sessions that help you grow, personally and professionally.",
+                "features_title": "How I work",
+                "features_text": "A practical approach focused on results.",
+                "video_title": "Your sessions",
+                "video_text": "Focused time together, wherever you are.",
+                "features": [
+                    [
+                        "Set clear goals",
+                        "Know exactly what you are working towards."
+                    ],
+                    [
+                        "Measure your growth",
+                        "Regular check-ins to see what is working."
+                    ],
+                    [
+                        "Personal attention",
+                        "Sessions shaped around you."
+                    ]
+                ],
+                "videofeatures": [
+                    [
+                        "One-to-one sessions",
+                        "Private time with your coach."
+                    ],
+                    [
+                        "Book easily",
+                        "Pick a time that suits you."
+                    ],
+                    [
+                        "Session notes",
+                        "Actions and notes after every session."
+                    ]
+                ]
+            },
+            "feature_icons": [
+                "target",
+                "trending-up",
+                "user-check"
+            ],
+            "videofeature_icons": [
+                "video",
+                "calendar",
+                "edit-3"
+            ]
+        },
+        {
+            "key": "legal",
+            "name": "Law firm",
+            "group": "business",
+            "summary": "Law firms and legal advisers.",
+            "tagline": "Consults with consented recording",
+            "icon": "shield",
+            "art": [
+                "#0f172a",
+                "#1e293b",
+                "#ca8a04"
+            ],
+            "colors": {
+                "primary": "#1e293b",
+                "primary_hover": "#a16207",
+                "dark": "#0f172a",
+                "accent": "#ca8a04",
+                "on_primary": "#ffffff"
+            },
+            "sections": {
+                "features": {
+                    "bg": "#fafaf9",
+                    "title": "#0f172a",
+                    "text": "#44403c",
+                    "tile": "#ffffff",
+                    "tile_title": "#1e293b",
+                    "tile_text": "#57534e"
+                },
+                "videofeatures": {
+                    "bg": "#1e293b",
+                    "title": "#ffffff",
+                    "text": "#e7e5e4",
+                    "tile": "#ffffff",
+                    "tile_title": "#1e293b",
+                    "tile_text": "#57534e"
+                }
+            },
+            "photo": "https://portal.meethour.io/images/branded/photos/legal.jpg",
+            "thumb": "https://portal.meethour.io/images/branded/photos/legal-thumb.jpg",
+            "default_use_case": "booking",
+            "preferred_use_case": "booking",
+            "texts": {
+                "title": "Legal advice",
+                "text1": "Trusted legal advice, without the commute",
+                "text2": "Meet our lawyers by video for consultations, case updates and signing appointments.",
+                "features_title": "Practice areas",
+                "features_text": "Experienced advice for people and businesses.",
+                "video_title": "Confidential meetings",
+                "video_text": "Private video consultations with your lawyer.",
+                "features": [
+                    [
+                        "Protecting your rights",
+                        "Clear advice when it matters most."
+                    ],
+                    [
+                        "Documents and contracts",
+                        "Drafted and reviewed by experienced lawyers."
+                    ],
+                    [
+                        "Business law",
+                        "Support for companies of every size."
+                    ]
+                ],
+                "videofeatures": [
+                    [
+                        "Face-to-face advice",
+                        "Meet your lawyer without travelling."
+                    ],
+                    [
+                        "Confidential",
+                        "Meetings are private and protected."
+                    ],
+                    [
+                        "Book a consultation",
+                        "Choose a time that fits your schedule."
+                    ]
+                ]
+            },
+            "feature_icons": [
+                "shield",
+                "file-text",
+                "briefcase"
+            ],
+            "videofeature_icons": [
+                "video",
+                "lock",
+                "calendar"
+            ]
+        },
+        {
+            "key": "nonprofit",
+            "name": "Non-profit and community",
+            "group": "community",
+            "summary": "Charities, NGOs and community groups.",
+            "tagline": "Town halls and donations",
+            "icon": "globe",
+            "art": [
+                "#431407",
+                "#c2410c",
+                "#16a34a"
+            ],
+            "colors": {
+                "primary": "#c2410c",
+                "primary_hover": "#ea580c",
+                "dark": "#431407",
+                "accent": "#16a34a",
+                "on_primary": "#ffffff"
+            },
+            "sections": {
+                "features": {
+                    "bg": "#fff7ed",
+                    "title": "#431407",
+                    "text": "#7c2d12",
+                    "tile": "#ffffff",
+                    "tile_title": "#c2410c",
+                    "tile_text": "#57534e"
+                },
+                "videofeatures": {
+                    "bg": "#c2410c",
+                    "title": "#ffffff",
+                    "text": "#ffedd5",
+                    "tile": "#ffffff",
+                    "tile_title": "#c2410c",
+                    "tile_text": "#57534e"
+                }
+            },
+            "photo": "https://portal.meethour.io/images/branded/photos/nonprofit.jpg",
+            "thumb": "https://portal.meethour.io/images/branded/photos/nonprofit-thumb.jpg",
+            "default_use_case": "webinar",
+            "preferred_use_case": "fundraising",
+            "texts": {
+                "title": "Together we can",
+                "text1": "Bringing people together for good",
+                "text2": "Join our community meetings, volunteer briefings and events, from anywhere.",
+                "features_title": "Our mission",
+                "features_text": "Every meeting brings us closer to the change we want to see.",
+                "video_title": "Community events",
+                "video_text": "Open, welcoming meetings for everyone.",
+                "features": [
+                    [
+                        "Volunteers welcome",
+                        "Find out how you can help."
+                    ],
+                    [
+                        "Care for people",
+                        "Support for those who need it most."
+                    ],
+                    [
+                        "Global reach",
+                        "Connect with supporters around the world."
+                    ]
+                ],
+                "videofeatures": [
+                    [
+                        "Open meetings",
+                        "Anyone can join with a link."
+                    ],
+                    [
+                        "Talks and panels",
+                        "Hear from the people behind our work."
+                    ],
+                    [
+                        "Share the link",
+                        "Invite friends to join the movement."
+                    ]
+                ]
+            },
+            "feature_icons": [
+                "users",
+                "heart",
+                "globe"
+            ],
+            "videofeature_icons": [
+                "video",
+                "mic",
+                "share-2"
+            ]
+        },
+        {
+            "key": "faith",
+            "name": "Faith community",
+            "group": "community",
+            "summary": "Churches, temples, mosques and faith groups.",
+            "tagline": "Services and live streams",
+            "icon": "sunrise",
+            "art": [
+                "#2a1606",
+                "#78350f",
+                "#fbbf24"
+            ],
+            "colors": {
+                "primary": "#78350f",
+                "primary_hover": "#92400e",
+                "dark": "#2a1606",
+                "accent": "#fbbf24",
+                "on_primary": "#ffffff"
+            },
+            "sections": {
+                "features": {
+                    "bg": "#fefce8",
+                    "title": "#2a1606",
+                    "text": "#713f12",
+                    "tile": "#ffffff",
+                    "tile_title": "#78350f",
+                    "tile_text": "#57534e"
+                },
+                "videofeatures": {
+                    "bg": "#78350f",
+                    "title": "#ffffff",
+                    "text": "#fef3c7",
+                    "tile": "#ffffff",
+                    "tile_title": "#78350f",
+                    "tile_text": "#57534e"
+                }
+            },
+            "photo": "https://portal.meethour.io/images/branded/photos/faith.jpg",
+            "thumb": "https://portal.meethour.io/images/branded/photos/faith-thumb.jpg",
+            "default_use_case": "webinar",
+            "preferred_use_case": "town-hall",
+            "texts": {
+                "title": "Our community",
+                "text1": "Gather, pray and grow together",
+                "text2": "Join our services, study groups and community gatherings, wherever you are.",
+                "features_title": "Join us",
+                "features_text": "A welcoming community for everyone.",
+                "video_title": "Online gatherings",
+                "video_text": "Services and groups you can join from home.",
+                "features": [
+                    [
+                        "Weekly services",
+                        "Join us every week, in person or online."
+                    ],
+                    [
+                        "Small groups",
+                        "Study, share and support one another."
+                    ],
+                    [
+                        "Learning together",
+                        "Classes for all ages."
+                    ]
+                ],
+                "videofeatures": [
+                    [
+                        "Live services",
+                        "Watch and take part from anywhere."
+                    ],
+                    [
+                        "Music and worship",
+                        "Clear sound for music and voices."
+                    ],
+                    [
+                        "Stay connected",
+                        "Never miss a gathering."
+                    ]
+                ]
+            },
+            "feature_icons": [
+                "sunrise",
+                "users",
+                "book"
+            ],
+            "videofeature_icons": [
+                "video",
+                "music",
+                "radio"
+            ]
+        },
+        {
+            "key": "events",
+            "name": "Events and webinars",
+            "group": "community",
+            "summary": "Conferences, webinars and online events.",
+            "tagline": "Registration and webinar room",
+            "icon": "calendar",
+            "art": [
+                "#1e1b4b",
+                "#4338ca",
+                "#ec4899"
+            ],
+            "colors": {
+                "primary": "#4338ca",
+                "primary_hover": "#4f46e5",
+                "dark": "#1e1b4b",
+                "accent": "#ec4899",
+                "on_primary": "#ffffff"
+            },
+            "sections": {
+                "features": {
+                    "bg": "#f5f3ff",
+                    "title": "#1e1b4b",
+                    "text": "#3730a3",
+                    "tile": "#ffffff",
+                    "tile_title": "#4338ca",
+                    "tile_text": "#4b5563"
+                },
+                "videofeatures": {
+                    "bg": "#1e1b4b",
+                    "title": "#ffffff",
+                    "text": "#c7d2fe",
+                    "tile": "#312e81",
+                    "tile_title": "#ffffff",
+                    "tile_text": "#c7d2fe"
+                }
+            },
+            "photo": "https://portal.meethour.io/images/branded/photos/events.jpg",
+            "thumb": "https://portal.meethour.io/images/branded/photos/events-thumb.jpg",
+            "default_use_case": "webinar",
+            "preferred_use_case": "webinar",
+            "texts": {
+                "title": "Live events",
+                "text1": "Events people remember",
+                "text2": "Keynotes, panels and workshops, live, with an audience from around the world.",
+                "features_title": "At our events",
+                "features_text": "Inspiring speakers and real conversations.",
+                "video_title": "Event experience",
+                "video_text": "Everything your audience needs to take part.",
+                "features": [
+                    [
+                        "Inspiring speakers",
+                        "Hear from leaders in their field."
+                    ],
+                    [
+                        "Network live",
+                        "Meet other attendees during the event."
+                    ],
+                    [
+                        "Workshops",
+                        "Hands-on sessions to learn by doing."
+                    ]
+                ],
+                "videofeatures": [
+                    [
+                        "Live streaming",
+                        "Reach your audience wherever they are."
+                    ],
+                    [
+                        "Q&A and chat",
+                        "Let your audience ask questions live."
+                    ],
+                    [
+                        "On-demand replays",
+                        "Watch any session again."
+                    ]
+                ]
+            },
+            "feature_icons": [
+                "mic",
+                "users",
+                "calendar"
+            ],
+            "videofeature_icons": [
+                "radio",
+                "message-circle",
+                "film"
+            ]
+        },
+        {
+            "key": "restaurant",
+            "name": "Restaurant and café",
+            "group": "lifestyle",
+            "summary": "Restaurants, cafés and catering: tastings, classes and team briefings.",
+            "tagline": "Cooking classes and tastings",
+            "icon": "coffee",
+            "art": [
+                "#1c1210",
+                "#9a3412",
+                "#fbbf24"
+            ],
+            "colors": {
+                "primary": "#9a3412",
+                "primary_hover": "#c2410c",
+                "dark": "#1c1210",
+                "accent": "#fbbf24",
+                "on_primary": "#ffffff"
+            },
+            "sections": {
+                "features": {
+                    "bg": "#fffbeb",
+                    "title": "#1c1210",
+                    "text": "#7c2d12",
+                    "tile": "#ffffff",
+                    "tile_title": "#9a3412",
+                    "tile_text": "#57534e"
+                },
+                "videofeatures": {
+                    "bg": "#1c1210",
+                    "title": "#ffffff",
+                    "text": "#fde68a",
+                    "tile": "#292524",
+                    "tile_title": "#ffffff",
+                    "tile_text": "#d6d3d1"
+                }
+            },
+            "photo": "https://portal.meethour.io/images/branded/photos/restaurant.jpg",
+            "thumb": "https://portal.meethour.io/images/branded/photos/restaurant-thumb.jpg",
+            "default_use_case": "classroom",
+            "preferred_use_case": "paid-sessions",
+            "texts": {
+                "title": "Good food, together",
+                "text1": "A table is waiting for you",
+                "text2": "Join our live cooking classes, tastings and private events, or talk to us about your next booking.",
+                "features_title": "What we offer",
+                "features_text": "Seasonal menus, warm service and events to remember.",
+                "video_title": "Live from our kitchen",
+                "video_text": "Cook along, taste along and ask our chefs anything.",
+                "features": [
+                    [
+                        "Seasonal menu",
+                        "Fresh dishes made with local ingredients."
+                    ],
+                    [
+                        "Easy bookings",
+                        "Reserve a table or plan an event with our team."
+                    ],
+                    [
+                        "Loved by guests",
+                        "Friendly service that brings people back."
+                    ]
+                ],
+                "videofeatures": [
+                    [
+                        "Cooking classes",
+                        "Learn our signature dishes step by step."
+                    ],
+                    [
+                        "Private events",
+                        "Plan celebrations with our events team."
+                    ],
+                    [
+                        "Tastings",
+                        "Discover new flavours with our chefs."
+                    ]
+                ]
+            },
+            "feature_icons": [
+                "coffee",
+                "calendar",
+                "star"
+            ],
+            "videofeature_icons": [
+                "video",
+                "users",
+                "gift"
+            ]
+        },
+        {
+            "key": "realestate",
+            "name": "Real estate",
+            "group": "business",
+            "summary": "Agents and property firms: viewings, valuations and client calls.",
+            "tagline": "Virtual viewings",
+            "icon": "home",
+            "art": [
+                "#0f172a",
+                "#0f766e",
+                "#f59e0b"
+            ],
+            "colors": {
+                "primary": "#0f766e",
+                "primary_hover": "#0d9488",
+                "dark": "#0f172a",
+                "accent": "#f59e0b",
+                "on_primary": "#ffffff"
+            },
+            "sections": {
+                "features": {
+                    "bg": "#f8fafc",
+                    "title": "#0f172a",
+                    "text": "#334155",
+                    "tile": "#ffffff",
+                    "tile_title": "#0f766e",
+                    "tile_text": "#475569"
+                },
+                "videofeatures": {
+                    "bg": "#0f766e",
+                    "title": "#ffffff",
+                    "text": "#ccfbf1",
+                    "tile": "#ffffff",
+                    "tile_title": "#0f766e",
+                    "tile_text": "#475569"
+                }
+            },
+            "photo": "https://portal.meethour.io/images/branded/photos/realestate.jpg",
+            "thumb": "https://portal.meethour.io/images/branded/photos/realestate-thumb.jpg",
+            "default_use_case": "booking",
+            "preferred_use_case": "virtual-tours",
+            "texts": {
+                "title": "Find your place",
+                "text1": "Your next home, one call away",
+                "text2": "Join a live viewing, talk to an agent or get a valuation, without leaving where you are.",
+                "features_title": "How we help",
+                "features_text": "Local experts who know every street.",
+                "video_title": "Virtual viewings",
+                "video_text": "Walk through homes live with your agent.",
+                "features": [
+                    [
+                        "Homes for every budget",
+                        "Houses and apartments chosen with care."
+                    ],
+                    [
+                        "Local knowledge",
+                        "Agents who know your area inside out."
+                    ],
+                    [
+                        "Keys, sooner",
+                        "A clear process from offer to moving day."
+                    ]
+                ],
+                "videofeatures": [
+                    [
+                        "Live viewings",
+                        "See every room and ask questions as you go."
+                    ],
+                    [
+                        "Photo walkthroughs",
+                        "Share pictures and floor plans on screen."
+                    ],
+                    [
+                        "Book a call",
+                        "Talk to an agent at a time that suits you."
+                    ]
+                ]
+            },
+            "feature_icons": [
+                "home",
+                "map-pin",
+                "key"
+            ],
+            "videofeature_icons": [
+                "video",
+                "camera",
+                "calendar"
+            ]
+        },
+        {
+            "key": "salon",
+            "name": "Salon and spa",
+            "group": "lifestyle",
+            "summary": "Salons, spas and beauty studios: consultations and classes.",
+            "tagline": "Video consults and booking",
+            "icon": "scissors",
+            "art": [
+                "#3b0d2c",
+                "#be185d",
+                "#f9a8d4"
+            ],
+            "colors": {
+                "primary": "#be185d",
+                "primary_hover": "#db2777",
+                "dark": "#3b0d2c",
+                "accent": "#f9a8d4",
+                "on_primary": "#ffffff"
+            },
+            "sections": {
+                "features": {
+                    "bg": "#fdf2f8",
+                    "title": "#3b0d2c",
+                    "text": "#831843",
+                    "tile": "#ffffff",
+                    "tile_title": "#be185d",
+                    "tile_text": "#57534e"
+                },
+                "videofeatures": {
+                    "bg": "#be185d",
+                    "title": "#ffffff",
+                    "text": "#fce7f3",
+                    "tile": "#ffffff",
+                    "tile_title": "#be185d",
+                    "tile_text": "#57534e"
+                }
+            },
+            "photo": "https://portal.meethour.io/images/branded/photos/salon.jpg",
+            "thumb": "https://portal.meethour.io/images/branded/photos/salon-thumb.jpg",
+            "default_use_case": "booking",
+            "preferred_use_case": "booking",
+            "texts": {
+                "title": "Look good, feel good",
+                "text1": "Your moment of calm",
+                "text2": "Book a consultation with our stylists and therapists, or join a live beauty class.",
+                "features_title": "Our treatments",
+                "features_text": "Hair, skin and wellbeing, in expert hands.",
+                "video_title": "Online consultations",
+                "video_text": "Advice from our experts before your visit.",
+                "features": [
+                    [
+                        "Hair styling",
+                        "Cuts and colour that suit you."
+                    ],
+                    [
+                        "Skin care",
+                        "Facials and treatments for every skin type."
+                    ],
+                    [
+                        "Easy booking",
+                        "Pick your time and your therapist."
+                    ]
+                ],
+                "videofeatures": [
+                    [
+                        "Video consultations",
+                        "Plan your look with a stylist."
+                    ],
+                    [
+                        "Ask the experts",
+                        "Get product and care advice."
+                    ],
+                    [
+                        "Gift vouchers",
+                        "Treat someone special."
+                    ]
+                ]
+            },
+            "feature_icons": [
+                "scissors",
+                "droplet",
+                "calendar"
+            ],
+            "videofeature_icons": [
+                "video",
+                "message-circle",
+                "gift"
+            ]
+        },
+        {
+            "key": "travel",
+            "name": "Travel and tours",
+            "group": "lifestyle",
+            "summary": "Travel agencies and tour operators: trip planning and briefings.",
+            "tagline": "Trip planning calls and live tours",
+            "icon": "map",
+            "art": [
+                "#082f49",
+                "#0e7490",
+                "#fb923c"
+            ],
+            "colors": {
+                "primary": "#0e7490",
+                "primary_hover": "#0891b2",
+                "dark": "#082f49",
+                "accent": "#fb923c",
+                "on_primary": "#ffffff"
+            },
+            "sections": {
+                "features": {
+                    "bg": "#ecfeff",
+                    "title": "#082f49",
+                    "text": "#155e75",
+                    "tile": "#ffffff",
+                    "tile_title": "#0e7490",
+                    "tile_text": "#475569"
+                },
+                "videofeatures": {
+                    "bg": "#0e7490",
+                    "title": "#ffffff",
+                    "text": "#cffafe",
+                    "tile": "#ffffff",
+                    "tile_title": "#0e7490",
+                    "tile_text": "#475569"
+                }
+            },
+            "photo": "https://portal.meethour.io/images/branded/photos/travel.jpg",
+            "thumb": "https://portal.meethour.io/images/branded/photos/travel-thumb.jpg",
+            "default_use_case": "booking",
+            "preferred_use_case": "virtual-tours",
+            "texts": {
+                "title": "Travel with us",
+                "text1": "Your next adventure starts here",
+                "text2": "Plan your trip with our travel experts by video and join live destination briefings.",
+                "features_title": "Why travel with us",
+                "features_text": "Trips planned around you, with support all the way.",
+                "video_title": "Plan together",
+                "video_text": "Talk to an expert and see your trip take shape.",
+                "features": [
+                    [
+                        "Tailor-made trips",
+                        "Every journey shaped around you."
+                    ],
+                    [
+                        "Worldwide destinations",
+                        "From city breaks to far-away adventures."
+                    ],
+                    [
+                        "Peace of mind",
+                        "Support before, during and after your trip."
+                    ]
+                ],
+                "videofeatures": [
+                    [
+                        "Trip planning calls",
+                        "Build your itinerary with an expert."
+                    ],
+                    [
+                        "Destination briefings",
+                        "Know what to expect before you go."
+                    ],
+                    [
+                        "Photo sharing",
+                        "See hotels and places on screen."
+                    ]
+                ]
+            },
+            "feature_icons": [
+                "map",
+                "globe",
+                "umbrella"
+            ],
+            "videofeature_icons": [
+                "video",
+                "compass",
+                "camera"
+            ]
+        },
+        {
+            "key": "petcare",
+            "name": "Pet care and vet",
+            "group": "healthcare",
+            "summary": "Veterinary clinics, groomers and pet trainers.",
+            "tagline": "Vet video visits",
+            "icon": "heart",
+            "art": [
+                "#14281d",
+                "#15803d",
+                "#fcd34d"
+            ],
+            "colors": {
+                "primary": "#15803d",
+                "primary_hover": "#16a34a",
+                "dark": "#14281d",
+                "accent": "#fcd34d",
+                "on_primary": "#ffffff"
+            },
+            "sections": {
+                "features": {
+                    "bg": "#f0fdf4",
+                    "title": "#14281d",
+                    "text": "#166534",
+                    "tile": "#ffffff",
+                    "tile_title": "#15803d",
+                    "tile_text": "#57534e"
+                },
+                "videofeatures": {
+                    "bg": "#15803d",
+                    "title": "#ffffff",
+                    "text": "#dcfce7",
+                    "tile": "#ffffff",
+                    "tile_title": "#15803d",
+                    "tile_text": "#57534e"
+                }
+            },
+            "photo": "https://portal.meethour.io/images/branded/photos/petcare.jpg",
+            "thumb": "https://portal.meethour.io/images/branded/photos/petcare-thumb.jpg",
+            "default_use_case": "telehealth",
+            "preferred_use_case": "telehealth",
+            "texts": {
+                "title": "Caring for your pets",
+                "text1": "Happy, healthy pets",
+                "text2": "Talk to our vets by video, book a visit and get advice for every stage of your pet's life.",
+                "features_title": "Our care",
+                "features_text": "Gentle, expert care for dogs, cats and more.",
+                "video_title": "Video vet visits",
+                "video_text": "Quick advice without the stress of travel.",
+                "features": [
+                    [
+                        "Caring vets",
+                        "Experienced and kind to every animal."
+                    ],
+                    [
+                        "Prevention",
+                        "Vaccines and check-ups that keep pets well."
+                    ],
+                    [
+                        "Easy appointments",
+                        "Book a time that suits you."
+                    ]
+                ],
+                "videofeatures": [
+                    [
+                        "Video consultations",
+                        "Show us what is wrong from home."
+                    ],
+                    [
+                        "Ask a vet",
+                        "Answers to everyday questions."
+                    ],
+                    [
+                        "Follow-ups",
+                        "Check in after treatment."
+                    ]
+                ]
+            },
+            "feature_icons": [
+                "heart",
+                "shield",
+                "calendar"
+            ],
+            "videofeature_icons": [
+                "video",
+                "message-circle",
+                "clock"
+            ]
+        },
+        {
+            "key": "music",
+            "name": "Music school",
+            "group": "education",
+            "summary": "Music schools and teachers: lessons and recitals.",
+            "tagline": "One-to-one lessons and recordings",
+            "icon": "music",
+            "art": [
+                "#18181b",
+                "#7e22ce",
+                "#f97316"
+            ],
+            "colors": {
+                "primary": "#7e22ce",
+                "primary_hover": "#9333ea",
+                "dark": "#18181b",
+                "accent": "#f97316",
+                "on_primary": "#ffffff"
+            },
+            "sections": {
+                "features": {
+                    "bg": "#faf5ff",
+                    "title": "#18181b",
+                    "text": "#581c87",
+                    "tile": "#ffffff",
+                    "tile_title": "#7e22ce",
+                    "tile_text": "#52525b"
+                },
+                "videofeatures": {
+                    "bg": "#18181b",
+                    "title": "#ffffff",
+                    "text": "#e9d5ff",
+                    "tile": "#27272a",
+                    "tile_title": "#ffffff",
+                    "tile_text": "#d4d4d8"
+                }
+            },
+            "photo": "https://portal.meethour.io/images/branded/photos/music.jpg",
+            "thumb": "https://portal.meethour.io/images/branded/photos/music-thumb.jpg",
+            "default_use_case": "booking",
+            "preferred_use_case": "booking",
+            "texts": {
+                "title": "Music lessons",
+                "text1": "Play the music you love",
+                "text2": "Live lessons for every instrument and level, with teachers who make practice fun.",
+                "features_title": "Learn with us",
+                "features_text": "Lessons for beginners, improvers and performers.",
+                "video_title": "Live lessons",
+                "video_text": "Clear sound for real music teaching.",
+                "features": [
+                    [
+                        "Every instrument",
+                        "Guitar, piano, voice, drums and more."
+                    ],
+                    [
+                        "Listen and learn",
+                        "Ear training and theory made simple."
+                    ],
+                    [
+                        "Grades and recitals",
+                        "Prepare for exams and performances."
+                    ]
+                ],
+                "videofeatures": [
+                    [
+                        "One-to-one lessons",
+                        "Your teacher, your pace."
+                    ],
+                    [
+                        "Studio-quality sound",
+                        "Hear every note clearly."
+                    ],
+                    [
+                        "Recorded lessons",
+                        "Practise along afterwards."
+                    ]
+                ]
+            },
+            "feature_icons": [
+                "music",
+                "headphones",
+                "award"
+            ],
+            "videofeature_icons": [
+                "video",
+                "mic",
+                "film"
+            ]
+        },
+        {
+            "key": "kids",
+            "name": "Kids and daycare",
+            "group": "education",
+            "summary": "Nurseries, daycare and kids clubs: parent meetings and story time.",
+            "tagline": "Parent updates and story time",
+            "icon": "smile",
+            "art": [
+                "#1e1b4b",
+                "#ea580c",
+                "#22c55e"
+            ],
+            "colors": {
+                "primary": "#ea580c",
+                "primary_hover": "#f97316",
+                "dark": "#1e1b4b",
+                "accent": "#22c55e",
+                "on_primary": "#ffffff"
+            },
+            "sections": {
+                "features": {
+                    "bg": "#fff7ed",
+                    "title": "#1e1b4b",
+                    "text": "#9a3412",
+                    "tile": "#ffffff",
+                    "tile_title": "#ea580c",
+                    "tile_text": "#57534e"
+                },
+                "videofeatures": {
+                    "bg": "#22c55e",
+                    "title": "#ffffff",
+                    "text": "#dcfce7",
+                    "tile": "#ffffff",
+                    "tile_title": "#15803d",
+                    "tile_text": "#57534e"
+                }
+            },
+            "photo": "https://portal.meethour.io/images/branded/photos/kids.jpg",
+            "thumb": "https://portal.meethour.io/images/branded/photos/kids-thumb.jpg",
+            "default_use_case": "classroom",
+            "preferred_use_case": "classroom",
+            "texts": {
+                "title": "Little learners",
+                "text1": "Where children learn, play and grow",
+                "text2": "Join parent meetings, story time and activity sessions from home.",
+                "features_title": "Why parents choose us",
+                "features_text": "A safe, joyful place to learn and play.",
+                "video_title": "Stay connected",
+                "video_text": "Share in your child's day, wherever you are.",
+                "features": [
+                    [
+                        "Learning through play",
+                        "Activities that build curiosity."
+                    ],
+                    [
+                        "Safe and caring",
+                        "Qualified staff who know every child."
+                    ],
+                    [
+                        "Happy days",
+                        "Music, stories and outdoor fun."
+                    ]
+                ],
+                "videofeatures": [
+                    [
+                        "Parent meetings",
+                        "Talk to your child's key person."
+                    ],
+                    [
+                        "Story time",
+                        "Live stories and songs for little ones."
+                    ],
+                    [
+                        "Updates",
+                        "Reminders for every meeting and event."
+                    ]
+                ]
+            },
+            "feature_icons": [
+                "smile",
+                "shield",
+                "star"
+            ],
+            "videofeature_icons": [
+                "video",
+                "users",
+                "bell"
+            ]
+        },
+        {
+            "key": "tech",
+            "name": "Tech and startups",
+            "group": "business",
+            "summary": "Software companies and startups: demos, onboarding and support.",
+            "tagline": "Standups, demos and support",
+            "icon": "cpu",
+            "art": [
+                "#020617",
+                "#2563eb",
+                "#a855f7"
+            ],
+            "colors": {
+                "primary": "#2563eb",
+                "primary_hover": "#3b82f6",
+                "dark": "#020617",
+                "accent": "#a855f7",
+                "on_primary": "#ffffff"
+            },
+            "sections": {
+                "features": {
+                    "bg": "#f8fafc",
+                    "title": "#020617",
+                    "text": "#334155",
+                    "tile": "#ffffff",
+                    "tile_title": "#2563eb",
+                    "tile_text": "#475569"
+                },
+                "videofeatures": {
+                    "bg": "#020617",
+                    "title": "#ffffff",
+                    "text": "#c7d2fe",
+                    "tile": "#0f172a",
+                    "tile_title": "#ffffff",
+                    "tile_text": "#cbd5e1"
+                }
+            },
+            "photo": "https://portal.meethour.io/images/branded/photos/tech.jpg",
+            "thumb": "https://portal.meethour.io/images/branded/photos/tech-thumb.jpg",
+            "default_use_case": "booking",
+            "preferred_use_case": "team-meetings",
+            "texts": {
+                "title": "Built for teams",
+                "text1": "Software that moves you forward",
+                "text2": "Book a live demo, join onboarding sessions or talk to our team, all in one place.",
+                "features_title": "Why teams choose us",
+                "features_text": "Fast, reliable and easy to use.",
+                "video_title": "Meet the team",
+                "video_text": "Demos, onboarding and support, live.",
+                "features": [
+                    [
+                        "Fast to start",
+                        "Set up in minutes, not weeks."
+                    ],
+                    [
+                        "Built for developers",
+                        "APIs and integrations for your stack."
+                    ],
+                    [
+                        "Grows with you",
+                        "From first users to thousands."
+                    ]
+                ],
+                "videofeatures": [
+                    [
+                        "Live demos",
+                        "See the product with an expert."
+                    ],
+                    [
+                        "Onboarding sessions",
+                        "Get your team up to speed."
+                    ],
+                    [
+                        "Release previews",
+                        "Be first to see what is new."
+                    ]
+                ]
+            },
+            "feature_icons": [
+                "zap",
+                "code",
+                "trending-up"
+            ],
+            "videofeature_icons": [
+                "video",
+                "monitor",
+                "git-branch"
+            ]
+        }
+    ],
+    "my_brand": {
+        "key": "my-brand",
+        "name": "My brand",
+        "summary": "Your own branded site: colours, logo and texts from Branded Conference › Custom Settings.",
+        "requires_sign_in": true,
+        "endpoint": "https://portal.meethour.io/developers/starter-kits/my-brand"
+    },
+    "use_cases": [
+        {
+            "key": "telehealth",
+            "name": "Telehealth with waiting room",
+            "short_name": "Telehealth",
+            "emoji": "🩺",
+            "summary": "Book a visit, wait in the lobby, the clinician admits the patient, recording with consent.",
+            "status": "available",
+            "plan": "developer",
+            "flow": "one_to_one",
+            "studio_preset": "telehealth-1on1",
+            "host_label": "Clinician",
+            "guest_label": "Patient",
+            "pages": [
+                {
+                    "key": "home",
+                    "name": "Home page (theme texts)",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "book",
+                    "name": "Book a visit (slots, e-mail)",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "waiting",
+                    "name": "Patient waiting room",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "visit",
+                    "name": "Video visit (embedded meeting)",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "host",
+                    "name": "Clinician dashboard",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "recordings",
+                    "name": "Recordings",
+                    "default": false,
+                    "required": false,
+                    "plan_badge": "Pro+"
+                },
+                {
+                    "key": "webhooks",
+                    "name": "Webhook receiver (join, leave, recording)",
+                    "default": true,
+                    "required": false
+                }
+            ],
+            "api": [
+                "login",
+                "scheduleMeeting",
+                "generateJwt",
+                "addContact",
+                "listContacts",
+                "listRecordings"
+            ],
+            "conference": {
+                "toolbar": [
+                    "microphone",
+                    "camera",
+                    "fodeviceselection",
+                    "chat",
+                    "closedcaptions",
+                    "noise-suppression",
+                    "select-background",
+                    "settings",
+                    "videoquality",
+                    "hangup"
+                ],
+                "ui": {
+                    "DISABLE_TOURS": "true",
+                    "DISABLE_NOTES": "true"
+                },
+                "config": {
+                    "prejoinPageEnabled": true,
+                    "disableEmail": true,
+                    "requireDisplayName": true,
+                    "customResolution": "720"
+                },
+                "meeting_options": [
+                    "ALLOW_GUEST",
+                    "DISABLE_SCREEN_SHARING_FOR_GUEST"
+                ]
+            }
+        },
+        {
+            "key": "booking",
+            "name": "Book a video appointment",
+            "short_name": "Booking",
+            "emoji": "📅",
+            "summary": "Time slots, a join link per guest, reschedule and cancel.",
+            "status": "available",
+            "plan": "developer",
+            "flow": "one_to_one",
+            "studio_preset": null,
+            "host_label": "Host",
+            "guest_label": "Guest",
+            "pages": [
+                {
+                    "key": "home",
+                    "name": "Home page (theme texts)",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "book",
+                    "name": "Book an appointment (slots)",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "visit",
+                    "name": "Video appointment",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "host",
+                    "name": "Appointments dashboard",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "recordings",
+                    "name": "Recordings",
+                    "default": false,
+                    "required": false,
+                    "plan_badge": "Pro+"
+                },
+                {
+                    "key": "webhooks",
+                    "name": "Webhook receiver (join, leave, recording)",
+                    "default": true,
+                    "required": false
+                }
+            ],
+            "api": [
+                "login",
+                "scheduleMeeting",
+                "generateJwt",
+                "addContact",
+                "listContacts",
+                "listRecordings"
+            ],
+            "conference": {
+                "toolbar": [
+                    "microphone",
+                    "camera",
+                    "desktop",
+                    "chat",
+                    "fodeviceselection",
+                    "select-background",
+                    "noise-suppression",
+                    "tileview",
+                    "fullscreen",
+                    "settings",
+                    "videoquality",
+                    "hangup"
+                ],
+                "ui": {
+                    "DISABLE_TOURS": "true"
+                },
+                "config": {
+                    "prejoinPageEnabled": true,
+                    "requireDisplayName": true,
+                    "customResolution": "720"
+                },
+                "meeting_options": [
+                    "ALLOW_GUEST"
+                ]
+            }
+        },
+        {
+            "key": "classroom",
+            "name": "Online classroom",
+            "short_name": "Classroom",
+            "emoji": "🎓",
+            "summary": "Teacher and student roles, class timetable, breakout rooms, whiteboard and recordings.",
+            "status": "available",
+            "plan": "developer",
+            "flow": "group",
+            "studio_preset": "classroom-focus",
+            "host_label": "Teacher",
+            "guest_label": "Student",
+            "pages": [
+                {
+                    "key": "home",
+                    "name": "Home page (theme texts)",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "book",
+                    "name": "Class timetable and enrolment",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "visit",
+                    "name": "Live class",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "host",
+                    "name": "Teacher dashboard",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "recordings",
+                    "name": "Recordings",
+                    "default": true,
+                    "required": false,
+                    "plan_badge": "Pro+"
+                },
+                {
+                    "key": "webhooks",
+                    "name": "Webhook receiver (join, leave, recording)",
+                    "default": true,
+                    "required": false
+                }
+            ],
+            "api": [
+                "login",
+                "scheduleMeeting",
+                "generateJwt",
+                "addContact",
+                "listContacts",
+                "listRecordings"
+            ],
+            "conference": {
+                "toolbar": [
+                    "microphone",
+                    "camera",
+                    "desktop",
+                    "chat",
+                    "raisehand",
+                    "reactions",
+                    "polls",
+                    "participants-pane",
+                    "whiteboard",
+                    "livepad",
+                    "breakout-rooms",
+                    "mute-everyone",
+                    "tileview",
+                    "recording",
+                    "closedcaptions",
+                    "settings",
+                    "hangup"
+                ],
+                "ui": {
+                    "DISABLE_TOURS": "true"
+                },
+                "config": {
+                    "prejoinPageEnabled": true,
+                    "requireDisplayName": true,
+                    "startAudioMuted": 1,
+                    "customResolution": "720"
+                },
+                "meeting_options": [
+                    "ALLOW_GUEST",
+                    "WHITE_BOARD",
+                    "LIVEPAD",
+                    "ENABLE_BREAKOUT_ROOMS"
+                ]
+            }
+        },
+        {
+            "key": "webinar",
+            "name": "Webinar with registration",
+            "short_name": "Webinar",
+            "emoji": "🎤",
+            "summary": "Landing page, registrants, panelists and backstage. Needs the Webinar plan.",
+            "status": "available",
+            "plan": "webinar",
+            "flow": "webinar",
+            "studio_preset": "public-webinar-backstage",
+            "host_label": "Organiser",
+            "guest_label": "Attendee",
+            "pages": [
+                {
+                    "key": "home",
+                    "name": "Home page (theme texts)",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "book",
+                    "name": "Registration page",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "waiting",
+                    "name": "Starts-soon lobby",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "visit",
+                    "name": "Webinar room",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "host",
+                    "name": "Organiser dashboard",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "webhooks",
+                    "name": "Webhook receiver (join, leave, recording)",
+                    "default": true,
+                    "required": false
+                }
+            ],
+            "api": [
+                "login",
+                "scheduleWebinar",
+                "createRegistrant",
+                "listRegistrants",
+                "webinarToken"
+            ],
+            "conference": {
+                "toolbar": [
+                    "microphone",
+                    "camera",
+                    "desktop",
+                    "chat",
+                    "raisehand",
+                    "reactions",
+                    "polls",
+                    "participants-pane",
+                    "livestreaming",
+                    "recording",
+                    "closedcaptions",
+                    "settings",
+                    "hangup"
+                ],
+                "ui": {
+                    "DISABLE_TOURS": "true"
+                },
+                "config": {
+                    "prejoinPageEnabled": true,
+                    "requireDisplayName": true,
+                    "startAudioMuted": 1,
+                    "customResolution": "720"
+                },
+                "meeting_options": []
+            }
+        },
+        {
+            "key": "support",
+            "name": "Website video support",
+            "short_name": "Video support",
+            "emoji": "🎧",
+            "summary": "A \"Talk to us\" button starts an instant call with the next free agent.",
+            "status": "coming_soon",
+            "plan": "developer",
+            "flow": "queue",
+            "studio_preset": null,
+            "host_label": "Agent",
+            "guest_label": "Visitor",
+            "pages": [
+                {
+                    "key": "home",
+                    "name": "Home page (theme texts)",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "waiting",
+                    "name": "Queue",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "visit",
+                    "name": "Support call",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "host",
+                    "name": "Agent queue",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "webhooks",
+                    "name": "Webhook receiver (join, leave, recording)",
+                    "default": true,
+                    "required": false
+                }
+            ],
+            "api": [
+                "login",
+                "scheduleMeeting",
+                "generateJwt"
+            ],
+            "conference": {
+                "toolbar": [
+                    "microphone",
+                    "camera",
+                    "desktop",
+                    "chat",
+                    "fodeviceselection",
+                    "settings",
+                    "hangup"
+                ],
+                "ui": {
+                    "DISABLE_TOURS": "true"
+                },
+                "config": {
+                    "prejoinPageEnabled": true,
+                    "requireDisplayName": true
+                },
+                "meeting_options": [
+                    "ALLOW_GUEST"
+                ]
+            }
+        },
+        {
+            "key": "interviews",
+            "name": "Interviews and hiring",
+            "short_name": "Interviews",
+            "emoji": "🧑‍💼",
+            "summary": "Panel interviews, recording and transcript, a scorecard link for the panel.",
+            "status": "coming_soon",
+            "plan": "developer",
+            "flow": "one_to_one",
+            "studio_preset": null,
+            "host_label": "Interviewer",
+            "guest_label": "Candidate",
+            "pages": [
+                {
+                    "key": "home",
+                    "name": "Home page (theme texts)",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "book",
+                    "name": "Pick an interview slot",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "waiting",
+                    "name": "Candidate lobby",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "visit",
+                    "name": "Interview room",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "host",
+                    "name": "Hiring dashboard",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "recordings",
+                    "name": "Recordings",
+                    "default": true,
+                    "required": false,
+                    "plan_badge": "Pro+"
+                },
+                {
+                    "key": "webhooks",
+                    "name": "Webhook receiver (join, leave, recording)",
+                    "default": true,
+                    "required": false
+                }
+            ],
+            "api": [
+                "login",
+                "scheduleMeeting",
+                "generateJwt",
+                "addContact",
+                "listRecordings"
+            ],
+            "conference": {
+                "toolbar": [
+                    "microphone",
+                    "camera",
+                    "desktop",
+                    "chat",
+                    "fodeviceselection",
+                    "select-background",
+                    "tileview",
+                    "settings",
+                    "videoquality",
+                    "hangup"
+                ],
+                "ui": {
+                    "DISABLE_TOURS": "true"
+                },
+                "config": {
+                    "prejoinPageEnabled": true,
+                    "requireDisplayName": true
+                },
+                "meeting_options": [
+                    "ALLOW_GUEST"
+                ]
+            }
+        },
+        {
+            "key": "paid-sessions",
+            "name": "Paid sessions and classes",
+            "short_name": "Paid classes",
+            "emoji": "💳",
+            "summary": "Pay to join (Stripe or PayPal), seat limits and replays.",
+            "status": "coming_soon",
+            "plan": "developer",
+            "flow": "group",
+            "studio_preset": null,
+            "host_label": "Instructor",
+            "guest_label": "Participant",
+            "pages": [
+                {
+                    "key": "home",
+                    "name": "Home page (theme texts)",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "book",
+                    "name": "Class list and seats",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "payments",
+                    "name": "Payments before joining",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "visit",
+                    "name": "Live class",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "host",
+                    "name": "Instructor dashboard",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "recordings",
+                    "name": "Recordings",
+                    "default": false,
+                    "required": false,
+                    "plan_badge": "Pro+"
+                },
+                {
+                    "key": "webhooks",
+                    "name": "Webhook receiver (join, leave, recording)",
+                    "default": true,
+                    "required": false
+                }
+            ],
+            "api": [
+                "login",
+                "scheduleMeeting",
+                "generateJwt",
+                "addContact"
+            ],
+            "conference": {
+                "toolbar": [
+                    "microphone",
+                    "camera",
+                    "desktop",
+                    "chat",
+                    "raisehand",
+                    "reactions",
+                    "participants-pane",
+                    "tileview",
+                    "recording",
+                    "settings",
+                    "hangup"
+                ],
+                "ui": {
+                    "DISABLE_TOURS": "true"
+                },
+                "config": {
+                    "prejoinPageEnabled": true,
+                    "requireDisplayName": true
+                },
+                "meeting_options": [
+                    "ALLOW_GUEST"
+                ]
+            }
+        },
+        {
+            "key": "sales-demos",
+            "name": "Sales demos",
+            "short_name": "Sales demos",
+            "emoji": "🏢",
+            "summary": "Booking linked to your CRM, screen share and a follow-up recording.",
+            "status": "coming_soon",
+            "plan": "developer",
+            "flow": "one_to_one",
+            "studio_preset": null,
+            "host_label": "Sales rep",
+            "guest_label": "Prospect",
+            "pages": [
+                {
+                    "key": "home",
+                    "name": "Home page (theme texts)",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "book",
+                    "name": "Book a demo",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "visit",
+                    "name": "Demo call",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "host",
+                    "name": "Sales dashboard",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "recordings",
+                    "name": "Recordings",
+                    "default": true,
+                    "required": false,
+                    "plan_badge": "Pro+"
+                },
+                {
+                    "key": "webhooks",
+                    "name": "Webhook receiver (join, leave, recording)",
+                    "default": true,
+                    "required": false
+                }
+            ],
+            "api": [
+                "login",
+                "scheduleMeeting",
+                "generateJwt",
+                "addContact",
+                "listRecordings"
+            ],
+            "conference": {
+                "toolbar": [
+                    "microphone",
+                    "camera",
+                    "desktop",
+                    "chat",
+                    "fodeviceselection",
+                    "select-background",
+                    "tileview",
+                    "settings",
+                    "videoquality",
+                    "hangup"
+                ],
+                "ui": {
+                    "DISABLE_TOURS": "true"
+                },
+                "config": {
+                    "prejoinPageEnabled": true,
+                    "requireDisplayName": true
+                },
+                "meeting_options": [
+                    "ALLOW_GUEST"
+                ]
+            }
+        },
+        {
+            "key": "town-hall",
+            "name": "Town hall and live stream",
+            "short_name": "Town hall",
+            "emoji": "📣",
+            "summary": "Host on stage, questions from the audience, stream to YouTube.",
+            "status": "coming_soon",
+            "plan": "webinar",
+            "flow": "webinar",
+            "studio_preset": null,
+            "host_label": "Host",
+            "guest_label": "Viewer",
+            "pages": [
+                {
+                    "key": "home",
+                    "name": "Home page (theme texts)",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "book",
+                    "name": "Event page",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "visit",
+                    "name": "Town hall",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "host",
+                    "name": "Stage manager",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "webhooks",
+                    "name": "Webhook receiver (join, leave, recording)",
+                    "default": true,
+                    "required": false
+                }
+            ],
+            "api": [
+                "login",
+                "scheduleWebinar",
+                "webinarToken"
+            ],
+            "conference": {
+                "toolbar": [
+                    "microphone",
+                    "camera",
+                    "desktop",
+                    "chat",
+                    "raisehand",
+                    "reactions",
+                    "polls",
+                    "participants-pane",
+                    "livestreaming",
+                    "recording",
+                    "settings",
+                    "hangup"
+                ],
+                "ui": {
+                    "DISABLE_TOURS": "true"
+                },
+                "config": {
+                    "prejoinPageEnabled": true,
+                    "requireDisplayName": true
+                },
+                "meeting_options": [
+                    "ALLOW_GUEST"
+                ]
+            }
+        },
+        {
+            "key": "virtual-tours",
+            "name": "Virtual tours and viewings",
+            "short_name": "Virtual tours",
+            "emoji": "🏠",
+            "summary": "An agent shows a place from a phone, guests join from a link.",
+            "status": "coming_soon",
+            "plan": "developer",
+            "flow": "one_to_one",
+            "studio_preset": null,
+            "host_label": "Agent",
+            "guest_label": "Visitor",
+            "pages": [
+                {
+                    "key": "home",
+                    "name": "Home page (theme texts)",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "book",
+                    "name": "Book a viewing",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "visit",
+                    "name": "Live tour",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "host",
+                    "name": "Agent dashboard",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "webhooks",
+                    "name": "Webhook receiver (join, leave, recording)",
+                    "default": true,
+                    "required": false
+                }
+            ],
+            "api": [
+                "login",
+                "scheduleMeeting",
+                "generateJwt",
+                "addContact"
+            ],
+            "conference": {
+                "toolbar": [
+                    "microphone",
+                    "camera",
+                    "desktop",
+                    "chat",
+                    "fodeviceselection",
+                    "select-background",
+                    "tileview",
+                    "settings",
+                    "videoquality",
+                    "hangup"
+                ],
+                "ui": {
+                    "DISABLE_TOURS": "true"
+                },
+                "config": {
+                    "prejoinPageEnabled": true,
+                    "requireDisplayName": true
+                },
+                "meeting_options": [
+                    "ALLOW_GUEST"
+                ]
+            }
+        },
+        {
+            "key": "field-help",
+            "name": "Remote inspection and field help",
+            "short_name": "Field help",
+            "emoji": "🔧",
+            "summary": "Mobile back camera, snapshots and a recording for the record.",
+            "status": "coming_soon",
+            "plan": "developer",
+            "flow": "queue",
+            "studio_preset": null,
+            "host_label": "Expert",
+            "guest_label": "Field worker",
+            "pages": [
+                {
+                    "key": "home",
+                    "name": "Home page (theme texts)",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "waiting",
+                    "name": "Help queue",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "visit",
+                    "name": "Inspection call",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "host",
+                    "name": "Expert queue",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "recordings",
+                    "name": "Recordings",
+                    "default": true,
+                    "required": false,
+                    "plan_badge": "Pro+"
+                },
+                {
+                    "key": "webhooks",
+                    "name": "Webhook receiver (join, leave, recording)",
+                    "default": true,
+                    "required": false
+                }
+            ],
+            "api": [
+                "login",
+                "scheduleMeeting",
+                "generateJwt",
+                "listRecordings"
+            ],
+            "conference": {
+                "toolbar": [
+                    "microphone",
+                    "camera",
+                    "desktop",
+                    "chat",
+                    "fodeviceselection",
+                    "settings",
+                    "hangup"
+                ],
+                "ui": {
+                    "DISABLE_TOURS": "true"
+                },
+                "config": {
+                    "prejoinPageEnabled": true,
+                    "requireDisplayName": true
+                },
+                "meeting_options": [
+                    "ALLOW_GUEST"
+                ]
+            }
+        },
+        {
+            "key": "live-shopping",
+            "name": "Live shopping",
+            "short_name": "Live shopping",
+            "emoji": "🛍",
+            "summary": "A host shows products live, viewers chat and buy.",
+            "status": "coming_soon",
+            "plan": "webinar",
+            "flow": "webinar",
+            "studio_preset": null,
+            "host_label": "Host",
+            "guest_label": "Shopper",
+            "pages": [
+                {
+                    "key": "home",
+                    "name": "Home page (theme texts)",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "visit",
+                    "name": "Live show",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "payments",
+                    "name": "Payments before joining",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "host",
+                    "name": "Show dashboard",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "webhooks",
+                    "name": "Webhook receiver (join, leave, recording)",
+                    "default": true,
+                    "required": false
+                }
+            ],
+            "api": [
+                "login",
+                "scheduleWebinar",
+                "webinarToken"
+            ],
+            "conference": {
+                "toolbar": [
+                    "microphone",
+                    "camera",
+                    "desktop",
+                    "chat",
+                    "raisehand",
+                    "reactions",
+                    "polls",
+                    "participants-pane",
+                    "livestreaming",
+                    "recording",
+                    "settings",
+                    "hangup"
+                ],
+                "ui": {
+                    "DISABLE_TOURS": "true"
+                },
+                "config": {
+                    "prejoinPageEnabled": true,
+                    "requireDisplayName": true
+                },
+                "meeting_options": [
+                    "ALLOW_GUEST"
+                ]
+            }
+        },
+        {
+            "key": "marketplace",
+            "name": "Marketplace consultations",
+            "short_name": "Marketplace",
+            "emoji": "🤝",
+            "summary": "Experts list their availability, clients book and pay per call.",
+            "status": "coming_soon",
+            "plan": "developer",
+            "flow": "one_to_one",
+            "studio_preset": null,
+            "host_label": "Expert",
+            "guest_label": "Client",
+            "pages": [
+                {
+                    "key": "home",
+                    "name": "Home page (theme texts)",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "book",
+                    "name": "Find an expert",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "payments",
+                    "name": "Payments before joining",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "visit",
+                    "name": "Consultation",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "host",
+                    "name": "Expert dashboard",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "webhooks",
+                    "name": "Webhook receiver (join, leave, recording)",
+                    "default": true,
+                    "required": false
+                }
+            ],
+            "api": [
+                "login",
+                "scheduleMeeting",
+                "generateJwt",
+                "addContact"
+            ],
+            "conference": {
+                "toolbar": [
+                    "microphone",
+                    "camera",
+                    "desktop",
+                    "chat",
+                    "fodeviceselection",
+                    "select-background",
+                    "tileview",
+                    "settings",
+                    "videoquality",
+                    "hangup"
+                ],
+                "ui": {
+                    "DISABLE_TOURS": "true"
+                },
+                "config": {
+                    "prejoinPageEnabled": true,
+                    "requireDisplayName": true
+                },
+                "meeting_options": [
+                    "ALLOW_GUEST"
+                ]
+            }
+        },
+        {
+            "key": "citizen-services",
+            "name": "Citizen and member services",
+            "short_name": "Member services",
+            "emoji": "🏛",
+            "summary": "Queue tickets, verified join and case notes after the call.",
+            "status": "coming_soon",
+            "plan": "developer",
+            "flow": "queue",
+            "studio_preset": null,
+            "host_label": "Officer",
+            "guest_label": "Member",
+            "pages": [
+                {
+                    "key": "home",
+                    "name": "Home page (theme texts)",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "waiting",
+                    "name": "Queue ticket",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "visit",
+                    "name": "Service call",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "host",
+                    "name": "Officer queue",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "webhooks",
+                    "name": "Webhook receiver (join, leave, recording)",
+                    "default": true,
+                    "required": false
+                }
+            ],
+            "api": [
+                "login",
+                "scheduleMeeting",
+                "generateJwt",
+                "addContact"
+            ],
+            "conference": {
+                "toolbar": [
+                    "microphone",
+                    "camera",
+                    "desktop",
+                    "chat",
+                    "fodeviceselection",
+                    "settings",
+                    "hangup"
+                ],
+                "ui": {
+                    "DISABLE_TOURS": "true"
+                },
+                "config": {
+                    "prejoinPageEnabled": true,
+                    "requireDisplayName": true
+                },
+                "meeting_options": [
+                    "ALLOW_GUEST"
+                ]
+            }
+        },
+        {
+            "key": "team-meetings",
+            "name": "Team meetings and standups",
+            "short_name": "Team meetings",
+            "emoji": "👥",
+            "summary": "Recurring standups for your team, invites to contacts, recordings.",
+            "status": "coming_soon",
+            "plan": "developer",
+            "flow": "group",
+            "studio_preset": "team-standup-5",
+            "host_label": "Team lead",
+            "guest_label": "Team member",
+            "pages": [
+                {
+                    "key": "home",
+                    "name": "Home page (theme texts)",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "book",
+                    "name": "Meeting schedule",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "visit",
+                    "name": "Team meeting",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "host",
+                    "name": "Team dashboard",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "recordings",
+                    "name": "Recordings",
+                    "default": true,
+                    "required": false,
+                    "plan_badge": "Pro+"
+                },
+                {
+                    "key": "webhooks",
+                    "name": "Webhook receiver (join, leave, recording)",
+                    "default": true,
+                    "required": false
+                }
+            ],
+            "api": [
+                "login",
+                "scheduleMeeting",
+                "generateJwt",
+                "addContact",
+                "listContacts",
+                "listRecordings"
+            ],
+            "conference": {
+                "toolbar": [
+                    "microphone",
+                    "camera",
+                    "desktop",
+                    "chat",
+                    "raisehand",
+                    "reactions",
+                    "participants-pane",
+                    "tileview",
+                    "recording",
+                    "settings",
+                    "hangup"
+                ],
+                "ui": {
+                    "DISABLE_TOURS": "true"
+                },
+                "config": {
+                    "prejoinPageEnabled": true,
+                    "requireDisplayName": true
+                },
+                "meeting_options": [
+                    "ALLOW_GUEST"
+                ]
+            }
+        },
+        {
+            "key": "fundraising",
+            "name": "Fundraising live event",
+            "short_name": "Fundraising",
+            "emoji": "💗",
+            "summary": "Live event with donations (DonorBox, Click & Pledge) and live streaming.",
+            "status": "coming_soon",
+            "plan": "webinar",
+            "flow": "webinar",
+            "studio_preset": "fundraising-event",
+            "host_label": "Organiser",
+            "guest_label": "Supporter",
+            "pages": [
+                {
+                    "key": "home",
+                    "name": "Home page (theme texts)",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "book",
+                    "name": "Event page",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "visit",
+                    "name": "Live event",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "host",
+                    "name": "Organiser dashboard",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "webhooks",
+                    "name": "Webhook receiver (join, leave, recording)",
+                    "default": true,
+                    "required": false
+                }
+            ],
+            "api": [
+                "login",
+                "scheduleWebinar",
+                "webinarToken"
+            ],
+            "conference": {
+                "toolbar": [
+                    "microphone",
+                    "camera",
+                    "desktop",
+                    "chat",
+                    "raisehand",
+                    "reactions",
+                    "polls",
+                    "participants-pane",
+                    "livestreaming",
+                    "recording",
+                    "settings",
+                    "hangup"
+                ],
+                "ui": {
+                    "DISABLE_TOURS": "true"
+                },
+                "config": {
+                    "prejoinPageEnabled": true,
+                    "requireDisplayName": true
+                },
+                "meeting_options": [
+                    "ALLOW_GUEST"
+                ]
+            }
+        },
+        {
+            "key": "white-label",
+            "name": "White-label video app",
+            "short_name": "White-label",
+            "emoji": "🏷",
+            "summary": "Your own domain and branding, users join without a Meet Hour account.",
+            "status": "coming_soon",
+            "plan": "developer",
+            "flow": "one_to_one",
+            "studio_preset": "whitelabel-saas-embed",
+            "host_label": "Host",
+            "guest_label": "User",
+            "pages": [
+                {
+                    "key": "home",
+                    "name": "Home page (theme texts)",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "book",
+                    "name": "Booking page",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "visit",
+                    "name": "Branded meeting",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "host",
+                    "name": "Host dashboard",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "webhooks",
+                    "name": "Webhook receiver (join, leave, recording)",
+                    "default": true,
+                    "required": false
+                }
+            ],
+            "api": [
+                "login",
+                "scheduleMeeting",
+                "generateJwt"
+            ],
+            "conference": {
+                "toolbar": [
+                    "microphone",
+                    "camera",
+                    "desktop",
+                    "chat",
+                    "fodeviceselection",
+                    "select-background",
+                    "tileview",
+                    "settings",
+                    "videoquality",
+                    "hangup"
+                ],
+                "ui": {
+                    "DISABLE_TOURS": "true"
+                },
+                "config": {
+                    "prejoinPageEnabled": true,
+                    "requireDisplayName": true
+                },
+                "meeting_options": [
+                    "ALLOW_GUEST"
+                ]
+            }
+        },
+        {
+            "key": "quality-review",
+            "name": "Quality review (silent observer)",
+            "short_name": "Quality review",
+            "emoji": "🕵",
+            "summary": "A supervisor joins a live call unseen to review quality, with a visible safeguard.",
+            "status": "coming_soon",
+            "plan": "developer",
+            "flow": "one_to_one",
+            "studio_preset": "ghost-qa-observer",
+            "host_label": "Supervisor",
+            "guest_label": "Customer",
+            "pages": [
+                {
+                    "key": "home",
+                    "name": "Home page (theme texts)",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "book",
+                    "name": "Booking page",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "key": "visit",
+                    "name": "Reviewed call",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "host",
+                    "name": "Review dashboard",
+                    "default": true,
+                    "required": true
+                },
+                {
+                    "key": "webhooks",
+                    "name": "Webhook receiver (join, leave, recording)",
+                    "default": true,
+                    "required": false
+                }
+            ],
+            "api": [
+                "login",
+                "scheduleMeeting",
+                "generateJwt"
+            ],
+            "conference": {
+                "toolbar": [
+                    "microphone",
+                    "camera",
+                    "desktop",
+                    "chat",
+                    "fodeviceselection",
+                    "select-background",
+                    "tileview",
+                    "settings",
+                    "videoquality",
+                    "hangup"
+                ],
+                "ui": {
+                    "DISABLE_TOURS": "true"
+                },
+                "config": {
+                    "prejoinPageEnabled": true,
+                    "requireDisplayName": true
+                },
+                "meeting_options": [
+                    "ALLOW_GUEST"
+                ]
+            }
+        }
+    ],
+    "stacks": [
+        {
+            "key": "nextjs",
+            "kind": "web",
+            "name": "Next.js",
+            "version": "15",
+            "language": "TypeScript",
+            "badge": "▲",
+            "status": "available",
+            "backend": "Next.js API routes",
+            "port": 3000,
+            "studio_sdk": "react-web",
+            "run": [
+                "cp .env.example .env",
+                "docker compose up"
+            ],
+            "dev": [
+                "cd web",
+                "npm install",
+                "npm run dev"
+            ]
+        },
+        {
+            "key": "laravel",
+            "kind": "web",
+            "name": "Laravel",
+            "version": "12",
+            "language": "PHP",
+            "badge": "L",
+            "status": "available",
+            "backend": "Laravel routes and controllers",
+            "port": 8000,
+            "studio_sdk": "php-laravel",
+            "run": [
+                "cp .env.example .env",
+                "docker compose up"
+            ],
+            "dev": [
+                "cd web",
+                "composer install",
+                "php artisan kit:setup",
+                "php artisan serve"
+            ]
+        },
+        {
+            "key": "react-node",
+            "kind": "web",
+            "name": "React + Node",
+            "language": "TypeScript",
+            "badge": "⚛",
+            "status": "coming_soon",
+            "port": 3000,
+            "studio_sdk": "nodejs-rest"
+        },
+        {
+            "key": "django",
+            "kind": "web",
+            "name": "Django",
+            "language": "Python",
+            "badge": "Dj",
+            "status": "coming_soon",
+            "port": 8000,
+            "studio_sdk": "python-django"
+        },
+        {
+            "key": "aspnet",
+            "kind": "web",
+            "name": "ASP.NET",
+            "language": "C#",
+            "badge": ".N",
+            "status": "coming_soon",
+            "port": 5000,
+            "studio_sdk": "dotnet-aspnet"
+        },
+        {
+            "key": "spring",
+            "kind": "web",
+            "name": "Spring Boot",
+            "language": "Java",
+            "badge": "Sp",
+            "status": "coming_soon",
+            "port": 8080,
+            "studio_sdk": "java-core"
+        },
+        {
+            "key": "flask",
+            "kind": "web",
+            "name": "Flask",
+            "language": "Python",
+            "badge": "Fl",
+            "status": "coming_soon",
+            "port": 5000,
+            "studio_sdk": "python-core"
+        },
+        {
+            "key": "go",
+            "kind": "web",
+            "name": "Go",
+            "language": "Go",
+            "badge": "Go",
+            "status": "coming_soon",
+            "port": 8080,
+            "studio_sdk": "go-rest"
+        },
+        {
+            "key": "rails",
+            "kind": "web",
+            "name": "Rails",
+            "language": "Ruby",
+            "badge": "Rb",
+            "status": "coming_soon",
+            "port": 3000,
+            "studio_sdk": "ruby-rest"
+        },
+        {
+            "key": "angular",
+            "kind": "web",
+            "name": "Angular",
+            "language": "TypeScript",
+            "badge": "A",
+            "status": "coming_soon",
+            "port": 4200,
+            "studio_sdk": "angular-web"
+        },
+        {
+            "key": "vue",
+            "kind": "web",
+            "name": "Vue",
+            "language": "TypeScript",
+            "badge": "V",
+            "status": "coming_soon",
+            "port": 5173,
+            "studio_sdk": "vue-web"
+        },
+        {
+            "key": "wordpress",
+            "kind": "web",
+            "name": "WordPress",
+            "language": "PHP",
+            "badge": "W",
+            "status": "coming_soon",
+            "port": 8080,
+            "studio_sdk": "wordpress-plugin"
+        },
+        {
+            "key": "expo",
+            "kind": "mobile",
+            "name": "React Native (Expo)",
+            "version": "SDK 54",
+            "language": "TypeScript",
+            "badge": "RN",
+            "status": "available",
+            "studio_sdk": "react-native",
+            "run": [
+                "cd mobile",
+                "npm install",
+                "npx expo run:ios"
+            ],
+            "dev": [
+                "cd mobile",
+                "npm install",
+                "npx expo run:android"
+            ]
+        },
+        {
+            "key": "flutter",
+            "kind": "mobile",
+            "name": "Flutter",
+            "version": "3",
+            "language": "Dart",
+            "badge": "F",
+            "status": "available",
+            "studio_sdk": "flutter-mobile",
+            "run": [
+                "cd mobile",
+                "flutter pub get",
+                "flutter run"
+            ],
+            "dev": [
+                "cd mobile",
+                "flutter pub get",
+                "flutter run"
+            ]
+        },
+        {
+            "key": "android",
+            "kind": "mobile",
+            "name": "Android (Kotlin)",
+            "language": "Kotlin",
+            "badge": "An",
+            "status": "coming_soon",
+            "studio_sdk": "android-kotlin"
+        },
+        {
+            "key": "ios",
+            "kind": "mobile",
+            "name": "iOS (Swift)",
+            "language": "Swift",
+            "badge": "iOS",
+            "status": "coming_soon",
+            "studio_sdk": "ios-swift"
+        }
+    ],
+    "defaults": {
+        "web": "nextjs",
+        "mobile": "expo"
+    },
+    "kits": [
+        {
+            "use_case": "telehealth",
+            "web": [
+                "nextjs",
+                "laravel"
+            ],
+            "mobile": [
+                "expo",
+                "flutter"
+            ]
+        },
+        {
+            "use_case": "booking",
+            "web": [
+                "nextjs",
+                "laravel"
+            ],
+            "mobile": [
+                "expo",
+                "flutter"
+            ]
+        },
+        {
+            "use_case": "classroom",
+            "web": [
+                "nextjs",
+                "laravel"
+            ],
+            "mobile": [
+                "expo",
+                "flutter"
+            ]
+        },
+        {
+            "use_case": "webinar",
+            "web": [
+                "nextjs",
+                "laravel"
+            ],
+            "mobile": [
+                "expo",
+                "flutter"
+            ]
+        }
+    ],
+    "files": {
+        "common": [
+            "README.md",
+            ".env.example",
+            "docker-compose.yml",
+            "kit.config.json"
+        ],
+        "nextjs": [
+            "web/app/page.tsx",
+            "web/app/book/page.tsx",
+            "web/app/visit/[id]/waiting/page.tsx",
+            "web/app/visit/[id]/page.tsx",
+            "web/app/host/page.tsx",
+            "web/app/api/kit/[...path]/route.ts",
+            "web/app/api/webhooks/meethour/route.ts",
+            "web/lib/meethour.ts",
+            "web/lib/theme.ts"
+        ],
+        "laravel": [
+            "web/routes/web.php",
+            "web/routes/api.php",
+            "web/app/Http/Controllers/PageController.php",
+            "web/app/Http/Controllers/KitApiController.php",
+            "web/app/Http/Controllers/WebhookController.php",
+            "web/app/Services/MeetHour.php",
+            "web/resources/views/pages/*.blade.php"
+        ],
+        "expo": [
+            "mobile/app/index.tsx",
+            "mobile/app/book.tsx",
+            "mobile/app/visit/[id]/waiting.tsx",
+            "mobile/app/visit/[id]/index.tsx",
+            "mobile/app/host.tsx",
+            "mobile/src/api.ts",
+            "mobile/src/theme.ts"
+        ],
+        "flutter": [
+            "mobile/lib/main.dart",
+            "mobile/lib/screens/home_screen.dart",
+            "mobile/lib/screens/book_screen.dart",
+            "mobile/lib/screens/waiting_screen.dart",
+            "mobile/lib/screens/visit_screen.dart",
+            "mobile/lib/screens/host_screen.dart",
+            "mobile/lib/api.dart",
+            "mobile/lib/theme.dart"
+        ]
+    },
+    "conference": {
+        "theme_colors": true,
+        "toolbar": [
+            {
+                "value": "microphone",
+                "label": "Microphone"
+            },
+            {
+                "value": "camera",
+                "label": "Camera"
+            },
+            {
+                "value": "desktop",
+                "label": "Share screen"
+            },
+            {
+                "value": "chat",
+                "label": "Chat"
+            },
+            {
+                "value": "raisehand",
+                "label": "Raise hand"
+            },
+            {
+                "value": "reactions",
+                "label": "Reactions"
+            },
+            {
+                "value": "polls",
+                "label": "Polls"
+            },
+            {
+                "value": "participants-pane",
+                "label": "Participants"
+            },
+            {
+                "value": "invite",
+                "label": "Invite"
+            },
+            {
+                "value": "layouts",
+                "label": "Layouts"
+            },
+            {
+                "value": "fodeviceselection",
+                "label": "Device selector"
+            },
+            {
+                "value": "closedcaptions",
+                "label": "Captions"
+            },
+            {
+                "value": "fullscreen",
+                "label": "Full screen"
+            },
+            {
+                "value": "volume-control",
+                "label": "Volume"
+            },
+            {
+                "value": "closeaudio",
+                "label": "Close audio"
+            },
+            {
+                "value": "mute-everyone",
+                "label": "Mute everyone"
+            },
+            {
+                "value": "breakout-rooms",
+                "label": "Breakout rooms"
+            },
+            {
+                "value": "videoquality",
+                "label": "Video quality"
+            },
+            {
+                "value": "livestreaming",
+                "label": "Live stream"
+            },
+            {
+                "value": "noise-suppression",
+                "label": "Noise suppression"
+            },
+            {
+                "value": "recording",
+                "label": "Cloud recording"
+            },
+            {
+                "value": "localrecording",
+                "label": "Local recording"
+            },
+            {
+                "value": "adddonorbox",
+                "label": "DonorBox"
+            },
+            {
+                "value": "addclickNpledge",
+                "label": "Click & Pledge"
+            },
+            {
+                "value": "voicecommand",
+                "label": "Voice commands"
+            },
+            {
+                "value": "select-background",
+                "label": "Virtual background"
+            },
+            {
+                "value": "stats",
+                "label": "Speaker stats"
+            },
+            {
+                "value": "shortcuts",
+                "label": "Keyboard shortcuts"
+            },
+            {
+                "value": "whiteboard",
+                "label": "Whiteboard"
+            },
+            {
+                "value": "livepad",
+                "label": "LivePad"
+            },
+            {
+                "value": "sharedvideo",
+                "label": "Share a video"
+            },
+            {
+                "value": "shareaudio",
+                "label": "Share system audio"
+            },
+            {
+                "value": "office_share",
+                "label": "Presentation mode"
+            },
+            {
+                "value": "tileview",
+                "label": "Tile view"
+            },
+            {
+                "value": "filmstrip",
+                "label": "Filmstrip view"
+            },
+            {
+                "value": "horizontalstrip",
+                "label": "Horizontal filmstrip"
+            },
+            {
+                "value": "stageview",
+                "label": "Stage view"
+            },
+            {
+                "value": "zoomin",
+                "label": "Zoom in"
+            },
+            {
+                "value": "zoomout",
+                "label": "Zoom out"
+            },
+            {
+                "value": "hideselfview",
+                "label": "Hide self view"
+            },
+            {
+                "value": "feedback",
+                "label": "Feedback"
+            },
+            {
+                "value": "profile",
+                "label": "Profile"
+            },
+            {
+                "value": "help",
+                "label": "Help"
+            },
+            {
+                "value": "embedmeeting",
+                "label": "Embed meeting"
+            },
+            {
+                "value": "download",
+                "label": "Download apps"
+            },
+            {
+                "value": "participant-count",
+                "label": "Participant count"
+            },
+            {
+                "value": "fixed-floating",
+                "label": "Fixed or floating toolbar"
+            },
+            {
+                "value": "fit-video",
+                "label": "Fit video"
+            },
+            {
+                "value": "pin-user",
+                "label": "Pin a participant"
+            },
+            {
+                "value": "moderator-pin",
+                "label": "Moderator pin"
+            },
+            {
+                "value": "hangup",
+                "label": "Leave"
+            },
+            {
+                "value": "settings",
+                "label": "Settings"
+            }
+        ],
+        "ui_keys": [
+            {
+                "key": "APP_NAME",
+                "kind": "text",
+                "max": 60
+            },
+            {
+                "key": "DEFAULT_LOGO_URL",
+                "kind": "url"
+            },
+            {
+                "key": "DEFAULT_BACKGROUND",
+                "kind": "hex"
+            },
+            {
+                "key": "BRAND_WATERMARK_BACKGROUND",
+                "kind": "hex"
+            },
+            {
+                "key": "SECONDARY_COLOR",
+                "kind": "hex"
+            },
+            {
+                "key": "TILE_BACK_GROUND_COLOR",
+                "kind": "hex_or_multiple"
+            },
+            {
+                "key": "ACCENT1_COLOR",
+                "kind": "hex"
+            },
+            {
+                "key": "ACCENT2_COLOR",
+                "kind": "hex"
+            },
+            {
+                "key": "THEME_STYLE",
+                "kind": "enum",
+                "values": [
+                    "solid",
+                    "outline"
+                ]
+            },
+            {
+                "key": "BRAND_DISPLAY_MODE",
+                "kind": "enum",
+                "values": [
+                    "both",
+                    "logo",
+                    "text"
+                ]
+            },
+            {
+                "key": "APP_NAME_COLOR_MODE",
+                "kind": "enum",
+                "values": [
+                    "auto",
+                    "white",
+                    "black",
+                    "custom"
+                ]
+            },
+            {
+                "key": "APP_NAME_COLOR",
+                "kind": "hex"
+            },
+            {
+                "key": "LOGO_BACKGROUND_MODE",
+                "kind": "enum",
+                "values": [
+                    "auto",
+                    "white",
+                    "dark",
+                    "transparent",
+                    "custom"
+                ]
+            },
+            {
+                "key": "LOGO_BACKGROUND_COLOR",
+                "kind": "hex"
+            },
+            {
+                "key": "LOGO_SHAPE",
+                "kind": "enum",
+                "values": [
+                    "rounded",
+                    "pill",
+                    "square",
+                    "circle"
+                ]
+            },
+            {
+                "key": "LOGO_SCALE",
+                "kind": "enum",
+                "values": [
+                    "85",
+                    "100",
+                    "115"
+                ]
+            },
+            {
+                "key": "SHOW_MEET_HOUR_WATERMARK",
+                "kind": "bool"
+            },
+            {
+                "key": "MEET_HOUR_WATERMARK_LINK",
+                "kind": "url"
+            },
+            {
+                "key": "SHOW_POWERED_BY",
+                "kind": "bool"
+            },
+            {
+                "key": "applyMeetingSettings",
+                "kind": "bool"
+            },
+            {
+                "key": "disablePrejoinHeader",
+                "kind": "bool"
+            },
+            {
+                "key": "disablePrejoinFooter",
+                "kind": "bool"
+            },
+            {
+                "key": "showJoinAsModerator",
+                "kind": "bool"
+            },
+            {
+                "key": "CHANGE_MODERATOR_NAME",
+                "kind": "text",
+                "max": 40
+            },
+            {
+                "key": "ENABLE_DESKTOP_DEEPLINK",
+                "kind": "bool"
+            },
+            {
+                "key": "DESKTOP_APP_SCHEME",
+                "kind": "ident"
+            },
+            {
+                "key": "DESKTOP_APP_NAME",
+                "kind": "text",
+                "max": 60
+            },
+            {
+                "key": "WINDOWS_DOWNLOAD_LINK",
+                "kind": "url"
+            },
+            {
+                "key": "MAC_DOWNLOAD_LINK",
+                "kind": "url"
+            },
+            {
+                "key": "LINUX_DOWNLOAD_LINK",
+                "kind": "url"
+            },
+            {
+                "key": "MOBILE_APP_PROMO",
+                "kind": "bool"
+            },
+            {
+                "key": "MOBILE_DOWNLOAD_LINK_ANDROID",
+                "kind": "url"
+            },
+            {
+                "key": "MOBILE_DOWNLOAD_LINK_IOS",
+                "kind": "url"
+            },
+            {
+                "key": "NATIVE_APP_NAME",
+                "kind": "text",
+                "max": 60
+            },
+            {
+                "key": "PROVIDER_NAME",
+                "kind": "text",
+                "max": 60
+            },
+            {
+                "key": "ENABLE_MOBILE_BROWSER",
+                "kind": "bool"
+            },
+            {
+                "key": "APP_SCHEME",
+                "kind": "ident"
+            },
+            {
+                "key": "ANDROID_APP_PACKAGE",
+                "kind": "ident"
+            },
+            {
+                "key": "IOS_APP_BUNDLE_ID",
+                "kind": "ident"
+            },
+            {
+                "key": "HIDE_DEEP_LINKING_LOGO",
+                "kind": "bool"
+            },
+            {
+                "key": "DISABLE_TOURS",
+                "kind": "bool"
+            },
+            {
+                "key": "DISABLE_HOST_CONTROLS",
+                "kind": "bool"
+            },
+            {
+                "key": "DISABLE_NOTES",
+                "kind": "bool"
+            },
+            {
+                "key": "DISABLE_LANGUAGE",
+                "kind": "bool"
+            },
+            {
+                "key": "DISABLE_THEME_MODE",
+                "kind": "bool"
+            },
+            {
+                "key": "DEFAULT_THEME_MODE",
+                "kind": "enum",
+                "values": [
+                    "auto",
+                    "light",
+                    "dark",
+                    "system"
+                ]
+            },
+            {
+                "key": "TOOLBAR_BUTTONS",
+                "kind": "toolbar"
+            }
+        ],
+        "config_options": [
+            {
+                "key": "prejoinPageEnabled",
+                "kind": "bool",
+                "label": "Pre-join page (check camera and microphone, enter a name)"
+            },
+            {
+                "key": "disableEmail",
+                "kind": "bool",
+                "label": "Hide the e-mail field on the pre-join page"
+            },
+            {
+                "key": "requireDisplayName",
+                "kind": "bool",
+                "label": "Ask for a name before joining"
+            },
+            {
+                "key": "enableClosePage",
+                "kind": "bool",
+                "label": "Thank-you page when someone leaves"
+            },
+            {
+                "key": "startAudioMuted",
+                "kind": "int",
+                "min": 0,
+                "max": 100,
+                "label": "Start muted after this many people have joined"
+            },
+            {
+                "key": "customResolution",
+                "kind": "enum",
+                "values": [
+                    "360",
+                    "480",
+                    "720",
+                    "1080",
+                    "2160"
+                ],
+                "label": "Video quality"
+            }
+        ],
+        "account_settings_endpoint": "https://portal.meethour.io/developers/starter-kits/my-brand"
+    },
+    "download": {
+        "endpoint": "https://portal.meethour.io/developers/starter-kits/download",
+        "available": false,
+        "file_name": "{theme}-{use_case}.zip",
+        "params": [
+            "use_case",
+            "theme",
+            "web",
+            "mobile"
+        ]
+    },
+    "demo": {
+        "available": false,
+        "token_endpoint": "https://portal.meethour.io/api/v1.2/starter-kits/demo/token",
+        "meeting_minutes": 10
+    }
+}
