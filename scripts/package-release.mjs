@@ -33,7 +33,7 @@ for (const kit of portal.kits) {
     rmSync(dir, { recursive: true, force: true });
     const bytes = readFileSync(join(out, archive));
     kits.push({
-      id, use_case: kit.use_case, web, mobile, archive,
+      id, use_case: kit.use_case, web, mobile, archive, join_flow: kit.join_flow ?? 'app_user',
       size_bytes: statSync(join(out, archive)).size,
       sha256: createHash('sha256').update(bytes).digest('hex'),
       file_count: files.length,

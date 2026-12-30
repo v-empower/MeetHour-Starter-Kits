@@ -73,10 +73,16 @@ export async function scheduleMeeting(o: { title: string; startsAt: Date; durati
 
 type Look = { ui?: Record<string, unknown>; config?: Record<string, unknown> };
 
-/** Generate JWT for an app user, with the kit's Conference UI Settings (ui_config) and, when set, Config Settings. */
+/**
+ * Generate JWT for an app user (no Meet Hour contact needed): the kit's own person id, name and e-mail, and the role the
+ * kit server decides (moderator for the host, participant for everyone else). The token is requested with the meeting
+ * owner's access token, which is what lets Meet Hour make an app user a moderator. Also sends the kit's Conference UI
+ * Settings (ui_config) and, when the kit uses its own, Config Settings (config).
+ */
 export async function joinToken(o: { meetingId: string; userId: string; name: string; email?: string; host: boolean } & Look): Promise<string> {
   const json = await post('api/v1.2/getjwt', {
     meeting_id: o.meetingId, app_user_id: o.userId, app_user_name: o.name, app_user_email: o.email ?? '', is_host: o.host ? 1 : 0,
+    role: o.host ? 'moderator' : 'participant',
     ...(o.ui ? { ui_config: o.ui } : {}), ...(o.config ? { config: o.config } : {}),
   });
   return String(json.jwt);

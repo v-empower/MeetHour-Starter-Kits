@@ -81,10 +81,16 @@ class MeetHour
         return ['meetingId' => (string) ($json['data']['meeting_id'] ?? ''), 'passcode' => (string) ($json['data']['passcode'] ?? $passcode)];
     }
 
-    /** Generate JWT for an app user, with the kit's Conference UI Settings (ui_config) and, when set, Config Settings. */
+    /**
+     * Generate JWT for an app user (no Meet Hour contact needed): the kit's own person id, name and e-mail, and the role the
+     * kit server decides (moderator for the host, participant for everyone else). The token is requested with the meeting
+     * owner's access token, which is what lets Meet Hour make an app user a moderator. Also sends the kit's Conference UI
+     * Settings (ui_config) and, when the kit uses its own, Config Settings (config).
+     */
     public function joinToken(string $meetingId, string $userId, string $name, ?string $email, bool $host, ?array $ui = null, ?array $config = null): string
     {
-        $body = ['meeting_id' => $meetingId, 'app_user_id' => $userId, 'app_user_name' => $name, 'app_user_email' => $email ?? '', 'is_host' => $host ? 1 : 0];
+        $body = ['meeting_id' => $meetingId, 'app_user_id' => $userId, 'app_user_name' => $name, 'app_user_email' => $email ?? '', 'is_host' => $host ? 1 : 0,
+            'role' => $host ? 'moderator' : 'participant'];
         if ($ui) {
             $body['ui_config'] = (object) $ui;
         }

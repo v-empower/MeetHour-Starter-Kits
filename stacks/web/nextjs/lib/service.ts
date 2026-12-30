@@ -250,14 +250,25 @@ async function meetingJoin(sessionId: string, who: Who) {
       x.demoExpiresAt = t.expires_at;
       s = x;
     });
-    return { ...base, domain: t.domain || env.domain, meetingId: t.meeting_id, jwt: t.jwt, passcode: t.passcode, apiKey: t.api_key ?? '', demo: true, expiresAt: t.expires_at };
+    const domain = t.domain || env.domain;
+    return { ...base, domain, meetingId: t.meeting_id, jwt: t.jwt, passcode: t.passcode, apiKey: t.api_key ?? '', demo: true, expiresAt: t.expires_at,
+      joinUrl: joinUrl(domain, t.meeting_id, t.passcode, t.jwt) };
   }
   await ensureMeeting(sessionId);
   const s = load().sessions.find((x) => x.id === sessionId)!;
   const jwt = s.kind === 'webinar'
     ? await mh.webinarToken({ meetingId: s.meetingId!, host: who.role === 'host', name: who.name, email: who.email, userId: who.userId })
     : await mh.joinToken({ meetingId: s.meetingId!, userId: who.userId, name: who.name, email: who.email, host: who.role === 'host', ui, config });
-  return { ...base, meetingId: s.meetingId!, jwt, passcode: s.passcode ?? '', apiKey: env.apiKey, demo: false, expiresAt: iso(endOf(s)) };
+  return { ...base, meetingId: s.meetingId!, jwt, passcode: s.passcode ?? '', apiKey: env.apiKey, demo: false, expiresAt: iso(endOf(s)),
+    joinUrl: joinUrl(env.domain, s.meetingId!, s.passcode ?? '', jwt) };
+}
+
+/** This person's own link to the meeting (browser or Meet Hour app): never share it, it carries their token. */
+export function joinUrl(domain: string, meetingId: string, passcode: string, jwt: string): string {
+  const q = new URLSearchParams();
+  if (passcode) q.set('pcode', passcode);
+  q.set('mt', jwt);
+  return `https://${domain}/${encodeURIComponent(meetingId)}?${q.toString()}`;
 }
 
 // ---- Host ----------------------------------------------------------------------------------------------------------

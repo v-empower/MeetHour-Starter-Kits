@@ -29,7 +29,8 @@ over `kit.config.json`. Mobile apps read the result from `GET /api/kit/config` a
 { "domain": "meethour.io", "meetingId": "MHR261230981", "jwt": "eyJ...", "passcode": "k3Q9xT2mPa",
   "apiKey": "a1b2...", "displayName": "Jordan Reyes", "role": "host|guest", "demo": true,
   "expiresAt": "2026-12-30T10:10:00Z", "scriptUrl": "https://api.meethour.io/libs/v2.4.6/external_api.min.js",
-  "apiBase": "https://api.meethour.io", "conference": { "toolbar": [], "config": {}, "featureFlags": {} } }
+  "apiBase": "https://api.meethour.io", "conference": { "toolbar": [], "config": {}, "featureFlags": {} },
+  "joinUrl": "https://meethour.io/MHR261230981?pcode=k3Q9xT2mPa&mt=eyJ..." }
 // WebhookEvent (received from Meet Hour)
 { "id": "e_1", "type": "join_meeting|exit_meeting|save_meeting_recording|test", "meetingId": "...",
   "receivedAt": "...", "verified": true, "data": { } }
@@ -47,6 +48,14 @@ Ids are opaque strings. Times are ISO-8601 UTC. `seatsLeft` = capacity minus act
 | `GET /api/kit/bookings/{id}` | header `X-Booking-Token` | `{ booking, session }` |
 | `POST /api/kit/bookings/{id}/checkin` | header `X-Booking-Token` | `{ booking }` (status `waiting`) |
 | `POST /api/kit/bookings/{id}/join` | header `X-Booking-Token` | `{ join }`, or `409 { error: "not_admitted" }` / `409 { error: "too_early", startsAt }` |
+
+**Join flow: app users, never contacts.** No kit creates Meet Hour contacts or schedules with `attend`. Every join
+token is Generate JWT (or the webinar role token / the demo token) for an app user: `app_user_id` = the kit's own id
+for that person (`host` for the host, `guest-<booking id>` for a guest), `app_user_name`, `app_user_email`, and the
+role the server decides (`is_host: 1` + `role: "moderator"` for the host, `is_host: 0` + `role: "participant"` for
+everyone else). Id and role come from the kit's records (booking token, host sign-in), never from the request body.
+Tokens are requested with the meeting owner's access token. The join answer carries `joinUrl` =
+`https://<domain>/<meetingId>?pcode=<passcode>&mt=<jwt>`, that person's own link.
 
 Booking rules: one_to_one needs `startsAt` (a free slot; creates the session), group/webinar need `sessionId` with seats
 left (`409 full`), queue needs neither (a session starting now, booking status `waiting`). `name` 1-60 chars, `email`
@@ -108,7 +117,7 @@ stored. Body `{ event_type, event_id, timestamp, data }`; `join_meeting` marks t
 ## Meet Hour calls (live mode)
 - Access token: `POST {MEETHOUR_API_BASE}/oauth/token` `{ grant_type: "password", client_id, client_secret, username, password }`, kept until it expires.
 - Schedule (one_to_one, group, queue): `POST /api/v1.2/meeting/schedulemeeting` `{ meeting_name, passcode, meeting_date: "dd-mm-yyyy", meeting_time: "hh:mm", meeting_meridiem: "AM|PM", timezone, duration_hr, duration_min, options: <meetingOptions>, is_show_portal: 0, send_calendar_invite: 0 }` → `data.meeting_id`.
-- Join token: `POST /api/v1.2/getjwt` `{ meeting_id, app_user_id, app_user_name, app_user_email, is_host, ui_config, config? }` → `jwt`.
+- Join token: `POST /api/v1.2/getjwt` `{ meeting_id, app_user_id, app_user_name, app_user_email, is_host, role, ui_config, config? }` → `jwt` (no `contact_id`).
 - Webinar: `POST /api/v1.2/webinar/schedule` `{ title, topic, startAt: "YYYY-MM-DD HH:mm", endAt, timezone }` → `room`;
   `webinar/registrants/create` `{ meeting_id, first_name, last_name, email }` on registration;
   `webinar/token` `{ room, role: "moderator"|"visitor", name, email, user_id }` → `jwt`.

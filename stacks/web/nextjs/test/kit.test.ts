@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -141,9 +141,35 @@ describe('live mode', () => {
     const host = await kit.hostJoin(booking.sessionId);
     expect(host.join.jwt).toBe('live-jwt');
     const jwtBody = calls.find((c) => c.url.includes('getjwt'))!.body;
-    expect(jwtBody).toMatchObject({ meeting_id: 'MHR1', is_host: 1, app_user_id: 'host' });
+    expect(jwtBody).toMatchObject({ meeting_id: 'MHR1', is_host: 1, app_user_id: 'host', role: 'moderator' });
+    expect(jwtBody.contact_id).toBeUndefined();
+    expect(host.join.joinUrl).toBe('https://meethour.io/MHR1?pcode=pw&mt=live-jwt');
     expect(jwtBody.ui_config.TOOLBAR_BUTTONS).toEqual(useCase().conference.toolbar);
     expect(jwtBody.config).toBeUndefined(); // the account's Config Settings apply
+  });
+
+  it('joins people as app users: no contact is created, and a guest is always a participant', async () => {
+    process.env.MEETHOUR_CLIENT_ID = 'id'; process.env.MEETHOUR_CLIENT_SECRET = 's'; process.env.MEETHOUR_USERNAME = 'u'; process.env.MEETHOUR_PASSWORD = 'p';
+    process.env.KIT_USE_CASE = 'booking';
+    fakeFetch({
+      'oauth/token': { access_token: 'at', expires_in: 3600 },
+      'meeting/schedulemeeting': { success: true, data: { meeting_id: 'MHR2', passcode: 'pw' } },
+      getjwt: { success: true, jwt: 'guest-jwt' },
+    });
+    const slot = kit.slots(new Date(Date.now() + 86_400_000 * (new Date().getDay() >= 5 ? 3 : 1)).toISOString().slice(0, 10)).slots.find((x) => x.available)!;
+    const { booking, guestToken } = await kit.createBooking({ name: 'Priya Nair', email: 'priya@example.com', startsAt: slot.startsAt });
+    vi.setSystemTime(new Date(Date.parse(slot.startsAt) - 5 * 60_000));
+    const { join } = await kit.join(booking.id, guestToken);
+    vi.useRealTimers();
+    const body = calls.find((c) => c.url.includes('getjwt'))!.body;
+    expect(body).toMatchObject({ meeting_id: 'MHR2', app_user_id: `guest-${booking.id}`, app_user_name: 'Priya Nair', app_user_email: 'priya@example.com', is_host: 0, role: 'participant' });
+    expect(body.contact_id).toBeUndefined();
+    expect(join.role).toBe('guest');
+    const schedule = calls.find((c) => c.url.includes('schedulemeeting'))!.body;
+    expect(schedule.attend).toBeUndefined();
+    expect(calls.some((c) => c.url.includes('addcontact'))).toBe(false);
+    // The guest join has no way to ask for another id or role: they come from the booking, never from the request.
+    expect(kit.join.length).toBe(2);
   });
 });
 

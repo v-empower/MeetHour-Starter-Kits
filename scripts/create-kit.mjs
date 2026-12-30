@@ -171,6 +171,25 @@ ${catalog.themes.map((x) => `\`${x.key}\``).join(', ')}.
 Meetings are then created on your account (Schedule Meeting API) and people join with tokens from Generate JWT.
 API reference: https://portal.meethour.io/docs/api
 
+## How people join (no Meet Hour contacts needed)
+Everyone joins as an **app user**: a person of your own app, not a Meet Hour contact.
+1. The kit schedules the meeting without an attendee list (nobody is added to your Meet Hour contacts) and keeps the
+   meeting ID and passcode in its own data.
+2. When someone joins, the kit server asks Meet Hour for a token for that person: your app's own id for them, their
+   name and e-mail, and the role the server decides: **moderator** for the host, **participant** for everyone else.
+   The role and id come from the kit's own records (the booking, the host sign-in), never from what the browser or
+   phone sends, so nobody can give themselves host rights.
+3. The web page embeds the meeting with that token; the mobile app passes it to the Meet Hour SDK. The join answer
+   also has \`joinUrl\`, that person's own link to open the meeting in a browser or the Meet Hour app. Never share it:
+   it carries their token.
+
+### Using Meet Hour contacts instead
+If you already manage the people as Meet Hour contacts, you can join them as contacts: add them with the Add Contact
+API (or pick existing ones), schedule the meeting with them as attendees (\`attend\`), and ask for the token with
+\`contact_id\` instead of the app user fields. This is off in the kit; change \`scheduleMeeting\` and \`joinToken\`
+in the backend's Meet Hour client (${web === 'nextjs' ? '\`web/lib/meethour.ts\`' : '\`web/app/Support/MeetHour.php\`'}) if you need it.
+See https://portal.meethour.io/docs/api (Meetings › Generate JWT).
+
 ## How it works
 - \`/api/kit/*\` is the kit API (see \`contract/kit-api.md\` in the starter kits repository): bookings, waiting room, join tokens, host dashboard.
 - Joining: the backend creates the Meet Hour meeting and a join token; the web page embeds the meeting with

@@ -318,7 +318,8 @@ class KitService
             $s->update(['meeting_id' => $t['meeting_id'], 'passcode' => $t['passcode'], 'demo_expires_at' => $t['expires_at']]);
 
             return [...$base, 'domain' => $t['domain'] ?: Kit::domain(), 'meetingId' => $t['meeting_id'], 'jwt' => $t['jwt'], 'passcode' => $t['passcode'],
-                'apiKey' => $t['api_key'] ?? '', 'demo' => true, 'expiresAt' => $t['expires_at']];
+                'apiKey' => $t['api_key'] ?? '', 'demo' => true, 'expiresAt' => $t['expires_at'],
+                'joinUrl' => self::joinUrl($t['domain'] ?: Kit::domain(), $t['meeting_id'], (string) $t['passcode'], $t['jwt'])];
         }
         $this->ensureMeeting($sessionId);
         $s = $this->session($sessionId);
@@ -327,7 +328,16 @@ class KitService
             : $this->meethour->joinToken($s->meeting_id, $userId, $name, $email, $role === 'host', $ui, $config);
 
         return [...$base, 'meetingId' => $s->meeting_id, 'jwt' => $jwt, 'passcode' => (string) $s->passcode, 'apiKey' => Kit::apiKey(),
-            'demo' => false, 'expiresAt' => Time::iso($s->endsAtMs())];
+            'demo' => false, 'expiresAt' => Time::iso($s->endsAtMs()),
+            'joinUrl' => self::joinUrl(Kit::domain(), $s->meeting_id, (string) $s->passcode, $jwt)];
+    }
+
+    /** This person's own link to the meeting (browser or Meet Hour app): never share it, it carries their token. */
+    public static function joinUrl(string $domain, string $meetingId, string $passcode, string $jwt): string
+    {
+        $query = array_filter(['pcode' => $passcode]) + ['mt' => $jwt];
+
+        return 'https://'.$domain.'/'.rawurlencode($meetingId).'?'.http_build_query($query);
     }
 
     // ---- Host ------------------------------------------------------------------------------------------------------

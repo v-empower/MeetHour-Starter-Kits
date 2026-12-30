@@ -42,6 +42,9 @@ class LiveModeTest extends TestCase
         $this->assertSame('MHR1', $jwt['meeting_id']);
         $this->assertSame(1, $jwt['is_host']);
         $this->assertSame('host', $jwt['app_user_id']);
+        $this->assertSame('moderator', $jwt['role']);
+        $this->assertArrayNotHasKey('contact_id', $jwt);
+        $this->assertSame('https://meethour.io/MHR1?pcode=pw&mt=live-jwt', $host['joinUrl']);
         $this->assertSame('Clinician', $jwt['app_user_name']);
         $this->assertSame(Kit::useCase()['conference']['toolbar'], $jwt['ui_config']['TOOLBAR_BUTTONS']);
         $this->assertArrayNotHasKey('config', $jwt); // the account's Config Settings apply
@@ -61,6 +64,22 @@ class LiveModeTest extends TestCase
         $this->assertSame(0, $jwt['is_host']);
         $this->assertSame('guest-'.$r['booking']['id'], $jwt['app_user_id']);
         $this->assertSame('jordan@example.com', $jwt['app_user_email']);
+        $this->assertSame('participant', $jwt['role']);
+    }
+
+    public function test_people_join_as_app_users_with_no_contact_and_guests_cannot_ask_for_moderator(): void
+    {
+        $this->fakeLive();
+        $r = $this->kit()->createBooking(['name' => 'Priya Nair', 'email' => 'priya@example.com', 'startsAt' => $this->firstFreeSlot()]);
+        $this->kit()->admit($r['booking']['id']);
+        // A guest asking the API for the host role or another id gets neither: both come from the booking.
+        $this->postJson('/api/kit/bookings/'.$r['booking']['id'].'/join', ['role' => 'host', 'userId' => 'host', 'is_host' => 1], ['X-Booking-Token' => $r['guestToken']])->assertOk();
+        $jwt = $this->sent('getjwt');
+        $this->assertSame(0, $jwt['is_host']);
+        $this->assertSame('participant', $jwt['role']);
+        $this->assertSame('guest-'.$r['booking']['id'], $jwt['app_user_id']);
+        $this->assertArrayNotHasKey('attend', $this->sent('schedulemeeting'));
+        Http::assertNotSent(fn ($req) => str_contains($req->url(), 'addcontact'));
     }
 
     public function test_keeps_the_access_token_until_it_expires(): void
