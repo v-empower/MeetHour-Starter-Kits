@@ -22,7 +22,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const kits = [];
 for (const kit of portal.kits) {
-  const theme = portal.themes.find((t) => t.default_use_case === kit.use_case)?.key ?? 'clinic';
+  const theme = (portal.themes.find((t) => t.preferred_use_case === kit.use_case) ?? portal.themes.find((t) => t.default_use_case === kit.use_case))?.key ?? 'clinic';
   for (const web of kit.web) for (const mobile of kit.mobile) {
     const id = `${kit.use_case}-${web}-${mobile}`;
     const dir = join(out, id);
