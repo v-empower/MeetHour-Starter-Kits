@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { STACKS, catalog, root, createWebPart, createMobilePart } from './create-kit.mjs';
+import { matrix } from './coverage.mjs';
 
 const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : fallback; };
 const out = resolve(arg('out', join(root, 'out/release')));
@@ -59,6 +60,9 @@ const manifest = {
     payment: u.payment, observer: u.observer, white_label: u.whiteLabel,
   })),
   stacks,
+  // Proof: theme × stack × use case cells proven by recorded checks (scripts/coverage.mjs, coverage/README.md).
+  coverage: (() => { const m = matrix(); return { themes: m.themes, use_cases: m.useCases, totals: m.totals, kits: m.kits,
+    stacks: Object.fromEntries(Object.entries(m.stacks).map(([id, r]) => [id, { kind: r.kind, status: r.status, proven: r.proven, cells: r.cells, use_cases: r.useCases }])) }; })(),
   conference: portal.conference,
 };
 writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');

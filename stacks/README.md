@@ -21,6 +21,7 @@ Everything the scripts need to know about a stack. Nothing else in the repositor
   "kitCopies": [],                  // more folders that also get catalog.json + kit.config.json (an Android assets folder, an SPA's public/)
   "photos": "static/themes",        // where the 22 theme photos go (web: served at /<photo path from the catalog>, e.g. /themes/clinic.jpg)
   "platforms": false,               // mobile: true keeps ios/ and android/ folders
+  "os": "both",                     // mobile: ios | android | both (which pre-join checks a cell needs)
   "skip": [], "keep": [],           // extra paths not copied / copied although they match the default skip list (bin, build, dist, ...)
   "sdk": "Meet Hour External API script + Meet Hour REST API",   // what the kit uses (README, manifest)
   "embed": "the Meet Hour External API script (`external_api.min.js`)",
@@ -71,10 +72,12 @@ node scripts/verify/mock-demo-token.mjs 3399 &          # demo tokens without th
 Change the use case with `KIT_USE_CASE=<key>` and the theme with `KIT_THEME=<key>` while developing.
 
 ## 4. Verified = available
-A stack is `"status": "available"` only when all of this passed on a kit made by `scripts/create-kit.mjs`:
+A stack is `"status": "available"` only when all of this passed on a kit made by `scripts/create-kit.mjs`, recorded in
+`coverage/<id>.json` on committed code (add `--record`; see [coverage/README.md](../coverage/README.md)). CI runs
+`node scripts/coverage.mjs check`, which refuses an available stack with any unproven theme × use case cell:
 1. `node scripts/stack.mjs ci <id>`: install, lint/typecheck where the stack has one, tests, build.
 2. `node scripts/stack.mjs smoke <id> --mock --host-port <free port>`: `docker compose up` and `scripts/smoke.mjs` pass
-   for **all 18 use cases**.
+   for **all 18 use cases**; `node scripts/stack.mjs themes <id> --host-port <free port>`: all 22 themes + My brand render.
 3. Overflow: `node scripts/verify/overflow.mjs http://localhost:<port> / /book /host /visit/<id>/waiting?t=<token> /visit/<id>?t=<token>`
    (host pages with `COOKIE=kit_host=<value>`) gives **TOTAL 0** at 390/768/1024/1280/1440/1920 px, light and dark,
    for one use case of each flow (telehealth, classroom, webinar, support) plus paid-sessions, live-shopping and quality-review.
