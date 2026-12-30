@@ -87,7 +87,8 @@ export interface KitConfig {
   apiUrl?: string;
   /** The web stack's port (written by the kit generator), used when apiUrl is empty. */
   apiPort?: number;
-  brand?: Partial<Theme> & { name?: string };
+  /** "My brand" kits: name, logo, texts and colours over the corporate theme (colours may be just primary and accent). */
+  brand?: Omit<Partial<Theme>, 'colors'> & { name?: string; colors?: Partial<Theme['colors']> };
 }
 
 export interface Kit {
@@ -105,7 +106,12 @@ export function resolveTheme(catalog: Catalog, config: KitConfig): Theme {
   const key = config.theme || 'clinic';
   if (key === 'my-brand' && config.brand) {
     const base = catalog.themes.find((t) => t.key === 'corporate') ?? catalog.themes[0];
-    return { ...base, ...config.brand, key: 'my-brand', texts: { ...base.texts, ...stripEmpty(config.brand.texts ?? {}) } } as Theme;
+    // Like the kit server: the brand's colours over the corporate palette (a brand may give only primary and accent).
+    return {
+      ...base, ...config.brand, key: 'my-brand', name: config.brand.name || base.name,
+      colors: { ...base.colors, ...stripEmpty(config.brand.colors ?? {}) },
+      texts: { ...base.texts, ...stripEmpty(config.brand.texts ?? {}) },
+    } as Theme;
   }
   return catalog.themes.find((t) => t.key === key) ?? catalog.themes.find((t) => t.key === 'clinic') ?? catalog.themes[0];
 }

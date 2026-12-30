@@ -9,10 +9,8 @@ import { useFocusEffect } from '../nav';
 import { useKit } from '../kit-context';
 import { errorMessage, KitApiError, type Product } from '../api';
 import { formatTime } from '../fill';
-import {
-  buyerPrefill, buyerProblem, clampQuantity, formatMoney, isTestPayments, MAX_QUANTITY, orderOutcome, ordersToRefresh,
-  orderTotal, payCopy, shopCopy,
-} from '../features';
+import { buyerPrefill, buyerProblem, clampQuantity, formatMoney, MAX_QUANTITY, orderOutcome, ordersToRefresh } from '../features';
+import { shopModel } from '../screens';
 import { forgetOrder, getOrderToken, listOrders, saveOrder, updateOrder, type SavedOrder } from '../storage';
 import { useMounted } from '../hooks';
 import { LoadProblem } from './problems';
@@ -20,9 +18,7 @@ import { Stepper } from './Stepper';
 import { Alert, Badge, Button, Card, Field, H2, H3, Icon, ListRow, Loading, Muted } from './ui';
 
 export function Shop({ prefill }: { prefill?: { name?: string | null; email?: string | null } | null }) {
-  const { api, useCase: u, payments, t, theme, f } = useKit();
-  const copy = shopCopy(u);
-  const pay = payCopy(u);
+  const { api, useCase: u, payments, t, theme } = useKit();
   const mounted = useMounted();
   const [products, setProducts] = useState<Product[] | null>(null);
   const [loadError, setLoadError] = useState<unknown>(null);
@@ -116,16 +112,17 @@ export function Shop({ prefill }: { prefill?: { name?: string | null; email?: st
       if (!mounted.current) return;
       setOrders(await listOrders());
       const out = orderOutcome(r);
+      const copy = shopModel(u, payments, []);
       setOpen(null);
       if (out.kind === 'paid') {
         setNote(copy.ordered);
       } else if (out.kind === 'checkout') {
-        setNote(pay.redirect);
+        setNote(copy.redirect);
         away.current = true;
         await Linking.openURL(out.url);
-        if (mounted.current) setNote(pay.back);
+        if (mounted.current) setNote(copy.back);
       } else {
-        setNote(pay.unpaid);
+        setNote(copy.unpaid);
       }
     } catch (e) {
       if (mounted.current) setError(errorMessage(e));
@@ -141,13 +138,14 @@ export function Shop({ prefill }: { prefill?: { name?: string | null; email?: st
   }
 
   const unpaid = ordersToRefresh(orders).length > 0;
+  const m = shopModel(u, payments, products ?? []);
   return (
     <View style={{ gap: 14 }} testID="shop">
-      <H2>{f(copy.title)}</H2>
-      {isTestPayments(payments) ? <Muted style={{ fontSize: 14 }}>{pay.test}</Muted> : null}
+      <H2>{m.title}</H2>
+      {m.testNotice ? <Muted style={{ fontSize: 14 }}>{m.testNotice}</Muted> : null}
       {loadError ? <LoadProblem error={loadError} onRetry={loadProducts} /> : null}
       {note ? <Alert>{note}</Alert> : null}
-      {products === null ? (loadError ? null : <Loading text="Loading…" />) : products.length === 0 ? <Muted>Nothing on offer right now.</Muted> : products.map((p) => (
+      {products === null ? (loadError ? null : <Loading text="Loading…" />) : products.length === 0 ? <Muted>Nothing on offer right now.</Muted> : products.map((p, i) => (
         <Card key={p.id}>
           <View style={{ flexDirection: 'row', gap: 14, alignItems: 'flex-start' }}>
             {p.imageUrl ? (
@@ -158,17 +156,17 @@ export function Shop({ prefill }: { prefill?: { name?: string | null; email?: st
               </View>
             )}
             <View style={{ flex: 1, gap: 2 }}>
-              <H3>{p.name}</H3>
-              {p.description ? <Muted style={{ fontSize: 15 }}>{p.description}</Muted> : null}
-              <Text style={{ color: t.text, fontSize: 17, fontWeight: '700', marginTop: 2 }}>{formatMoney(p.price, p.currency)}</Text>
+              <H3>{m.items[i].name}</H3>
+              {m.items[i].description ? <Muted style={{ fontSize: 15 }}>{m.items[i].description}</Muted> : null}
+              <Text style={{ color: t.text, fontSize: 17, fontWeight: '700', marginTop: 2 }}>{m.items[i].price}</Text>
             </View>
           </View>
           {open === p.id ? (
             <View style={{ gap: 10 }}>
               {error ? <Alert tone="error">{error}</Alert> : null}
-              <Field label={f(u.copy.book?.name || 'Your name')} value={name} onChangeText={setName} autoComplete="name" textContentType="name" maxLength={60} />
+              <Field label={m.nameLabel} value={name} onChangeText={setName} autoComplete="name" textContentType="name" maxLength={60} />
               <Field
-                label={f(u.copy.book?.email || 'E-mail')}
+                label={m.emailLabel}
                 value={email}
                 onChangeText={setEmail}
                 autoComplete="email"
@@ -177,34 +175,34 @@ export function Shop({ prefill }: { prefill?: { name?: string | null; email?: st
                 autoCapitalize="none"
                 autoCorrect={false}
               />
-              <Stepper label={copy.quantity} value={quantity} min={1} max={MAX_QUANTITY} onChange={setQuantity} />
+              <Stepper label={m.quantity} value={quantity} min={1} max={MAX_QUANTITY} onChange={setQuantity} />
               <Button
                 testID={`buy-${p.id}`}
-                title={`${copy.buy} · ${formatMoney(orderTotal(p.price, quantity), p.currency)}`}
+                title={m.orderButton(p, quantity)}
                 onPress={() => buy(p)}
                 busy={busy}
               />
               <Button title="Cancel" variant="ghost" small onPress={() => setOpen(null)} disabled={busy} />
             </View>
           ) : (
-            <Button title={copy.buy} variant="secondary" onPress={() => choose(p)} accessibilityLabel={`${copy.buy}: ${p.name}`} />
+            <Button title={m.buy} variant="secondary" onPress={() => choose(p)} accessibilityLabel={m.items[i].buyLabel} />
           )}
         </Card>
       ))}
       {orders.length ? (
         <Card>
-          <H3>{copy.orders}</H3>
+          <H3>{m.ordersTitle}</H3>
           {orders.map((o) => (
             <ListRow
               key={o.id}
               title={`${o.productName}${o.quantity > 1 ? ` × ${o.quantity}` : ''}`}
               subtitle={`${formatMoney(o.amount, o.currency)} · ${formatTime(o.createdAt)}`}
-              right={<Badge tone={o.status === 'paid' ? 'live' : 'wait'}>{o.status === 'paid' ? pay.paid : pay.unpaid}</Badge>}
+              right={<Badge tone={o.status === 'paid' ? 'live' : 'wait'}>{o.status === 'paid' ? m.paid : m.unpaid}</Badge>}
             />
           ))}
           {unpaid ? (
             <>
-              <Muted style={{ fontSize: 14 }}>{pay.back}</Muted>
+              <Muted style={{ fontSize: 14 }}>{m.back}</Muted>
               <Button title="Refresh" small variant="ghost" icon="refresh-cw" onPress={check} busy={refreshing} />
             </>
           ) : null}

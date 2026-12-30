@@ -8,7 +8,8 @@ import { router, useLocalSearchParams } from '../../nav';
 import { useKit } from '../../kit-context';
 import { errorMessage, KitApiError, type Booking, type Session } from '../../api';
 import { formatTime } from '../../fill';
-import { bookingPrice, formatMoney, isPaid, isTestPayments, payCopy, payLabel, payOutcome } from '../../features';
+import { isPaid, payOutcome } from '../../features';
+import { payModel } from '../../screens';
 import { getBookingToken } from '../../storage';
 import { useMounted } from '../../hooks';
 import { LoadProblem } from '../../components/problems';
@@ -19,7 +20,6 @@ interface Data { booking: Booking; session: Session }
 export default function Pay() {
   const { id, t: tokenParam } = useLocalSearchParams<{ id: string; t?: string }>();
   const { api, useCase: u, payments, t } = useKit();
-  const copy = payCopy(u);
   const mounted = useMounted();
   const [token, setToken] = useState<string | null | undefined>(tokenParam || undefined);
   const [data, setData] = useState<Data | null>(null);
@@ -75,6 +75,7 @@ export default function Pay() {
       const out = payOutcome(r);
       if (mounted.current) setData((d) => (d ? { ...d, booking: out.value } : d));
       if (out.kind === 'checkout') {
+        const copy = payModel(u, out.value, payments);
         setNote(copy.redirect);
         away.current = true;
         setAwaiting(true);
@@ -125,9 +126,8 @@ export default function Pay() {
   if (!data) return <Screen><Loading text="Loading…" /></Screen>;
 
   const { booking, session } = data;
-  const price = bookingPrice(booking, payments);
-  const paid = isPaid(booking) || booking.paymentStatus === 'none';
-  const test = isTestPayments(payments);
+  const m = payModel(u, booking, payments);
+  const paid = m.paid;
   return (
     <Screen>
       <Card style={{ gap: 12 }}>
@@ -135,23 +135,23 @@ export default function Pay() {
           <H2>{session.title}</H2>
           <Muted>{formatTime(session.startsAt)} · {session.durationMin} min</Muted>
           <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-            {price ? (
-              <Text accessibilityLabel={`${payments?.label ? `${payments.label}: ` : ''}${formatMoney(price.amount, price.currency)}`} style={{ color: t.text, fontSize: 30, fontWeight: '800' }}>
-                {formatMoney(price.amount, price.currency)}
+            {m.amount ? (
+              <Text accessibilityLabel={`${m.label ? `${m.label}: ` : ''}${m.amount}`} style={{ color: t.text, fontSize: 30, fontWeight: '800' }}>
+                {m.amount}
               </Text>
             ) : null}
-            {payments?.label ? <Muted>{payments.label}</Muted> : null}
-            <Badge tone={paid ? 'live' : 'wait'}>{paid ? copy.paid : copy.unpaid}</Badge>
+            {m.label ? <Muted>{m.label}</Muted> : null}
+            <Badge tone={paid ? 'live' : 'wait'}>{m.status}</Badge>
           </View>
           {paid ? (
             <Button title="Continue" iconRight="arrow-right" onPress={goOn} />
           ) : (
             <>
-              <Muted>{copy.required}</Muted>
-              <Button testID="pay" title={payLabel(copy, price)} icon="credit-card" onPress={pay} busy={busy} />
+              <Muted>{m.required}</Muted>
+              <Button testID="pay" title={m.button} icon="credit-card" onPress={pay} busy={busy} />
             </>
           )}
-          {test ? <Alert>{copy.test}</Alert> : null}
+          {m.testNotice ? <Alert>{m.testNotice}</Alert> : null}
           {note ? <Alert>{note}</Alert> : null}
           {!paid && awaiting ? <Button title="Refresh" variant="ghost" icon="refresh-cw" onPress={check} busy={checking} /> : null}
           {actionError ? <Alert tone="error">{actionError}</Alert> : null}

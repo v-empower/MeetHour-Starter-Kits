@@ -4,7 +4,7 @@ import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } fro
 import { router } from '../nav';
 import { useKit } from '../kit-context';
 import { errorMessage, isUnreachable, type Session, type Slot } from '../api';
-import { needsPayment } from '../features';
+import { bookModel, seatsLabel } from '../screens';
 import { formatClock, formatTime, nextWeekdays, ymd } from '../fill';
 import { saveBooking } from '../storage';
 import { LoadProblem } from '../components/problems';
@@ -13,8 +13,8 @@ import { Alert, Badge, Button, Card, Chip, Field, H2, Loading, Muted, Screen } f
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Book() {
-  const { useCase: u, f, api, t } = useKit();
-  const copy = u.copy.book;
+  const { useCase: u, api, t } = useKit();
+  const m = bookModel(u);
   const flow = u.flow;
   const days = useMemo(() => nextWeekdays(7), []);
   const deviceZone = useMemo(() => Intl.DateTimeFormat().resolvedOptions().timeZone, []);
@@ -69,7 +69,7 @@ export default function Book() {
         name: r.booking.name, email: r.booking.email,
       }, r.guestToken);
       // Paid bookings: the payment step first (the seat is held meanwhile).
-      router.replace({ pathname: needsPayment(r.booking) ? '/pay/[id]' : '/waiting/[id]', params: { id: r.booking.id, t: r.guestToken } });
+      router.replace({ pathname: m.next(r.booking), params: { id: r.booking.id, t: r.guestToken } });
     } catch (e) {
       setBusy(false);
       if (isUnreachable(e)) setLoadError(e);
@@ -79,9 +79,9 @@ export default function Book() {
     }
   }
 
-  const picker = flow === 'one_to_one' ? (
+  const picker = m.picker === 'slots' ? (
     <Card>
-      <H2>{f(copy.slots)}</H2>
+      <H2>{m.pickerTitle}</H2>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={{ gap: 8, paddingBottom: 2 }} accessibilityLabel="Day">
         {days.map((d) => (
           <Chip
@@ -94,7 +94,7 @@ export default function Book() {
           />
         ))}
       </ScrollView>
-      {slots === null ? (loadError ? null : <Loading text="Loading…" />) : slots.length === 0 ? <Muted>{f(copy.noSlots)}</Muted> : (
+      {slots === null ? (loadError ? null : <Loading text="Loading…" />) : slots.length === 0 ? <Muted>{m.noSlots}</Muted> : (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }} accessibilityLabel="Time">
           {slots.map((s) => (
             <Chip
@@ -114,14 +114,14 @@ export default function Book() {
         Times in your time zone{deviceZone ? ` (${deviceZone})` : ''}.{timezone && deviceZone && timezone !== deviceZone ? ` The ${u.hostLabel.toLowerCase()} works in ${timezone}.` : ''}
       </Muted>
     </Card>
-  ) : flow === 'group' || flow === 'webinar' ? (
+  ) : m.picker === 'sessions' ? (
     <Card>
-      <H2>{f(u.session.nounPlural)}</H2>
+      <H2>{m.pickerTitle}</H2>
       {sessions === null ? (loadError ? null : <Loading text="Loading…" />) : sessions.length === 0 ? <Muted>Nothing scheduled yet.</Muted> : (
         <View style={{ gap: 10 }} accessibilityRole="radiogroup">
           {sessions.map((s) => {
             const selected = pick === s.id;
-            const seats = s.seatsLeft ? f(copy.seats ?? '{count} seats left', { count: s.seatsLeft }) : f(copy.full ?? 'Full');
+            const seats = seatsLabel(u, s.seatsLeft);
             return (
               <Pressable
                 key={s.id}
@@ -153,15 +153,15 @@ export default function Book() {
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: t.bg }} behavior={Platform.OS === 'android' ? 'height' : undefined}>
       <Screen>
         {/* The screen title is in the header (the use case's booking title). */}
-        <Muted>{f(copy.intro)}</Muted>
+        <Muted>{m.intro}</Muted>
         {loadError ? <LoadProblem error={loadError} onRetry={load} /> : null}
         {picker}
         <Card>
           {error ? <Alert tone="error">{error}</Alert> : null}
-          <Field label={f(copy.name)} value={name} onChangeText={setName} autoComplete="name" textContentType="name" maxLength={60} returnKeyType="next" />
-          <Field label={f(copy.email)} value={email} onChangeText={setEmail} autoComplete="email" textContentType="emailAddress" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} />
-          {copy.notes ? <Field label={f(copy.notes)} value={notes} onChangeText={setNotes} multiline maxLength={500} /> : null}
-          <Button title={busy ? 'Please wait…' : f(copy.submit)} onPress={submit} busy={busy} />
+          <Field label={m.name} value={name} onChangeText={setName} autoComplete="name" textContentType="name" maxLength={60} returnKeyType="next" />
+          <Field label={m.email} value={email} onChangeText={setEmail} autoComplete="email" textContentType="emailAddress" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} />
+          {m.notes ? <Field label={m.notes} value={notes} onChangeText={setNotes} multiline maxLength={500} /> : null}
+          <Button title={busy ? 'Please wait…' : m.submit} onPress={submit} busy={busy} />
         </Card>
       </Screen>
     </KeyboardAvoidingView>

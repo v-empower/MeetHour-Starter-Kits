@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useKit } from '../../../kit-context';
 import { isHostAuth, KitApiError, type Join } from '../../../api';
 import { useMounted } from '../../../hooks';
+import { observeModel } from '../../../screens';
 import { observerCopy } from '../../../features';
 import { Meeting } from '../../../components/Meeting';
 import { JoinProblem } from '../../../components/problems';
@@ -69,8 +70,8 @@ export default function HostSession() {
         <Meeting
           join={join}
           observer
-          title={observerCopy(u).title}
-          notice={join.observerVisible ? observerCopy(u).visible : observerCopy(u).hint}
+          title={observeModel(u, join).title}
+          notice={observeModel(u, join).notice}
           leaveLabel="Leave"
           onEnd={() => router.replace({ pathname: '/ended', params: { who: 'host' } })}
         />

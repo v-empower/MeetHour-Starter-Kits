@@ -11,6 +11,7 @@ import Book from './app/book';
 import Waiting from './app/waiting/[id]';
 import Pay from './app/pay/[id]';
 import { payCopy } from './features';
+import { bookModel } from './screens';
 import Visit from './app/visit/[id]';
 import Ended from './app/ended';
 import HostDashboard from './app/host/index';
@@ -37,7 +38,7 @@ export default function App() {
 
 function Screens() {
   const { t, scheme, f, useCase, booted } = useKit();
-  const bookTitle = f(useCase.flow === 'queue' ? useCase.copy.cta : useCase.copy.book.title);
+  const bookTitle = bookModel(useCase).title;
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
   const theme: NavTheme = {
     ...base,
