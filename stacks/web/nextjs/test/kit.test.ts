@@ -30,7 +30,7 @@ const demoAnswer = (body: any) => ({
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), 'kit-'));
   process.env.KIT_STORE_PATH = join(dir, 'store.json');
-  for (const k of ['MEETHOUR_CLIENT_ID', 'MEETHOUR_CLIENT_SECRET', 'MEETHOUR_USERNAME', 'MEETHOUR_PASSWORD', 'KIT_THEME', 'KIT_USE_CASE']) delete process.env[k];
+  for (const k of ['MEETHOUR_CLIENT_ID', 'MEETHOUR_CLIENT_SECRET', 'MEETHOUR_USERNAME', 'MEETHOUR_PASSWORD', 'KIT_THEME', 'KIT_USE_CASE', 'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'KIT_PRICE', 'KIT_CURRENCY']) delete process.env[k];
   calls.length = 0;
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
@@ -60,7 +60,9 @@ describe('conference settings (Conference UI Settings + Config Settings)', () =>
     expect(s.meetingOptions).toContain('ENABLE_BREAKOUT_ROOMS');
     expect(look.uiConfig(s).ACCENT1_COLOR).toBe(theme().colors.primary);
     expect(look.uiConfig(s).TOOLBAR_BUTTONS).toEqual(s.toolbar);
-    expect(look.featureFlags(s)['raise-hand.enabled']).toBe(true);
+    expect(look.featureFlags(s)['recording.enabled']).toBe(true);
+    expect(look.featureFlags(s)).not.toHaveProperty('raise-hand.enabled'); // the mobile meeting ignores it
+    expect(look.uiConfig(s).applyMeetingSettings).toBe('true');
     expect(look.featureFlags(s)['invite.enabled']).toBe(false);
   });
   it('lets the host change toolbar, colours and config, and keeps only known values', () => {

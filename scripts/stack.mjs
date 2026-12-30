@@ -7,11 +7,17 @@
 //                                               web: docker compose up a generated kit and run scripts/smoke.mjs for each
 //                                               use case (fresh data each time); --mock answers demo tokens locally
 //                                               (scripts/verify/mock-demo-token.mjs) so joins return 200
+//   node scripts/stack.mjs themes <id> [--host-port 3900]
+//                                               web: every theme (22 + my-brand) renders: the server resolves it, the home
+//                                               page shows its texts, its photo is served
+// --record (ci, smoke, themes): write the result into coverage/<id>.json, the proof scripts/coverage.mjs builds the
+// theme × technology × use case matrix from (see coverage/README.md).
 import { execFileSync, spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { STACKS, catalog, root, createWebPart, createMobilePart, create } from './create-kit.mjs';
+import { record } from './coverage.mjs';
 
 const argv = process.argv.slice(2);
 const cmd = argv[0];
@@ -44,6 +50,7 @@ if (cmd === 'list') {
       for (const step of steps) sh(step, { cwd: join(dir, s.kind === 'mobile' ? 'mobile' : '.') });
     }
     console.log(`✓ ci ${s.id}`);
+    if (flag('record')) record(s.id, { [flag('android') ? 'ciAndroid' : 'ci']: true });
   } finally {
     if (!flag('keep')) rmSync(dir, { recursive: true, force: true });
     else console.log(`kept ${dir}`);
@@ -95,6 +102,53 @@ if (cmd === 'list') {
   }
   const failed = results.filter(([, p]) => !p);
   console.log(failed.length ? `\n${failed.length} use case(s) failed: ${failed.map(([u]) => u).join(', ')}` : `\nAll ${results.length} use cases passed on ${s.id}`);
+  if (flag('record')) record(s.id, { useCases: Object.fromEntries(results) });
+  process.exit(failed.length ? 1 : 0);
+} else if (cmd === 'themes') {
+  const s = find(id);
+  if (s.kind !== 'web') throw new Error('themes runs web stacks (the server resolves the theme)');
+  const hostPort = Number(flag('host-port', s.port));
+  const dir = mkdtempSync(join(tmpdir(), `kit-themes-${s.id}-`));
+  const project = `kitthemes-${s.id}-${process.pid}`;
+  const results = [];
+  const brand = { KIT_BRAND_NAME: 'Acme Health', KIT_BRAND_PRIMARY: '#1f6feb', KIT_BRAND_ACCENT: '#f59e0b', KIT_BRAND_LOGO_URL: '' };
+  const esc = (t) => t.replace(/&/g, '&amp;').replace(/'/g, '&#x27;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  try {
+    create({ theme: 'clinic', useCase: 'telehealth', web: s.id, mobile: 'react-native', out: dir });
+    writeFileSync(join(dir, 'docker-compose.override.yml'), `services:\n  web:\n    ports: !override ["${hostPort}:${s.port}"]\n`);
+    const base = readFileSync(join(dir, '.env.example'), 'utf8');
+    sh(`docker compose -p ${project} build -q`, { cwd: dir });
+    for (const theme of [...catalog.themes.map((t) => t.key), 'my-brand']) {
+      let env = base.replace(/^KIT_THEME=.*$/m, `KIT_THEME=${theme}`);
+      if (theme === 'my-brand') for (const [k, v] of Object.entries(brand)) env = env.replace(new RegExp(`^${k}=.*$`, 'm'), `${k}=${v}`);
+      writeFileSync(join(dir, '.env'), env);
+      sh(`docker compose -p ${project} up -d --force-recreate`, { cwd: dir, stdio: ['ignore', 'ignore', 'inherit'] });
+      let config = null;
+      for (let i = 0; i < 90 && !config; i++) {
+        try { const r = await fetch(`http://localhost:${hostPort}/api/kit/config`); if (r.ok) config = await r.json(); } catch { /* starting */ }
+        if (!config) await sleep(1000);
+      }
+      let ok = false;
+      let why = 'did not start';
+      if (config) {
+        const html = await (await fetch(`http://localhost:${hostPort}/`, { headers: { Accept: 'text/html' } })).text();
+        const t = config.theme;
+        const photo = t?.photo ? await fetch(`http://localhost:${hostPort}/${t.photo}`) : null;
+        const text = String(t?.texts?.text1 ?? '').slice(0, 24);
+        ok = t?.key === theme && (theme !== 'my-brand' || config.appName === brand.KIT_BRAND_NAME || t.name === brand.KIT_BRAND_NAME)
+          && Boolean(text) && (html.includes(esc(text)) || html.includes(text)) && photo?.status === 200 && (photo.headers.get('content-type') || '').includes('image');
+        why = ok ? '' : `theme=${t?.key} text=${Boolean(text) && html.includes(esc(text))} photo=${photo?.status}`;
+      }
+      results.push([theme, ok]);
+      console.log(`${ok ? '✓' : '✗'} ${s.id} × ${theme}${why ? ` (${why})` : ''}`);
+    }
+  } finally {
+    try { sh(`docker compose -p ${project} down -v --remove-orphans`, { cwd: dir, stdio: 'ignore' }); } catch { /* gone */ }
+    rmSync(dir, { recursive: true, force: true });
+  }
+  const failed = results.filter(([, p]) => !p);
+  console.log(failed.length ? `\n${failed.length} theme(s) failed: ${failed.map(([t]) => t).join(', ')}` : `\nAll ${results.length} themes render on ${s.id}`);
+  if (flag('record')) record(s.id, { themes: Object.fromEntries(results) });
   process.exit(failed.length ? 1 : 0);
 } else {
   console.error('Usage: node scripts/stack.mjs list|ci <id>|smoke <id> [options]  (see the top of this file)');

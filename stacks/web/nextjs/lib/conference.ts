@@ -63,9 +63,12 @@ function valid(toolbar: string[]): string[] {
   return toolbar.filter((v) => known.has(v));
 }
 
-/** ui_config for Generate JWT / the demo token. */
+/**
+ * ui_config for Generate JWT / the demo token. applyMeetingSettings "true": the meeting applies the token's settings
+ * (TOOLBAR_BUTTONS among them); native apps read their toolbar only from the token, and only with it.
+ */
 export function uiConfig(s = settings()): Record<string, unknown> {
-  return { ...s.ui, TOOLBAR_BUTTONS: s.toolbar };
+  return { ...s.ui, applyMeetingSettings: 'true', TOOLBAR_BUTTONS: s.toolbar };
 }
 
 /** config for Generate JWT / the demo token, or undefined to keep the account's Config Settings. */
@@ -73,18 +76,19 @@ export function configFor(s = settings()): Record<string, unknown> | undefined {
   return s.configSource === 'kit' && Object.keys(s.config).length ? s.config : undefined;
 }
 
-/** Feature flags for the mobile SDKs (React Native / Flutter), from the toolbar and config. */
+/**
+ * Feature flags for the mobile SDKs, from the toolbar and config. Only flags the published SDKs act on: chat,
+ * raise-hand and close-captions are left out because the mobile meeting ignores them (its toolbar comes from the
+ * token's TOOLBAR_BUTTONS instead).
+ */
 export function featureFlags(s = settings()): Record<string, boolean> {
   const has = (v: string) => s.toolbar.includes(v);
   return {
-    'chat.enabled': has('chat'),
     'invite.enabled': has('invite'),
-    'raise-hand.enabled': has('raisehand'),
     'recording.enabled': has('recording'),
     'live-streaming.enabled': has('livestreaming'),
     'tile-view.enabled': has('tileview'),
     'video-share.enabled': has('sharedvideo'),
-    'close-captions.enabled': has('closedcaptions'),
     'toolbox.enabled': s.toolbar.length > 0,
     'prejoinpage.enabled': s.config.prejoinPageEnabled !== false,
     'welcomepage.enabled': false,
