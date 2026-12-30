@@ -3,7 +3,8 @@
 Every kit is one **theme** (22 dashboard themes + My brand) × one **use case** (18) × one **web stack** × one **mobile
 stack**. Themes and use cases are data, so each stack is proven for every theme and every use case. A cell
 (theme, stack, use case) is **proven** only when all of these were recorded for that stack, on its committed code
-(same git tree of the stack folder; a stack changed since is stale until re-checked):
+(same committed code in the stack folder, its `kit.stack.json` and `README.md` aside; a stack changed since is stale
+until re-checked):
 
 | Web stack | How it is recorded |
 |---|---|
