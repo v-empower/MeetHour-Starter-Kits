@@ -192,7 +192,8 @@ class MeetHour
         $json = $this->json($res);
         if (! $res->successful() || empty($json['success'])) {
             $reason = $json['reason'] ?? ($res->status() === 404 && $json === null ? 'unavailable' : 'failed');
-            $message = is_string($json['message'] ?? null) && $json['message'] !== '' ? $json['message'] : 'Demo meetings are not available right now.';
+            // The portal's own reason text when it gives one (demo off, meeting ended); otherwise a plain sentence, not "Not Found.".
+            $message = isset($json['reason']) && is_string($json['message'] ?? null) && $json['message'] !== '' ? $json['message'] : 'Demo meetings are not available right now.';
             throw new MeetHourError($message, $res->status() === 404 && $reason === 'unknown_meeting' ? 404 : 503, $reason, $json);
         }
 

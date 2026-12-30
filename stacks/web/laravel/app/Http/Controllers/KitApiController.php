@@ -38,6 +38,7 @@ class KitApiController
             'brand' => $theme['key'] === 'my-brand' ? ['name' => $theme['name'], 'logo' => $theme['logo'] ?? null, 'colors' => $theme['colors']] : null,
             'conference' => ['domain' => Kit::domain()],
             'hostCodeHint' => Kit::mode() === 'demo' ? Kit::hostCode() : null,
+            'timezone' => Kit::timezone(),
         ]);
     }
 

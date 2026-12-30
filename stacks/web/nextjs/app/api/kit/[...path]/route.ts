@@ -42,7 +42,7 @@ async function handle(req: NextRequest, ctx: Ctx): Promise<NextResponse> {
     const t = theme();
     return json({
       mode: mode(), appName: appName(), theme: { ...t, photoUrl: `${origin(req)}/${t.photo}` }, useCase: useCase(),
-      conference: { domain: env.domain }, hostCodeHint: mode() === 'demo' ? env.hostCode : null,
+      conference: { domain: env.domain }, hostCodeHint: mode() === 'demo' ? env.hostCode : null, timezone: env.timezone,
     });
   }
   if (route === 'GET /slots') return json(kit.slots(req.nextUrl.searchParams.get('date') ?? ''));

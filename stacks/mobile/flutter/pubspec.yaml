@@ -1,0 +1,35 @@
+name: meethour_starter_kit
+description: "Meet Hour starter kit: the mobile app (Flutter). The same screens as the web kit, talking to the kit API and joining meetings with the Meet Hour Flutter SDK."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.50.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.14.0
+  # The official Meet Hour Flutter SDK (https://pub.dev/packages/meet_hour).
+  meet_hour: ^5.0.43
+  http: ^1.7.0
+  flutter_secure_storage: ^11.2.0
+  feather_icons: ^1.2.1
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    # Written by the kit generator (scripts/create-kit.mjs): the 22 themes and the use cases with their texts, and
+    # which theme and use case this app is. In the starter kits repository: node scripts/create-kit.mjs --in-place
+    - kit/catalog.json
+    - kit.config.json

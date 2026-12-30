@@ -132,7 +132,9 @@ export async function demoToken(o: { role: 'host' | 'guest'; name: string; meeti
   const json: any = await res.json().catch(() => null);
   if (!res.ok || !json?.success) {
     const reason = json?.reason ?? (res.status === 404 && !json ? 'unavailable' : 'failed');
-    throw new MeetHourError(json?.message || 'Demo meetings are not available right now.', res.status === 404 && reason === 'unknown_meeting' ? 404 : 503, reason, json);
+    // The portal's own reason text when it gives one (demo off, meeting ended); otherwise a plain sentence, not "Not Found.".
+    const message = json?.reason && json?.message ? json.message : 'Demo meetings are not available right now.';
+    throw new MeetHourError(message, res.status === 404 && reason === 'unknown_meeting' ? 404 : 503, reason, json);
   }
   return json as DemoToken;
 }

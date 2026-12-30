@@ -1,0 +1,567 @@
+{
+ "schema": "meethour-kit-catalog/1",
+ "version": "9.9.9",
+ "themes": [
+  {
+   "key": "harbor",
+   "name": "Harbor",
+   "group": "business",
+   "summary": "Calls from the harbor.",
+   "tagline": "Harbor calls",
+   "icon": "anchor",
+   "colors": {
+    "primary": "#0f766e",
+    "primary_hover": "#0d9488",
+    "dark": "#042f2e",
+    "accent": "#fb923c",
+    "on_primary": "#ffffff"
+   },
+   "photo": "themes/harbor.jpg",
+   "defaultUseCase": "harbor-visits",
+   "texts": {
+    "title": "Harbor video",
+    "text1": "Meet the harbor from anywhere",
+    "text2": "Book a call and talk on video.",
+    "features_title": "Why sailors like us",
+    "features_text": "Everything a harbor needs.",
+    "video_title": "On every call",
+    "video_text": "Tools for a good call.",
+    "features": [
+     [
+      "Calm water",
+      "No waiting on the phone."
+     ],
+     [
+      "Any boat",
+      "Phone, tablet or laptop."
+     ],
+     [
+      "Logbook",
+      "Every call noted."
+     ]
+    ],
+    "videofeatures": [
+     [
+      "HD video",
+      "Clear picture."
+     ],
+     [
+      "Chat",
+      "Send a note."
+     ],
+     [
+      "Recording",
+      "Keep the call."
+     ]
+    ]
+   },
+   "featureIcons": [
+    "anchor",
+    "smartphone",
+    "book"
+   ],
+   "videoFeatureIcons": [
+    "video",
+    "message-circle",
+    "no-such-icon"
+   ]
+  },
+  {
+   "key": "corporate",
+   "name": "Corporate",
+   "group": "business",
+   "summary": "Business meetings.",
+   "tagline": "Meetings",
+   "icon": "briefcase",
+   "colors": {
+    "primary": "#1d4ed8",
+    "primary_hover": "#2563eb",
+    "dark": "#0f172a",
+    "accent": "#38bdf8",
+    "on_primary": "#ffffff"
+   },
+   "photo": "themes/corporate.jpg",
+   "defaultUseCase": "classroom",
+   "texts": {
+    "title": "Business video",
+    "text1": "Meetings that work",
+    "text2": "Meet your clients.",
+    "features_title": "Why teams choose us",
+    "features_text": "For business.",
+    "video_title": "In every meeting",
+    "video_text": "Tools for meetings.",
+    "features": [
+     [
+      "One",
+      "1"
+     ],
+     [
+      "Two",
+      "2"
+     ],
+     [
+      "Three",
+      "3"
+     ]
+    ],
+    "videofeatures": [
+     [
+      "A",
+      "a"
+     ],
+     [
+      "B",
+      "b"
+     ],
+     [
+      "C",
+      "c"
+     ]
+    ]
+   },
+   "featureIcons": [
+    "users",
+    "calendar",
+    "award"
+   ],
+   "videoFeatureIcons": [
+    "video",
+    "edit-3",
+    "play-circle"
+   ]
+  }
+ ],
+ "useCases": {
+  "harbor-visits": {
+   "key": "harbor-visits",
+   "name": "Harbor-Visits use case",
+   "shortName": "Harbor-Visits",
+   "summary": "Summary of harbor-visits.",
+   "status": "available",
+   "plan": "developer",
+   "flow": "one_to_one",
+   "hostLabel": "Captain",
+   "guestLabel": "Sailor",
+   "pages": [
+    "home",
+    "book",
+    "waiting",
+    "visit",
+    "host"
+   ],
+   "admit": true,
+   "copy": {
+    "cta": "Book a harbor call",
+    "steps": [
+     [
+      "Pick a time",
+      "Choose when to meet your {host}."
+     ],
+     [
+      "Wait in the lobby",
+      "Your {host} lets you in."
+     ],
+     [
+      "Meet",
+      "Talk on video."
+     ]
+    ],
+    "book": {
+     "title": "Book a harbor call",
+     "intro": "Pick a time with your {host}.",
+     "slots": "Choose a time",
+     "noSlots": "No free times today.",
+     "name": "Your name",
+     "email": "E-mail",
+     "notes": "What is it about? (optional)",
+     "submit": "Book call",
+     "done": "Your call is booked",
+     "doneText": "We saved your {noun} for {time}."
+    },
+    "waiting": {
+     "title": "Sailor lobby",
+     "text": "Your {host} will let you in shortly.",
+     "admitted": "You're in. Joining now…",
+     "checkin": "I'm here",
+     "tips": [
+      "Use headphones.",
+      "Find a quiet spot."
+     ]
+    },
+    "visit": {
+     "title": "Harbor call",
+     "leave": "Leave",
+     "ended": "Your {noun} has ended. Fair winds."
+    },
+    "host": {
+     "title": "Captain dashboard",
+     "waiting": "Sailors waiting",
+     "upcoming": "Today's calls",
+     "admit": "Let in",
+     "join": "Start call",
+     "empty": "Nothing booked yet."
+    }
+   },
+   "session": {
+    "noun": "call",
+    "nounPlural": "calls",
+    "durationMin": 30,
+    "capacity": 1
+   },
+   "conference": {
+    "toolbar": [
+     "microphone",
+     "camera",
+     "chat",
+     "hangup"
+    ],
+    "ui": {},
+    "config": {
+     "prejoinPageEnabled": true
+    },
+    "meeting_options": [
+     "ALLOW_GUEST"
+    ]
+   }
+  },
+  "classroom": {
+   "key": "classroom",
+   "name": "Classroom use case",
+   "shortName": "Classroom",
+   "summary": "Summary of classroom.",
+   "status": "available",
+   "plan": "developer",
+   "flow": "group",
+   "hostLabel": "Captain",
+   "guestLabel": "Sailor",
+   "pages": [
+    "home",
+    "book",
+    "visit",
+    "host"
+   ],
+   "admit": false,
+   "copy": {
+    "cta": "Book a harbor call",
+    "steps": [
+     [
+      "Pick a time",
+      "Choose when to meet your {host}."
+     ],
+     [
+      "Wait in the lobby",
+      "Your {host} lets you in."
+     ],
+     [
+      "Meet",
+      "Talk on video."
+     ]
+    ],
+    "book": {
+     "title": "Book a harbor call",
+     "intro": "Pick a time with your {host}.",
+     "slots": "Choose a time",
+     "noSlots": "No free times today.",
+     "name": "Your name",
+     "email": "E-mail",
+     "notes": "What is it about? (optional)",
+     "submit": "Book call",
+     "done": "Your call is booked",
+     "doneText": "We saved your {noun} for {time}.",
+     "seats": "{count} seats left",
+     "full": "Full"
+    },
+    "waiting": {
+     "title": "Sailor lobby",
+     "text": "Your {host} will let you in shortly.",
+     "admitted": "You're in. Joining now…",
+     "checkin": "I'm here",
+     "tips": [
+      "Use headphones.",
+      "Find a quiet spot."
+     ]
+    },
+    "visit": {
+     "title": "Harbor call",
+     "leave": "Leave",
+     "ended": "Your {noun} has ended. Fair winds."
+    },
+    "host": {
+     "title": "Captain dashboard",
+     "waiting": "Sailors waiting",
+     "upcoming": "Today's calls",
+     "admit": "Let in",
+     "join": "Start call",
+     "empty": "Nothing booked yet."
+    }
+   },
+   "session": {
+    "noun": "class",
+    "nounPlural": "classes",
+    "durationMin": 30,
+    "capacity": 12
+   },
+   "conference": {
+    "toolbar": [
+     "microphone",
+     "camera",
+     "chat",
+     "hangup"
+    ],
+    "ui": {},
+    "config": {
+     "prejoinPageEnabled": true
+    },
+    "meeting_options": [
+     "ALLOW_GUEST"
+    ]
+   }
+  },
+  "support": {
+   "key": "support",
+   "name": "Support use case",
+   "shortName": "Support",
+   "summary": "Summary of support.",
+   "status": "available",
+   "plan": "developer",
+   "flow": "queue",
+   "hostLabel": "Captain",
+   "guestLabel": "Sailor",
+   "pages": [
+    "home",
+    "waiting",
+    "visit",
+    "host"
+   ],
+   "admit": true,
+   "copy": {
+    "cta": "Book a harbor call",
+    "steps": [
+     [
+      "Pick a time",
+      "Choose when to meet your {host}."
+     ],
+     [
+      "Wait in the lobby",
+      "Your {host} lets you in."
+     ],
+     [
+      "Meet",
+      "Talk on video."
+     ]
+    ],
+    "book": {
+     "title": "Book a harbor call",
+     "intro": "Pick a time with your {host}.",
+     "slots": "Choose a time",
+     "noSlots": "No free times today.",
+     "name": "Your name",
+     "email": "E-mail",
+     "notes": "What is it about? (optional)",
+     "submit": "Book call",
+     "done": "Your call is booked",
+     "doneText": "We saved your {noun} for {time}."
+    },
+    "waiting": {
+     "title": "Sailor lobby",
+     "text": "Your {host} will let you in shortly.",
+     "admitted": "You're in. Joining now…",
+     "checkin": "I'm here",
+     "tips": [
+      "Use headphones.",
+      "Find a quiet spot."
+     ]
+    },
+    "visit": {
+     "title": "Harbor call",
+     "leave": "Leave",
+     "ended": "Your {noun} has ended. Fair winds."
+    },
+    "host": {
+     "title": "Captain dashboard",
+     "waiting": "Sailors waiting",
+     "upcoming": "Today's calls",
+     "admit": "Let in",
+     "join": "Start call",
+     "empty": "Nothing booked yet."
+    }
+   },
+   "session": {
+    "noun": "call",
+    "nounPlural": "calls",
+    "durationMin": 30,
+    "capacity": 1
+   },
+   "conference": {
+    "toolbar": [
+     "microphone",
+     "camera",
+     "chat",
+     "hangup"
+    ],
+    "ui": {},
+    "config": {
+     "prejoinPageEnabled": true
+    },
+    "meeting_options": [
+     "ALLOW_GUEST"
+    ]
+   }
+  },
+  "showcase": {
+   "key": "showcase",
+   "name": "Showcase use case",
+   "shortName": "Showcase",
+   "summary": "Summary of showcase.",
+   "status": "available",
+   "plan": "developer",
+   "flow": "webinar",
+   "hostLabel": "Captain",
+   "guestLabel": "Sailor",
+   "pages": [
+    "home",
+    "visit",
+    "host"
+   ],
+   "admit": false,
+   "copy": {
+    "cta": "Book a harbor call",
+    "steps": [
+     [
+      "Pick a time",
+      "Choose when to meet your {host}."
+     ],
+     [
+      "Wait in the lobby",
+      "Your {host} lets you in."
+     ],
+     [
+      "Meet",
+      "Talk on video."
+     ]
+    ],
+    "book": {
+     "title": "Book a harbor call",
+     "intro": "Pick a time with your {host}.",
+     "slots": "Choose a time",
+     "noSlots": "No free times today.",
+     "name": "Your name",
+     "email": "E-mail",
+     "notes": "What is it about? (optional)",
+     "submit": "Book call",
+     "done": "Your call is booked",
+     "doneText": "We saved your {noun} for {time}.",
+     "full": "Full"
+    },
+    "waiting": {
+     "title": "Sailor lobby",
+     "text": "Your {host} will let you in shortly.",
+     "admitted": "You're in. Joining now…",
+     "checkin": "I'm here",
+     "tips": [
+      "Use headphones.",
+      "Find a quiet spot."
+     ]
+    },
+    "visit": {
+     "title": "Harbor call",
+     "leave": "Leave",
+     "ended": "Your {noun} has ended. Fair winds."
+    },
+    "host": {
+     "title": "Captain dashboard",
+     "waiting": "Sailors waiting",
+     "upcoming": "Today's calls",
+     "admit": "Let in",
+     "join": "Start call",
+     "empty": "Nothing booked yet."
+    }
+   },
+   "session": {
+    "noun": "webinar",
+    "nounPlural": "webinars",
+    "durationMin": 30,
+    "capacity": 500
+   },
+   "conference": {
+    "toolbar": [
+     "microphone",
+     "camera",
+     "chat",
+     "hangup"
+    ],
+    "ui": {},
+    "config": {
+     "prejoinPageEnabled": true
+    },
+    "meeting_options": [
+     "ALLOW_GUEST"
+    ]
+   }
+  }
+ },
+ "conference": {
+  "toolbar": [
+   {
+    "value": "microphone",
+    "label": "Microphone"
+   },
+   {
+    "value": "camera",
+    "label": "Camera"
+   },
+   {
+    "value": "chat",
+    "label": "Chat"
+   },
+   {
+    "value": "raisehand",
+    "label": "Raise hand"
+   },
+   {
+    "value": "invite",
+    "label": "Invite"
+   },
+   {
+    "value": "tileview",
+    "label": "Tile view"
+   },
+   {
+    "value": "recording",
+    "label": "Cloud recording"
+   },
+   {
+    "value": "hangup",
+    "label": "Leave"
+   },
+   {
+    "value": "mystery-button",
+    "label": "Mystery"
+   }
+  ],
+  "configOptions": [
+   {
+    "key": "prejoinPageEnabled",
+    "kind": "bool",
+    "label": "Pre-join page"
+   },
+   {
+    "key": "startAudioMuted",
+    "kind": "int",
+    "min": 0,
+    "max": 100,
+    "label": "Start muted after"
+   },
+   {
+    "key": "customResolution",
+    "kind": "enum",
+    "values": [
+     "360",
+     "720",
+     "1080"
+    ],
+    "label": "Video quality"
+   }
+  ]
+ }
+}

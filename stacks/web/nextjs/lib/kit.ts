@@ -156,7 +156,8 @@ export const env = {
   get hostCode() { return process.env.HOST_ACCESS_CODE || (mode() === 'demo' ? 'demo' : ''); },
   get timezone() { return process.env.KIT_TIMEZONE || 'UTC'; },
   get joinEarlyMinutes() { return Number(process.env.KIT_JOIN_EARLY_MINUTES || 10); },
-  get publicUrl() { return (process.env.KIT_PUBLIC_URL || 'http://localhost:3000').replace(/\/$/, ''); },
+  /** The kit's public address; empty = the address of the request (phones and emulators reach it by their own address). */
+  get publicUrl() { return (process.env.KIT_PUBLIC_URL || '').replace(/\/$/, ''); },
 };
 
 export function mode(): 'live' | 'demo' {
