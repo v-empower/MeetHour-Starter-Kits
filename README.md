@@ -13,9 +13,13 @@ use case**, themed for your industry, running in one command. Pick them in the M
   (available now); Website video support, Interviews and hiring, Paid sessions, Sales demos, Town hall and live stream,
   Virtual tours, Remote inspection, Live shopping, Marketplace consultations, Citizen and member services, Team
   meetings, Fundraising, White-label, Quality review (coming next). Any theme works with any use case.
-- **Stacks**: web **Next.js** or **Laravel** (each with its own backend) × mobile **React Native (Expo)** or
-  **Flutter**. Coming next: React + Node, Django, ASP.NET, Spring, Flask, Go, Rails, Angular, Vue, WordPress; native
-  Android (Kotlin) and iOS (Swift).
+- **Technologies**: a kit is one web stack (with its own backend) plus one mobile stack. Available now: web
+  **Next.js** or **Laravel**, mobile **React Native (Expo)** or **Flutter**. Coming in batches, every technology Meet
+  Hour offers:
+  - batch 2: React + Node.js, Angular, Vue.js, Node.js (Express), Django, ASP.NET Core, Spring Boot; Android (Kotlin), iOS (Swift);
+  - batch 3: Core PHP, CodeIgniter, WordPress, Python / Flask, FastAPI, Java (Servlets / JSP), ASP.NET MVC 5, Blazor; Android (Java), iOS (Objective-C);
+  - batch 4: jQuery, JavaScript / HTML, Sails.js, Go, Ruby on Rails, Flutter Web;
+  - batch 5: Nuxt, SvelteKit, NestJS, Symfony, Remix, Astro, Laravel + Inertia / Livewire, Phoenix, Rust (Axum), htmx, Shopify app, Drupal module; Ionic + Capacitor, .NET MAUI, Kotlin Multiplatform; Electron and Tauri (desktop).
 - **Meet Hour settings built in**: every meeting follows your **Conference UI Settings** (toolbar buttons, colours,
   logo, tours) and **Config Settings** (pre-join page, e-mail field, video quality, start muted). Each use case starts
   from a sensible preset, the theme colours flow into the meeting, and the kit's host dashboard has a **Meeting
