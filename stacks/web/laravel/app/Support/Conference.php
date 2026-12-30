@@ -101,12 +101,16 @@ final class Conference
         return array_merge($s, ['toolbar' => self::GHOST_TOOLBAR]);
     }
 
-    /** ui_config for Generate JWT / the demo token. */
+    /**
+     * ui_config for Generate JWT, the observer's token and the demo token. applyMeetingSettings "true": the meeting
+     * applies the token's settings (TOOLBAR_BUTTONS among them); native apps take their toolbar only from the token,
+     * and only with it.
+     */
     public static function uiConfig(?array $s = null): array
     {
         $s ??= self::settings();
 
-        return array_merge($s['ui'], ['TOOLBAR_BUTTONS' => $s['toolbar']]);
+        return array_merge($s['ui'], ['applyMeetingSettings' => 'true', 'TOOLBAR_BUTTONS' => $s['toolbar']]);
     }
 
     /** config for Generate JWT / the demo token, or null to keep the account's Config Settings. */
@@ -117,21 +121,22 @@ final class Conference
         return $s['configSource'] === 'kit' && count($s['config']) ? $s['config'] : null;
     }
 
-    /** Feature flags for the mobile SDKs (React Native / Flutter), from the toolbar and config. */
+    /**
+     * Feature flags for the mobile SDKs, from the toolbar and config. Only flags the published SDKs act on: chat,
+     * raise-hand and close-captions are left out because the mobile meeting ignores them (its toolbar comes from the
+     * token's ui_config.TOOLBAR_BUTTONS instead).
+     */
     public static function featureFlags(?array $s = null): array
     {
         $s ??= self::settings();
         $has = fn (string $v) => in_array($v, $s['toolbar'], true);
 
         return [
-            'chat.enabled' => $has('chat'),
             'invite.enabled' => $has('invite'),
-            'raise-hand.enabled' => $has('raisehand'),
             'recording.enabled' => $has('recording'),
             'live-streaming.enabled' => $has('livestreaming'),
             'tile-view.enabled' => $has('tileview'),
             'video-share.enabled' => $has('sharedvideo'),
-            'close-captions.enabled' => $has('closedcaptions'),
             'toolbox.enabled' => count($s['toolbar']) > 0,
             'prejoinpage.enabled' => ($s['config']['prejoinPageEnabled'] ?? null) !== false,
             'welcomepage.enabled' => false,

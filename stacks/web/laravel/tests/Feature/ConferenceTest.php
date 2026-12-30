@@ -23,7 +23,13 @@ class ConferenceTest extends TestCase
         $this->assertSame('solid', $ui['THEME_STYLE']);
         $this->assertSame(Kit::appName(), $ui['APP_NAME']);
         $this->assertSame($s['toolbar'], $ui['TOOLBAR_BUTTONS']);
-        $this->assertTrue(Conference::featureFlags($s)['raise-hand.enabled']);
+        $this->assertSame('true', $ui['applyMeetingSettings']); // native apps apply the token's toolbar only with it
+        $this->assertTrue(Conference::featureFlags($s)['tile-view.enabled']);
+        foreach (['chat.enabled', 'raise-hand.enabled', 'close-captions.enabled'] as $ignored) {
+            $this->assertArrayNotHasKey($ignored, Conference::featureFlags($s)); // the mobile meeting ignores them
+        }
+        $this->assertSame(['invite.enabled', 'recording.enabled', 'live-streaming.enabled', 'tile-view.enabled', 'video-share.enabled', 'toolbox.enabled',
+            'prejoinpage.enabled', 'welcomepage.enabled'], array_keys(Conference::featureFlags($s)));
         $this->assertFalse(Conference::featureFlags($s)['invite.enabled']);
         $this->assertFalse(Conference::featureFlags($s)['welcomepage.enabled']);
         $this->assertSame('kit', $s['configSource']); // demo mode always sends the kit's Config Settings

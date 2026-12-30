@@ -97,7 +97,8 @@ class KitApiRoutesTest extends TestCase
             $this->assertArrayHasKey($key, $join, $key);
         }
         $this->assertSame(['toolbar', 'config', 'featureFlags'], array_keys($join['conference']));
-        $this->assertArrayHasKey('chat.enabled', $join['conference']['featureFlags']);
+        $this->assertArrayHasKey('tile-view.enabled', $join['conference']['featureFlags']);
+        $this->assertArrayNotHasKey('chat.enabled', $join['conference']['featureFlags']);
         $this->assertArrayHasKey('prejoinPageEnabled', $join['conference']['config']);
     }
 

@@ -330,8 +330,10 @@ class KitService
         $config = Conference::configFor($conf);
         $conference = Conference::forJoin($conf);
         if ($observer) {
-            // In the meeting itself: microphone and camera off from the start (the ghost toolbar has no buttons for them).
+            // In the meeting itself: microphone and camera off from the start (the ghost toolbar has no buttons for them),
+            // and in the mobile apps no invite, recording or live streaming.
             $conference['config'] = (object) array_merge($conf['config'], ['startWithAudioMuted' => true, 'startWithVideoMuted' => true]);
+            $conference['featureFlags'] = array_merge($conference['featureFlags'], ['invite.enabled' => false, 'recording.enabled' => false, 'live-streaming.enabled' => false]);
             $name = Kit::mode() === 'demo' ? $name.' (observer)' : $name;
         }
         $base = [

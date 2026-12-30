@@ -47,6 +47,7 @@ class LiveModeTest extends TestCase
         $this->assertSame('https://meethour.io/MHR1?pcode=pw&mt=live-jwt', $host['joinUrl']);
         $this->assertSame('Clinician', $jwt['app_user_name']);
         $this->assertSame(Kit::useCase()['conference']['toolbar'], $jwt['ui_config']['TOOLBAR_BUTTONS']);
+        $this->assertSame('true', $jwt['ui_config']['applyMeetingSettings']);
         $this->assertArrayNotHasKey('config', $jwt); // the account's Config Settings apply
 
         Http::assertSent(fn ($r) => str_contains($r->url(), 'getjwt') && $r->hasHeader('Authorization', 'Bearer at'));

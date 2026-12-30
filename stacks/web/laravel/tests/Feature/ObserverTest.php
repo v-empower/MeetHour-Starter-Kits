@@ -27,8 +27,10 @@ class ObserverTest extends TestCase
         $this->assertTrue($join['demo']);
         $this->assertSame('Supervisor (observer)', $join['displayName']);
         $this->assertSame(self::GHOST, $join['conference']['toolbar']);
-        $this->assertFalse($join['conference']['featureFlags']['chat.enabled']);
-        $this->assertFalse($join['conference']['featureFlags']['raise-hand.enabled']);
+        $this->assertFalse($join['conference']['featureFlags']['invite.enabled']);
+        $this->assertFalse($join['conference']['featureFlags']['recording.enabled']);
+        $this->assertFalse($join['conference']['featureFlags']['live-streaming.enabled']);
+        $this->assertArrayNotHasKey('chat.enabled', $join['conference']['featureFlags']);
         $this->assertTrue($join['conference']['config']['startWithAudioMuted']);
         $this->assertTrue($join['conference']['config']['startWithVideoMuted']);
 
@@ -36,6 +38,7 @@ class ObserverTest extends TestCase
         $this->assertSame('guest', $sent['role']); // the demo token has no ghost mode
         $this->assertSame('Supervisor (observer)', $sent['name']);
         $this->assertSame(self::GHOST, $sent['ui_config']['TOOLBAR_BUTTONS']);
+        $this->assertSame('true', $sent['ui_config']['applyMeetingSettings']);
 
         $this->postJson("/api/kit/host/sessions/$session/observe", ['name' => 'Quality lead'], $this->signHost())->assertOk()
             ->assertJsonPath('join.displayName', 'Quality lead (observer)');
@@ -79,6 +82,8 @@ class ObserverTest extends TestCase
         $this->assertSame('moderator', $jwt['role']);
         $this->assertSame(1, $jwt['is_host']);
         $this->assertSame(self::GHOST, $jwt['ui_config']['TOOLBAR_BUTTONS']);
+        $this->assertSame('true', $jwt['ui_config']['applyMeetingSettings']);
+        $this->assertFalse($join['conference']['featureFlags']['recording.enabled']);
         $this->assertArrayNotHasKey('contact_id', $jwt);
         Http::assertNotSent(fn ($req) => str_contains($req->url(), 'addcontact'));
     }

@@ -54,6 +54,7 @@ class BookingFlowTest extends TestCase
         $sent = $this->sent('demo/token');
         $this->assertSame('guest', $sent['role']);
         $this->assertSame(Kit::useCase()['conference']['toolbar'], $sent['ui_config']['TOOLBAR_BUTTONS']);
+        $this->assertSame('true', $sent['ui_config']['applyMeetingSettings']);
         $this->assertTrue($sent['config']['prejoinPageEnabled']);
         $this->assertContains('ALLOW_GUEST', $sent['options']);
         $this->assertArrayNotHasKey('meeting_id', $sent); // a new demo meeting
