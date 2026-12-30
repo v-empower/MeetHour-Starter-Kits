@@ -33,7 +33,7 @@ Map<String, dynamic> booking(String paymentStatus, {String status = 'booked'}) =
       'currency': 'USD',
     };
 
-Map<String, dynamic> join({String role = 'guest', bool observerVisible = false, Map<String, bool> flags = const {'chat.enabled': true}}) => {
+Map<String, dynamic> join({String role = 'guest', bool observerVisible = false, Map<String, bool> flags = const {'tile-view.enabled': true}}) => {
       'join': {
         'domain': 'meethour.io',
         'meetingId': 'MHR1',
@@ -374,11 +374,11 @@ void main() {
       expect(find.textContaining('Jordan Reyes (Paid), Sam Okafor (Not paid yet)'), findsOneWidget);
     });
 
-    testWidgets('Observe silently: the observer join opens the SDK with chat, raise hand and invite off; demo notice', (tester) async {
+    testWidgets('Observe silently: the observer join opens the SDK with invite, recording and live streaming off; demo notice', (tester) async {
       final launcher = FakeLauncher();
       final server = FakeServer({
         'GET /api/kit/host/overview': (_) => overview(),
-        'POST /api/kit/host/sessions/s_1/observe': (_) => join(role: 'observer', observerVisible: true, flags: {'chat.enabled': true, 'raise-hand.enabled': true, 'invite.enabled': true}),
+        'POST /api/kit/host/sessions/s_1/observe': (_) => join(role: 'observer', observerVisible: true, flags: {'invite.enabled': true, 'recording.enabled': true, 'live-streaming.enabled': true}),
       });
       final services = online(fakeServices(fakeKit(useCase: 'harbor-review'), server, launcher: launcher, store: MemoryKitStore({'kit-host-code': 'demo'})));
       await pumpScreen(tester, services, const HostScreen());
@@ -396,9 +396,9 @@ void main() {
       final opened = launcher.opened.single;
       expect(opened.isObserver, isTrue);
       final flags = buildMeetingPlan(opened).options.featureFlags;
-      expect(flags[FeatureFlagEnum.CHAT_ENABLED], isFalse);
-      expect(flags[FeatureFlagEnum.RAISE_HAND_ENABLED], isFalse);
       expect(flags[FeatureFlagEnum.INVITE_ENABLED], isFalse);
+      expect(flags[FeatureFlagEnum.RECORDING_ENABLED], isFalse);
+      expect(flags[FeatureFlagEnum.LIVE_STREAMING_ENABLED], isFalse);
 
       launcher.end(); // the meeting ends: back to the dashboard
       await tester.pumpAndSettle();

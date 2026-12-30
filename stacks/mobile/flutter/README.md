@@ -63,8 +63,12 @@ meeting from the Meet Hour portal. When the portal cannot give one, the app expl
 available right now"); booking, the waiting room and the host dashboard still work.
 
 ## Meet Hour SDK setup (already done here)
-- iOS: `platform :ios, '15.1'`, static frameworks and `ENABLE_BITCODE = NO` in `ios/Podfile`; camera and microphone
-  texts in `ios/Runner/Info.plist`.
+- iOS: `platform :ios, '15.1'`, static frameworks and `ENABLE_BITCODE = NO` in `ios/Podfile`; camera, microphone and
+  calendar texts and `GADApplicationIdentifier` in `ios/Runner/Info.plist` (the SDK crashes without
+  `GADApplicationIdentifier` and `NSCalendarsUsageDescription`).
+- The meeting's toolbar comes from the join token (`ui_config.TOOLBAR_BUTTONS` with `applyMeetingSettings`, which the
+  kit server sends); the app passes only the feature flags the SDK acts on (no chat, raise-hand or close-captions
+  flags, and no interface config overrides, which no published SDK has).
 - Android: `minSdk 24`, `tools:replace="android:label,android:allowBackup"` in the manifest, and the SDK's keep rules
   in `android/app/proguard-rules.pro` for release builds.
 
@@ -74,10 +78,10 @@ flutter analyze
 flutter test
 ```
 
-## Known issue: Meet Hour Android SDK pinned to 5.0.25
+## Known limit until the next SDK release: Meet Hour Android SDK pinned to 5.0.25
 `meet_hour` asks for the Meet Hour Android SDK 5.0.27, which sets `WebRTCModuleOptions.cameraEnumerator` /
 `screenCaptureListener`, fields its own `react-native-webrtc` build (124.0.7-meethour-24344445, the only one published)
 does not have: the meeting screen would close at once with `NoSuchFieldError`. `android/build.gradle.kts` therefore
 forces `go.meethour.io.react:meet-hour-sdk:5.0.25` (`resolutionStrategy.force`), which is built for the same React
 Native and WebRTC and does not use those fields. Remove that block once Meet Hour publishes an Android SDK with a
-matching WebRTC build. iOS is not affected.
+matching WebRTC build (the next SDK release). iOS is not affected.

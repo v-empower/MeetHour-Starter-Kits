@@ -3,9 +3,12 @@
 // the app explains that demo meetings are unavailable).
 //
 //   flutter drive --driver=test_driver/integration_test.dart --target=integration_test/kit_flow_test.dart \
-//     --dart-define=KIT_API_URL=http://localhost:3000 [--dart-define=KIT_HOST_CODE=demo] [--dart-define=SHOT_PREFIX=ios-light]
+//     --dart-define=KIT_API_URL=http://localhost:3000 [--dart-define=KIT_HOST_CODE=demo] [--dart-define=SHOT_PREFIX=ios-light] \
+//     [--dart-define=KIT_THEME_MODE=dark]
 //
 // Screenshots go to build/screenshots (KIT_SHOTS_DIR changes it).
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -27,11 +30,18 @@ import 'package:meethour_starter_kit/widgets/problem_panel.dart';
 const prefix = String.fromEnvironment('SHOT_PREFIX', defaultValue: 'kit');
 const hostCode = String.fromEnvironment('KIT_HOST_CODE', defaultValue: 'demo');
 const meetingSeconds = int.fromEnvironment('KIT_MEETING_SECONDS', defaultValue: 20);
+const themeMode = String.fromEnvironment('KIT_THEME_MODE', defaultValue: 'system');
 
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  var surfaceReady = false;
 
   Future<void> shot(WidgetTester tester, String name) async {
+    // Android takes screenshots of the Flutter view only after it is turned into an image.
+    if (Platform.isAndroid && !surfaceReady) {
+      await binding.convertFlutterSurfaceToImage();
+      surfaceReady = true;
+    }
     await tester.pump(const Duration(milliseconds: 400));
     await binding.takeScreenshot('$prefix-$name');
   }
@@ -60,7 +70,8 @@ void main() {
     await services.connect(); // as main() does: the server's theme, use case and app name
     expect(services.server.value, isA<ServerOnline>(), reason: 'the kit server at ${services.api.baseUrl} answers');
     final k = services.kit.value;
-    await tester.pumpWidget(KitApp(services: services));
+    final mode = switch (themeMode) { 'dark' => ThemeMode.dark, 'light' => ThemeMode.light, _ => ThemeMode.system };
+    await tester.pumpWidget(KitApp(services: services, themeMode: mode));
     await waitFor(tester, find.text(k.theme.texts.text1));
     await waitFor(tester, find.textContaining('Demo mode').hitTestable(), seconds: 10).catchError((_) {});
     final name = 'Jordan Reyes ${DateTime.now().millisecondsSinceEpoch % 10000}';
@@ -181,7 +192,7 @@ void main() {
     await waitFor(tester, find.byWidgetPredicate((w) => w is InMeetingCard || w is ProblemPanel), seconds: 40);
     if (find.byType(InMeetingCard).evaluate().isNotEmpty) {
       // The Meet Hour SDK's meeting screen is up over the app (screenshots of it come from the simulator itself).
-      debugPrint('KIT-E2E: meeting open');
+      debugPrint('KIT-E2E: meeting open 17-visit');
       await Future<void>.delayed(const Duration(seconds: meetingSeconds));
       await shot(tester, '17-visit-in-meeting');
       await tester.tap(find.text(k.fill(k.copy.visit['leave'] ?? 'Leave')));

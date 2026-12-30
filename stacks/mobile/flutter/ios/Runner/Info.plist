@@ -52,6 +52,8 @@
 			</array>
 		</dict>
 	</dict>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Your calendar is used to show your upcoming meetings.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Your camera is used for video meetings.</string>
 	<key>NSMicrophoneUsageDescription</key>

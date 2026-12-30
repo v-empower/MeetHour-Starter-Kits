@@ -25,7 +25,7 @@ final joinAnswer = {
     'conference': {
       'toolbar': ['microphone', 'camera', 'chat', 'hangup'],
       'config': {'prejoinPageEnabled': false},
-      'featureFlags': {'chat.enabled': true, 'invite.enabled': false, 'toolbox.enabled': true},
+      'featureFlags': {'tile-view.enabled': true, 'invite.enabled': false, 'toolbox.enabled': true},
     },
   },
 };
@@ -161,7 +161,7 @@ void main() {
       expect(j.demo, isTrue);
       expect(j.isHost, isFalse);
       expect(j.conference.config['prejoinPageEnabled'], isFalse);
-      expect(j.conference.featureFlags, {'chat.enabled': true, 'invite.enabled': false, 'toolbox.enabled': true});
+      expect(j.conference.featureFlags, {'tile-view.enabled': true, 'invite.enabled': false, 'toolbox.enabled': true});
       expect(j.expiresAt!.toUtc(), DateTime.utc(2026, 12, 30, 10, 10));
     });
 

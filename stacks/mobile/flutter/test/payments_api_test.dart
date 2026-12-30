@@ -161,7 +161,7 @@ void main() {
                 'conference': {
                   'toolbar': ['closedcaptions', 'filmstrip', 'fullscreen', 'hangup'],
                   'config': {'prejoinPageEnabled': true},
-                  'featureFlags': {'chat.enabled': false, 'raise-hand.enabled': false, 'invite.enabled': false},
+                  'featureFlags': {'invite.enabled': false, 'recording.enabled': false, 'live-streaming.enabled': false},
                 },
               },
             },
