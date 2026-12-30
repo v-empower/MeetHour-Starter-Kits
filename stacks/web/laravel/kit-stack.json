@@ -1,0 +1,16 @@
+{
+  "$comment": "How scripts/create-kit.mjs builds a kit with this stack (not copied into kits).",
+  "id": "laravel",
+  "kind": "web",
+  "label": "Laravel",
+  "port": 8000,
+  "kitDir": "kit",
+  "photos": "public/themes",
+  "dataPath": "/app/database/data",
+  "readme": {
+    "dev": ["cd web", "composer install", "php artisan kit:setup", "php artisan serve"],
+    "test": "cd web && php artisan test",
+    "client": "web/app/Support/MeetHour.php",
+    "store": "SQLite (`web/database/data/kit.sqlite`)"
+  }
+}

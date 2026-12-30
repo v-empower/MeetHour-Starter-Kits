@@ -39,8 +39,8 @@ export interface KitContextValue extends Kit {
 const KitContext = createContext<KitContextValue | null>(null);
 
 export function apiBaseFromConfig(): string {
-  // kit.config.json "apiUrl" (your computer's address for a phone), else the simulator / emulator host.
-  return resolveApiBase(kitConfig.apiUrl, Platform.OS);
+  // kit.config.json "apiUrl" (your computer's address for a phone), else the simulator / emulator host on "apiPort".
+  return resolveApiBase(kitConfig.apiUrl, Platform.OS, kitConfig.apiPort);
 }
 
 export function KitProvider({ children }: { children: ReactNode }) {

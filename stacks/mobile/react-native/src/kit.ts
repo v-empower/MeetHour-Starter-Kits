@@ -70,6 +70,8 @@ export interface KitConfig {
   useCase?: string;
   appName?: string;
   apiUrl?: string;
+  /** The web stack's port (written by the kit generator), used when apiUrl is empty. */
+  apiPort?: number;
   brand?: Partial<Theme> & { name?: string };
 }
 

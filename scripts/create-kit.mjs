@@ -3,7 +3,7 @@
 // the 22 theme photos, kit.config.json, README.md, .env.example and docker-compose.yml.
 //
 //   node scripts/create-kit.mjs --theme clinic --use-case telehealth --web nextjs --mobile react-native [--out out/clinic-telehealth]
-//   node scripts/create-kit.mjs --in-place            put catalog, photos and kit.config.json into stacks/* to develop there
+//   node scripts/create-kit.mjs --in-place [--only angular,vue]   put catalog, photos and kit.config.json into stacks/* to develop there
 //   node scripts/create-kit.mjs --release --web nextjs --mobile react-native --out out/release/nextjs-react-native   (no theme: default kit)
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
@@ -16,17 +16,31 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((acc, a, i, all) =>
 }, []));
 
 const catalog = JSON.parse(readFileSync(join(root, 'catalog/kit-catalog.json'), 'utf8'));
-export const STACKS = {
-  web: { nextjs: { dir: 'stacks/web/nextjs', port: 3000, kitDir: 'kit', photos: 'public/themes', label: 'Next.js' },
-         laravel: { dir: 'stacks/web/laravel', port: 8000, kitDir: 'kit', photos: 'public/themes', label: 'Laravel' } },
-  mobile: { 'react-native': { dir: 'stacks/mobile/react-native', kitDir: 'kit', label: 'React Native', platforms: true },
-            flutter: { dir: 'stacks/mobile/flutter', kitDir: 'kit', label: 'Flutter', platforms: true } },
-};
+// Every stack describes itself in stacks/<kind>/<id>/kit-stack.json (port, where the catalog and photos go, Docker
+// data folder, README commands). A folder without one is not offered (stacks/mobile/expo).
+function discover() {
+  const out = { web: {}, mobile: {} };
+  for (const kind of Object.keys(out)) {
+    const base = join(root, 'stacks', kind);
+    if (!existsSync(base)) continue;
+    for (const id of readdirSync(base).sort()) {
+      const file = join(base, id, 'kit-stack.json');
+      if (!existsSync(file)) continue;
+      const def = JSON.parse(readFileSync(file, 'utf8'));
+      out[kind][id] = { kitDir: 'kit', dataPath: '/app/data', skip: [], ...def, dir: `stacks/${kind}/${id}` };
+    }
+  }
+  return out;
+}
+export const STACKS = discover();
 const SKIP = new Set(['node_modules', '.next', 'vendor', '.expo', 'build', '.dart_tool', '.gradle', 'Pods', 'DerivedData', '.idea', '.turbo', 'coverage', 'ios', 'android', '.env', '.env.local', 'kit-store.json', 'database.sqlite', 'test-results', 'next-env.d.ts', 'tsconfig.tsbuildinfo',
-  'kit.sqlite', 'kit.sqlite-journal', 'kit.sqlite-wal', 'kit.sqlite-shm', '.phpunit.result.cache', '.phpunit.cache']);
+  'kit.sqlite', 'kit.sqlite-journal', 'kit.sqlite-wal', 'kit.sqlite-shm', '.phpunit.result.cache', '.phpunit.cache',
+  'kit-stack.json', 'dist', 'target', '.angular', '.vite', '__pycache__', '.venv', '.pytest_cache', '.DS_Store', 'xcuserdata', 'local.properties', '.kotlin']);
 // ios/ and android/ are generated (expo prebuild); Flutter keeps its own platform folders, copied below.
 
-function copyStack(from, to, keepPlatforms = false) {
+function copyStack(stack, to) {
+  const from = stack.dir;
+  const extra = new Set(stack.skip ?? []);
   cpSync(join(root, from), to, {
     recursive: true,
     filter: (src) => {
@@ -34,9 +48,11 @@ function copyStack(from, to, keepPlatforms = false) {
       if (!rel) return true;
       const parts = rel.split(/[\\/]/);
       const top = parts[0];
-      if (keepPlatforms && (top === 'ios' || top === 'android')) return !parts.some((p) => ['build', 'Pods', '.gradle', '.cxx', 'DerivedData', 'Flutter/ephemeral'].includes(p)) && !rel.includes('ephemeral');
+      if (parts.some((p) => extra.has(p)) || extra.has(rel)) return false;
+      if (stack.platforms && (top === 'ios' || top === 'android')) return !parts.some((p) => ['build', 'Pods', '.gradle', '.cxx', 'DerivedData', 'local.properties', 'xcuserdata', '.DS_Store'].includes(p)) && !rel.includes('ephemeral');
       if (parts.some((p) => SKIP.has(p))) return false;
-      if (top === 'kit' || (parts[0] === 'public' && parts[1] === 'themes')) return false;
+      if (rel === stack.kitDir || rel.startsWith(`${stack.kitDir}/`) || rel === (stack.configPath ?? 'kit.config.json')) return false;
+      if (stack.photos && (rel === stack.photos || rel.startsWith(`${stack.photos}/`))) return false;
       if (top === 'storage' && parts.length > 2 && !rel.endsWith('.gitignore')) return false;
       if (rel.startsWith('bootstrap/cache/') && !rel.endsWith('.gitignore')) return false;
       return true;
@@ -45,9 +61,11 @@ function copyStack(from, to, keepPlatforms = false) {
 }
 
 function writeKitFiles(dir, stack, config) {
+  const configPath = join(dir, stack.configPath ?? 'kit.config.json');
   mkdirSync(join(dir, stack.kitDir), { recursive: true });
+  mkdirSync(dirname(configPath), { recursive: true });
   writeFileSync(join(dir, stack.kitDir, 'catalog.json'), JSON.stringify(catalog, null, 2) + '\n');
-  writeFileSync(join(dir, 'kit.config.json'), JSON.stringify(config, null, 2) + '\n');
+  writeFileSync(configPath, JSON.stringify(config, null, 2) + '\n');
   if (stack.photos) {
     mkdirSync(join(dir, stack.photos), { recursive: true });
     for (const f of readdirSync(join(root, 'catalog/photos'))) cpSync(join(root, 'catalog/photos', f), join(dir, stack.photos, f));
@@ -89,38 +107,29 @@ MEETHOUR_SDK_RELEASE=v2.4.6
 MEETHOUR_DEMO_TOKEN_URL=https://api.meethour.io/api/v1.2/starter-kits/demo/token
 `;
 
-const compose = (web) => web === 'nextjs' ? `# docker compose up: the web app and kit API on http://localhost:3000
+function compose(web) {
+  const w = STACKS.web[web];
+  const env = Object.entries(w.env ?? {});
+  return `# docker compose up: the web app and kit API on http://localhost:${w.port}
 services:
   web:
     build: ./web
-    ports: ["3000:3000"]
+    ports: ["${w.port}:${w.port}"]
     env_file: [.env]
-    environment:
-      KIT_STORE_PATH: /app/data/kit-store.json
-    volumes: [kit-data:/app/data]
-    restart: unless-stopped
-volumes:
-  kit-data:
-` : `# docker compose up: the web app and kit API on http://localhost:8000
-services:
-  web:
-    build: ./web
-    ports: ["8000:8000"]
-    env_file: [.env]
-    volumes: [kit-data:/app/database/data]
+${env.length ? `    environment:\n${env.map(([k, v]) => `      ${k}: ${v}`).join('\n')}\n` : ''}    volumes: [kit-data:${w.dataPath}]
     restart: unless-stopped
 volumes:
   kit-data:
 `;
+}
 
 function readme({ theme, useCase, web, mobile }) {
   const t = catalog.themes.find((x) => x.key === theme) ?? { name: 'My brand' };
   const u = catalog.useCases[useCase];
   const w = STACKS.web[web];
   const port = w.port;
-  const mobileRun = mobile === 'react-native'
-    ? '```bash\ncd mobile\nnpm install\ncd ios && pod install && cd ..\nnpx react-native run-ios      # or: npx react-native run-android\n```\nThe app uses the Meet Hour React Native SDK (react-native-meet-hour-sdk) on React Native 0.84, the version the SDK is built for. The name on the phone comes from \`mobile/kit.config.json\` (\`npm run set-app-name\` runs after \`npm install\`). With Ruby\'s bundler you can use \`bundle exec pod install\` instead.'
-    : '```bash\ncd mobile\nflutter pub get\nflutter run\n```\nThe app uses the Meet Hour Flutter SDK (`meet_hour` on pub.dev).';
+  const m = STACKS.mobile[mobile];
+  const mobileRun = m.readme.run;
   return `# ${t.name} · ${u.name}
 
 A complete video app built on [Meet Hour](https://meethour.io): a **${w.label}** web app and a **${STACKS.mobile[mobile].label}** mobile app
@@ -140,7 +149,7 @@ Open http://localhost:${port}. The host dashboard is at http://localhost:${port}
 
 Without Docker:
 \`\`\`bash
-${web === 'nextjs' ? 'cd web\nnpm install\nnpm run dev' : 'cd web\ncomposer install\nphp artisan kit:setup\nphp artisan serve'}
+${w.readme.dev.join('\n')}
 \`\`\`
 
 ### Mobile app
@@ -187,7 +196,7 @@ Everyone joins as an **app user**: a person of your own app, not a Meet Hour con
 If you already manage the people as Meet Hour contacts, you can join them as contacts: add them with the Add Contact
 API (or pick existing ones), schedule the meeting with them as attendees (\`attend\`), and ask for the token with
 \`contact_id\` instead of the app user fields. This is off in the kit; change \`scheduleMeeting\` and \`joinToken\`
-in the backend's Meet Hour client (${web === 'nextjs' ? '\`web/lib/meethour.ts\`' : '\`web/app/Support/MeetHour.php\`'}) if you need it.
+in the backend's Meet Hour client (\`${w.readme.client}\`) if you need it.
 See https://portal.meethour.io/docs/api (Meetings › Generate JWT).
 
 ## How it works
@@ -195,12 +204,12 @@ See https://portal.meethour.io/docs/api (Meetings › Generate JWT).
 - Joining: the backend creates the Meet Hour meeting and a join token; the web page embeds the meeting with
   \`meet-hour-react-web-sdk\` (or the external API script), the mobile app with the Meet Hour mobile SDK.
 - Webhooks are checked with HMAC-SHA256 (\`X-Signature\`) before anything is stored.
-- Data is kept in ${web === 'nextjs' ? 'a JSON file (`web/data/kit-store.json`)' : 'SQLite (`web/database/data/kit.sqlite`)'}; swap it for your database.
+- Data is kept in ${w.readme.store}; swap it for your database.
 
 ## Tests
 \`\`\`bash
-${web === 'nextjs' ? 'cd web && npm test' : 'cd web && php artisan test'}
-${mobile === 'react-native' ? 'cd mobile && npm test' : 'cd mobile && flutter test'}
+${w.readme.test}
+${m.readme.test}
 \`\`\`
 
 Photos: Unsplash (free licence), credits in \`web/public/themes/CREDITS.md\`.
@@ -214,10 +223,11 @@ function create({ theme, useCase, web, mobile, out }) {
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
   const config = { theme, useCase, stacks: { web, mobile } };
-  copyStack(STACKS.web[web].dir, join(out, 'web'));
-  copyStack(STACKS.mobile[mobile].dir, join(out, 'mobile'), Boolean(STACKS.mobile[mobile].platforms));
+  copyStack(STACKS.web[web], join(out, 'web'));
+  copyStack(STACKS.mobile[mobile], join(out, 'mobile'));
   writeKitFiles(join(out, 'web'), STACKS.web[web], config);
-  writeKitFiles(join(out, 'mobile'), STACKS.mobile[mobile], config);
+  // The mobile app reaches the kit server on the web stack's port (simulator: localhost, Android emulator: 10.0.2.2).
+  writeKitFiles(join(out, 'mobile'), STACKS.mobile[mobile], { ...config, apiPort: STACKS.web[web].port });
   writeFileSync(join(out, 'kit.config.json'), JSON.stringify(config, null, 2) + '\n');
   writeFileSync(join(out, '.env.example'), envExample(web, theme === 'my-brand' ? 'my-brand' : theme));
   writeFileSync(join(out, 'docker-compose.yml'), compose(web));
@@ -230,7 +240,8 @@ if (args['in-place']) {
   const config = { theme: args.theme ?? 'clinic', useCase: args['use-case'] ?? 'telehealth' };
   for (const kind of ['web', 'mobile']) {
     for (const [, stack] of Object.entries(STACKS[kind])) {
-      if (existsSync(join(root, stack.dir))) writeKitFiles(join(root, stack.dir), stack, { ...config, stacks: {} });
+      if (args.only && !String(args.only).split(',').includes(stack.id)) continue;
+      writeKitFiles(join(root, stack.dir), stack, { ...config, stacks: {} });
     }
   }
   console.log('Catalog, photos and kit.config.json written into stacks/*');
@@ -238,7 +249,7 @@ if (args['in-place']) {
   const theme = args.theme ?? (args.release ? 'clinic' : undefined);
   const useCase = args['use-case'] ?? (args.release ? 'telehealth' : undefined);
   if (!theme || !useCase || !args.web || !args.mobile) {
-    console.error('Usage: node scripts/create-kit.mjs --theme <key> --use-case <key> --web <nextjs|laravel> --mobile <react-native|flutter> [--out <dir>]');
+    console.error(`Usage: node scripts/create-kit.mjs --theme <key> --use-case <key> --web <${Object.keys(STACKS.web).join('|')}> --mobile <${Object.keys(STACKS.mobile).join('|')}> [--out <dir>]`);
     process.exit(1);
   }
   create({ theme, useCase, web: args.web, mobile: args.mobile, out: args.out ?? join(root, 'out', `${theme}-${useCase}`) });

@@ -30,6 +30,9 @@ describe('API base URL', () => {
     expect(resolveApiBase('kit.example.com', 'android')).toBe('http://kit.example.com');
     expect(resolveApiBase('', 'ios')).toBe('http://localhost:3000');
     expect(resolveApiBase(undefined, 'android')).toBe('http://10.0.2.2:3000');
+    expect(resolveApiBase('', 'ios', 4200)).toBe('http://localhost:4200');
+    expect(resolveApiBase(null, 'android', 8080)).toBe('http://10.0.2.2:8080');
+    expect(resolveApiBase('http://192.168.1.20:5000', 'android', 8080)).toBe('http://192.168.1.20:5000');
     expect(normaliseBase('https://kit.example.com///')).toBe('https://kit.example.com');
   });
 });
