@@ -119,7 +119,7 @@ function readme({ theme, useCase, web, mobile }) {
   const w = STACKS.web[web];
   const port = w.port;
   const mobileRun = mobile === 'react-native'
-    ? '```bash\ncd mobile\nnpm install\ncd ios && pod install && cd ..\nnpx react-native run-ios      # or: npx react-native run-android\n```\nThe app uses the Meet Hour React Native SDK (react-native-meet-hour-sdk) on React Native 0.84, the version the SDK is built for.'
+    ? '```bash\ncd mobile\nnpm install\ncd ios && pod install && cd ..\nnpx react-native run-ios      # or: npx react-native run-android\n```\nThe app uses the Meet Hour React Native SDK (react-native-meet-hour-sdk) on React Native 0.84, the version the SDK is built for. The name on the phone comes from \`mobile/kit.config.json\` (\`npm run set-app-name\` runs after \`npm install\`). With Ruby\'s bundler you can use \`bundle exec pod install\` instead.'
     : '```bash\ncd mobile\nflutter pub get\nflutter run\n```\nThe app uses the Meet Hour Flutter SDK (`meet_hour` on pub.dev).';
   return `# ${t.name} · ${u.name}
 

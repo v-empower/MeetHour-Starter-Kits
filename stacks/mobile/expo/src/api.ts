@@ -1,0 +1,182 @@
+// Kit API client (contract/kit-api.md). The app talks to the kit's web backend only: guest calls carry the booking's
+// private token (X-Booking-Token), host calls the host code (X-Host-Code). Every failure becomes a KitApiError with a
+// code the screens can act on: the API's own `error` ("not_admitted", "demo_unavailable", "host_auth" ...), or
+// "network" when the server could not be reached at all (with the URL that was tried).
+import type { Catalog, ConfigOption, Theme, UseCase } from './kit';
+
+export type Mode = 'demo' | 'live';
+
+export interface Session {
+  id: string; title: string; kind: 'slot' | 'group' | 'webinar' | 'queue'; startsAt: string; durationMin: number;
+  capacity: number; seatsLeft: number; status: 'scheduled' | 'live' | 'ended'; hasMeeting: boolean;
+}
+export interface Booking {
+  id: string; sessionId: string; name: string; email: string; notes: string;
+  status: 'booked' | 'waiting' | 'admitted' | 'joined' | 'left' | 'cancelled'; createdAt: string; updatedAt: string;
+}
+export interface Join {
+  domain: string; meetingId: string; jwt: string; passcode: string; apiKey?: string; displayName: string;
+  role: 'host' | 'guest'; demo: boolean; expiresAt?: string; scriptUrl?: string; apiBase?: string;
+  conference?: { toolbar?: string[]; config?: Record<string, unknown>; featureFlags?: Record<string, unknown> };
+}
+export interface WebhookEvent { id: string; type: string; meetingId: string; receivedAt: string; verified?: boolean; data?: unknown }
+export interface ServerConfig {
+  mode: Mode; appName?: string; theme: Theme; useCase: UseCase; conference: { domain: string }; hostCodeHint: string | null;
+}
+export interface Slot { startsAt: string; available: boolean }
+export interface Overview {
+  waiting: { booking: Booking; session: Session }[];
+  upcoming: { session: Session; bookings: Booking[] }[];
+  events: WebhookEvent[];
+  mode: Mode;
+}
+export interface ConferenceSettings {
+  toolbar: string[]; ui: Record<string, unknown>; config: Record<string, string | number | boolean>;
+  meetingOptions: string[]; themeColors: boolean; configSource: 'kit' | 'account';
+}
+export interface ConferenceAnswer {
+  settings: ConferenceSettings; toolbar: Catalog['conference']['toolbar']; configOptions: ConfigOption[]; mode: Mode;
+}
+export interface Contact { id: string; name: string; email: string }
+export interface Recording { name: string; date: string; duration: string; meetingId: string }
+
+export class KitApiError extends Error {
+  constructor(
+    message: string,
+    /** The API's error code, "network" (no answer), "timeout", "bad_response" (not JSON) or "http_<status>". */
+    public code: string,
+    /** HTTP status; 0 when the server was not reached. */
+    public status: number,
+    /** The full URL that was requested. */
+    public url: string,
+    /** The parsed error body (extra fields such as startsAt for "too_early"). */
+    public body: Record<string, unknown> = {},
+  ) {
+    super(message);
+    this.name = 'KitApiError';
+  }
+}
+
+export const isUnreachable = (e: unknown): e is KitApiError => e instanceof KitApiError && (e.code === 'network' || e.code === 'timeout');
+export const isDemoUnavailable = (e: unknown): e is KitApiError => e instanceof KitApiError && e.code === 'demo_unavailable';
+export const isHostAuth = (e: unknown): e is KitApiError => e instanceof KitApiError && (e.code === 'host_auth' || e.status === 401);
+
+export interface RequestOptions {
+  method?: 'GET' | 'POST';
+  body?: unknown;
+  bookingToken?: string | null;
+  hostCode?: string | null;
+  timeoutMs?: number;
+}
+
+export interface ClientOptions {
+  baseUrl: string;
+  fetch?: typeof fetch;
+  timeoutMs?: number;
+}
+
+/** Normalise a base URL: no trailing slash, http:// added when no scheme is given. */
+export function normaliseBase(url: string): string {
+  const trimmed = url.trim().replace(/\/+$/, '');
+  if (!trimmed) return trimmed;
+  return /^https?:\/\//i.test(trimmed) ? trimmed : `http://${trimmed}`;
+}
+
+/** The kit API base URL: explicit setting, else the computer running the simulator / emulator. */
+export function resolveApiBase(explicit: string | null | undefined, os: string): string {
+  if (explicit && explicit.trim()) return normaliseBase(explicit);
+  return os === 'android' ? 'http://10.0.2.2:3000' : 'http://localhost:3000';
+}
+
+export function createClient({ baseUrl, fetch: fetchImpl = globalThis.fetch, timeoutMs = 15000 }: ClientOptions) {
+  const base = normaliseBase(baseUrl);
+
+  async function request<T>(path: string, opts: RequestOptions = {}): Promise<T> {
+    const url = `${base}${path}`;
+    const method = opts.method ?? (opts.body !== undefined ? 'POST' : 'GET');
+    const headers: Record<string, string> = { Accept: 'application/json' };
+    if (opts.body !== undefined || method === 'POST') headers['Content-Type'] = 'application/json';
+    if (opts.bookingToken) headers['X-Booking-Token'] = opts.bookingToken;
+    if (opts.hostCode) headers['X-Host-Code'] = opts.hostCode;
+
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      controller?.abort();
+    }, opts.timeoutMs ?? timeoutMs);
+
+    let res: Response;
+    try {
+      res = await fetchImpl(url, {
+        method,
+        headers,
+        body: opts.body !== undefined ? JSON.stringify(opts.body) : method === 'POST' ? '{}' : undefined,
+        signal: controller?.signal,
+      });
+    } catch {
+      throw timedOut
+        ? new KitApiError(`The kit server at ${base} did not answer in time.`, 'timeout', 0, url)
+        : new KitApiError(`Can't reach the kit server at ${base}.`, 'network', 0, url);
+    } finally {
+      clearTimeout(timer);
+    }
+
+    const text = await res.text().catch(() => '');
+    let json: Record<string, unknown> | null = null;
+    try {
+      json = text ? (JSON.parse(text) as Record<string, unknown>) : {};
+    } catch {
+      json = null;
+    }
+    if (!res.ok) {
+      const code = json && typeof json.error === 'string' ? json.error : `http_${res.status}`;
+      const message = json && typeof json.message === 'string' && json.message ? json.message : `The kit server answered ${res.status}.`;
+      throw new KitApiError(message, code, res.status, url, json ?? {});
+    }
+    if (json === null) {
+      throw new KitApiError(`The kit server at ${base} did not answer with JSON. Is apiUrl pointing at the kit's web app?`, 'bad_response', res.status, url);
+    }
+    return json as T;
+  }
+
+  const post = <T>(path: string, body: unknown = {}, opts: RequestOptions = {}) => request<T>(path, { ...opts, method: 'POST', body });
+  const guest = (token: string | null | undefined) => ({ bookingToken: token ?? '' });
+  const host = (code: string | null | undefined) => ({ hostCode: code ?? '' });
+  const id = encodeURIComponent;
+
+  return {
+    baseUrl: base,
+    request,
+    health: () => request<{ ok: boolean; mode: Mode; theme: string; useCase: string; version: string }>('/api/kit/health'),
+    config: () => request<ServerConfig>('/api/kit/config'),
+    slots: (date: string) => request<{ date: string; timezone: string; slots: Slot[] }>(`/api/kit/slots?date=${id(date)}`),
+    sessions: () => request<{ sessions: Session[] }>('/api/kit/sessions'),
+    book: (body: { name: string; email: string; notes?: string; startsAt?: string; sessionId?: string }) =>
+      post<{ booking: Booking; session: Session; guestToken: string }>('/api/kit/bookings', body),
+    booking: (bookingId: string, token: string | null | undefined) =>
+      request<{ booking: Booking; session: Session }>(`/api/kit/bookings/${id(bookingId)}`, guest(token)),
+    checkin: (bookingId: string, token: string | null | undefined) =>
+      post<{ booking: Booking }>(`/api/kit/bookings/${id(bookingId)}/checkin`, {}, guest(token)),
+    join: (bookingId: string, token: string | null | undefined) =>
+      post<{ join: Join }>(`/api/kit/bookings/${id(bookingId)}/join`, {}, guest(token)),
+    host: {
+      login: (code: string) => post<{ ok: true }>('/api/kit/host/login', { code }),
+      overview: (code: string) => request<Overview>('/api/kit/host/overview', host(code)),
+      admit: (code: string, bookingId: string) => post<{ booking: Booking }>(`/api/kit/host/bookings/${id(bookingId)}/admit`, {}, host(code)),
+      join: (code: string, sessionId: string, name?: string) =>
+        post<{ join: Join }>(`/api/kit/host/sessions/${id(sessionId)}/join`, name ? { name } : {}, host(code)),
+      createSession: (code: string, body: { title: string; startsAt: string; durationMin: number; capacity: number }) =>
+        post<{ session: Session }>('/api/kit/host/sessions', body, host(code)),
+      conference: (code: string) => request<ConferenceAnswer>('/api/kit/host/conference', host(code)),
+      saveConference: (code: string, body: Partial<Pick<ConferenceSettings, 'toolbar' | 'config' | 'themeColors' | 'configSource'>>) =>
+        post<{ settings: ConferenceSettings }>('/api/kit/host/conference', body, host(code)),
+      resetConference: (code: string) => post<{ settings: ConferenceSettings }>('/api/kit/host/conference/reset', {}, host(code)),
+      webhookTest: (code: string) => post<{ event: WebhookEvent }>('/api/kit/host/webhook-test', {}, host(code)),
+      contacts: (code: string) => request<{ contacts: Contact[] }>('/api/kit/host/contacts', host(code)),
+      recordings: (code: string) => request<{ recordings: Recording[] }>('/api/kit/host/recordings', host(code)),
+    },
+  };
+}
+
+export type KitClient = ReturnType<typeof createClient>;
