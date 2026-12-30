@@ -13,10 +13,12 @@ use case**, themed for your industry, running in one command. Pick them in the M
   (available now); Website video support, Interviews and hiring, Paid sessions, Sales demos, Town hall and live stream,
   Virtual tours, Remote inspection, Live shopping, Marketplace consultations, Citizen and member services, Team
   meetings, Fundraising, White-label, Quality review (coming next). Any theme works with any use case.
-- **Technologies**: a kit is one web stack (with its own backend) plus one mobile stack. Available now: web
-  **Next.js** or **Laravel**, mobile **React Native (Expo)** or **Flutter**. Coming in batches, every technology Meet
-  Hour offers:
-  - batch 2: React + Node.js, Angular, Vue.js, Node.js (Express), Django, ASP.NET Core, Spring Boot; Android (Kotlin), iOS (Swift);
+- **Technologies**: a kit is one web stack (with its own backend) plus one mobile stack. Available now:
+  - web: **Next.js**, **Laravel**, **React + Node.js**, **Angular**, **Vue.js**, **Node.js (Express)**, **Django**,
+    **ASP.NET Core**, **Spring Boot**;
+  - mobile: **React Native**, **Flutter**, **Android (Kotlin)**, **iOS (Swift)**.
+
+  Coming in batches, every technology Meet Hour offers:
   - batch 3: Core PHP, CodeIgniter, WordPress, Python / Flask, FastAPI, Java (Servlets / JSP), ASP.NET MVC 5, Blazor; Android (Java), iOS (Objective-C);
   - batch 4: jQuery, JavaScript / HTML, Sails.js, Go, Ruby on Rails, Flutter Web;
   - batch 5: Nuxt, SvelteKit, NestJS, Symfony, Remix, Astro, Laravel + Inertia / Livewire, Phoenix, Rust (Axum), htmx, Shopify app, Drupal module; Ionic + Capacitor, .NET MAUI, Kotlin Multiplatform; Electron and Tauri (desktop).
@@ -36,16 +38,18 @@ cp .env.example .env
 docker compose up
 ```
 
-Open http://localhost:3000 (Laravel kits: http://localhost:8000). Host dashboard: `/host`, code `demo` in demo mode.
-The mobile app: see the kit's README (`cd mobile && npm install && npx expo run:ios`, or `flutter run`).
+Open the web app on its stack's port: http://localhost:3000 (Next.js, React + Node.js, Node.js Express), 8000
+(Laravel, Django), 4200 (Angular), 5173 (Vue.js), 5000 (ASP.NET Core) or 8080 (Spring Boot). Host dashboard: `/host`,
+code `demo` in demo mode. The mobile app: see the kit's README (React Native, `flutter run`, Android Studio or
+`./gradlew installDebug`, Xcode after `pod install`); it finds the web app on that port.
 
 ## Every kit has
 | | |
 |---|---|
 | Pages | Home (theme photo and texts), booking (slots, timetable, registration or queue), waiting room, video call with the embedded Meet Hour meeting, host dashboard (admit, start as host, Meeting settings, webhooks, contacts, recordings) |
 | Backend | The kit API ([contract/kit-api.md](contract/kit-api.md)): access token, schedule meeting, join tokens (Generate JWT with `ui_config` / `config`), webinars, contacts, recordings, webhook receiver with HMAC-SHA256 signature check |
-| Mobile | The same screens with the Meet Hour mobile SDK (React Native or Flutter), theme tokens, light and dark |
-| Run | `docker compose up` for the web app and API, one command per mobile stack |
+| Mobile | The same screens with the Meet Hour mobile SDK (React Native, Flutter, native Android in Kotlin or native iOS in Swift), theme tokens, light and dark |
+| Run | `docker compose up` for the web app and API (every web stack), one command per mobile stack |
 | Quality | Tests per stack, a smoke test of the whole flow ([scripts/smoke.mjs](scripts/smoke.mjs)), CI building every stack for each use case, overflow-checked pages at 390–1920 px in light and dark |
 
 ## Repository
@@ -57,7 +61,8 @@ The mobile app: see the kit's README (`cd mobile && npm install && npx expo run:
 | `catalog/photos/` | Theme photos (Unsplash licence, [credits](catalog/photos/CREDITS.md)) |
 | `contract/kit-api.md` | The kit API every web backend implements and every mobile app calls |
 | `stacks/web/<stack>/`, `stacks/mobile/<stack>/` | One template per stack; themes and use cases are data, never copies |
-| `scripts/create-kit.mjs` | Assemble a kit; `--in-place` to develop inside a stack |
+| `stacks/*/<stack>/kit-stack.json` | How a stack goes into a kit: port, where the catalog and photos go, Docker data folder, README commands |
+| `scripts/create-kit.mjs` | Assemble a kit; `--in-place [--only <stack>]` to develop inside a stack |
 | `scripts/package-release.mjs` | Release archives (`<web>-<mobile>.zip`) the portal's download endpoint serves |
 | `.github/workflows/ci.yml` | The CI matrix |
 

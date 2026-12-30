@@ -15,7 +15,9 @@ Errors: HTTP 4xx/5xx with `{ "error": "<code>", "message": "<human text>" }`.
 The backend resolves the theme and use case: `KIT_THEME` / `KIT_USE_CASE` in `.env` (the Meet Hour Studio download
 writes `KIT_THEME` and, for "My brand", `KIT_BRAND_NAME`, `KIT_BRAND_PRIMARY`, `KIT_BRAND_ACCENT`, `KIT_BRAND_LOGO_URL`)
 over `kit.config.json`. Mobile apps read the result from `GET /api/kit/config` at start and use their bundled
-`kit.config.json` + catalog only while the server cannot be reached.
+`kit.config.json` + catalog only while the server cannot be reached. They find the backend at `apiUrl` in their
+`kit.config.json` (a phone: the computer's address or the deployed web app), else at the simulator's / emulator's host
+(`localhost` / `10.0.2.2`) on `apiPort`, the web stack's port, which the kit generator writes there.
 
 ## Objects
 ```jsonc
