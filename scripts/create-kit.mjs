@@ -22,7 +22,7 @@ export const STACKS = {
   mobile: { 'react-native': { dir: 'stacks/mobile/expo', kitDir: 'kit', label: 'React Native (Expo)' },
             flutter: { dir: 'stacks/mobile/flutter', kitDir: 'kit', label: 'Flutter' } },
 };
-const SKIP = new Set(['node_modules', '.next', 'vendor', '.expo', 'build', '.dart_tool', '.gradle', 'Pods', 'DerivedData', '.idea', '.turbo', 'coverage', 'ios', 'android', '.env', '.env.local', 'kit-store.json', 'database.sqlite', 'test-results']);
+const SKIP = new Set(['node_modules', '.next', 'vendor', '.expo', 'build', '.dart_tool', '.gradle', 'Pods', 'DerivedData', '.idea', '.turbo', 'coverage', 'ios', 'android', '.env', '.env.local', 'kit-store.json', 'database.sqlite', 'test-results', 'next-env.d.ts', 'tsconfig.tsbuildinfo']);
 // ios/ and android/ are generated (expo prebuild); Flutter keeps its own platform folders, copied below.
 
 function copyStack(from, to, keepPlatforms = false) {
@@ -52,7 +52,7 @@ function writeKitFiles(dir, stack, config) {
   }
 }
 
-const envExample = (web) => `# Meet Hour starter kit. Copy to .env, fill in what you have, then: docker compose up
+const envExample = (web, theme) => `# Meet Hour starter kit. Copy to .env, fill in what you have, then: docker compose up
 # Leave the four MEETHOUR_ account values empty to run in DEMO MODE: sample data and a 10-minute test meeting.
 
 # Meet Hour dashboard › Developers (Developer plan and up; trials work too)
@@ -73,8 +73,14 @@ HOST_ACCESS_CODE=
 KIT_TIMEZONE=UTC
 KIT_JOIN_EARLY_MINUTES=10
 KIT_PUBLIC_URL=http://localhost:${STACKS.web[web].port}
-# KIT_THEME=clinic        # any of the 22 themes, overrides kit.config.json
-# KIT_USE_CASE=telehealth
+# The look: one of the 22 themes, or my-brand with the KIT_BRAND_ values (the Meet Hour Studio fills these in)
+KIT_THEME=${theme}
+KIT_BRAND_NAME=
+KIT_BRAND_PRIMARY=
+KIT_BRAND_ACCENT=
+KIT_BRAND_LOGO_URL=
+# Use case: empty = the one in kit.config.json
+KIT_USE_CASE=
 MEETHOUR_API_BASE=https://api.meethour.io
 MEETHOUR_CONFERENCE_DOMAIN=meethour.io
 MEETHOUR_SDK_RELEASE=v2.4.6
@@ -192,9 +198,9 @@ function create({ theme, useCase, web, mobile, out }) {
   writeKitFiles(join(out, 'web'), STACKS.web[web], config);
   writeKitFiles(join(out, 'mobile'), STACKS.mobile[mobile], config);
   writeFileSync(join(out, 'kit.config.json'), JSON.stringify(config, null, 2) + '\n');
-  writeFileSync(join(out, '.env.example'), envExample(web));
+  writeFileSync(join(out, '.env.example'), envExample(web, theme === 'my-brand' ? 'my-brand' : theme));
   writeFileSync(join(out, 'docker-compose.yml'), compose(web));
-  writeFileSync(join(out, 'README.md'), readme(config));
+  writeFileSync(join(out, 'README.md'), readme({ theme, useCase, web, mobile }));
   writeFileSync(join(out, '.gitignore'), '.env\nnode_modules/\n');
   console.log(`Kit ${theme}-${useCase} (${web} + ${mobile}) → ${relative(process.cwd(), out) || out}`);
 }

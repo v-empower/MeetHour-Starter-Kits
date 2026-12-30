@@ -1,26 +1,66 @@
 #!/usr/bin/env node
-// Release archives the portal's download endpoint serves: one <web>-<mobile>.zip per pair (a complete kit with every
-// theme and use case inside; the portal writes kit.config.json for the chosen theme and use case), plus manifest.json.
-//   node scripts/package-release.mjs [--out out/release]
+// The release the Meet Hour portal serves (Developers › Starter kits):
+//  - one archive per use case × web × mobile: <use_case>-<web>-<mobile>.zip, a complete kit with every theme inside
+//    (the theme is KIT_THEME in .env, which the Studio sets on download; the portal's own download writes kit.config.json);
+//  - manifest.json in the Studio's schema 1 (use cases, stacks, theme extras, kits with archive, size, sha256, files, run);
+//  - kit-catalog.json.
+//   node scripts/package-release.mjs [--out out/release] [--version 1.0.0]
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { cpSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const outArg = process.argv.indexOf('--out');
-const out = outArg > 0 ? process.argv[outArg + 1] : join(root, 'out/release');
-const pairs = [['nextjs', 'react-native'], ['nextjs', 'flutter'], ['laravel', 'react-native'], ['laravel', 'flutter']];
+const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : fallback; };
+const out = arg('out', join(root, 'out/release'));
+const portal = JSON.parse(readFileSync(join(root, 'catalog/manifest.json'), 'utf8'));
+const version = arg('version', portal.version);
+const stacks = Object.fromEntries(portal.stacks.map((s) => [s.key, s]));
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
-for (const [web, mobile] of pairs) {
-  const dir = join(out, `${web}-${mobile}`);
-  execFileSync('node', [join(root, 'scripts/create-kit.mjs'), '--release', '--web', web, '--mobile', mobile, '--out', dir], { stdio: 'inherit' });
-  execFileSync('zip', ['-qr', '-X', join(out, `${web}-${mobile}.zip`), '.'], { cwd: dir });
-  rmSync(dir, { recursive: true, force: true });
+const kits = [];
+for (const kit of portal.kits) {
+  const theme = portal.themes.find((t) => t.default_use_case === kit.use_case)?.key ?? 'clinic';
+  for (const web of kit.web) for (const mobile of kit.mobile) {
+    const id = `${kit.use_case}-${web}-${mobile}`;
+    const dir = join(out, id);
+    execFileSync('node', [join(root, 'scripts/create-kit.mjs'), '--theme', theme, '--use-case', kit.use_case, '--web', web, '--mobile', mobile, '--out', dir], { stdio: 'inherit' });
+    const files = execFileSync('find', ['.', '-type', 'f'], { cwd: dir, encoding: 'utf8' }).split('\n').filter(Boolean).map((f) => f.replace(/^\.\//, '')).sort();
+    const archive = `${id}.zip`;
+    execFileSync('zip', ['-qr', '-X', join(out, archive), '.'], { cwd: dir });
+    rmSync(dir, { recursive: true, force: true });
+    const bytes = readFileSync(join(out, archive));
+    kits.push({
+      id, use_case: kit.use_case, web, mobile, archive,
+      size_bytes: statSync(join(out, archive)).size,
+      sha256: createHash('sha256').update(bytes).digest('hex'),
+      file_count: files.length,
+      files: files.filter((f) => !f.includes('/themes/') && !f.endsWith('.jpg')),
+      run: { web: stacks[web].dev ?? [], mobile: stacks[mobile].run ?? [], docker: 'docker compose up' },
+    });
+  }
 }
-const manifest = JSON.parse(readFileSync(join(root, 'catalog/manifest.json'), 'utf8'));
-writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+
+// The Studio's schema 1 (Developers › Starter kits reads it from STARTER_KITS_MANIFEST_URL).
+const studio = {
+  schema: 1,
+  version,
+  generated_at: new Date().toISOString(),
+  themes: portal.themes.map((t) => ({ id: t.key, group: t.group, default_use_case: t.default_use_case, tagline: t.tagline })),
+  use_cases: portal.use_cases.map((u) => ({
+    id: u.key, name: u.name, summary: u.summary, icon: u.emoji, plan: u.plan, status: u.status,
+    pages: u.pages.map((p) => ({ id: p.key, label: p.name, default: p.default, plan: p.plan_badge ?? null })),
+    conference: u.conference,
+  })),
+  stacks: Object.fromEntries(['web', 'mobile', 'desktop'].map((kind) => [kind, portal.stacks.filter((s) => s.kind === kind).map((s) => ({
+    id: s.key, name: s.version ? `${s.name} ${s.version}`.replace(/ Expo SDK/, ' · Expo SDK') : s.name, language: s.language,
+    available: s.status === 'available', batch: s.batch, sdk: s.sdk,
+  }))])),
+  conference: portal.conference,
+  kits,
+};
+writeFileSync(join(out, 'manifest.json'), JSON.stringify(studio, null, 2) + '\n');
 cpSync(join(root, 'catalog/kit-catalog.json'), join(out, 'kit-catalog.json'));
-console.log(`Release archives in ${out}`);
+console.log(`Release ${version}: ${kits.length} kits in ${out}`);

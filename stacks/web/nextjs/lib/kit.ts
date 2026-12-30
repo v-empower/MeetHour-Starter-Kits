@@ -89,9 +89,21 @@ export function kitConfig(): KitConfig {
 export function theme(): Theme {
   const { catalog: c, config } = load();
   const key = process.env.KIT_THEME || config.theme || 'clinic';
-  if (key === 'my-brand' && config.brand) {
+  if (key === 'my-brand') {
+    // "My brand": .env (KIT_BRAND_*, written by the Studio download) over kit.config.json brand over the corporate theme.
     const base = c.themes.find((t) => t.key === 'corporate') ?? c.themes[0];
-    return { ...base, ...config.brand, key: 'my-brand', texts: { ...base.texts, ...stripEmpty(config.brand.texts ?? {}) } } as Theme;
+    const brand = config.brand ?? {};
+    const hex = (v?: string) => (v && /^#[0-9a-f]{6}$/i.test(v.trim()) ? v.trim().toLowerCase() : undefined);
+    const primary = hex(process.env.KIT_BRAND_PRIMARY) ?? brand.colors?.primary ?? base.colors.primary;
+    const accent = hex(process.env.KIT_BRAND_ACCENT) ?? brand.colors?.accent ?? base.colors.accent;
+    const envColors = hex(process.env.KIT_BRAND_PRIMARY)
+      ? { primary, primary_hover: primary, dark: mixDark(primary), accent, on_primary: '#ffffff' } : undefined;
+    const logo = (process.env.KIT_BRAND_LOGO_URL || '').startsWith('https://') ? process.env.KIT_BRAND_LOGO_URL : brand.logo ?? null;
+    return {
+      ...base, ...brand, key: 'my-brand', name: process.env.KIT_BRAND_NAME || brand.name || base.name,
+      colors: envColors ?? { ...base.colors, ...(brand.colors ?? {}), accent }, logo,
+      texts: { ...base.texts, ...stripEmpty(brand.texts ?? {}) },
+    } as Theme;
   }
   return c.themes.find((t) => t.key === key) ?? c.themes.find((t) => t.key === 'clinic')!;
 }
@@ -104,7 +116,15 @@ export function useCase(): UseCase {
 
 export function appName(): string {
   const { config } = load();
-  return process.env.KIT_APP_NAME || config.appName || (config.theme === 'my-brand' && config.brand?.name) || theme().name;
+  const mine = (process.env.KIT_THEME || config.theme) === 'my-brand';
+  return process.env.KIT_APP_NAME || config.appName || (mine ? process.env.KIT_BRAND_NAME || config.brand?.name : '') || theme().name;
+}
+
+/** A colour 55% of the way to black (the brand's dark shade for footers and bands). */
+function mixDark(hex: string): string {
+  const n = parseInt(hex.slice(1), 16);
+  const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(v * 0.45));
+  return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
 }
 
 function stripEmpty<T extends object>(o: T): Partial<T> {
