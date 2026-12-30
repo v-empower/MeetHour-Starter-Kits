@@ -8,12 +8,12 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : fallback; };
-const out = arg('out', join(root, 'out/release'));
+const out = resolve(arg('out', join(root, 'out/release')));
 const portal = JSON.parse(readFileSync(join(root, 'catalog/manifest.json'), 'utf8'));
 const version = arg('version', portal.version);
 const stacks = Object.fromEntries(portal.stacks.map((s) => [s.key, s]));
