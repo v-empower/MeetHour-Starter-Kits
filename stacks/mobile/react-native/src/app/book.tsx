@@ -3,7 +3,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { router } from '../nav';
 import { useKit } from '../kit-context';
-import { isUnreachable, type Session, type Slot } from '../api';
+import { errorMessage, isUnreachable, type Session, type Slot } from '../api';
+import { needsPayment } from '../features';
 import { formatClock, formatTime, nextWeekdays, ymd } from '../fill';
 import { saveBooking } from '../storage';
 import { LoadProblem } from '../components/problems';
@@ -63,12 +64,16 @@ export default function Book() {
         ...(flow === 'one_to_one' ? { startsAt: pick } : {}),
         ...(flow === 'group' || flow === 'webinar' ? { sessionId: pick } : {}),
       });
-      await saveBooking({ id: r.booking.id, title: r.session.title, startsAt: r.session.startsAt, durationMin: r.session.durationMin }, r.guestToken);
-      router.replace({ pathname: '/waiting/[id]', params: { id: r.booking.id, t: r.guestToken } });
+      await saveBooking({
+        id: r.booking.id, title: r.session.title, startsAt: r.session.startsAt, durationMin: r.session.durationMin,
+        name: r.booking.name, email: r.booking.email,
+      }, r.guestToken);
+      // Paid bookings: the payment step first (the seat is held meanwhile).
+      router.replace({ pathname: needsPayment(r.booking) ? '/pay/[id]' : '/waiting/[id]', params: { id: r.booking.id, t: r.guestToken } });
     } catch (e) {
       setBusy(false);
       if (isUnreachable(e)) setLoadError(e);
-      else setError((e as Error).message);
+      else setError(errorMessage(e));
       // A taken slot or a full session: show the fresh picture.
       if ((e as { code?: string }).code === 'taken' || (e as { code?: string }).code === 'full') load();
     }

@@ -35,7 +35,17 @@ export interface Copy {
   waiting: Record<string, string | string[]> & { tips?: string[] };
   visit: Record<string, string>;
   host: Record<string, string>;
+  // 1.1 (use case features); older catalogs lack them, src/features.ts fills the gaps.
+  pay?: Record<string, string>;
+  shop?: Record<string, string>;
+  observer?: Record<string, string>;
+  plan?: Record<string, string>;
 }
+
+/** What a use case takes payments for (contract "Payments"). Amounts in minor units (cents). */
+export interface Payment { mode: 'booking' | 'products'; price?: number; currency?: string; label?: string }
+/** A product in the catalog (the API answers imageUrl instead of image). */
+export interface CatalogProduct { id: string; name: string; description?: string; price: number; currency: string; image?: string }
 
 export type Flow = 'one_to_one' | 'queue' | 'group' | 'webinar';
 
@@ -54,6 +64,11 @@ export interface UseCase {
   copy: Copy;
   session: { noun: string; nounPlural: string; durationMin: number; capacity: number };
   conference?: { toolbar: string[]; ui: Record<string, unknown>; config: Record<string, unknown>; meeting_options: string[] };
+  // Use case features (contract/kit-api.md "Use case features").
+  payment?: Payment | null;
+  products?: CatalogProduct[];
+  observer?: boolean;
+  whiteLabel?: boolean;
 }
 
 export interface ConfigOption { key: string; kind: 'bool' | 'int' | 'enum'; label: string; values?: string[]; min?: number; max?: number }

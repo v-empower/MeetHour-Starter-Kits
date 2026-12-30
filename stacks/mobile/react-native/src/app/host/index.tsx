@@ -1,12 +1,14 @@
 // Host dashboard: sign in with the host code (kept in the keychain), see who is waiting and admit them, start a
-// session as host (moderator), add sessions (classes, webinars), and open the meeting settings, webhooks, contacts
-// and recordings. Refreshes every 5 seconds while it is on screen.
+// session as host (moderator), watch one silently (quality review), add sessions (classes, webinars), see orders (use
+// cases that sell) and who has paid (paid bookings), and open the meeting settings, webhooks, contacts and recordings.
+// Refreshes every 5 seconds while it is on screen.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { router, Stack } from '../../nav';
 import { useKit } from '../../kit-context';
-import { isHostAuth, isUnreachable, type Overview } from '../../api';
+import { errorMessage, isHostAuth, isUnreachable, type Booking, type Order, type Overview } from '../../api';
 import { formatTime, nextDays, ymd } from '../../fill';
+import { formatMoney, hasObserver, observerCopy, payCopy, planBadge, sellsProducts, shopCopy, type PayCopy } from '../../features';
 import { usePolling } from '../../hooks';
 import { LoadProblem } from '../../components/problems';
 import { Stepper } from '../../components/Stepper';
@@ -70,7 +72,11 @@ function SignIn({ notice }: { notice?: string }) {
 }
 
 function Dashboard({ code }: { code: string }) {
-  const { api, f, useCase: u, signOut, t } = useKit();
+  const { api, f, useCase: u, signOut, t, payments } = useKit();
+  const pay = payCopy(u);
+  const observer = hasObserver(u);
+  const observe = observerCopy(u);
+  const plan = planBadge(u);
   const [data, setData] = useState<Overview | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [actionError, setActionError] = useState('');
@@ -101,7 +107,7 @@ function Dashboard({ code }: { code: string }) {
       if (done) setNote(done);
       await load();
     } catch (e) {
-      setActionError((e as Error).message);
+      setActionError(errorMessage(e));
     }
   }
 
@@ -111,10 +117,17 @@ function Dashboard({ code }: { code: string }) {
 
   const canAdd = u.flow === 'group' || u.flow === 'webinar';
   const start = (sessionId: string) => router.push({ pathname: '/host/session/[id]', params: { id: sessionId } });
+  const watch = (sessionId: string) => router.push({ pathname: '/host/session/[id]', params: { id: sessionId, observe: '1' } });
+  const observeButton = (sessionId: string) => observer ? (
+    <Button small variant="secondary" icon="eye" title={observe.button} accessibilityLabel={`${observe.button}: ${observe.hint}`} onPress={() => watch(sessionId)} />
+  ) : null;
+  const showOrders = sellsProducts(payments) || Boolean(data.orders?.length);
   return (
     <Screen>
       <Stack.Screen options={{ headerRight: () => <Button title="Sign out" small variant="ghost" onPress={() => signOut()} /> }} />
+      {plan ? <Badge tone="wait">{plan}</Badge> : null}
       <Muted>{data.mode === 'demo' ? 'Demo mode: sample data and 10-minute test meetings.' : 'Live: meetings on your Meet Hour account.'}</Muted>
+      {observer ? <Muted style={{ fontSize: 14 }}>{observe.button}: {observe.hint}</Muted> : null}
       {error && isUnreachable(error) ? <Alert tone="error">The kit server stopped answering. Still trying…</Alert> : null}
       {actionError ? <Alert tone="error">{actionError}</Alert> : null}
       {note ? <Alert>{note}</Alert> : null}
@@ -134,6 +147,7 @@ function Dashboard({ code }: { code: string }) {
                 <>
                   <Button small title={f(u.copy.host.admit)} onPress={() => act(() => api.host.admit(code, booking.id), `${booking.name} can join now.`)} />
                   <Button small variant="ghost" title={f(u.copy.host.join)} onPress={() => start(session.id)} />
+                  {observeButton(session.id)}
                 </>
               }
             />
@@ -147,16 +161,19 @@ function Dashboard({ code }: { code: string }) {
           <ListRow
             key={session.id}
             title={session.title}
-            subtitle={`${formatTime(session.startsAt)} · ${session.durationMin} min · ${bookings.length ? bookings.map((b) => b.name).join(', ') : `No ${u.guestLabel.toLowerCase()}s yet`}`}
+            subtitle={`${formatTime(session.startsAt)} · ${session.durationMin} min · ${bookings.length ? bookings.map((b) => guestLine(b, pay)).join(', ') : `No ${u.guestLabel.toLowerCase()}s yet`}`}
             right={
               <>
                 {session.status === 'live' ? <Badge tone="live">Live</Badge> : null}
                 <Button small title={f(u.copy.host.join)} onPress={() => start(session.id)} />
+                {observeButton(session.id)}
               </>
             }
           />
         ))}
       </Card>
+
+      {showOrders ? <Orders orders={data.orders ?? []} /> : null}
 
       {canAdd ? <NewSession code={code} onAdded={(title) => act(async () => undefined, `${title} added.`)} /> : (
         <Card tone="surface">
@@ -174,6 +191,43 @@ function Dashboard({ code }: { code: string }) {
       </Card>
       <Muted style={{ fontSize: 13 }}>Signed in on this device. Kit server: <Text style={{ color: t.muted }}>{api.baseUrl}</Text></Muted>
     </Screen>
+  );
+}
+
+/** "Jordan Reyes (Paid)": a guest with the booking's payment status, for paid bookings. */
+function guestLine(b: Booking, pay: PayCopy): string {
+  return b.paymentStatus === 'paid' ? `${b.name} (${pay.paid})` : b.paymentStatus === 'unpaid' ? `${b.name} (${pay.unpaid})` : b.name;
+}
+
+/** The latest orders (live shopping) or gifts (fundraising). */
+function Orders({ orders }: { orders: Order[] }) {
+  const { useCase: u } = useKit();
+  const copy = shopCopy(u);
+  const pay = payCopy(u);
+  const paidTotal = orders.filter((o) => o.status === 'paid');
+  const currency = paidTotal[0]?.currency;
+  const sum = paidTotal.filter((o) => o.currency === currency).reduce((n, o) => n + o.amount, 0);
+  return (
+    <Card>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+        <H2>{copy.orders}</H2>
+        <Badge>{orders.length}</Badge>
+        {currency && sum ? <Badge tone="live">{`${pay.paid} ${formatMoney(sum, currency)}`}</Badge> : null}
+      </View>
+      {orders.length === 0 ? <Muted>{copy.empty}</Muted> : orders.map((o) => (
+        <ListRow
+          key={o.id}
+          title={`${o.productName}${o.quantity > 1 ? ` × ${o.quantity}` : ''}`}
+          subtitle={`${o.buyerName} · ${o.buyerEmail}\n${formatTime(o.createdAt)}`}
+          right={
+            <>
+              <Muted style={{ fontSize: 15, fontWeight: '700' }}>{formatMoney(o.amount, o.currency)}</Muted>
+              <Badge tone={o.status === 'paid' ? 'live' : 'wait'}>{o.status === 'paid' ? pay.paid : pay.unpaid}</Badge>
+            </>
+          }
+        />
+      ))}
+    </Card>
   );
 }
 

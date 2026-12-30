@@ -16,6 +16,7 @@ export type RootStackParamList = {
   Home: undefined;
   Book: undefined;
   Waiting: { id: string; t?: string };
+  Pay: { id: string; t?: string };
   Visit: { id: string; t?: string };
   Ended: { who?: string; id?: string; t?: string } | undefined;
   Host: undefined;
@@ -23,7 +24,7 @@ export type RootStackParamList = {
   HostWebhooks: undefined;
   HostContacts: undefined;
   HostRecordings: undefined;
-  HostSession: { id: string };
+  HostSession: { id: string; observe?: string };
 };
 type RouteName = keyof RootStackParamList;
 
@@ -32,6 +33,7 @@ export const PATHS: Record<string, RouteName> = {
   '/': 'Home',
   '/book': 'Book',
   '/waiting/[id]': 'Waiting',
+  '/pay/[id]': 'Pay',
   '/visit/[id]': 'Visit',
   '/ended': 'Ended',
   '/host': 'Host',
@@ -42,7 +44,7 @@ export const PATHS: Record<string, RouteName> = {
   '/host/session/[id]': 'HostSession',
 };
 
-/** Deep links: meethourkit://book, meethourkit://waiting/<id>?t=<token>, meethourkit://host/settings ... */
+/** Deep links: meethourkit://book, meethourkit://waiting/<id>?t=<token>, meethourkit://pay/<id>?t=<token> ... */
 export const linking: LinkingOptions<RootStackParamList> = {
   prefixes: ['meethourkit://'],
   config: {

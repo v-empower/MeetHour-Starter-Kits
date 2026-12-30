@@ -6,13 +6,15 @@ import { router, useFocusEffect } from '../nav';
 import { useKit } from '../kit-context';
 import { hasBooking } from '../kit';
 import { formatTime } from '../fill';
+import { isWhiteLabel, sellsProducts } from '../features';
 import { listBookings, type SavedBooking } from '../storage';
 import { Hero } from '../components/Hero';
+import { Shop } from '../components/Shop';
 import { ServerUnreachable } from '../components/problems';
 import { Alert, Body, Button, Card, H2, H3, Icon, Muted, Screen } from '../components/ui';
 
 export default function Home() {
-  const { t, theme, useCase: u, appName, f, mode, server, serverError, refreshServer } = useKit();
+  const { t, theme, useCase: u, appName, f, mode, server, serverError, refreshServer, payments } = useKit();
   const scroll = useRef<ScrollView>(null);
   const howY = useRef(0);
   const [saved, setSaved] = useState<SavedBooking[]>([]);
@@ -23,6 +25,8 @@ export default function Home() {
   }, []));
 
   const recent = saved.filter((b) => Date.parse(b.startsAt) + b.durationMin * 60_000 > Date.now() - 60 * 60_000);
+  // The shop's order form starts with the name and e-mail of the latest booking on this device.
+  const buyer = saved.find((b) => b.name || b.email) ?? null;
 
   return (
     <Screen ref={scroll} padded={false} contentInsetAdjustmentBehavior="never">
@@ -70,6 +74,12 @@ export default function Home() {
       </View>
       ) : null}
 
+      {sellsProducts(payments) ? (
+        <View style={styles.section}>
+          <Shop prefill={buyer} />
+        </View>
+      ) : null}
+
       <View style={[styles.section, { backgroundColor: t.surface }]}>
         <H2>{theme.texts.features_title}</H2>
         <Muted>{theme.texts.features_text}</Muted>
@@ -110,7 +120,8 @@ export default function Home() {
 
       <View style={[styles.footer, { borderTopColor: t.border }]}>
         <Body style={{ fontSize: 14 }}>© {new Date().getFullYear()} {appName}{mode === 'demo' ? ' · Demo mode' : ''}</Body>
-        <Muted style={{ fontSize: 14 }}>Video meetings by Meet Hour · Photo: Unsplash</Muted>
+        {/* White-label kits carry no Meet Hour credit. */}
+        <Muted style={{ fontSize: 14 }}>{isWhiteLabel(u) ? 'Photo: Unsplash' : 'Video meetings by Meet Hour · Photo: Unsplash'}</Muted>
         <Pressable onPress={() => router.push('/host')} accessibilityRole="link" hitSlop={8}>
           <Text style={{ color: t.link, fontSize: 14, fontWeight: '600' }}>{u.hostLabel}? Open the {u.hostLabel.toLowerCase()} dashboard</Text>
         </Pressable>

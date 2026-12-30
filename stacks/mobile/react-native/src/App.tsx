@@ -9,6 +9,8 @@ import { Brand, HostButton } from './components/Brand';
 import Home from './app/index';
 import Book from './app/book';
 import Waiting from './app/waiting/[id]';
+import Pay from './app/pay/[id]';
+import { payCopy } from './features';
 import Visit from './app/visit/[id]';
 import Ended from './app/ended';
 import HostDashboard from './app/host/index';
@@ -58,6 +60,7 @@ function Screens() {
           <Stack.Screen name="Home" component={Home} options={{ title: 'Home', headerTitle: () => <Brand />, headerRight: () => <HostButton /> }} />
           <Stack.Screen name="Book" component={Book} options={{ title: bookTitle }} />
           <Stack.Screen name="Waiting" component={Waiting} options={{ title: f('Your {noun}') }} />
+          <Stack.Screen name="Pay" component={Pay} options={{ title: payCopy(useCase).title }} />
           <Stack.Screen name="Visit" component={Visit} options={{ headerShown: false, gestureEnabled: false, animation: 'fade' }} />
           <Stack.Screen name="Ended" component={Ended} options={{ headerShown: false, gestureEnabled: false, animation: 'fade' }} />
           <Stack.Screen name="Host" component={HostDashboard} options={{ title: f(useCase.copy.host.title) }} />

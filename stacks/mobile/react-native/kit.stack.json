@@ -37,6 +37,8 @@
   },
   "limits": [
     "The Meet Hour React Native SDK binary is built for React Native 0.84.1 exactly; the app stays on 0.84 until the SDK is rebuilt.",
-    "Android: the Meet Hour Android SDK is pinned to 5.0.25 (5.0.27 crashes when the meeting opens)."
+    "Android: the Meet Hour Android SDK is pinned to 5.0.25 (5.0.27 crashes when the meeting opens).",
+    "Stripe Checkout opens in the system browser and returns to the kit's web page (Stripe's return address must be on KIT_PUBLIC_URL), so the person switches back to the app, which then asks for the booking or order again. Test payments need no browser.",
+    "Observe silently opens the meeting with microphone and camera off and chat, raise hand and invite turned off; whether the observer is hidden is Meet Hour's Ghost mode (live mode, a plan with Ghost mode). In demo mode the observer is visible and the meeting bar says so."
   ]
 }

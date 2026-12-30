@@ -1,5 +1,8 @@
 import { beforeEach, describe, expect, it } from '@jest/globals';
-import { createClient, isDemoUnavailable, isHostAuth, isUnreachable, KitApiError, normaliseBase, resolveApiBase } from '../src/api';
+import {
+  createClient, errorMessage, isDemoUnavailable, isHostAuth, isPaymentRequired, isPlanRequired, isUnreachable, KitApiError, normaliseBase,
+  planName, planRequiredMessage, resolveApiBase,
+} from '../src/api';
 
 interface Call { url: string; init: RequestInit }
 let calls: Call[] = [];
@@ -139,5 +142,115 @@ describe('kit API client', () => {
     const gateway = await api.config().catch((x) => x);
     expect(gateway.code).toBe('http_502');
     expect(gateway.status).toBe(502);
+  });
+});
+
+describe('kit API 1.1: payments, products, orders, observer', () => {
+  const booking = (over: Record<string, unknown> = {}) => ({ id: 'b_1', sessionId: 's_1', name: 'Jordan Reyes', email: 'jordan@example.com', status: 'booked', paymentStatus: 'unpaid', amount: 2500, currency: 'USD', ...over });
+
+  it('pays a booking with its token (test payments: paid at once)', async () => {
+    const api = createClient({ baseUrl: 'http://localhost:3250', fetch: fakeFetch({
+      '/api/kit/bookings/b_1/pay': [200, { booking: booking({ paymentStatus: 'paid' }) }],
+    }) });
+    const r = await api.pay('b_1', 'tok');
+    expect(r.booking.paymentStatus).toBe('paid');
+    expect(r.checkoutUrl).toBeUndefined();
+    expect(calls[0].url).toBe('http://localhost:3250/api/kit/bookings/b_1/pay');
+    expect(calls[0].init.method).toBe('POST');
+    expect(headers(calls[0])['X-Booking-Token']).toBe('tok');
+    expect(JSON.parse(String(calls[0].init.body))).toEqual({});
+  });
+
+  it('passes returnUrl and hands back the Stripe Checkout URL', async () => {
+    const api = createClient({ baseUrl: 'http://localhost:3250', fetch: fakeFetch({
+      '/api/kit/bookings/b_1/pay': [200, { booking: booking(), checkoutUrl: 'https://checkout.stripe.com/c/pay/cs_test_1' }],
+    }) });
+    const r = await api.pay('b_1', 'tok', 'http://localhost:3250/visit/b_1');
+    expect(r.checkoutUrl).toBe('https://checkout.stripe.com/c/pay/cs_test_1');
+    expect(JSON.parse(String(calls[0].init.body))).toEqual({ returnUrl: 'http://localhost:3250/visit/b_1' });
+  });
+
+  it('lists products and places an order without any token', async () => {
+    const product = { id: 'p_1', name: 'Linen apron', description: 'Hand-made', price: 3200, currency: 'USD', imageUrl: '' };
+    const order = { id: 'o_1', productId: 'p_1', productName: 'Linen apron', quantity: 2, amount: 6400, currency: 'USD', buyerName: 'Jordan Reyes', buyerEmail: 'jordan@example.com', status: 'paid', createdAt: '2026-12-31T10:00:00Z', paidAt: '2026-12-31T10:00:00Z' };
+    const api = createClient({ baseUrl: 'http://localhost:3250', fetch: fakeFetch({
+      '/api/kit/products': [200, { products: [product] }],
+      '/api/kit/orders': [201, { order, orderToken: 'otok' }],
+    }) });
+    expect((await api.products()).products).toEqual([product]);
+    expect(calls[0].init.method).toBe('GET');
+    const r = await api.order({ productId: 'p_1', quantity: 2, name: 'Jordan Reyes', email: 'jordan@example.com' });
+    expect(r.orderToken).toBe('otok');
+    expect(r.order.amount).toBe(6400);
+    expect(calls[1].url).toBe('http://localhost:3250/api/kit/orders');
+    expect(calls[1].init.method).toBe('POST');
+    expect(JSON.parse(String(calls[1].init.body))).toEqual({ productId: 'p_1', quantity: 2, name: 'Jordan Reyes', email: 'jordan@example.com' });
+    expect(headers(calls[1])['X-Booking-Token']).toBeUndefined();
+    expect(headers(calls[1])['X-Order-Token']).toBeUndefined();
+  });
+
+  it('looks an order up with X-Order-Token (never the booking token)', async () => {
+    const api = createClient({ baseUrl: 'http://localhost:3250', fetch: fakeFetch({
+      '/api/kit/orders/o_1': [200, { order: { id: 'o_1', status: 'unpaid' } }],
+    }) });
+    const r = await api.getOrder('o_1', 'otok');
+    expect(r.order.status).toBe('unpaid');
+    expect(calls[0].init.method).toBe('GET');
+    expect(headers(calls[0])['X-Order-Token']).toBe('otok');
+    expect(headers(calls[0])['X-Booking-Token']).toBeUndefined();
+    await api.getOrder('o/1', 'otok').catch(() => undefined);
+    expect(calls[1].url).toBe('http://localhost:3250/api/kit/orders/o%2F1');
+  });
+
+  it('asks to observe a session with the host code (name only when given)', async () => {
+    const join = { domain: 'meethour.io', meetingId: 'MHR1', jwt: 'j', passcode: 'p', displayName: 'Quality reviewer (observer)', role: 'observer', demo: true, observerVisible: true, conference: { toolbar: ['hangup'], featureFlags: { 'chat.enabled': false } } };
+    const api = createClient({ baseUrl: 'http://localhost:3250', fetch: fakeFetch({
+      '/api/kit/host/sessions/s_1/observe': [200, { join }],
+    }) });
+    const r = await api.host.observe('demo', 's_1');
+    expect(r.join.role).toBe('observer');
+    expect(r.join.observerVisible).toBe(true);
+    expect(calls[0].init.method).toBe('POST');
+    expect(headers(calls[0])['X-Host-Code']).toBe('demo');
+    expect(JSON.parse(String(calls[0].init.body))).toEqual({});
+    await api.host.observe('demo', 's_1', 'Sam');
+    expect(JSON.parse(String(calls[1].init.body))).toEqual({ name: 'Sam' });
+  });
+
+  it('maps 402 payment_required and plan_required apart', async () => {
+    const api = createClient({ baseUrl: 'http://localhost:3250', fetch: fakeFetch({
+      '/api/kit/bookings/b_1/join': [402, { error: 'payment_required', message: 'Please pay to join.' }],
+      '/api/kit/bookings/b_2/join': [402, { error: 'plan_required', plan: 'webinar', message: 'This needs the Meet Hour Webinar plan.' }],
+      '/api/kit/bookings/b_3/join': [402, {}],
+      '/api/kit/host/sessions/s_9/observe': [404, { error: 'not_found', message: 'This kit has no silent observer.' }],
+    }) });
+    const pay = await api.join('b_1', 't').catch((e) => e);
+    expect(pay.status).toBe(402);
+    expect(isPaymentRequired(pay)).toBe(true);
+    expect(isPlanRequired(pay)).toBe(false);
+    expect(errorMessage(pay)).toBe('Please pay to join.');
+
+    const plan = await api.join('b_2', 't').catch((e) => e);
+    expect(isPlanRequired(plan)).toBe(true);
+    expect(isPaymentRequired(plan)).toBe(false);
+    expect(plan.body.plan).toBe('webinar');
+    expect(errorMessage(plan)).toBe('This needs the Meet Hour Webinar plan.');
+
+    // A bare 402 (an older or different server) still means "pay first".
+    const bare = await api.join('b_3', 't').catch((e) => e);
+    expect(isPaymentRequired(bare)).toBe(true);
+    expect(errorMessage(bare)).toBe('Please pay to join.');
+
+    const none = await api.host.observe('demo', 's_9').catch((e) => e);
+    expect(none.status).toBe(404);
+    expect(isPaymentRequired(none)).toBe(false);
+  });
+
+  it('writes a clear plan_required sentence when the server sends no message', () => {
+    expect(planRequiredMessage(new KitApiError('The kit server answered 402.', 'plan_required', 402, '', { plan: 'webinar' }))).toBe('This needs the Meet Hour Webinar plan.');
+    expect(planRequiredMessage(new KitApiError('', 'plan_required', 402, '', {}))).toBe('This needs a Meet Hour plan with this feature.');
+    expect(planName('developer')).toBe('Developer');
+    expect(planName(undefined)).toBe('');
+    expect(errorMessage(new Error('boom'))).toBe('boom');
   });
 });

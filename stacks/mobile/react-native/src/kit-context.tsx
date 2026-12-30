@@ -6,8 +6,9 @@
 // bundled in the app (kit.config.json + kit/catalog.json) is only the fallback while the server cannot be reached.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { AppState, Platform, useColorScheme } from 'react-native';
-import { createClient, isHostAuth, KitApiError, resolveApiBase, type KitClient, type Mode } from './api';
+import { createClient, isHostAuth, KitApiError, resolveApiBase, type KitClient, type Mode, type Payments } from './api';
 import { bundledKit, kitConfig, kitFromServer, makeFill, type Kit } from './kit';
+import { resolvePayments, type KitPayments } from './features';
 import { tokens, type Scheme, type Tokens } from './theme';
 import type { Vars } from './fill';
 import * as storage from './storage';
@@ -24,6 +25,8 @@ export interface KitContextValue extends Kit {
   /** What the kit server said: demo or live mode, the demo host code, the conference domain. */
   mode: Mode | null;
   hostCodeHint: string | null;
+  /** How this kit takes payments (paid bookings or a shop), null when it takes none; provider null until the server says. */
+  payments: KitPayments | null;
   server: ServerState;
   serverError: KitApiError | null;
   refreshServer: () => Promise<void>;
@@ -54,6 +57,8 @@ export function KitProvider({ children }: { children: ReactNode }) {
   const [booted, setBooted] = useState(false);
   const [mode, setMode] = useState<Mode | null>(null);
   const [hostCodeHint, setHint] = useState<string | null>(null);
+  // undefined: not said (server not reached yet, or a 1.0 server); null: no payments.
+  const [serverPayments, setServerPayments] = useState<Payments | null | undefined>(undefined);
   const [server, setServer] = useState<ServerState>('loading');
   const [serverError, setServerError] = useState<KitApiError | null>(null);
   const [hostCode, setHostCodeState] = useState<string | null | undefined>(undefined);
@@ -68,6 +73,7 @@ export function KitProvider({ children }: { children: ReactNode }) {
       }
       setMode(config.mode === 'live' ? 'live' : 'demo');
       setHint(config.hostCodeHint ?? null);
+      setServerPayments(config.payments);
       setServer('ok');
       setServerError(null);
     } catch (e) {
@@ -110,6 +116,7 @@ export function KitProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const themeTokens = useMemo(() => tokens(kit.theme), [kit.theme]);
+  const payments = useMemo(() => resolvePayments(kit.useCase, serverPayments), [kit.useCase, serverPayments]);
   const value = useMemo<KitContextValue>(() => ({
     ...kit,
     apiBase,
@@ -118,6 +125,7 @@ export function KitProvider({ children }: { children: ReactNode }) {
     source,
     mode,
     hostCodeHint,
+    payments,
     server,
     serverError,
     refreshServer,
@@ -127,7 +135,7 @@ export function KitProvider({ children }: { children: ReactNode }) {
     hostCode,
     signIn,
     signOut,
-  }), [kit, apiBase, api, booted, source, mode, hostCodeHint, server, serverError, refreshServer, scheme, themeTokens, hostCode, signIn, signOut]);
+  }), [kit, apiBase, api, booted, source, mode, hostCodeHint, payments, server, serverError, refreshServer, scheme, themeTokens, hostCode, signIn, signOut]);
 
   return <KitContext.Provider value={value}>{children}</KitContext.Provider>;
 }

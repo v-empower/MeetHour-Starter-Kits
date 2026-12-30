@@ -2,7 +2,7 @@ import { describe, expect, it } from '@jest/globals';
 import type { Join } from '../src/api';
 import { groupToolbar, GROUPS } from '../src/conference';
 import { catalog } from '../src/kit';
-import { demoEndsAt, featureFlags, KNOWN_FLAGS, meetHourOptions, prejoinEnabled, serverUrl } from '../src/join';
+import { demoEndsAt, featureFlags, KNOWN_FLAGS, meetHourOptions, OBSERVER_OFF, prejoinEnabled, serverUrl } from '../src/join';
 
 const join = (over: Partial<Join> = {}): Join => ({
   domain: 'meethour.io', meetingId: 'MHR261230981', jwt: 'eyJhbGciOi.test.sig', passcode: 'k3Q9xT2mPa', apiKey: 'a1b2',
@@ -87,6 +87,41 @@ describe('Meet Hour SDK options from a kit join', () => {
     expect(demoEndsAt(join())?.toISOString()).toBe('2026-12-30T10:10:00.000Z');
     expect(demoEndsAt(join({ demo: false }))).toBeNull();
     expect(demoEndsAt(join({ expiresAt: 'soon' }))).toBeNull();
+  });
+});
+
+describe('the silent observer in the Meet Hour SDK', () => {
+  const ghost = ['closedcaptions', 'filmstrip', 'fullscreen', 'hangup', 'horizontalstrip', 'stage', 'stageview', 'tileview', 'videoquality'];
+
+  it('takes the feature flags from join.conference and turns chat, raise hand and invite off', () => {
+    // Even when a server (wrongly) sends them on, the observer never gets them.
+    const o = meetHourOptions(join({
+      role: 'observer', observerVisible: true,
+      conference: { toolbar: ghost, config: { prejoinPageEnabled: true }, featureFlags: { 'chat.enabled': true, 'raise-hand.enabled': true, 'invite.enabled': true, 'tile-view.enabled': true, 'close-captions.enabled': true } },
+    }));
+    for (const flag of OBSERVER_OFF) expect(o.featureFlags[flag]).toBe(false);
+    expect(o.featureFlags['tile-view.enabled']).toBe(true);
+    expect(o.featureFlags['close-captions.enabled']).toBe(true);
+    expect(o.disableInviteFunctions).toBe(true);
+    expect(o.audioMuted).toBe(true);
+    expect(o.videoMuted).toBe(true);
+    expect(o.prejoinPageEnabled).toBe(true);
+  });
+
+  it('works out the observer flags from the ghost toolbar of an older server', () => {
+    const o = meetHourOptions(join({ role: 'observer', conference: { toolbar: ghost } }));
+    expect(o.featureFlags).toMatchObject({ 'chat.enabled': false, 'raise-hand.enabled': false, 'invite.enabled': false, 'recording.enabled': false, 'tile-view.enabled': true });
+  });
+
+  it('applies to any join the screen opens as observer, and never to hosts or guests', () => {
+    const forced = meetHourOptions(join({ role: 'host', conference: { featureFlags: { 'chat.enabled': true } } }), { observer: true });
+    expect(forced.featureFlags['chat.enabled']).toBe(false);
+    expect(forced.audioMuted).toBe(true);
+    const host = meetHourOptions(join({ role: 'host', conference: { featureFlags: { 'chat.enabled': true, 'raise-hand.enabled': true } } }));
+    expect(host.featureFlags['chat.enabled']).toBe(true);
+    expect(host.featureFlags['raise-hand.enabled']).toBe(true);
+    expect('audioMuted' in host).toBe(false);
+    expect('videoMuted' in meetHourOptions(join())).toBe(false);
   });
 });
 

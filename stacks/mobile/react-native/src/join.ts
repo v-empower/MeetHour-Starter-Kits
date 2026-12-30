@@ -14,7 +14,12 @@ export interface MeetHourOptions {
   disableInviteFunctions: boolean;
   featureFlags: Record<string, boolean>;
   subject?: string;
+  audioMuted?: boolean;
+  videoMuted?: boolean;
 }
+
+/** Off for the silent observer whatever the server sends: it watches, it does not take part. */
+export const OBSERVER_OFF = ['chat.enabled', 'raise-hand.enabled', 'invite.enabled'] as const;
 
 /** The feature flags the kit API documents (contract/kit-api.md › Meeting look and behaviour). */
 export const KNOWN_FLAGS = [
@@ -71,8 +76,14 @@ export function serverUrl(domain: string): string {
   return `https://${host}`;
 }
 
-export function meetHourOptions(join: Join, extra: { email?: string; subject?: string } = {}): MeetHourOptions {
+/**
+ * MeetHourView options for a join. The silent observer (join.role "observer", or extra.observer) gets the server's
+ * flags with chat, raise hand and invite off, and starts with microphone and camera off.
+ */
+export function meetHourOptions(join: Join, extra: { email?: string; subject?: string; observer?: boolean } = {}): MeetHourOptions {
+  const observer = extra.observer ?? join.role === 'observer';
   const flags = featureFlags(join);
+  if (observer) for (const flag of OBSERVER_OFF) flags[flag] = false;
   const options: MeetHourOptions = {
     room: join.meetingId,
     serverUrl: serverUrl(join.domain),
@@ -84,6 +95,10 @@ export function meetHourOptions(join: Join, extra: { email?: string; subject?: s
     disableInviteFunctions: flags['invite.enabled'] !== true,
     featureFlags: flags,
   };
+  if (observer) {
+    options.audioMuted = true;
+    options.videoMuted = true;
+  }
   if (extra.email) options.userInfo.email = extra.email;
   if (extra.subject) options.subject = extra.subject;
   return options;
