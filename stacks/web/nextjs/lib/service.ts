@@ -362,7 +362,7 @@ async function meetingJoin(sessionId: string, who: Who) {
   const ui = look.uiConfig(conf);
   const config = look.configFor(conf);
   const forJoin = look.forJoin(conf);
-  if (observer) Object.assign(forJoin.featureFlags, { 'chat.enabled': false, 'raise-hand.enabled': false, 'invite.enabled': false, 'recording.enabled': false, 'live-streaming.enabled': false });
+  if (observer) Object.assign(forJoin.featureFlags, { 'invite.enabled': false, 'recording.enabled': false, 'live-streaming.enabled': false });
   const base = { domain: env.domain, displayName: who.name, role: who.role, scriptUrl: `${env.apiBase}/libs/${env.sdkRelease}/external_api.min.js`, apiBase: env.apiBase,
     conference: forJoin, ...(observer ? { observerVisible: mode() === 'demo' } : {}) };
   if (mode() === 'demo') {
