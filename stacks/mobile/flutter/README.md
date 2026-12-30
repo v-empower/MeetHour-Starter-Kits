@@ -57,3 +57,10 @@ available right now"); booking, the waiting room and the host dashboard still wo
 flutter analyze
 flutter test
 ```
+
+## Known issue: meetings on Android (Meet Hour SDK 5.0.27)
+On Android the meeting screen closes as soon as it opens, with
+`NoSuchFieldError: No field cameraEnumerator ... in class com.oney.WebRTCModule.WebRTCModuleOptions`. The published
+Meet Hour Android SDK 5.0.27 sets fields that its own `react-native-webrtc` build does not have; the app cannot work
+around it. Everything else in the app works on Android, and meetings work on iOS. This kit is updated as soon as a
+fixed Meet Hour Android SDK is published.
