@@ -3,12 +3,14 @@
 import Link from 'next/link';
 import Shell from '@/components/Shell';
 import Icon from '@/components/Icon';
-import { fill, mode, theme, useCase } from '@/lib/kit';
+import Shop from '@/components/Shop';
+import { fill, mode, payments, theme, useCase } from '@/lib/kit';
 
 export default function Home() {
   const t = theme();
   const u = useCase();
   const cta = u.flow === 'queue' || u.pages.includes('book') ? '/book' : '/host';
+  const p = payments();
   return (
     <Shell>
       <section className="hero" style={{ backgroundImage: `url(/${t.photo})` }}>
@@ -23,6 +25,12 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {p?.mode === 'products' ? (
+        <section className="section" id="shop">
+          <div className="wrap"><Shop copy={u.copy.shop ?? {}} pay={u.copy.pay ?? {}} provider={p.provider} icon={u.key === 'fundraising' ? 'heart' : 'shopping-bag'} /></div>
+        </section>
+      ) : null}
 
       <section className="section surface">
         <div className="wrap">

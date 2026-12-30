@@ -29,7 +29,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       <footer className="footer">
         <div className="wrap">
           <span>© {new Date().getFullYear()} {name}{mode() === 'demo' ? ' · Demo mode' : ''}</span>
-          <span>Video meetings by <a href="https://meethour.io" rel="noopener">Meet Hour</a> · Photo: Unsplash</span>
+          <span>{u.whiteLabel ? 'Photo: Unsplash' : <>Video meetings by <a href="https://meethour.io" rel="noopener">Meet Hour</a> · Photo: Unsplash</>}</span>
         </div>
       </footer>
     </>

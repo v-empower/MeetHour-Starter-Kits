@@ -4,9 +4,11 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import Meeting, { type Join } from '@/components/Meeting';
 import JoinProblem from '@/components/JoinProblem';
 import { fillWith, type Vars } from '@/lib/fill';
+import Shop from '@/components/Shop';
 import { api, bookingToken } from '@/lib/client';
 
-export default function Visit({ id, copy, vars }: { id: string; copy: Record<string, string>; vars: Vars }) {
+export default function Visit({ id, copy, vars, shop }: { id: string; copy: Record<string, string>; vars: Vars;
+  shop?: { copy: Record<string, string>; pay: Record<string, string>; provider: 'stripe' | 'test'; icon: string } | null }) {
   const router = useRouter();
   const token = bookingToken(id, useSearchParams().get('t'));
   const [join, setJoin] = useState<Join | null>(null);
@@ -18,7 +20,7 @@ export default function Visit({ id, copy, vars }: { id: string; copy: Record<str
     api<{ join: Join }>(`/api/kit/bookings/${id}/join`, { method: 'POST', headers: { 'X-Booking-Token': token } })
       .then((r) => setJoin(r.join))
       .catch((e) => {
-        if (e.code === 'not_admitted') router.replace(`/visit/${id}/waiting?t=${encodeURIComponent(token)}`);
+        if (e.code === 'not_admitted' || e.code === 'payment_required') router.replace(`/visit/${id}/waiting?t=${encodeURIComponent(token)}`);
         else setProblem({ code: e.code, message: e.message });
       });
   }, [id, token, router]);
@@ -34,6 +36,7 @@ export default function Visit({ id, copy, vars }: { id: string; copy: Record<str
           <button className="btn ghost small" onClick={() => setEnded(true)}>{f(copy.leave)}</button></span>
       </div>
       <Meeting join={join} onLeave={() => setEnded(true)} />
+      {shop ? <div style={{ marginTop: 24 }}><Shop copy={shop.copy} pay={shop.pay} provider={shop.provider} icon={shop.icon} compact prefill={{ name: join.displayName }} /></div> : null}
     </>
   );
 }

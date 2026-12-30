@@ -4,7 +4,7 @@ import { MeetHourMeeting } from 'meet-hour-react-web-sdk';
 
 export interface Join {
   domain: string; meetingId: string; jwt: string; passcode: string; apiKey: string; displayName: string;
-  role: 'host' | 'guest'; demo: boolean; expiresAt?: string; apiBase: string; scriptUrl?: string;
+  role: 'host' | 'guest' | 'observer'; demo: boolean; observerVisible?: boolean; expiresAt?: string; apiBase: string; scriptUrl?: string;
   conference?: { toolbar: string[]; config: Record<string, unknown>; featureFlags: Record<string, boolean> };
 }
 
