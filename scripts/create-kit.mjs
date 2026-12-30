@@ -7,36 +7,18 @@
 //   node scripts/create-kit.mjs --release --web nextjs --mobile react-native --out out/release/nextjs-react-native   (no theme: default kit)
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+import { discoverStacks, root } from './stacks.mjs';
 const args = Object.fromEntries(process.argv.slice(2).reduce((acc, a, i, all) => {
   if (a.startsWith('--')) acc.push([a.slice(2), all[i + 1] && !all[i + 1].startsWith('--') ? all[i + 1] : true]);
   return acc;
 }, []));
 
 const catalog = JSON.parse(readFileSync(join(root, 'catalog/kit-catalog.json'), 'utf8'));
-// Every stack describes itself in stacks/<kind>/<id>/kit-stack.json (port, where the catalog and photos go, Docker
-// data folder, README commands). A folder without one is not offered (stacks/mobile/expo).
-function discover() {
-  const out = { web: {}, mobile: {} };
-  for (const kind of Object.keys(out)) {
-    const base = join(root, 'stacks', kind);
-    if (!existsSync(base)) continue;
-    for (const id of readdirSync(base).sort()) {
-      const file = join(base, id, 'kit-stack.json');
-      if (!existsSync(file)) continue;
-      const def = JSON.parse(readFileSync(file, 'utf8'));
-      out[kind][id] = { kitDir: 'kit', dataPath: '/app/data', skip: [], ...def, dir: `stacks/${kind}/${id}` };
-    }
-  }
-  return out;
-}
-export const STACKS = discover();
+export const STACKS = discoverStacks();
 const SKIP = new Set(['node_modules', '.next', 'vendor', '.expo', 'build', '.dart_tool', '.gradle', 'Pods', 'DerivedData', '.idea', '.turbo', 'coverage', 'ios', 'android', '.env', '.env.local', 'kit-store.json', 'database.sqlite', 'test-results', 'next-env.d.ts', 'tsconfig.tsbuildinfo',
   'kit.sqlite', 'kit.sqlite-journal', 'kit.sqlite-wal', 'kit.sqlite-shm', '.phpunit.result.cache', '.phpunit.cache',
   'kit-stack.json', 'dist', 'target', '.angular', '.vite', '__pycache__', '.venv', '.pytest_cache', '.DS_Store', 'xcuserdata', 'local.properties', '.kotlin']);
-// ios/ and android/ are generated (expo prebuild); Flutter keeps its own platform folders, copied below.
+// Top-level ios/ and android/ folders are copied only for stacks with "platforms": true (React Native, Flutter).
 
 function copyStack(stack, to) {
   const from = stack.dir;
