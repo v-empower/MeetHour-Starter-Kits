@@ -2,9 +2,9 @@
 // Assemble a starter kit project: web/ (a web stack with its own backend), mobile/ (a mobile stack), the theme catalog,
 // the 22 theme photos, kit.config.json, README.md, .env.example and docker-compose.yml.
 //
-//   node scripts/create-kit.mjs --theme clinic --use-case telehealth --web nextjs --mobile expo [--out out/clinic-telehealth]
+//   node scripts/create-kit.mjs --theme clinic --use-case telehealth --web nextjs --mobile react-native [--out out/clinic-telehealth]
 //   node scripts/create-kit.mjs --in-place            put catalog, photos and kit.config.json into stacks/* to develop there
-//   node scripts/create-kit.mjs --release --web nextjs --mobile expo --out out/release/nextjs-expo   (no theme: default kit)
+//   node scripts/create-kit.mjs --release --web nextjs --mobile react-native --out out/release/nextjs-react-native   (no theme: default kit)
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,7 +19,7 @@ const catalog = JSON.parse(readFileSync(join(root, 'catalog/kit-catalog.json'), 
 export const STACKS = {
   web: { nextjs: { dir: 'stacks/web/nextjs', port: 3000, kitDir: 'kit', photos: 'public/themes', label: 'Next.js' },
          laravel: { dir: 'stacks/web/laravel', port: 8000, kitDir: 'kit', photos: 'public/themes', label: 'Laravel' } },
-  mobile: { expo: { dir: 'stacks/mobile/expo', kitDir: 'kit', label: 'React Native (Expo)' },
+  mobile: { 'react-native': { dir: 'stacks/mobile/expo', kitDir: 'kit', label: 'React Native (Expo)' },
             flutter: { dir: 'stacks/mobile/flutter', kitDir: 'kit', label: 'Flutter' } },
 };
 const SKIP = new Set(['node_modules', '.next', 'vendor', '.expo', 'build', '.dart_tool', '.gradle', 'Pods', 'DerivedData', '.idea', '.turbo', 'coverage', 'ios', 'android', '.env', '.env.local', 'kit-store.json', 'database.sqlite', 'test-results']);
@@ -110,7 +110,7 @@ function readme({ theme, useCase, web, mobile }) {
   const u = catalog.useCases[useCase];
   const w = STACKS.web[web];
   const port = w.port;
-  const mobileRun = mobile === 'expo'
+  const mobileRun = mobile === 'react-native'
     ? '```bash\ncd mobile\nnpm install\nnpx expo run:ios      # or: npx expo run:android\n```\nThe app uses the Meet Hour React Native SDK (native code), so it runs as a development build, not in Expo Go.'
     : '```bash\ncd mobile\nflutter pub get\nflutter run\n```\nThe app uses the Meet Hour Flutter SDK (`meet_hour` on pub.dev).';
   return `# ${t.name} · ${u.name}
@@ -173,7 +173,7 @@ API reference: https://portal.meethour.io/docs/api
 ## Tests
 \`\`\`bash
 ${web === 'nextjs' ? 'cd web && npm test' : 'cd web && php artisan test'}
-${mobile === 'expo' ? 'cd mobile && npm test' : 'cd mobile && flutter test'}
+${mobile === 'react-native' ? 'cd mobile && npm test' : 'cd mobile && flutter test'}
 \`\`\`
 
 Photos: Unsplash (free licence), credits in \`web/public/themes/CREDITS.md\`.
@@ -211,7 +211,7 @@ if (args['in-place']) {
   const theme = args.theme ?? (args.release ? 'clinic' : undefined);
   const useCase = args['use-case'] ?? (args.release ? 'telehealth' : undefined);
   if (!theme || !useCase || !args.web || !args.mobile) {
-    console.error('Usage: node scripts/create-kit.mjs --theme <key> --use-case <key> --web <nextjs|laravel> --mobile <expo|flutter> [--out <dir>]');
+    console.error('Usage: node scripts/create-kit.mjs --theme <key> --use-case <key> --web <nextjs|laravel> --mobile <react-native|flutter> [--out <dir>]');
     process.exit(1);
   }
   create({ theme, useCase, web: args.web, mobile: args.mobile, out: args.out ?? join(root, 'out', `${theme}-${useCase}`) });

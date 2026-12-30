@@ -44,7 +44,7 @@ jobs:
         if: matrix.web == 'laravel'
         with: { php-version: '8.3', extensions: pdo_sqlite, tools: composer:v2 }
       - name: Create the kit
-        run: node scripts/create-kit.mjs --theme ${{ matrix.kit.theme }} --use-case ${{ matrix.kit.use_case }} --web ${{ matrix.web }} --mobile expo --out out/kit
+        run: node scripts/create-kit.mjs --theme ${{ matrix.kit.theme }} --use-case ${{ matrix.kit.use_case }} --web ${{ matrix.web }} --mobile react-native --out out/kit
       - name: Next.js install, typecheck, test, build
         if: matrix.web == 'nextjs'
         working-directory: out/kit/web
@@ -79,7 +79,7 @@ jobs:
         with: { node-version: 22 }
       - name: Every theme renders its home page
         run: |
-          node scripts/create-kit.mjs --theme clinic --use-case telehealth --web nextjs --mobile expo --out out/kit
+          node scripts/create-kit.mjs --theme clinic --use-case telehealth --web nextjs --mobile react-native --out out/kit
           cd out/kit/web && npm ci && npm run build
           for theme in $(node -e "console.log(require('../../../catalog/kit-catalog.json').themes.map(t=>t.key).join(' '))"); do
             KIT_THEME=$theme PORT=3001 npm start & pid=$!
@@ -99,7 +99,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - name: Create the kit
-        run: node scripts/create-kit.mjs --theme clinic --use-case telehealth --web nextjs --mobile expo --out out/kit
+        run: node scripts/create-kit.mjs --theme clinic --use-case telehealth --web nextjs --mobile react-native --out out/kit
       - name: Install, typecheck, test
         working-directory: out/kit/mobile
         run: |
@@ -120,7 +120,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Create the kit
-        run: node scripts/create-kit.mjs --theme education --use-case classroom --web nextjs --mobile expo --out out/kit
+        run: node scripts/create-kit.mjs --theme education --use-case classroom --web nextjs --mobile react-native --out out/kit
       - name: Build for the iOS Simulator
         working-directory: out/kit/mobile
         run: |

@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outArg = process.argv.indexOf('--out');
 const out = outArg > 0 ? process.argv[outArg + 1] : join(root, 'out/release');
-const pairs = [['nextjs', 'expo'], ['nextjs', 'flutter'], ['laravel', 'expo'], ['laravel', 'flutter']];
+const pairs = [['nextjs', 'react-native'], ['nextjs', 'flutter'], ['laravel', 'react-native'], ['laravel', 'flutter']];
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });

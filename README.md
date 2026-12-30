@@ -26,7 +26,7 @@ use case**, themed for your industry, running in one command. Pick them in the M
 ## Try a kit
 
 ```bash
-node scripts/create-kit.mjs --theme clinic --use-case telehealth --web nextjs --mobile expo
+node scripts/create-kit.mjs --theme clinic --use-case telehealth --web nextjs --mobile react-native
 cd out/clinic-telehealth
 cp .env.example .env
 docker compose up

@@ -45,6 +45,14 @@
                 "accent": "#f59e0b",
                 "on_primary": "#ffffff"
             },
+            "palette": {
+                "primary": "#1e3a8a",
+                "accent": "#f59e0b",
+                "background": "#ffffff",
+                "surface": "#f8fafc",
+                "text": "#0f172a",
+                "dark": "#0b1f4d"
+            },
             "sections": {
                 "features": {
                     "bg": "#f8fafc",
@@ -133,6 +141,14 @@
                 "dark": "#2e1065",
                 "accent": "#22d3ee",
                 "on_primary": "#ffffff"
+            },
+            "palette": {
+                "primary": "#6d28d9",
+                "accent": "#22d3ee",
+                "background": "#ffffff",
+                "surface": "#faf5ff",
+                "text": "#2e1065",
+                "dark": "#2e1065"
             },
             "sections": {
                 "features": {
@@ -223,6 +239,14 @@
                 "accent": "#10b981",
                 "on_primary": "#ffffff"
             },
+            "palette": {
+                "primary": "#0369a1",
+                "accent": "#10b981",
+                "background": "#ffffff",
+                "surface": "#f0f9ff",
+                "text": "#082f49",
+                "dark": "#082f49"
+            },
             "sections": {
                 "features": {
                     "bg": "#f0f9ff",
@@ -311,6 +335,14 @@
                 "dark": "#042f2e",
                 "accent": "#fb923c",
                 "on_primary": "#ffffff"
+            },
+            "palette": {
+                "primary": "#0f766e",
+                "accent": "#fb923c",
+                "background": "#ffffff",
+                "surface": "#f0fdfa",
+                "text": "#042f2e",
+                "dark": "#042f2e"
             },
             "sections": {
                 "features": {
@@ -401,6 +433,14 @@
                 "accent": "#a5f3fc",
                 "on_primary": "#ffffff"
             },
+            "palette": {
+                "primary": "#0284c7",
+                "accent": "#a5f3fc",
+                "background": "#ffffff",
+                "surface": "#f0f9ff",
+                "text": "#0c4a6e",
+                "dark": "#0c4a6e"
+            },
             "sections": {
                 "features": {
                     "bg": "#f0f9ff",
@@ -489,6 +529,14 @@
                 "dark": "#1e1b4b",
                 "accent": "#f9a8d4",
                 "on_primary": "#ffffff"
+            },
+            "palette": {
+                "primary": "#6366f1",
+                "accent": "#f9a8d4",
+                "background": "#ffffff",
+                "surface": "#f5f3ff",
+                "text": "#1e1b4b",
+                "dark": "#1e1b4b"
             },
             "sections": {
                 "features": {
@@ -579,6 +627,14 @@
                 "accent": "#f4a261",
                 "on_primary": "#ffffff"
             },
+            "palette": {
+                "primary": "#4d7c5f",
+                "accent": "#f4a261",
+                "background": "#ffffff",
+                "surface": "#f7f5ef",
+                "text": "#1c2b22",
+                "dark": "#1c2b22"
+            },
             "sections": {
                 "features": {
                     "bg": "#f7f5ef",
@@ -667,6 +723,14 @@
                 "dark": "#111827",
                 "accent": "#facc15",
                 "on_primary": "#ffffff"
+            },
+            "palette": {
+                "primary": "#dc2626",
+                "accent": "#facc15",
+                "background": "#ffffff",
+                "surface": "#f9fafb",
+                "text": "#111827",
+                "dark": "#111827"
             },
             "sections": {
                 "features": {
@@ -757,6 +821,14 @@
                 "accent": "#38bdf8",
                 "on_primary": "#ffffff"
             },
+            "palette": {
+                "primary": "#1d4ed8",
+                "accent": "#38bdf8",
+                "background": "#ffffff",
+                "surface": "#f8fafc",
+                "text": "#0f172a",
+                "dark": "#0f172a"
+            },
             "sections": {
                 "features": {
                     "bg": "#f8fafc",
@@ -845,6 +917,14 @@
                 "dark": "#422006",
                 "accent": "#0ea5e9",
                 "on_primary": "#ffffff"
+            },
+            "palette": {
+                "primary": "#b45309",
+                "accent": "#0ea5e9",
+                "background": "#ffffff",
+                "surface": "#fffbeb",
+                "text": "#422006",
+                "dark": "#422006"
             },
             "sections": {
                 "features": {
@@ -935,6 +1015,14 @@
                 "accent": "#ca8a04",
                 "on_primary": "#ffffff"
             },
+            "palette": {
+                "primary": "#1e293b",
+                "accent": "#ca8a04",
+                "background": "#ffffff",
+                "surface": "#fafaf9",
+                "text": "#0f172a",
+                "dark": "#0f172a"
+            },
             "sections": {
                 "features": {
                     "bg": "#fafaf9",
@@ -1023,6 +1111,14 @@
                 "dark": "#431407",
                 "accent": "#16a34a",
                 "on_primary": "#ffffff"
+            },
+            "palette": {
+                "primary": "#c2410c",
+                "accent": "#16a34a",
+                "background": "#ffffff",
+                "surface": "#fff7ed",
+                "text": "#431407",
+                "dark": "#431407"
             },
             "sections": {
                 "features": {
@@ -1113,6 +1209,14 @@
                 "accent": "#fbbf24",
                 "on_primary": "#ffffff"
             },
+            "palette": {
+                "primary": "#78350f",
+                "accent": "#fbbf24",
+                "background": "#ffffff",
+                "surface": "#fefce8",
+                "text": "#2a1606",
+                "dark": "#2a1606"
+            },
             "sections": {
                 "features": {
                     "bg": "#fefce8",
@@ -1201,6 +1305,14 @@
                 "dark": "#1e1b4b",
                 "accent": "#ec4899",
                 "on_primary": "#ffffff"
+            },
+            "palette": {
+                "primary": "#4338ca",
+                "accent": "#ec4899",
+                "background": "#ffffff",
+                "surface": "#f5f3ff",
+                "text": "#1e1b4b",
+                "dark": "#1e1b4b"
             },
             "sections": {
                 "features": {
@@ -1291,6 +1403,14 @@
                 "accent": "#fbbf24",
                 "on_primary": "#ffffff"
             },
+            "palette": {
+                "primary": "#9a3412",
+                "accent": "#fbbf24",
+                "background": "#ffffff",
+                "surface": "#fffbeb",
+                "text": "#1c1210",
+                "dark": "#1c1210"
+            },
             "sections": {
                 "features": {
                     "bg": "#fffbeb",
@@ -1379,6 +1499,14 @@
                 "dark": "#0f172a",
                 "accent": "#f59e0b",
                 "on_primary": "#ffffff"
+            },
+            "palette": {
+                "primary": "#0f766e",
+                "accent": "#f59e0b",
+                "background": "#ffffff",
+                "surface": "#f8fafc",
+                "text": "#0f172a",
+                "dark": "#0f172a"
             },
             "sections": {
                 "features": {
@@ -1469,6 +1597,14 @@
                 "accent": "#f9a8d4",
                 "on_primary": "#ffffff"
             },
+            "palette": {
+                "primary": "#be185d",
+                "accent": "#f9a8d4",
+                "background": "#ffffff",
+                "surface": "#fdf2f8",
+                "text": "#3b0d2c",
+                "dark": "#3b0d2c"
+            },
             "sections": {
                 "features": {
                     "bg": "#fdf2f8",
@@ -1557,6 +1693,14 @@
                 "dark": "#082f49",
                 "accent": "#fb923c",
                 "on_primary": "#ffffff"
+            },
+            "palette": {
+                "primary": "#0e7490",
+                "accent": "#fb923c",
+                "background": "#ffffff",
+                "surface": "#ecfeff",
+                "text": "#082f49",
+                "dark": "#082f49"
             },
             "sections": {
                 "features": {
@@ -1647,6 +1791,14 @@
                 "accent": "#fcd34d",
                 "on_primary": "#ffffff"
             },
+            "palette": {
+                "primary": "#15803d",
+                "accent": "#fcd34d",
+                "background": "#ffffff",
+                "surface": "#f0fdf4",
+                "text": "#14281d",
+                "dark": "#14281d"
+            },
             "sections": {
                 "features": {
                     "bg": "#f0fdf4",
@@ -1735,6 +1887,14 @@
                 "dark": "#18181b",
                 "accent": "#f97316",
                 "on_primary": "#ffffff"
+            },
+            "palette": {
+                "primary": "#7e22ce",
+                "accent": "#f97316",
+                "background": "#ffffff",
+                "surface": "#faf5ff",
+                "text": "#18181b",
+                "dark": "#18181b"
             },
             "sections": {
                 "features": {
@@ -1825,6 +1985,14 @@
                 "accent": "#22c55e",
                 "on_primary": "#ffffff"
             },
+            "palette": {
+                "primary": "#ea580c",
+                "accent": "#22c55e",
+                "background": "#ffffff",
+                "surface": "#fff7ed",
+                "text": "#1e1b4b",
+                "dark": "#1e1b4b"
+            },
             "sections": {
                 "features": {
                     "bg": "#fff7ed",
@@ -1913,6 +2081,14 @@
                 "dark": "#020617",
                 "accent": "#a855f7",
                 "on_primary": "#ffffff"
+            },
+            "palette": {
+                "primary": "#2563eb",
+                "accent": "#a855f7",
+                "background": "#ffffff",
+                "surface": "#f8fafc",
+                "text": "#020617",
+                "dark": "#020617"
             },
             "sections": {
                 "features": {
@@ -3465,6 +3641,8 @@
             "language": "TypeScript",
             "badge": "▲",
             "status": "available",
+            "batch": 1,
+            "sdk": "meet-hour-react-web-sdk",
             "backend": "Next.js API routes",
             "port": 3000,
             "studio_sdk": "react-web",
@@ -3486,6 +3664,8 @@
             "language": "PHP",
             "badge": "L",
             "status": "available",
+            "batch": 1,
+            "sdk": "meethour/php-sdk",
             "backend": "Laravel routes and controllers",
             "port": 8000,
             "studio_sdk": "php-laravel",
@@ -3503,10 +3683,48 @@
         {
             "key": "react-node",
             "kind": "web",
-            "name": "React + Node",
+            "name": "React + Node.js",
             "language": "TypeScript",
             "badge": "⚛",
             "status": "coming_soon",
+            "batch": 2,
+            "sdk": "meet-hour-react-web-sdk",
+            "port": 3000,
+            "studio_sdk": "react-web"
+        },
+        {
+            "key": "angular",
+            "kind": "web",
+            "name": "Angular",
+            "language": "TypeScript",
+            "badge": "A",
+            "status": "coming_soon",
+            "batch": 2,
+            "sdk": "angular-meethour",
+            "port": 4200,
+            "studio_sdk": "angular-web"
+        },
+        {
+            "key": "vue",
+            "kind": "web",
+            "name": "Vue.js",
+            "language": "TypeScript",
+            "badge": "V",
+            "status": "coming_soon",
+            "batch": 2,
+            "sdk": "External API",
+            "port": 5173,
+            "studio_sdk": "vue-web"
+        },
+        {
+            "key": "node-express",
+            "kind": "web",
+            "name": "Node.js (Express)",
+            "language": "JavaScript",
+            "badge": "N",
+            "status": "coming_soon",
+            "batch": 2,
+            "sdk": "meet-hour-react-web-sdk/server",
             "port": 3000,
             "studio_sdk": "nodejs-rest"
         },
@@ -3517,78 +3735,58 @@
             "language": "Python",
             "badge": "Dj",
             "status": "coming_soon",
+            "batch": 2,
+            "sdk": "pymeethour",
             "port": 8000,
             "studio_sdk": "python-django"
         },
         {
-            "key": "aspnet",
+            "key": "aspnet-core",
             "kind": "web",
-            "name": "ASP.NET",
+            "name": "ASP.NET Core (.NET 8)",
             "language": "C#",
             "badge": ".N",
             "status": "coming_soon",
+            "batch": 2,
+            "sdk": "meethour (NuGet)",
             "port": 5000,
             "studio_sdk": "dotnet-aspnet"
         },
         {
-            "key": "spring",
+            "key": "spring-boot",
             "kind": "web",
             "name": "Spring Boot",
             "language": "Java",
             "badge": "Sp",
             "status": "coming_soon",
+            "batch": 2,
+            "sdk": "MeetHour Java SDK",
             "port": 8080,
             "studio_sdk": "java-core"
         },
         {
-            "key": "flask",
+            "key": "php",
             "kind": "web",
-            "name": "Flask",
-            "language": "Python",
-            "badge": "Fl",
+            "name": "Core PHP",
+            "language": "PHP",
+            "badge": "php",
             "status": "coming_soon",
-            "port": 5000,
-            "studio_sdk": "python-core"
+            "batch": 3,
+            "sdk": "meethour/php-sdk",
+            "port": 8000,
+            "studio_sdk": "php-core"
         },
         {
-            "key": "go",
+            "key": "codeigniter",
             "kind": "web",
-            "name": "Go",
-            "language": "Go",
-            "badge": "Go",
+            "name": "CodeIgniter 4",
+            "language": "PHP",
+            "badge": "CI",
             "status": "coming_soon",
+            "batch": 3,
+            "sdk": "meethour/php-sdk",
             "port": 8080,
-            "studio_sdk": "go-rest"
-        },
-        {
-            "key": "rails",
-            "kind": "web",
-            "name": "Rails",
-            "language": "Ruby",
-            "badge": "Rb",
-            "status": "coming_soon",
-            "port": 3000,
-            "studio_sdk": "ruby-rest"
-        },
-        {
-            "key": "angular",
-            "kind": "web",
-            "name": "Angular",
-            "language": "TypeScript",
-            "badge": "A",
-            "status": "coming_soon",
-            "port": 4200,
-            "studio_sdk": "angular-web"
-        },
-        {
-            "key": "vue",
-            "kind": "web",
-            "name": "Vue",
-            "language": "TypeScript",
-            "badge": "V",
-            "status": "coming_soon",
-            "port": 5173,
-            "studio_sdk": "vue-web"
+            "studio_sdk": "php-core"
         },
         {
             "key": "wordpress",
@@ -3597,17 +3795,295 @@
             "language": "PHP",
             "badge": "W",
             "status": "coming_soon",
+            "batch": 3,
+            "sdk": "Meet Hour WordPress plugin",
             "port": 8080,
             "studio_sdk": "wordpress-plugin"
         },
         {
-            "key": "expo",
+            "key": "flask",
+            "kind": "web",
+            "name": "Python / Flask",
+            "language": "Python",
+            "badge": "Fl",
+            "status": "coming_soon",
+            "batch": 3,
+            "sdk": "pymeethour",
+            "port": 5000,
+            "studio_sdk": "python-core"
+        },
+        {
+            "key": "fastapi",
+            "kind": "web",
+            "name": "FastAPI",
+            "language": "Python",
+            "badge": "Fa",
+            "status": "coming_soon",
+            "batch": 3,
+            "sdk": "pymeethour",
+            "port": 8000,
+            "studio_sdk": "python-core"
+        },
+        {
+            "key": "java-servlet",
+            "kind": "web",
+            "name": "Java (Servlets / JSP)",
+            "language": "Java",
+            "badge": "J",
+            "status": "coming_soon",
+            "batch": 3,
+            "sdk": "MeetHour Java SDK",
+            "port": 8080,
+            "studio_sdk": "java-core"
+        },
+        {
+            "key": "aspnet-mvc5",
+            "kind": "web",
+            "name": "ASP.NET MVC 5 (.NET Framework)",
+            "language": "C#",
+            "badge": ".N",
+            "status": "coming_soon",
+            "batch": 3,
+            "sdk": "meethour (NuGet)",
+            "port": 5000,
+            "studio_sdk": "dotnet-aspnet"
+        },
+        {
+            "key": "blazor",
+            "kind": "web",
+            "name": "Blazor (.NET 8)",
+            "language": "C#",
+            "badge": "Bz",
+            "status": "coming_soon",
+            "batch": 3,
+            "sdk": "meethour (NuGet)",
+            "port": 5000,
+            "studio_sdk": "dotnet-aspnet"
+        },
+        {
+            "key": "jquery",
+            "kind": "web",
+            "name": "jQuery",
+            "language": "JavaScript",
+            "badge": "$",
+            "status": "coming_soon",
+            "batch": 4,
+            "sdk": "meethour-apis.min.js",
+            "port": 8080,
+            "studio_sdk": "jquery-web"
+        },
+        {
+            "key": "javascript",
+            "kind": "web",
+            "name": "JavaScript / HTML",
+            "language": "JavaScript",
+            "badge": "JS",
+            "status": "coming_soon",
+            "batch": 4,
+            "sdk": "External API",
+            "port": 8080,
+            "studio_sdk": "generic-javascript"
+        },
+        {
+            "key": "sails",
+            "kind": "web",
+            "name": "Sails.js",
+            "language": "JavaScript",
+            "badge": "Sa",
+            "status": "coming_soon",
+            "batch": 4,
+            "sdk": "REST API",
+            "port": 1337,
+            "studio_sdk": "nodejs-rest"
+        },
+        {
+            "key": "go",
+            "kind": "web",
+            "name": "Go",
+            "language": "Go",
+            "badge": "Go",
+            "status": "coming_soon",
+            "batch": 4,
+            "sdk": "REST API",
+            "port": 8080,
+            "studio_sdk": "go-rest"
+        },
+        {
+            "key": "rails",
+            "kind": "web",
+            "name": "Ruby on Rails",
+            "language": "Ruby",
+            "badge": "Rb",
+            "status": "coming_soon",
+            "batch": 4,
+            "sdk": "REST API",
+            "port": 3000,
+            "studio_sdk": "ruby-rest"
+        },
+        {
+            "key": "flutter-web",
+            "kind": "web",
+            "name": "Flutter Web",
+            "language": "Dart",
+            "badge": "F",
+            "status": "coming_soon",
+            "batch": 4,
+            "sdk": "meet_hour",
+            "port": 8080,
+            "studio_sdk": "flutter-web"
+        },
+        {
+            "key": "nuxt",
+            "kind": "web",
+            "name": "Nuxt",
+            "language": "TypeScript",
+            "badge": "Nx",
+            "status": "coming_soon",
+            "batch": 5,
+            "sdk": "External API",
+            "port": 3000,
+            "studio_sdk": "vue-web"
+        },
+        {
+            "key": "sveltekit",
+            "kind": "web",
+            "name": "SvelteKit",
+            "language": "TypeScript",
+            "badge": "Sv",
+            "status": "coming_soon",
+            "batch": 5,
+            "sdk": "External API",
+            "port": 5173,
+            "studio_sdk": "generic-javascript"
+        },
+        {
+            "key": "nestjs",
+            "kind": "web",
+            "name": "NestJS",
+            "language": "TypeScript",
+            "badge": "Ne",
+            "status": "coming_soon",
+            "batch": 5,
+            "sdk": "REST API",
+            "port": 3000,
+            "studio_sdk": "nodejs-rest"
+        },
+        {
+            "key": "symfony",
+            "kind": "web",
+            "name": "Symfony",
+            "language": "PHP",
+            "badge": "Sy",
+            "status": "coming_soon",
+            "batch": 5,
+            "sdk": "meethour/php-sdk",
+            "port": 8000,
+            "studio_sdk": "php-core"
+        },
+        {
+            "key": "remix",
+            "kind": "web",
+            "name": "Remix",
+            "language": "TypeScript",
+            "badge": "Rx",
+            "status": "coming_soon",
+            "batch": 5,
+            "sdk": "meet-hour-react-web-sdk",
+            "port": 3000,
+            "studio_sdk": "react-web"
+        },
+        {
+            "key": "astro",
+            "kind": "web",
+            "name": "Astro",
+            "language": "TypeScript",
+            "badge": "As",
+            "status": "coming_soon",
+            "batch": 5,
+            "sdk": "External API",
+            "port": 4321,
+            "studio_sdk": "generic-javascript"
+        },
+        {
+            "key": "laravel-inertia",
+            "kind": "web",
+            "name": "Laravel + Inertia / Livewire",
+            "language": "PHP",
+            "badge": "Li",
+            "status": "coming_soon",
+            "batch": 5,
+            "sdk": "meethour/php-sdk",
+            "port": 8000,
+            "studio_sdk": "php-laravel"
+        },
+        {
+            "key": "phoenix",
+            "kind": "web",
+            "name": "Phoenix (Elixir)",
+            "language": "Elixir",
+            "badge": "Ph",
+            "status": "coming_soon",
+            "batch": 5,
+            "sdk": "REST API",
+            "port": 4000
+        },
+        {
+            "key": "rust-axum",
+            "kind": "web",
+            "name": "Rust (Axum)",
+            "language": "Rust",
+            "badge": "Rs",
+            "status": "coming_soon",
+            "batch": 5,
+            "sdk": "REST API",
+            "port": 8080
+        },
+        {
+            "key": "htmx",
+            "kind": "web",
+            "name": "htmx",
+            "language": "HTML",
+            "badge": "hx",
+            "status": "coming_soon",
+            "batch": 5,
+            "sdk": "External API",
+            "port": 8080,
+            "studio_sdk": "generic-javascript"
+        },
+        {
+            "key": "shopify",
+            "kind": "web",
+            "name": "Shopify app",
+            "language": "TypeScript",
+            "badge": "Sh",
+            "status": "coming_soon",
+            "batch": 5,
+            "sdk": "REST API",
+            "port": 3000,
+            "studio_sdk": "react-web"
+        },
+        {
+            "key": "drupal",
+            "kind": "web",
+            "name": "Drupal module",
+            "language": "PHP",
+            "badge": "Dr",
+            "status": "coming_soon",
+            "batch": 5,
+            "sdk": "meethour/php-sdk",
+            "port": 8080,
+            "studio_sdk": "php-core"
+        },
+        {
+            "key": "react-native",
             "kind": "mobile",
             "name": "React Native (Expo)",
-            "version": "SDK 54",
+            "version": "Expo SDK 56",
             "language": "TypeScript",
             "badge": "RN",
             "status": "available",
+            "batch": 1,
+            "sdk": "react-native-meet-hour-sdk",
             "studio_sdk": "react-native",
             "run": [
                 "cd mobile",
@@ -3628,6 +4104,8 @@
             "language": "Dart",
             "badge": "F",
             "status": "available",
+            "batch": 1,
+            "sdk": "meet_hour",
             "studio_sdk": "flutter-mobile",
             "run": [
                 "cd mobile",
@@ -3641,27 +4119,103 @@
             ]
         },
         {
-            "key": "android",
+            "key": "android-kotlin",
             "kind": "mobile",
             "name": "Android (Kotlin)",
             "language": "Kotlin",
-            "badge": "An",
+            "badge": "Kt",
             "status": "coming_soon",
+            "batch": 2,
+            "sdk": "MeetHour Android SDK (Maven)",
             "studio_sdk": "android-kotlin"
         },
         {
-            "key": "ios",
+            "key": "ios-swift",
             "kind": "mobile",
             "name": "iOS (Swift)",
             "language": "Swift",
-            "badge": "iOS",
+            "badge": "Sw",
             "status": "coming_soon",
+            "batch": 2,
+            "sdk": "MeetHourSDK (CocoaPods)",
             "studio_sdk": "ios-swift"
+        },
+        {
+            "key": "android-java",
+            "kind": "mobile",
+            "name": "Android (Java)",
+            "language": "Java",
+            "badge": "An",
+            "status": "coming_soon",
+            "batch": 3,
+            "sdk": "MeetHour Android SDK (Maven)",
+            "studio_sdk": "android-java"
+        },
+        {
+            "key": "ios-objc",
+            "kind": "mobile",
+            "name": "iOS (Objective-C)",
+            "language": "Objective-C",
+            "badge": "OC",
+            "status": "coming_soon",
+            "batch": 3,
+            "sdk": "MeetHourSDK (CocoaPods)",
+            "studio_sdk": "ios-objc"
+        },
+        {
+            "key": "ionic",
+            "kind": "mobile",
+            "name": "Ionic + Capacitor",
+            "language": "TypeScript",
+            "badge": "Io",
+            "status": "coming_soon",
+            "batch": 5,
+            "sdk": "Capacitor plugin (native SDKs)"
+        },
+        {
+            "key": "maui",
+            "kind": "mobile",
+            "name": ".NET MAUI",
+            "language": "C#",
+            "badge": "Ma",
+            "status": "coming_soon",
+            "batch": 5,
+            "sdk": ".NET bindings (native SDKs)"
+        },
+        {
+            "key": "kmp",
+            "kind": "mobile",
+            "name": "Kotlin Multiplatform",
+            "language": "Kotlin",
+            "badge": "KM",
+            "status": "coming_soon",
+            "batch": 5,
+            "sdk": "Native SDKs (Android, iOS)"
+        },
+        {
+            "key": "electron",
+            "kind": "desktop",
+            "name": "Electron (desktop)",
+            "language": "TypeScript",
+            "badge": "El",
+            "status": "coming_soon",
+            "batch": 5,
+            "sdk": "External API"
+        },
+        {
+            "key": "tauri",
+            "kind": "desktop",
+            "name": "Tauri (desktop)",
+            "language": "Rust",
+            "badge": "Ta",
+            "status": "coming_soon",
+            "batch": 5,
+            "sdk": "External API"
         }
     ],
     "defaults": {
         "web": "nextjs",
-        "mobile": "expo"
+        "mobile": "react-native"
     },
     "kits": [
         {
@@ -3671,7 +4225,7 @@
                 "laravel"
             ],
             "mobile": [
-                "expo",
+                "react-native",
                 "flutter"
             ]
         },
@@ -3682,7 +4236,7 @@
                 "laravel"
             ],
             "mobile": [
-                "expo",
+                "react-native",
                 "flutter"
             ]
         },
@@ -3693,7 +4247,7 @@
                 "laravel"
             ],
             "mobile": [
-                "expo",
+                "react-native",
                 "flutter"
             ]
         },
@@ -3704,7 +4258,7 @@
                 "laravel"
             ],
             "mobile": [
-                "expo",
+                "react-native",
                 "flutter"
             ]
         }
@@ -3722,9 +4276,11 @@
             "web/app/visit/[id]/waiting/page.tsx",
             "web/app/visit/[id]/page.tsx",
             "web/app/host/page.tsx",
+            "web/app/host/MeetingSettings.tsx",
             "web/app/api/kit/[...path]/route.ts",
             "web/app/api/webhooks/meethour/route.ts",
             "web/lib/meethour.ts",
+            "web/lib/conference.ts",
             "web/lib/theme.ts"
         ],
         "laravel": [
@@ -3736,7 +4292,7 @@
             "web/app/Services/MeetHour.php",
             "web/resources/views/pages/*.blade.php"
         ],
-        "expo": [
+        "react-native": [
             "mobile/app/index.tsx",
             "mobile/app/book.tsx",
             "mobile/app/visit/[id]/waiting.tsx",
