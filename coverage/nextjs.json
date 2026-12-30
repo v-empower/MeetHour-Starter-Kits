@@ -1,0 +1,86 @@
+{
+  "stack": "nextjs",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "5c0fdda",
+      "tree": "103c16048cc407c7e37edec42a36b568759b7503",
+      "dirty": false,
+      "date": "2026-12-30T19:56:39.974Z"
+    },
+    "useCases": {
+      "value": {
+        "telehealth": true,
+        "booking": true,
+        "classroom": true,
+        "webinar": true,
+        "support": true,
+        "interviews": true,
+        "paid-sessions": true,
+        "sales-demos": true,
+        "town-hall": true,
+        "virtual-tours": true,
+        "field-help": true,
+        "live-shopping": true,
+        "marketplace": true,
+        "citizen-services": true,
+        "team-meetings": true,
+        "fundraising": true,
+        "white-label": true,
+        "quality-review": true
+      },
+      "commit": "5c0fdda",
+      "tree": "103c16048cc407c7e37edec42a36b568759b7503",
+      "dirty": false,
+      "date": "2026-12-30T20:04:59.218Z"
+    },
+    "themes": {
+      "value": {
+        "education": true,
+        "elearning": true,
+        "hospital": true,
+        "clinic": true,
+        "dental": true,
+        "therapy": true,
+        "yoga": true,
+        "fitness": true,
+        "corporate": true,
+        "coaching": true,
+        "legal": true,
+        "nonprofit": true,
+        "faith": true,
+        "events": true,
+        "restaurant": true,
+        "realestate": true,
+        "salon": true,
+        "travel": true,
+        "petcare": true,
+        "music": true,
+        "kids": true,
+        "tech": true,
+        "my-brand": true
+      },
+      "commit": "5c0fdda",
+      "tree": "103c16048cc407c7e37edec42a36b568759b7503",
+      "dirty": false,
+      "date": "2026-12-30T20:14:24.852Z"
+    },
+    "overflow": {
+      "value": 0,
+      "commit": "5c0fdda",
+      "tree": "9c8b2e38882a8bf1",
+      "dirty": false,
+      "date": "2026-12-30T20:15:34.481Z",
+      "note": "overflow.mjs TOTAL 0 at 390/768/1024/1280/1440/1920, light and dark: home, book, waiting room, visit, host, host orders, observe; use cases telehealth, classroom, webinar, support, paid-sessions, live-shopping, fundraising, quality-review, white-label, marketplace (commit 5c0fdda build)"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "5c0fdda",
+      "tree": "9c8b2e38882a8bf1",
+      "dirty": false,
+      "date": "2026-12-30T20:15:35.749Z",
+      "note": "looked at: paid-sessions waiting room with the payment step (390 light), live-shopping shop (1280 dark), quality-review observer view with the demo notice (390 dark), white-label footer without the Meet Hour credit (1280 light); clinic theme"
+    }
+  },
+  "kind": "web"
+}
