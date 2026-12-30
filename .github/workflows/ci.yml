@@ -27,6 +27,8 @@ jobs:
         with: { node-version: 22 }
       - name: kit-catalog.json is built from the manifest and texts
         run: node scripts/build-catalog.mjs --check
+      - name: Every stack marked available is proven for every theme × use case (coverage/)
+        run: node scripts/coverage.mjs check
       - name: Stacks to check (available and building)
         id: stacks
         run: |
