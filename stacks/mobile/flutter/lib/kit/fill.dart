@@ -50,3 +50,15 @@ String localZoneLabel([DateTime? at]) {
   final m = (offset.inMinutes.abs() % 60).toString().padLeft(2, '0');
   return 'GMT$sign$h:$m';
 }
+
+/// An amount in minor units as money: formatMoney(2500, 'USD') → "$25.00", formatMoney(1500, 'JPY') → "¥1,500".
+String formatMoney(int amount, String currency) {
+  final code = currency.trim().isEmpty ? 'USD' : currency.trim().toUpperCase();
+  final f = NumberFormat.simpleCurrency(locale: 'en_US', name: code);
+  final digits = f.decimalDigits ?? 2;
+  var value = amount.toDouble();
+  for (var i = 0; i < digits; i++) {
+    value /= 10;
+  }
+  return f.format(value);
+}

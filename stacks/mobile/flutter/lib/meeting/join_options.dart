@@ -1,5 +1,6 @@
 // From the kit API's join answer to the Meet Hour Flutter SDK's options: the room, server, token and passcode, the
-// pre-join page and the feature flags the kit's Meeting settings give (join.conference.featureFlags).
+// pre-join page and the feature flags the kit's Meeting settings give (join.conference.featureFlags). A silent
+// observer (role observer) gets chat, raise hand and invite turned off.
 import 'package:meet_hour/meet_hour.dart';
 
 import '../api/models.dart';
@@ -20,6 +21,14 @@ const Map<String, List<FeatureFlagEnum>> kitFeatureFlags = {
 
 /// Kit flags that are options of their own in the SDK rather than feature flags.
 const Set<String> kitFlagsAsOptions = {'prejoinpage.enabled'};
+
+/// A silent observer only watches: no chat, no raised hand, no inviting, whatever the join's feature flags say.
+const List<FeatureFlagEnum> observerOff = [
+  FeatureFlagEnum.CHAT_ENABLED,
+  FeatureFlagEnum.RAISE_HAND_ENABLED,
+  FeatureFlagEnum.INVITE_ENABLED,
+  FeatureFlagEnum.ADD_PEOPLE_ENABLED,
+];
 
 /// The SDK options for a join, and the kit flags this SDK version has no switch for (reported, not sent).
 class MeetingPlan {
@@ -52,7 +61,7 @@ MeetingPlan buildMeetingPlan(JoinInfo join, {String? subject}) {
     ..userDisplayName = join.displayName.isEmpty ? null : join.displayName
     ..subject = (subject?.isNotEmpty ?? false) ? subject : null
     ..prejoinPageEnabled = prejoinFor(join)
-    ..disableInviteFunctions = flags['invite.enabled'] != true;
+    ..disableInviteFunctions = join.isObserver || flags['invite.enabled'] != true;
 
   final unsupported = <String>[];
   options.featureFlags[FeatureFlagEnum.WELCOME_PAGE_ENABLED] = false;
@@ -64,6 +73,11 @@ MeetingPlan buildMeetingPlan(JoinInfo join, {String? subject}) {
       }
     } else if (!kitFlagsAsOptions.contains(entry.key)) {
       unsupported.add(entry.key);
+    }
+  }
+  if (join.isObserver) {
+    for (final f in observerOff) {
+      options.featureFlags[f] = false;
     }
   }
   return MeetingPlan(options, unsupportedFlags: unsupported);

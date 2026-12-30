@@ -3,14 +3,14 @@ import 'package:meet_hour/meet_hour.dart';
 import 'package:meethour_starter_kit/api/models.dart';
 import 'package:meethour_starter_kit/meeting/join_options.dart';
 
-JoinInfo join({Map<String, dynamic> config = const {}, Map<String, bool> flags = const {}, String jwt = 'eyJ.jwt', String passcode = 'pc123', String domain = 'meethour.io'}) =>
+JoinInfo join({Map<String, dynamic> config = const {}, Map<String, bool> flags = const {}, String jwt = 'eyJ.jwt', String passcode = 'pc123', String domain = 'meethour.io', String role = 'guest'}) =>
     JoinInfo.fromJson({
       'domain': domain,
       'meetingId': 'MHR261230981',
       'jwt': jwt,
       'passcode': passcode,
       'displayName': 'Jordan Reyes',
-      'role': 'guest',
+      'role': role,
       'demo': true,
       'conference': {'toolbar': <String>[], 'config': config, 'featureFlags': flags},
     });
@@ -90,5 +90,23 @@ void main() {
     expect(plan.options.featureFlags, {FeatureFlagEnum.WELCOME_PAGE_ENABLED: false});
     expect(plan.unsupportedFlags, isEmpty);
     expect(plan.options.getFeatureFlags(), {'welcomepage.enabled': false});
+  });
+
+  test('a silent observer: chat, raise hand and invite off, whatever the flags say', () {
+    final plan = buildMeetingPlan(join(role: 'observer', flags: {
+      'chat.enabled': true,
+      'raise-hand.enabled': true,
+      'invite.enabled': true,
+      'tile-view.enabled': true,
+    }));
+    final f = plan.options.featureFlags;
+    expect(f[FeatureFlagEnum.CHAT_ENABLED], isFalse);
+    expect(f[FeatureFlagEnum.RAISE_HAND_ENABLED], isFalse);
+    expect(f[FeatureFlagEnum.INVITE_ENABLED], isFalse);
+    expect(f[FeatureFlagEnum.ADD_PEOPLE_ENABLED], isFalse);
+    expect(f[FeatureFlagEnum.TILE_VIEW_ENABLED], isTrue); // the rest of the join's flags stay
+    expect(plan.options.disableInviteFunctions, isTrue);
+    // Guests are not touched.
+    expect(buildMeetingPlan(join(flags: {'chat.enabled': true})).options.featureFlags[FeatureFlagEnum.CHAT_ENABLED], isTrue);
   });
 }
