@@ -10,6 +10,7 @@
 //   node scripts/coverage.mjs record <stack> prejoin ios|android one_to_one,queue,group,webinar --note "..."  (mobile)
 // Record on committed code: a check run with uncommitted changes in the stack folder does not count.
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,9 +29,26 @@ function stackOf(id) {
   return s;
 }
 
-/** The stack folder's state: its tree at HEAD, and whether it has uncommitted changes. */
+// Files of a stack folder that do not change what a kit does: its descriptor (status flips) and its README.
+const NOT_CODE = new Set(['kit.stack.json', 'kit-stack.json', 'README.md']);
+const isCode = (s, path) => !NOT_CODE.has(path.slice(s.dir.length + 1));
+
+const memo = new Map();
+const once = (key, fn) => (memo.has(key) ? memo.get(key) : (memo.set(key, fn()), memo.get(key)));
+
+/** A hash of the stack folder's committed code (every file but NOT_CODE), so a later change makes a record stale. */
+function codeTree(s) {
+  return once(`tree:${s.dir}`, () => codeTreeNow(s));
+}
+function codeTreeNow(s) {
+  const lines = git('ls-tree', '-r', 'HEAD', '--', s.dir).split('\n').filter((l) => l && isCode(s, l.split('\t')[1] ?? ''));
+  return createHash('sha256').update(lines.join('\n')).digest('hex').slice(0, 16);
+}
+
+/** The stack folder's state: its code at HEAD, and whether that code has uncommitted changes. */
 function stackState(s) {
-  return { commit: git('rev-parse', '--short', 'HEAD'), tree: git('rev-parse', `HEAD:${s.dir}`), dirty: git('status', '--porcelain', '--', s.dir) !== '' };
+  const dirty = git('status', '--porcelain', '--', s.dir).split('\n').filter(Boolean).some((l) => isCode(s, l.slice(3).trim()));
+  return { commit: git('rev-parse', '--short', 'HEAD'), tree: codeTree(s), dirty };
 }
 
 export function load(id) {
@@ -43,6 +61,7 @@ export function record(id, results, note) {
   const s = stackOf(id);
   const c = load(id);
   c.kind = s.kind;
+  memo.clear();
   const state = { ...stackState(s), date: new Date().toISOString(), ...(note ? { note } : {}) };
   for (const [key, value] of Object.entries(results)) {
     const prev = c.checks[key]?.value;
@@ -56,12 +75,13 @@ export function record(id, results, note) {
 
 /** Is a recorded check current (same stack tree, recorded on committed code)? */
 function fresh(s, check) {
-  return Boolean(check) && !check.dirty && check.tree === git('rev-parse', `HEAD:${s.dir}`);
+  // (A record from before NOT_CODE holds the folder's git tree: still current while the folder is exactly the same.)
+  return Boolean(check) && !check.dirty && (check.tree === codeTree(s) || check.tree === once(`git:${s.dir}`, () => git('rev-parse', `HEAD:${s.dir}`)));
 }
 
 /** Why a cell is not proven, or null when it is. */
 export function cellGap(s, theme, u) {
-  const c = load(s.id).checks;
+  const c = once(`load:${s.id}`, () => load(s.id)).checks;
   const need = (key, ok) => (!c[key] ? `${key}: not recorded` : !fresh(s, c[key]) ? `${key}: stale (stack changed since)` : !ok(c[key].value) ? `${key}: failed` : null);
   const gaps = s.kind === 'web'
     ? [need('ci', (v) => v === true), need('useCases', (v) => v?.[u.key] === true), need('themes', (v) => v?.[theme] === true),
