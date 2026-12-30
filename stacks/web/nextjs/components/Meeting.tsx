@@ -4,7 +4,7 @@ import { MeetHourMeeting } from 'meet-hour-react-web-sdk';
 
 export interface Join {
   domain: string; meetingId: string; jwt: string; passcode: string; apiKey: string; displayName: string;
-  role: 'host' | 'guest'; demo: boolean; expiresAt?: string; apiBase: string;
+  role: 'host' | 'guest'; demo: boolean; expiresAt?: string; apiBase: string; scriptUrl?: string;
   conference?: { toolbar: string[]; config: Record<string, unknown>; featureFlags: Record<string, boolean> };
 }
 
@@ -16,6 +16,7 @@ export default function Meeting({ join, onLeave }: { join: Join; onLeave: () => 
         domain={join.domain}
         apiBaseURL={apiHost}
         apiKey={join.apiKey}
+        release={join.scriptUrl?.match(/\/libs\/([^/]+)\//)?.[1]}
         roomName={join.meetingId}
         jwt={join.jwt}
         pcode={join.passcode}

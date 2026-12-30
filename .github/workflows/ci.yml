@@ -1,0 +1,178 @@
+# Every kit × stack is installed, built, tested and smoke-tested before it can ship. Web stacks run the whole kit API
+# flow (scripts/smoke.mjs) for each K1 use case and render every theme; mobile stacks build for Android on Linux and
+# for the iOS Simulator on macOS. Tags v* publish the release archives the Meet Hour portal serves.
+name: Starter kits CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: kit-catalog.json is built from the manifest and texts
+        run: node scripts/build-catalog.mjs --check
+
+  web:
+    needs: catalog
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        web: [nextjs, laravel]
+        kit:
+          - { use_case: telehealth, theme: clinic }
+          - { use_case: booking, theme: salon }
+          - { use_case: classroom, theme: education }
+          - { use_case: webinar, theme: events }
+    name: web ${{ matrix.web }} · ${{ matrix.kit.theme }}-${{ matrix.kit.use_case }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: shivammathur/setup-php@v2
+        if: matrix.web == 'laravel'
+        with: { php-version: '8.3', extensions: pdo_sqlite, tools: composer:v2 }
+      - name: Create the kit
+        run: node scripts/create-kit.mjs --theme ${{ matrix.kit.theme }} --use-case ${{ matrix.kit.use_case }} --web ${{ matrix.web }} --mobile expo --out out/kit
+      - name: Next.js install, typecheck, test, build
+        if: matrix.web == 'nextjs'
+        working-directory: out/kit/web
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+          npm run build
+      - name: Laravel install and test
+        if: matrix.web == 'laravel'
+        working-directory: out/kit/web
+        run: |
+          composer install --no-interaction --prefer-dist
+          php artisan kit:setup
+          php artisan test
+      - name: Start and smoke-test (demo mode)
+        working-directory: out/kit/web
+        run: |
+          if [ "${{ matrix.web }}" = "nextjs" ]; then PORT=3000 npm start & PORT=3000; else php artisan serve --port=8000 & PORT=8000; fi
+          for i in $(seq 1 60); do curl -sf http://localhost:$PORT/api/kit/health && break; sleep 1; done
+          node ../../../scripts/smoke.mjs http://localhost:$PORT
+      - name: Docker image builds
+        working-directory: out/kit
+        run: docker compose build
+
+  themes:
+    needs: catalog
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Every theme renders its home page
+        run: |
+          node scripts/create-kit.mjs --theme clinic --use-case telehealth --web nextjs --mobile expo --out out/kit
+          cd out/kit/web && npm ci && npm run build
+          for theme in $(node -e "console.log(require('../../../catalog/kit-catalog.json').themes.map(t=>t.key).join(' '))"); do
+            KIT_THEME=$theme PORT=3001 npm start & pid=$!
+            for i in $(seq 1 30); do curl -sf http://localhost:3001/api/kit/health >/dev/null && break; sleep 1; done
+            text=$(node -e "const t=require('../../../catalog/kit-catalog.json').themes.find(x=>x.key==='$theme');console.log(t.texts.title)")
+            curl -sf http://localhost:3001/ | grep -qF "$text" || { echo "theme $theme did not render"; exit 1; }
+            echo "✓ $theme"; kill $pid; wait $pid 2>/dev/null || true
+          done
+
+  expo-android:
+    needs: catalog
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Create the kit
+        run: node scripts/create-kit.mjs --theme clinic --use-case telehealth --web nextjs --mobile expo --out out/kit
+      - name: Install, typecheck, test
+        working-directory: out/kit/mobile
+        run: |
+          npm ci
+          npx tsc --noEmit
+          npx jest --ci
+      - name: Build the Android app
+        working-directory: out/kit/mobile
+        run: |
+          npx expo prebuild --platform android --no-install
+          cd android && ./gradlew assembleDebug --no-daemon
+
+  expo-ios:
+    needs: catalog
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Create the kit
+        run: node scripts/create-kit.mjs --theme education --use-case classroom --web nextjs --mobile expo --out out/kit
+      - name: Build for the iOS Simulator
+        working-directory: out/kit/mobile
+        run: |
+          npm ci
+          npx expo prebuild --platform ios
+          xcodebuild -workspace ios/*.xcworkspace -scheme "$(basename ios/*.xcworkspace .xcworkspace)" -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build | tail -20
+
+  flutter-android:
+    needs: catalog
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable }
+      - name: Create the kit
+        run: node scripts/create-kit.mjs --theme events --use-case webinar --web laravel --mobile flutter --out out/kit
+      - name: Analyze, test, build APK
+        working-directory: out/kit/mobile
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+          flutter build apk --debug
+
+  flutter-ios:
+    needs: catalog
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable }
+      - name: Create the kit
+        run: node scripts/create-kit.mjs --theme salon --use-case booking --web laravel --mobile flutter --out out/kit
+      - name: Build for the iOS Simulator
+        working-directory: out/kit/mobile
+        run: |
+          flutter pub get
+          flutter build ios --simulator --debug --no-codesign
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [web, themes, expo-android, expo-ios, flutter-android, flutter-ios]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Package
+        run: node scripts/package-release.mjs --out out/release
+      - name: Publish the release
+        env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+        run: gh release create "$GITHUB_REF_NAME" out/release/*.zip out/release/manifest.json out/release/kit-catalog.json --title "Starter kits $GITHUB_REF_NAME" --notes-file CHANGELOG.md
