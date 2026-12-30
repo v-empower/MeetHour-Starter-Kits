@@ -103,6 +103,8 @@ void main() {
       expect(resolveApiBase(config({}), platform: TargetPlatform.iOS, dartDefine: ''), 'http://localhost:3000');
       expect(resolveApiBase(config({}), platform: TargetPlatform.android, dartDefine: ''), 'http://10.0.2.2:3000');
       expect(resolveApiBase(config({'stacks': {'web': 'laravel'}}), platform: TargetPlatform.android, dartDefine: ''), 'http://10.0.2.2:8000');
+      expect(resolveApiBase(config({'stacks': {'web': 'angular'}, 'apiPort': 4200}), platform: TargetPlatform.iOS, dartDefine: ''), 'http://localhost:4200');
+      expect(resolveApiBase(config({'apiPort': 8080}), platform: TargetPlatform.android, dartDefine: ''), 'http://10.0.2.2:8080');
     });
     test('kit.config.json apiUrl, then --dart-define KIT_API_URL', () {
       expect(resolveApiBase(config({'apiUrl': 'https://kit.example.com/'}), platform: TargetPlatform.iOS, dartDefine: ''), 'https://kit.example.com');

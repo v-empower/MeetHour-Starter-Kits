@@ -22,19 +22,33 @@ export function loadStacks() {
     const base = join(root, 'stacks', kind);
     if (!existsSync(base)) continue;
     for (const id of readdirSync(base).sort()) {
-      const file = join(base, id, 'kit.stack.json');
-      if (!existsSync(file)) continue;
-      const d = JSON.parse(readFileSync(file, 'utf8'));
+      const file = [join(base, id, 'kit.stack.json'), join(base, id, 'kit-stack.json')].find((f) => existsSync(f));
+      if (!file) continue;
+      const d = fromLegacy(JSON.parse(readFileSync(file, 'utf8')));
       if (d.id !== id || d.kind !== kind) throw new Error(`${relative(root, file)}: id/kind must be ${id}/${kind}`);
-      out[kind][id] = { kitDir: 'kit', run: [], test: [], limits: [], ...d, dir: `stacks/${kind}/${id}` };
+      out[kind][id] = { kitDir: 'kit', status: 'building', run: [], test: [], limits: [], ...d, dir: `stacks/${kind}/${id}` };
     }
   }
+  return out;
+}
+/** The first descriptor format (kit-stack.json: readme.dev/test/client/store, env, dataPath), read as kit.stack.json. */
+function fromLegacy(d) {
+  if (!d.readme && !d.dataPath && !(d.env && !Array.isArray(d.env))) return d;
+  const { readme = {}, env, dataPath, ...rest } = d;
+  const out = { ...rest };
+  if (readme.dev) out.run = readme.dev;
+  if (typeof readme.run === 'string') out.runBlock = readme.run;
+  else if (Array.isArray(readme.run)) out.run = readme.run;
+  if (readme.test) out.test = Array.isArray(readme.test) ? readme.test : [readme.test];
+  if (readme.client) out.client = readme.client;
+  if (readme.store) out.store = readme.store;
+  if (d.kind === 'web') out.compose = { environment: env && !Array.isArray(env) ? env : {}, volumes: [`kit-data:${dataPath ?? '/app/data'}`], ...(rest.compose ?? {}) };
   return out;
 }
 export const STACKS = loadStacks();
 
 const SKIP = new Set(['node_modules', '.next', 'vendor', '.expo', 'build', '.dart_tool', '.gradle', 'Pods', 'DerivedData', '.idea', '.turbo', 'coverage', 'ios', 'android', '.env', '.env.local', 'kit-store.json', 'database.sqlite', 'test-results', 'next-env.d.ts', 'tsconfig.tsbuildinfo',
-  'kit.sqlite', 'kit.sqlite-journal', 'kit.sqlite-wal', 'kit.sqlite-shm', '.phpunit.result.cache', '.phpunit.cache', '__pycache__', '.venv', 'venv', '.pytest_cache', 'bin', 'obj', 'target', '.angular', 'dist', '.svelte-kit', '.nuxt', '.output', 'tmp', 'log', '_build', 'deps', '.mypy_cache', '.ruff_cache', 'kit.stack.json', 'kit.db', 'kit.db-journal', 'db.sqlite3', 'xcuserdata', '.build', 'local.properties']);
+  'kit.sqlite', 'kit.sqlite-journal', 'kit.sqlite-wal', 'kit.sqlite-shm', '.phpunit.result.cache', '.phpunit.cache', '__pycache__', '.venv', 'venv', '.pytest_cache', 'bin', 'obj', 'target', '.angular', 'dist', '.svelte-kit', '.nuxt', '.output', 'tmp', 'log', '_build', 'deps', '.mypy_cache', '.ruff_cache', 'kit.stack.json', 'kit-stack.json', '.vite', '.DS_Store', '.kotlin', 'kit.db', 'kit.db-journal', 'db.sqlite3', 'xcuserdata', '.build', 'local.properties']);
 
 function copyStack(stack, to) {
   const from = join(root, stack.dir);
@@ -51,6 +65,7 @@ function copyStack(stack, to) {
       if (stack.platforms && (top === 'ios' || top === 'android')) return !parts.some((p) => ['build', 'Pods', '.gradle', '.cxx', 'DerivedData', 'xcuserdata', 'local.properties', '.kotlin'].includes(p)) && !rel.includes('ephemeral');
       if (parts.some((p) => SKIP.has(p)) && !keep.some((k) => rel === k || rel.startsWith(`${k}/`) || k.startsWith(`${rel}/`))) return false;
       if (top === stack.kitDir && parts[1] === 'catalog.json') return false;
+      if (rel === (stack.configPath ?? 'kit.config.json')) return false;
       if (stack.photos && rel.startsWith(`${stack.photos}/`) && rel.endsWith('.jpg')) return false;
       if (top === 'storage' && parts.length > 2 && !rel.endsWith('.gitignore')) return false;
       if (rel.startsWith('bootstrap/cache/') && !rel.endsWith('.gitignore')) return false;
@@ -73,7 +88,9 @@ function copyStack(stack, to) {
 function writeKitFiles(dir, stack, config) {
   mkdirSync(join(dir, stack.kitDir), { recursive: true });
   writeFileSync(join(dir, stack.kitDir, 'catalog.json'), JSON.stringify(catalog, null, 2) + '\n');
-  writeFileSync(join(dir, 'kit.config.json'), JSON.stringify(config, null, 2) + '\n');
+  const configPath = join(dir, stack.configPath ?? 'kit.config.json');
+  mkdirSync(dirname(configPath), { recursive: true });
+  writeFileSync(configPath, JSON.stringify(config, null, 2) + '\n');
   for (const extra of stack.kitCopies ?? []) {
     // Some stacks read the catalog / config from a second place too (an Android assets folder, an SPA's public/).
     mkdirSync(join(dir, extra), { recursive: true });
@@ -192,7 +209,7 @@ ${code(w.run)}
 
 ### Mobile app
 Start the web app first (the mobile app uses its API), then:
-${m ? `${code(m.run)}\n${m.runNote ?? ''}` : 'see `mobile/README.md` (install, run on a simulator or a phone, tests).'}
+${m ? (m.runBlock ?? `${code(m.run)}\n${m.runNote ?? ''}`) : 'see `mobile/README.md` (install, run on a simulator or a phone, tests).'}
 
 The mobile app finds the backend at \`http://localhost:${port}\` (iOS Simulator) or \`http://10.0.2.2:${port}\` (Android emulator)
 (\`apiPort\` in \`mobile/kit.config.json\`).

@@ -10,7 +10,7 @@ import 'fill.dart';
 
 /// kit.config.json, written by the kit generator (and the Meet Hour portal's download).
 class KitConfig {
-  const KitConfig({this.theme, this.useCase, this.appName, this.apiUrl, this.webStack, this.brand, this.raw = const {}});
+  const KitConfig({this.theme, this.useCase, this.appName, this.apiUrl, this.apiPort, this.webStack, this.brand, this.raw = const {}});
 
   final String? theme;
   final String? useCase;
@@ -19,6 +19,9 @@ class KitConfig {
   /// The kit server for phones (your computer's address, or your deployed web app). Empty: localhost on the iOS
   /// Simulator, 10.0.2.2 on the Android emulator.
   final String? apiUrl;
+
+  /// The web stack's port, written by the kit generator (used when apiUrl is empty).
+  final int? apiPort;
 
   /// The kit's web stack (`nextjs` serves on port 3000, `laravel` on 8000).
   final String? webStack;
@@ -33,6 +36,7 @@ class KitConfig {
       useCase: str(j['useCase']),
       appName: str(j['appName']),
       apiUrl: str(j['apiUrl']) ?? str(j['KIT_API_URL']),
+      apiPort: j['apiPort'] is int && (j['apiPort'] as int) > 0 ? j['apiPort'] as int : null,
       webStack: str(stacks['web']),
       brand: j['brand'] is Map ? Map<String, dynamic>.from(j['brand'] as Map) : null,
       raw: j,

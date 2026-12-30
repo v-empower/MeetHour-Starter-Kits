@@ -35,8 +35,8 @@ export function ServerUnreachable({ error, onRetry }: { error?: KitApiError | nu
       <Muted>The app tried:</Muted>
       <Mono>{tried}</Mono>
       <Muted>
-        Start the kit's web app (it serves the kit API, port 3000 for Next.js), then try again. On a phone, set "apiUrl" in
-        mobile/kit.config.json to your computer's address, for example http://192.168.1.20:3000.
+        Start the kit's web app (it serves the kit API), then try again. On a phone, set "apiUrl" in mobile/kit.config.json
+        to your computer's address and the web app's port, for example http://192.168.1.20:3000.
       </Muted>
       {source === 'bundled' ? <Muted>Until it answers, the app shows the theme and texts packaged in it; the kit server's own (.env) win once it is reachable.</Muted> : null}
     </Panel>

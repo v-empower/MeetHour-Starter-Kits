@@ -82,10 +82,14 @@ export function normaliseBase(url: string): string {
   return /^https?:\/\//i.test(trimmed) ? trimmed : `http://${trimmed}`;
 }
 
-/** The kit API base URL: explicit setting, else the computer running the simulator / emulator. */
-export function resolveApiBase(explicit: string | null | undefined, os: string): string {
+/**
+ * The kit API base URL: explicit setting, else the computer running the simulator / emulator on the web stack's port
+ * (kit.config.json "apiPort", written by the kit generator: Next.js 3000, Laravel 8000, Angular 4200 ...).
+ */
+export function resolveApiBase(explicit: string | null | undefined, os: string, port?: number | null): string {
   if (explicit && explicit.trim()) return normaliseBase(explicit);
-  return os === 'android' ? 'http://10.0.2.2:3000' : 'http://localhost:3000';
+  const p = Number.isInteger(port) && (port as number) > 0 ? port : 3000;
+  return os === 'android' ? `http://10.0.2.2:${p}` : `http://localhost:${p}`;
 }
 
 export function createClient({ baseUrl, fetch: fetchImpl = globalThis.fetch, timeoutMs = 15000 }: ClientOptions) {
