@@ -96,7 +96,8 @@ Wrong or missing code: `401 { error: "host_auth" }`.
 Every join token carries the kit's conference settings, in the terms of the Meet Hour dashboard:
 - `ui` = **Conference UI Settings** (Dashboard › Conference UI Settings): `TOOLBAR_BUTTONS`, colours
   (`ACCENT1_COLOR`, `SECONDARY_COLOR`, `ACCENT2_COLOR`, `BRAND_WATERMARK_BACKGROUND`), `APP_NAME`, `DEFAULT_LOGO_URL`,
-  `DISABLE_TOURS` ... Sent as `ui_config`; Meet Hour merges it on top of the account's saved Conference UI Settings.
+  `DISABLE_TOURS` ..., always with `applyMeetingSettings: "true"` so the meeting applies them. Sent as `ui_config`;
+  Meet Hour merges it on top of the account's saved Conference UI Settings.
 - `config` = **Config Settings** (Dashboard › Config Settings): `prejoinPageEnabled`, `disableEmail`,
   `requireDisplayName`, `enableClosePage`, `startAudioMuted`, `customResolution`. Sent as `config` only when the kit
   uses its own Config Settings (`configSource: "kit"`; always in demo mode). With `"account"` nothing is sent and the
@@ -114,11 +115,19 @@ the host's choices on the host dashboard's **Meeting settings** tab (kept in the
 | `POST /api/kit/host/conference` | `{ toolbar?, config?, themeColors?, configSource? }` (unknown values dropped) | `{ settings }` |
 | `POST /api/kit/host/conference/reset` | | `{ settings }` (back to the use case preset) |
 
-Every `join` answer also has `conference: { toolbar, config, featureFlags }`: the web embed passes `toolbar` and
-`config` as `interfaceConfigOverwrite.TOOLBAR_BUTTONS` / `configOverwrite`; the mobile apps pass `featureFlags`
-(`chat.enabled`, `raise-hand.enabled`, `recording.enabled`, `live-streaming.enabled`, `tile-view.enabled`,
-`invite.enabled`, `video-share.enabled`, `close-captions.enabled`, `toolbox.enabled`, `prejoinpage.enabled`,
-`welcomepage.enabled`) and `prejoinPageEnabled` to the Meet Hour mobile SDK.
+Every `join` answer also has `conference: { toolbar, config, featureFlags }`: the web embed passes `toolbar` as
+`configOverwrite.toolbarButtons` (the conference drops `interfaceConfigOverwrite.TOOLBAR_BUTTONS` from an iframe;
+sending it too is harmless) and `config` as `configOverwrite`; the mobile apps pass `featureFlags` (`recording.enabled`,
+`live-streaming.enabled`, `tile-view.enabled`, `invite.enabled`, `video-share.enabled`, `toolbox.enabled`,
+`prejoinpage.enabled`, `welcomepage.enabled`) and `prejoinPageEnabled` to the Meet Hour mobile SDK.
+
+Mobile rules (published SDKs: Android 5.0.27, iOS 5.0.31, React Native 3.0.x, Flutter 5.0.x):
+- The mobile meeting takes its toolbar only from the token's `ui_config.TOOLBAR_BUTTONS`, and only when the token's
+  `ui_config` has `applyMeetingSettings: "true"`: every kit sends it.
+- Send only flags the SDKs act on. `chat.enabled`, `raise-hand.enabled` and `close-captions.enabled` are ignored by
+  the mobile meeting and are not sent. Don't call `setInterfaceConfigOverride`: no published SDK has it.
+- iOS apps need `GADApplicationIdentifier` and `NSCalendarsUsageDescription` in Info.plist (the SDK crashes without
+  them). The React Native SDK needs React Native 0.84.1 exactly.
 
 ## Use case features
 `catalog.useCases.<key>` carries, besides texts, flow and conference preset, the features a kit implements for that
