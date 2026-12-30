@@ -1,6 +1,7 @@
 // Host dashboard: sign in with the host code (kept in the phone's secure storage and sent as X-Host-Code), see who is
-// waiting and admit them, start a session as host (moderator), add sessions (classes, webinars), change the Meeting
-// settings, and see webhooks, contacts and recordings. The same dashboard as the web kit's /host.
+// waiting and admit them, start a session as host (moderator) or observe it silently (quality review), add sessions
+// (classes, webinars), change the Meeting settings, and see orders (use cases that sell), webhooks, contacts and
+// recordings. The same dashboard as the web kit's /host.
 import 'dart:async';
 
 import 'package:flutter/services.dart';
@@ -11,12 +12,14 @@ import '../api/models.dart';
 import '../app_state.dart';
 import '../kit/catalog.dart';
 import '../kit/fill.dart';
+import '../kit/kit.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/feather.dart';
 import '../widgets/problem_panel.dart';
 import 'host_session_screen.dart';
 import 'meeting_settings.dart';
+import 'shop.dart';
 
 class HostScreen extends StatefulWidget {
   const HostScreen({super.key});
@@ -166,7 +169,10 @@ class _HostLoginState extends State<HostLogin> {
   }
 }
 
-enum HostTab { today, settings, webhooks, contacts, recordings }
+enum HostTab { today, orders, settings, webhooks, contacts, recordings }
+
+/// The dashboard's tabs: Orders only when the use case sells products.
+List<HostTab> hostTabsFor(Kit kit) => [for (final t in HostTab.values) if (t != HostTab.orders || kit.useCase.sellsProducts) t];
 
 class HostDashboard extends StatefulWidget {
   const HostDashboard({super.key, required this.onSignOut, this.pollEvery = const Duration(seconds: 5)});
@@ -178,8 +184,9 @@ class HostDashboard extends StatefulWidget {
   State<HostDashboard> createState() => _HostDashboardState();
 }
 
-class _HostDashboardState extends State<HostDashboard> with SingleTickerProviderStateMixin, WidgetsBindingObserver {
-  late final TabController _tabs = TabController(length: HostTab.values.length, vsync: this);
+class _HostDashboardState extends State<HostDashboard> with TickerProviderStateMixin, WidgetsBindingObserver {
+  List<HostTab> _tabList = const [];
+  TabController? _controller;
   HostOverview? _data;
   Object? _loadError;
   String _error = '';
@@ -196,10 +203,28 @@ class _HostDashboardState extends State<HostDashboard> with SingleTickerProvider
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final tabs = hostTabsFor(context.kit);
+    if (tabs.length != _tabList.length || _controller == null) {
+      final current = _controller == null ? HostTab.today : _current;
+      _controller?.dispose();
+      _tabList = tabs;
+      _controller = TabController(length: tabs.length, vsync: this, initialIndex: tabs.contains(current) ? tabs.indexOf(current) : 0);
+    } else {
+      _tabList = tabs;
+    }
+  }
+
+  TabController get _tabs => _controller!;
+
+  HostTab get _current => _tabList[_tabs.index.clamp(0, _tabList.length - 1)];
+
+  @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();
-    _tabs.dispose();
+    _controller?.dispose();
     super.dispose();
   }
 
@@ -216,7 +241,7 @@ class _HostDashboardState extends State<HostDashboard> with SingleTickerProvider
   void _startPolling() {
     _timer?.cancel();
     _timer = Timer.periodic(widget.pollEvery, (_) {
-      if (_tabs.index == HostTab.today.index || _tabs.index == HostTab.webhooks.index) _load();
+      if (_controller != null && const {HostTab.today, HostTab.orders, HostTab.webhooks}.contains(_current)) _load();
     });
   }
 
@@ -259,8 +284,9 @@ class _HostDashboardState extends State<HostDashboard> with SingleTickerProvider
     }
   }
 
-  Future<void> _start(Session s) async {
-    final ok = await Navigator.of(context).push<bool>(MaterialPageRoute(builder: (_) => HostSessionScreen(sessionId: s.id, title: s.title)));
+  Future<void> _start(Session s, {bool observe = false}) async {
+    final ok = await Navigator.of(context)
+        .push<bool>(MaterialPageRoute(builder: (_) => HostSessionScreen(sessionId: s.id, title: s.title, observe: observe)));
     if (!mounted) return;
     if (ok == false) return _expired();
     _load();
@@ -273,6 +299,7 @@ class _HostDashboardState extends State<HostDashboard> with SingleTickerProvider
     final data = _data;
     final labels = {
       HostTab.today: kit.fill(kit.copy.host['upcoming'] ?? 'Upcoming'),
+      HostTab.orders: kit.fill(kit.copy.shop['orders']),
       HostTab.settings: 'Meeting settings',
       HostTab.webhooks: 'Webhooks',
       HostTab.contacts: 'Contacts',
@@ -296,6 +323,10 @@ class _HostDashboardState extends State<HostDashboard> with SingleTickerProvider
                       data == null ? '' : data.mode == 'demo' ? 'Demo mode: sample data and 10-minute test meetings.' : 'Live: meetings on your Meet Hour account.',
                       style: TextStyle(color: p.muted, fontSize: 14),
                     ),
+                    if (kit.useCase.plan == 'webinar' && (kit.copy.plan['webinar'] ?? '').isNotEmpty) ...[
+                      const SizedBox(height: 8),
+                      PlanBadge(kit.fill(kit.copy.plan['webinar'])),
+                    ],
                   ],
                 ),
               ),
@@ -306,17 +337,21 @@ class _HostDashboardState extends State<HostDashboard> with SingleTickerProvider
         TabBar(
           controller: _tabs,
           isScrollable: true,
-          tabs: [for (final t in HostTab.values) Tab(text: labels[t])],
+          tabs: [for (final t in _tabList) Tab(text: labels[t])],
         ),
         Expanded(
           child: TabBarView(
             controller: _tabs,
             children: [
-              _todayTab(context),
-              MeetingSettingsView(onSignedOut: _expired),
-              _webhooksTab(context),
-              _HostList(kind: HostTab.contacts, onSignedOut: _expired),
-              _HostList(kind: HostTab.recordings, onSignedOut: _expired),
+              for (final t in _tabList)
+                switch (t) {
+                  HostTab.today => _todayTab(context),
+                  HostTab.orders => _ordersTab(context),
+                  HostTab.settings => MeetingSettingsView(onSignedOut: _expired),
+                  HostTab.webhooks => _webhooksTab(context),
+                  HostTab.contacts => _HostList(kind: HostTab.contacts, onSignedOut: _expired),
+                  HostTab.recordings => _HostList(kind: HostTab.recordings, onSignedOut: _expired),
+                },
             ],
           ),
         ),
@@ -389,7 +424,7 @@ class _HostDashboardState extends State<HostDashboard> with SingleTickerProvider
                   KitRow(
                     title: u.session.title,
                     subtitle: '${formatTime(u.session.startsAt)} · ${u.session.durationMin} min · '
-                        '${u.bookings.isEmpty ? 'No ${kit.useCase.guestLabel.toLowerCase()}s yet' : u.bookings.map((b) => b.name).join(', ')}',
+                        '${u.bookings.isEmpty ? 'No ${kit.useCase.guestLabel.toLowerCase()}s yet' : u.bookings.map((b) => _guest(kit, b)).join(', ')}',
                     trailing: Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
                       if (u.session.isLive) const StatusBadge('Live', kind: BadgeKind.live),
                       FilledButton(
@@ -397,10 +432,23 @@ class _HostDashboardState extends State<HostDashboard> with SingleTickerProvider
                         style: FilledButton.styleFrom(minimumSize: const Size(44, 40)),
                         child: Text(kit.fill(copy['join'] ?? 'Start')),
                       ),
+                      if (kit.useCase.observer)
+                        OutlinedButton.icon(
+                          key: ValueKey('observe-${u.session.id}'),
+                          onPressed: () => _start(u.session, observe: true),
+                          style: OutlinedButton.styleFrom(minimumSize: const Size(44, 40)),
+                          icon: const FeatherIcon('eye', size: 18),
+                          label: Text(kit.fill(kit.copy.observer['button'])),
+                        ),
                     ]),
                   ),
                   gapSmall,
                 ],
+              if (kit.useCase.observer) ...[
+                const SizedBox(height: 4),
+                Text(kit.fill(kit.copy.observer['hint']), style: TextStyle(color: p.muted, fontSize: 14)),
+                if (data.mode == 'demo') ...[const SizedBox(height: 8), KitAlert(kit.fill(kit.copy.observer['visible']))],
+              ],
             ],
           ),
         ),
@@ -424,6 +472,47 @@ class _HostDashboardState extends State<HostDashboard> with SingleTickerProvider
               ],
             ),
           ),
+      ],
+    );
+  }
+
+  /// "Jordan Reyes (Paid)" for paid bookings.
+  String _guest(Kit kit, Booking b) =>
+      b.paymentStatus == 'none' ? b.name : '${b.name} (${kit.fill(b.isPaid ? kit.copy.pay['paid'] : kit.copy.pay['unpaid'])})';
+
+  Widget _ordersTab(BuildContext context) {
+    final kit = context.kit;
+    final p = KitPalette.of(context);
+    final data = _data;
+    if (data == null) return _loadError != null ? PageBody(children: [ProblemPanel(error: _loadError!, onRetry: _load)]) : const LoadingView();
+    final shop = kit.copy.shop;
+    final paid = data.orders.where((o) => o.isPaid).toList();
+    final currency = data.orders.isEmpty ? 'USD' : data.orders.first.currency;
+    final total = paid.where((o) => o.currency == currency).fold<int>(0, (sum, o) => sum + o.amount);
+    return PageBody(
+      onRefresh: _load,
+      children: [
+        _messages(),
+        KitCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              CardTitle(kit.fill(shop['orders']), trailing: StatusBadge('${data.orders.length}')),
+              if (data.orders.isEmpty)
+                Text(kit.fill(shop['empty']), style: TextStyle(color: p.muted))
+              else ...[
+                Text('${kit.fill(kit.copy.pay['paid'])}: ${formatMoney(total, currency)} (${paid.length} of ${data.orders.length})',
+                    style: TextStyle(color: p.muted, fontSize: 14)),
+                const SizedBox(height: 12),
+                for (final o in data.orders) ...[OrderRow(order: o, showBuyer: true), gapSmall],
+              ],
+              if (context.services.payments?.isTest ?? true) ...[
+                const SizedBox(height: 6),
+                Text(kit.fill(kit.copy.pay['test']), style: TextStyle(color: p.muted, fontSize: 13)),
+              ],
+            ],
+          ),
+        ),
       ],
     );
   }
@@ -473,6 +562,28 @@ class _HostDashboardState extends State<HostDashboard> with SingleTickerProvider
           ),
         ),
       ],
+    );
+  }
+}
+
+/// The Meet Hour plan the use case needs in live mode (webinar-plan use cases).
+class PlanBadge extends StatelessWidget {
+  const PlanBadge(this.label, {super.key});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = KitPalette.of(context);
+    return Container(
+      key: const ValueKey('plan-badge'),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(color: p.iconTint, borderRadius: BorderRadius.circular(999), border: Border.all(color: p.border)),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        FeatherIcon('award', size: 15, color: p.link),
+        const SizedBox(width: 6),
+        Flexible(child: Text(label, style: TextStyle(color: p.text, fontSize: 13, fontWeight: FontWeight.w600))),
+      ]),
     );
   }
 }

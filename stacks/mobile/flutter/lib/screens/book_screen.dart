@@ -10,6 +10,7 @@ import '../kit/fill.dart';
 import '../storage/kit_store.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/feather.dart';
 import '../widgets/problem_panel.dart';
 import 'waiting_screen.dart';
 
@@ -104,7 +105,14 @@ class _BookScreenState extends State<BookScreen> {
         startsAt: kit.flow == KitFlow.oneToOne ? _pick : null,
         sessionId: kit.flow == KitFlow.group || kit.flow == KitFlow.webinar ? _pick : null,
       );
-      await saved.save(SavedBooking(id: r.booking.id, token: r.guestToken, title: r.session.title, startsAt: r.session.startsAt, name: r.booking.name));
+      await saved.save(SavedBooking(
+        id: r.booking.id,
+        token: r.guestToken,
+        title: r.session.title,
+        startsAt: r.session.startsAt,
+        name: r.booking.name,
+        email: r.booking.email.isNotEmpty ? r.booking.email : _emailField.text.trim(),
+      ));
       if (!mounted) return;
       setState(() {
         _busy = false;
@@ -317,6 +325,17 @@ class _BookScreenState extends State<BookScreen> {
                 maxLength: 500,
               ),
             ],
+            if (_price(context) case final price?) ...[
+              const SizedBox(height: 14),
+              Row(
+                key: const ValueKey('book-price'),
+                children: [
+                  FeatherIcon('credit-card', size: 18, color: KitPalette.of(context).link),
+                  const SizedBox(width: 8),
+                  Expanded(child: Text(price, style: const TextStyle(fontWeight: FontWeight.w600))),
+                ],
+              ),
+            ],
             const SizedBox(height: 14),
             FilledButton(
               onPressed: _busy ? null : _submit,
@@ -327,6 +346,14 @@ class _BookScreenState extends State<BookScreen> {
       ),
     );
   }
+}
+
+/// "Seat · $25.00" for paid bookings (the server's price, which KIT_PRICE / KIT_CURRENCY can change); null otherwise.
+String? _price(BuildContext context) {
+  final p = context.services.payments;
+  if (p == null || !p.sellsBookings || p.price <= 0) return null;
+  final money = formatMoney(p.price, p.currency);
+  return p.label.isEmpty ? money : '${context.kit.fill(p.label)} · $money';
 }
 
 /// A day or time button: outlined, filled with the primary colour when chosen.

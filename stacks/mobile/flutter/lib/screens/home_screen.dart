@@ -1,5 +1,6 @@
-// Home: the theme's banner photo and texts (the same as the dashboard theme), the use case's call to action, the
-// theme's two feature sections and "How it works". The same page as the web kit's home.
+// Home: the theme's banner photo and texts (the same as the dashboard theme), the use case's call to action, the shop
+// (use cases that sell products or take gifts), the theme's two feature sections and "How it works". The same page as
+// the web kit's home.
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
@@ -10,6 +11,7 @@ import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/feather.dart';
 import '../widgets/problem_panel.dart';
+import 'shop.dart';
 import 'waiting_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -100,6 +102,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
             ),
+          if (u.sellsProducts && !offline) _Section(color: p.bg, child: const ShopSection()),
           _Section(
             color: p.surface,
             child: Column(
@@ -155,7 +158,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
           ),
-          _Footer(appName: kit.appName, demo: demo),
+          _Footer(appName: kit.appName, demo: demo, whiteLabel: u.whiteLabel),
         ],
       ),
     );
@@ -386,10 +389,13 @@ class _StepCard extends StatelessWidget {
 }
 
 class _Footer extends StatelessWidget {
-  const _Footer({required this.appName, required this.demo});
+  const _Footer({required this.appName, required this.demo, required this.whiteLabel});
 
   final String appName;
   final bool demo;
+
+  /// White-label kits carry no Meet Hour credit.
+  final bool whiteLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -403,7 +409,7 @@ class _Footer extends StatelessWidget {
         children: [
           Text('© ${DateTime.now().year} $appName${demo ? ' · Demo mode' : ''}', style: style),
           const SizedBox(height: 6),
-          Text('Video meetings by Meet Hour · Photo: Unsplash', style: style),
+          Text(whiteLabel ? 'Photo: Unsplash' : 'Video meetings by Meet Hour · Photo: Unsplash', style: style),
         ],
       ),
     );

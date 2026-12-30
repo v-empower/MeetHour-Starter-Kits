@@ -1,5 +1,6 @@
 // Why something could not load or the meeting could not open, and what to do about it: the kit server is not
-// reachable (with the address the app tried), demo meetings are unavailable, it is too early, or another error.
+// reachable (with the address the app tried), demo meetings are unavailable, it is too early, the booking is not paid
+// yet (402 payment_required), live mode needs a Meet Hour plan (402 plan_required), or another error.
 import 'package:material_ui/material_ui.dart';
 
 import '../api/kit_api.dart';
@@ -34,6 +35,36 @@ class ProblemPanel extends StatelessWidget {
         message: startsAt != null
             ? 'You can join from a few minutes before the start (${formatTime(startsAt)}).'
             : e.message,
+        actions: [
+          if (onRetry != null) FilledButton(onPressed: onRetry, child: const Text('Try again')),
+          if (onHome != null) OutlinedButton(onPressed: onHome, child: const Text('Back to home')),
+        ],
+      );
+    }
+    if (e is KitApiException && e.isPlanRequired) {
+      final kit = context.kit;
+      final plan = e.plan ?? kit.useCase.plan;
+      final note = kit.copy.plan[plan];
+      return _Panel(
+        icon: 'award',
+        title: 'This needs a Meet Hour plan',
+        message: e.message,
+        body: [
+          if (note != null && note.isNotEmpty) _Hint(kit.fill(note)),
+          const _Hint('Demo mode works without any plan. In live mode, the Meet Hour account in the kit\'s .env needs that plan (Meet Hour dashboard › Plans).'),
+        ],
+        actions: [
+          if (onRetry != null) FilledButton(onPressed: onRetry, child: const Text('Try again')),
+          if (onHome != null) OutlinedButton(onPressed: onHome, child: const Text('Back to home')),
+        ],
+      );
+    }
+    if (e is KitApiException && e.isPaymentRequired) {
+      final pay = context.kit.copy.pay;
+      return _Panel(
+        icon: 'credit-card',
+        title: context.kit.fill(pay['title']),
+        message: e.message.isNotEmpty ? e.message : context.kit.fill(pay['required']),
         actions: [
           if (onRetry != null) FilledButton(onPressed: onRetry, child: const Text('Try again')),
           if (onHome != null) OutlinedButton(onPressed: onHome, child: const Text('Back to home')),

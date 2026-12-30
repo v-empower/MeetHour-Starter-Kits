@@ -1,5 +1,7 @@
 // The host's side of a session: joins as moderator (admits from the lobby, ends the meeting for everyone) and goes
-// back to the dashboard when the meeting ends.
+// back to the dashboard when the meeting ends. With [observe] (quality review) the supervisor watches silently instead:
+// POST /api/kit/host/sessions/{id}/observe, a join with role observer (chat, raise hand and invite off). The demo token
+// has no ghost mode, so in demo mode the screen says the observer is visible to others.
 import 'package:material_ui/material_ui.dart';
 
 import '../api/kit_api.dart';
@@ -11,10 +13,13 @@ import '../widgets/problem_panel.dart';
 import 'visit_screen.dart';
 
 class HostSessionScreen extends StatefulWidget {
-  const HostSessionScreen({super.key, required this.sessionId, required this.title});
+  const HostSessionScreen({super.key, required this.sessionId, required this.title, this.observe = false});
 
   final String sessionId;
   final String title;
+
+  /// Watch without being shown (use cases with observer).
+  final bool observe;
 
   @override
   State<HostSessionScreen> createState() => _HostSessionScreenState();
@@ -39,7 +44,9 @@ class _HostSessionScreenState extends State<HostSessionScreen> {
       _problem = null;
     });
     try {
-      final join = await services.api.hostJoin(widget.sessionId, name: kit.useCase.hostLabel);
+      final join = widget.observe
+          ? await services.api.observe(widget.sessionId)
+          : await services.api.hostJoin(widget.sessionId, name: kit.useCase.hostLabel);
       if (!mounted) return;
       setState(() {
         _join = join;
@@ -90,10 +97,13 @@ class _HostSessionScreenState extends State<HostSessionScreen> {
   @override
   Widget build(BuildContext context) {
     final kit = context.kit;
+    final observer = kit.copy.observer;
+    final join = _join;
+    final visible = widget.observe && join != null && (join.observerVisible || join.demo);
     return Scaffold(
-      appBar: AppBar(title: Text('${kit.useCase.hostLabel} view')),
+      appBar: AppBar(title: Text(widget.observe ? kit.fill(observer['title']) : '${kit.useCase.hostLabel} view')),
       body: switch (_stage) {
-        MeetingStage.loading => const LoadingView(label: 'Starting…'),
+        MeetingStage.loading => LoadingView(label: widget.observe ? kit.fill(observer['hint']) : 'Starting…'),
         MeetingStage.problem => PageBody(children: [ProblemPanel(error: _problem!, onRetry: _start, onHome: _back)]),
         MeetingStage.ended => PageBody(children: [
             MeetingEnded(message: 'The ${kit.vars['noun']} has ended.', primary: FilledButton(onPressed: _back, child: const Text('Back to dashboard'))),
@@ -102,9 +112,12 @@ class _HostSessionScreenState extends State<HostSessionScreen> {
             InMeetingCard(
               join: _join!,
               title: widget.title,
-              text: _stage == MeetingStage.opening
-                  ? 'Opening the meeting as ${kit.useCase.hostLabel.toLowerCase()}…'
-                  : 'You are the moderator: let people in from the lobby and end the meeting for everyone.',
+              text: widget.observe
+                  ? kit.fill(observer['hint'])
+                  : _stage == MeetingStage.opening
+                      ? 'Opening the meeting as ${kit.useCase.hostLabel.toLowerCase()}…'
+                      : 'You are the moderator: let people in from the lobby and end the meeting for everyone.',
+              notice: visible ? kit.fill(observer['visible']) : null,
               leaveLabel: 'Back to dashboard',
               onLeave: () {
                 context.services.meetings.close();

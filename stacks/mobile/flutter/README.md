@@ -1,8 +1,9 @@
 # Meet Hour starter kit: mobile app (Flutter)
 
-The kit's mobile app: the same screens as the web app (home, booking, waiting room, the video call and the host
-dashboard with Meeting settings), talking to the kit's web backend over the kit API, and joining meetings with the
-official [Meet Hour Flutter SDK](https://pub.dev/packages/meet_hour).
+The kit's mobile app: the same screens as the web app (home, booking, waiting room, the video call, the payment step,
+the shop and the host dashboard with Meeting settings, orders and Observe silently), talking to the kit's web backend
+over the kit API (contract 1.1), and joining meetings with the official
+[Meet Hour Flutter SDK](https://pub.dev/packages/meet_hour).
 
 ## Run it
 
@@ -33,13 +34,28 @@ computer's address there to test over Wi-Fi). If nothing answers, the app shows 
 | `kit/catalog.json`, `kit.config.json` | The theme and use case (written by the kit generator, bundled as assets) |
 | `lib/kit/` | Catalog models, the resolved kit (theme, use case, app name), text filling |
 | `lib/theme.dart` | Light and dark colours from the theme palette (the same maths as the web app's `lib/theme.ts`) |
-| `lib/api/` | Kit API client (`X-Booking-Token` for guests, `X-Host-Code` for the host) and its objects |
+| `lib/api/` | Kit API client (`X-Booking-Token` for guests, `X-Order-Token` for orders, `X-Host-Code` for the host) and its objects |
 | `lib/meeting/` | Join answer → Meet Hour SDK options and feature flags; opening the meeting |
-| `lib/screens/` | Home, Book, Waiting, Visit, Host (dashboard, Meeting settings, the host's meeting) |
-| `lib/storage/` | Booking tokens and the host code, in the Keychain / Android encrypted storage |
+| `lib/payments/` | Opens Stripe Checkout in the system browser (`url_launcher`) |
+| `lib/screens/` | Home, Book, Waiting (with the payment step), Visit, Shop, Host (dashboard, orders, Meeting settings, the host's meeting, Observe silently) |
+| `lib/storage/` | Booking and order tokens and the host code, in the Keychain / Android encrypted storage |
 
 The app name on the phone comes from the kit too: `android/app/build.gradle.kts` and the "Kit app name" build phase
 (`ios/scripts/kit_app_name.sh`) read `kit.config.json` and `kit/catalog.json`.
+
+## Use case features (kit API 1.1)
+The app follows the use case the server answers (`GET /api/kit/config`):
+- **Paid bookings** (paid sessions, marketplace): after booking, an unpaid booking shows the payment step (amount and
+  "Pay {amount}") instead of Join. With test payments (no `STRIPE_SECRET_KEY` on the server) the booking is paid at once
+  and the page says no money is taken. With Stripe, Checkout opens in the system browser; back in the app, the booking
+  is read again. Joining an unpaid booking (`402 payment_required`) goes back to the payment step.
+- **Shop** (live shopping, fundraising): a shop on Home and on the call screen lists `GET /api/kit/products`; buying
+  asks for name, e-mail (from the booking on this phone) and quantity, then `POST /api/kit/orders`. Each order's token
+  stays on the phone and the order is read again (`GET /api/kit/orders/{id}`) when the app comes back.
+- **Host**: an Orders tab when the use case sells, "Observe silently" on sessions for quality review (a join with role
+  `observer`; chat, raise hand and invite are off; in demo mode the observer is visible to others and the app says so),
+  and a badge with the Meet Hour plan webinar-plan use cases need in live mode (`402 plan_required` is explained).
+- **White-label**: no Meet Hour credit line in the app.
 
 ## Demo mode
 With no Meet Hour keys in the web app's `.env`, the kit runs in demo mode: sample data, and joining uses a 10-minute test
