@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.0 (unreleased)
+- All 18 use cases: Telehealth, Booking, Classroom, Webinar, Support queue, Interviews, Paid sessions, Sales demos,
+  Town hall, Virtual tours, Field help, Live shopping, Marketplace, Citizen services, Team meetings, Fundraising,
+  White-label and Quality review, each with its pages, flow and demo data from `catalog/kit-catalog.json`.
+- Kit API 1.1 (`contract/kit-api.md`): paid bookings and a shop with Stripe Checkout (or test payments without a key),
+  orders, the Stripe webhook, the silent observer (Ghost mode in live mode), the white-label preset, Webinar plan
+  checks, and join tokens by role (host moderator, guest participant, no host token without the host code).
+- 23 web stacks proven for every theme × use case (CI, smoke test of all 18 use cases, all themes, no overflow from
+  390 to 1920 px in light and dark): see the Technologies list in the README and `coverage/`.
+- New apps: Android (Java), iOS (Objective-C), Ionic + Capacitor, Kotlin Multiplatform, .NET MAUI, Electron and Tauri.
+- One archive per stack (`web-<stack>.zip`, `mobile-<stack>.zip`) plus `manifest.json` with the coverage matrix; the
+  Meet Hour portal puts the theme and use case in.
+- Every Meet Hour address is the live one (`api.meethour.io`, the `meethour.io` conference).
+
 ## 1.0.0
 - 22 Meet Hour dashboard themes and "My brand" (set with `KIT_THEME` / `KIT_BRAND_*` in `.env`).
 - Use cases: Telehealth with waiting room, Book a video appointment, Online classroom, Webinar with registration.
