@@ -1,6 +1,6 @@
-// @vitest-environment happy-dom
 // The Vue pages render the theme and use case from the page data the server writes (same texts and structure as the
 // Next.js kit).
+import './dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
 import { createMemoryHistory } from 'vue-router';
