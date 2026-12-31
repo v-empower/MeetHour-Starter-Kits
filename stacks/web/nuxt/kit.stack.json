@@ -5,7 +5,7 @@
   "label": "Nuxt",
   "language": "TypeScript",
   "version": "4",
-  "status": "building",
+  "status": "available",
   "port": 3000,
   "kitDir": "kit",
   "photos": "public/themes",
