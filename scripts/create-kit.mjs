@@ -48,7 +48,7 @@ function fromLegacy(d) {
 export const STACKS = loadStacks();
 
 const SKIP = new Set(['node_modules', '.next', 'vendor', '.expo', 'build', '.dart_tool', '.gradle', 'Pods', 'DerivedData', '.idea', '.turbo', 'coverage', 'ios', 'android', '.env', '.env.local', 'kit-store.json', 'database.sqlite', 'test-results', 'next-env.d.ts', 'tsconfig.tsbuildinfo',
-  'kit.sqlite', 'kit.sqlite-journal', 'kit.sqlite-wal', 'kit.sqlite-shm', '.phpunit.result.cache', '.phpunit.cache', '__pycache__', '.venv', 'venv', '.pytest_cache', 'bin', 'obj', 'target', '.angular', 'dist', '.svelte-kit', '.nuxt', '.output', 'tmp', 'log', '_build', 'deps', '.mypy_cache', '.ruff_cache', 'kit.stack.json', 'kit-stack.json', '.vite', '.DS_Store', '.kotlin', 'kit.db', 'kit.db-journal', 'db.sqlite3', 'xcuserdata', '.build', 'local.properties']);
+  'kit.sqlite', 'kit.sqlite-journal', 'kit.sqlite-wal', 'kit.sqlite-shm', '.phpunit.result.cache', '.phpunit.cache', '__pycache__', '.venv', 'venv', '.pytest_cache', 'bin', 'obj', 'target', '.angular', 'dist', '.svelte-kit', '.nuxt', '.output', 'tmp', 'log', '_build', 'deps', '.mypy_cache', '.ruff_cache', 'kit.stack.json', 'kit-stack.json', '.vite', '.astro', '.DS_Store', '.kotlin', 'kit.db', 'kit.db-journal', 'db.sqlite3', 'xcuserdata', '.build', 'local.properties']);
 
 function copyStack(stack, to) {
   const from = join(root, stack.dir);
