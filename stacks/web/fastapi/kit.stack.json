@@ -5,7 +5,7 @@
   "label": "FastAPI",
   "language": "Python",
   "version": "0.170",
-  "status": "building",
+  "status": "available",
   "port": 8000,
   "kitDir": "kit",
   "photos": "public/themes",
