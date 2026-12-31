@@ -5,7 +5,7 @@
   "label": "WordPress",
   "language": "PHP",
   "version": "7.2",
-  "status": "building",
+  "status": "available",
   "port": 8080,
   "kitDir": "meethour-starter-kit/kit",
   "photos": "meethour-starter-kit/themes",
