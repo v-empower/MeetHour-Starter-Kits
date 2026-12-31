@@ -1,0 +1,48 @@
+{
+  "$comment": "Stack descriptor read by scripts/create-kit.mjs, scripts/package-release.mjs and scripts/stack.mjs (CI). See stacks/README.md.",
+  "id": "vue",
+  "kind": "web",
+  "label": "Vue.js",
+  "language": "TypeScript",
+  "version": "3.5",
+  "status": "building",
+  "port": 5173,
+  "kitDir": "kit",
+  "photos": "public/themes",
+  "sdk": "Meet Hour External API script (embed) + Meet Hour REST API (Node.js kit server)",
+  "embed": "the Meet Hour External API script (`external_api.min.js`) in a Vue component",
+  "run": [
+    "cd web",
+    "npm install",
+    "npm run dev"
+  ],
+  "test": [
+    "cd web && npm test"
+  ],
+  "client": "web/server/lib/meethour.ts",
+  "store": "a JSON file (`web/data/kit-store.json`)",
+  "compose": {
+    "environment": {
+      "KIT_STORE_PATH": "/app/data/kit-store.json"
+    },
+    "volumes": [
+      "kit-data:/app/data"
+    ]
+  },
+  "dev": {
+    "start": "npm run build >/dev/null && PORT={port} npm start",
+    "env": {
+      "KIT_STORE_PATH": "{tmp}/kit-store.json"
+    }
+  },
+  "ci": {
+    "image": "node:22-alpine",
+    "steps": [
+      "npm ci",
+      "npm run typecheck",
+      "npm test",
+      "npm run build"
+    ]
+  },
+  "limits": []
+}
