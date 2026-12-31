@@ -1,6 +1,7 @@
 #import "MHKScreen.h"
 
 @implementation MHKScreen {
+    CGFloat _lastScrollHeight;
     BOOL _renderQueued;
     BOOL _renderPending;
     BOOL _editing;
@@ -37,22 +38,23 @@
     CGFloat inset = self.padded ? 20 : 0;
     [NSLayoutConstraint activateConstraints:@[
         [_scrollView.topAnchor constraintEqualToAnchor:self.view.topAnchor],
-        [_scrollView.bottomAnchor constraintEqualToAnchor:self.view.bottomAnchor],
+        // The keyboard guide: the content ends above the keyboard while one is up.
+        [_scrollView.bottomAnchor constraintEqualToAnchor:self.view.keyboardLayoutGuide.topAnchor],
         [_scrollView.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],
         [_scrollView.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor],
         [_stack.topAnchor constraintEqualToAnchor:content.topAnchor constant:inset],
         [_stack.bottomAnchor constraintEqualToAnchor:content.bottomAnchor constant:-(self.padded ? 32 : 0)],
-        [_stack.leadingAnchor constraintEqualToAnchor:frame.leadingAnchor constant:inset],
-        [_stack.trailingAnchor constraintEqualToAnchor:frame.trailingAnchor constant:-inset],
+        [_stack.leadingAnchor constraintEqualToAnchor:content.leadingAnchor constant:inset],
+        [_stack.trailingAnchor constraintEqualToAnchor:content.trailingAnchor constant:-inset],
+        [_stack.widthAnchor constraintEqualToAnchor:frame.widthAnchor constant:-2 * inset],
     ]];
     if (!self.padded) _stack.spacing = 0;
+    if (@available(iOS 17.0, *)) self.view.keyboardLayoutGuide.usesBottomSafeArea = NO;
     NSNotificationCenter *nc = NSNotificationCenter.defaultCenter;
     [nc addObserver:self selector:@selector(stateChanged:) name:MHKStateDidChangeNotification object:self.state];
     [nc addObserver:self selector:@selector(becameActive) name:UIApplicationDidBecomeActiveNotification object:nil];
     [nc addObserver:self selector:@selector(editingBegan:) name:UITextFieldTextDidBeginEditingNotification object:nil];
     [nc addObserver:self selector:@selector(editingEnded:) name:UITextFieldTextDidEndEditingNotification object:nil];
-    [nc addObserver:self selector:@selector(keyboard:) name:UIKeyboardWillChangeFrameNotification object:nil];
-    [nc addObserver:self selector:@selector(keyboard:) name:UIKeyboardWillHideNotification object:nil];
     [nc addObserver:self selector:@selector(revealField) name:UIKeyboardDidShowNotification object:nil];
     if (@available(iOS 17.0, *)) {
         [self registerForTraitChanges:@[UITraitUserInterfaceStyle.class] withAction:@selector(appearanceChanged)];
@@ -87,19 +89,41 @@
 - (void)editingBegan:(NSNotification *)n {
     if (![self ownsField:n]) return;
     _editing = YES;
-    // The keyboard may already be up (moving from one field to the next).
-    dispatch_async(dispatch_get_main_queue(), ^{
+    // Once the keyboard is up (or at once, moving from one field to the next).
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.35 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
         [self revealField];
     });
 }
 
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    // The keyboard came up (the scroll view ends at the keyboard guide, so it just got shorter): show the field.
+    CGFloat height = self.scrollView.bounds.size.height;
+    if (height < _lastScrollHeight - 1) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [self revealField];
+        });
+    }
+    _lastScrollHeight = height;
+}
+
 /// Scrolls the field being typed in above the keyboard.
 - (void)revealField {
-    if (!self.isViewLoaded || !self.view.window || self.scrollView.contentInset.bottom <= 0) return;
+    if (!self.isViewLoaded || !self.view.window) return;
     UIView *field = [self firstResponderIn:self.view];
     if (!field) return;
-    CGRect r = [field convertRect:field.bounds toView:self.scrollView];
-    [self.scrollView scrollRectToVisible:CGRectInset(r, 0, -24) animated:YES];
+    [self.view layoutIfNeeded];
+    UIScrollView *sv = self.scrollView;
+    CGRect r = [field convertRect:field.bounds toView:sv];
+    UIEdgeInsets inset = sv.adjustedContentInset;
+    CGFloat height = sv.bounds.size.height;
+    CGFloat top = sv.contentOffset.y + inset.top, bottom = sv.contentOffset.y + height - inset.bottom;
+    CGFloat y = sv.contentOffset.y;
+    if (CGRectGetMaxY(r) + 24 > bottom) y += CGRectGetMaxY(r) + 24 - bottom;
+    else if (CGRectGetMinY(r) - 24 < top) y -= top - (CGRectGetMinY(r) - 24);
+    CGFloat maxY = MAX(-inset.top, sv.contentSize.height + inset.bottom - height);
+    y = MIN(MAX(y, -inset.top), maxY);
+    if (fabs(y - sv.contentOffset.y) > 0.5) [sv setContentOffset:CGPointMake(sv.contentOffset.x, y) animated:YES];
 }
 
 - (void)editingEnded:(NSNotification *)n {
@@ -109,18 +133,6 @@
         _renderPending = NO;
         [self setNeedsRender];
     }
-}
-
-- (void)keyboard:(NSNotification *)n {
-    if (!self.isViewLoaded) return;
-    CGRect end = [n.userInfo[UIKeyboardFrameEndUserInfoKey] CGRectValue];
-    CGRect local = [self.view convertRect:end fromView:nil];
-    CGFloat overlap = [n.name isEqualToString:UIKeyboardWillHideNotification] ? 0 : MAX(0, CGRectGetMaxY(self.view.bounds) - CGRectGetMinY(local) - self.view.safeAreaInsets.bottom);
-    UIEdgeInsets insets = self.scrollView.contentInset;
-    insets.bottom = overlap;
-    self.scrollView.contentInset = insets;
-    self.scrollView.verticalScrollIndicatorInsets = insets;
-    [self revealField];
 }
 
 - (UIView *)firstResponderIn:(UIView *)view {
