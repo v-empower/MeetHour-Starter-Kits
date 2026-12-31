@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Merged into the app's Info.plist by the Tauri CLI. macOS shows these texts when the meeting first asks for the
+     camera and microphone (the app gives them to the meeting's own address only). -->
+<plist version="1.0">
+<dict>
+  <key>NSCameraUsageDescription</key>
+  <string>Your camera is used in video meetings you join in this app.</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Your microphone is used in video meetings you join in this app.</string>
+</dict>
+</plist>

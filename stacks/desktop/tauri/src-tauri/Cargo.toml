@@ -1,0 +1,45 @@
+[package]
+name = "meethour-starter-kit"
+version = "1.0.0"
+description = "Meet Hour starter kit: the desktop app (Tauri 2)"
+license = "MIT"
+edition = "2021"
+rust-version = "1.85"
+
+[lib]
+name = "meethour_kit_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.7", features = [] }
+
+[dependencies]
+tauri = { version = "2.13", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Kit API calls to the kit's web backend (it sends no CORS headers, so the window cannot call it itself).
+reqwest = { version = "0.13", default-features = false, features = ["native-tls", "charset"] }
+base64 = "0.23"
+open = "5"
+dirs = "7"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# The camera and microphone for the meeting's own address only (src/media.rs) and, for the window tests, page
+# snapshots (src/e2e.rs). The same Objective-C bindings Tauri's webview uses.
+objc2 = "0.6"
+block2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString", "NSData", "NSDictionary", "NSError"] }
+objc2-web-kit = { version = "0.3", default-features = false, features = ["std", "block2", "objc2-app-kit", "WKWebView", "WKFrameInfo", "WKSecurityOrigin", "WKUIDelegate", "WKSnapshotConfiguration"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSImage", "NSImageRep", "NSBitmapImageRep", "NSResponder", "NSView"] }
+
+[features]
+# Window tests only (Playwright, e2e/): a control port on 127.0.0.1 that runs scripts in the window and snapshots it.
+# Debug builds only; never part of the app you ship (`npm run dist` leaves it out).
+e2e = []
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

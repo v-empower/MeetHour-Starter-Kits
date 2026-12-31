@@ -1,0 +1,41 @@
+{
+  "$comment": "Stack descriptor read by scripts/create-kit.mjs, scripts/package-release.mjs and scripts/stack.mjs (CI). See stacks/README.md.",
+  "id": "tauri",
+  "kind": "desktop",
+  "label": "Tauri (desktop)",
+  "language": "TypeScript + Rust",
+  "version": "2",
+  "status": "building",
+  "os": "desktop",
+  "kitDir": "kit",
+  "platforms": false,
+  "sdk": "Meet Hour External API script (external_api.min.js) in the app window",
+  "embed": "the Meet Hour External API script (`external_api.min.js`) inside the app window",
+  "run": [
+    "cd desktop",
+    "npm install",
+    "npm run app"
+  ],
+  "runNote": "The desktop app is Tauri 2: a TypeScript front end in the system webview (WKWebView on macOS) and a small Rust core, so it needs Rust (https://rustup.rs) besides Node. It opens the meeting inside its own window with the Meet Hour External API script, like the web kit's meeting page; the camera and microphone go to the meeting's own address only, and a strict Content Security Policy lets the window load Meet Hour and nothing else. `npm run dist` builds the macOS app (unsigned; signing and notarising are in `desktop/README.md`). The app name comes from `desktop/kit.config.json`; the screens follow the kit server's theme. It finds the kit's web app at `apiUrl` in kit.config.json, else at localhost on `apiPort`; Settings (gear icon) changes it. Developer notes: `desktop/README.md`.",
+  "test": [
+    "cd desktop && npm test && npm run test:rust"
+  ],
+  "client": "desktop/src/lib/api.ts",
+  "ci": {
+    "runner": "macos",
+    "steps": [
+      "npm ci",
+      "npx tsc --noEmit",
+      "npx vitest run",
+      "cargo test --manifest-path src-tauri/Cargo.toml",
+      "npx tauri build --debug --no-bundle --features e2e",
+      "npx playwright test",
+      "npm run dist"
+    ],
+    "tools": [
+      "node",
+      "rust"
+    ]
+  },
+  "limits": []
+}

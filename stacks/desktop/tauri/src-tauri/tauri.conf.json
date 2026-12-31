@@ -1,0 +1,65 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Meet Hour Starter Kit",
+  "version": "1.0.0",
+  "identifier": "io.meethour.starterkit",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [],
+    "security": {
+      "csp": {
+        "default-src": "'self'",
+        "script-src": "'self' https://api.meethour.io",
+        "style-src": "'self'",
+        "img-src": "'self' data: https://api.meethour.io",
+        "font-src": "'self'",
+        "connect-src": "ipc: http://ipc.localhost https://api.meethour.io",
+        "frame-src": "https://meethour.io",
+        "media-src": "'self'",
+        "object-src": "'none'",
+        "base-uri": "'none'",
+        "form-action": "'none'"
+      },
+      "devCsp": {
+        "default-src": "'self'",
+        "script-src": "'self' https://api.meethour.io",
+        "style-src": "'self' 'unsafe-inline'",
+        "img-src": "'self' data: https://api.meethour.io",
+        "font-src": "'self'",
+        "connect-src": "'self' ws://localhost:1420 ipc: http://ipc.localhost https://api.meethour.io",
+        "frame-src": "https://meethour.io",
+        "media-src": "'self'",
+        "object-src": "'none'",
+        "base-uri": "'none'",
+        "form-action": "'none'"
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "app",
+      "dmg"
+    ],
+    "category": "Business",
+    "shortDescription": "Video meetings, bookings and a host dashboard on Meet Hour",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "12.0",
+      "entitlements": "./Entitlements.plist",
+      "signingIdentity": null
+    }
+  }
+}
