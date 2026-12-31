@@ -1,0 +1,47 @@
+{
+  "$comment": "Stack descriptor read by scripts/create-kit.mjs, scripts/package-release.mjs and scripts/stack.mjs (CI). See stacks/README.md.",
+  "id": "rust-axum",
+  "kind": "web",
+  "label": "Rust (Axum)",
+  "language": "Rust",
+  "version": "Axum 0.8",
+  "status": "available",
+  "port": 8080,
+  "kitDir": "kit",
+  "photos": "static/themes",
+  "sdk": "Meet Hour External API script (embed) + Meet Hour REST API and Stripe Checkout over HTTPS with reqwest (server)",
+  "embed": "the Meet Hour External API script (`external_api.min.js`)",
+  "run": [
+    "cd web",
+    "cargo run --release   # Rust 1.88 or newer; http://localhost:8080"
+  ],
+  "test": [
+    "cd web && cargo test"
+  ],
+  "client": "web/src/meethour.rs",
+  "store": "a JSON file (`web/data/kit-store.json`)",
+  "compose": {
+    "volumes": [
+      "kit-data:/app/data"
+    ]
+  },
+  "dev": {
+    "start": "PORT={port} cargo run",
+    "env": {
+      "KIT_STORE_PATH": "{tmp}/kit-store.json"
+    }
+  },
+  "ci": {
+    "image": "rust:1-alpine",
+    "setup": [
+      "apk add --no-cache musl-dev",
+      "rustup component add rustfmt"
+    ],
+    "steps": [
+      "cargo fmt --check",
+      "cargo test --release --locked",
+      "cargo build --release --locked"
+    ]
+  },
+  "limits": []
+}

@@ -1,0 +1,50 @@
+{#- Page frame: theme colours (light and dark), header with the brand and links, footer with credits (no "Video
+    meetings by Meet Hour" line for white-label kits). Every page template fills the "content" block. -#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% if title %}{{ title }} · {% endif %}{{ appName }}</title>
+    <meta name="description" content="{{ description }}">
+    {#- Light by default, dark with the system setting, and the switch's choice (data-scheme) over both. #}
+    <style>{{ themeCss|safe }}</style>
+    <script>try{var s=localStorage.getItem('kit-scheme');if(s)document.documentElement.dataset.scheme=s}catch(e){}</script>
+    <link rel="stylesheet" href="{{ asset("css/kit.css") }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+    <div class="wrap">
+        <a href="/" class="brand" aria-label="{{ appName }}, home">
+            <span class="brand-mark">{% if logo %}<img src="{{ logo }}" alt="">{% else %}{{ icon(brandIcon, 20) }}{% endif %}</span>
+            <span class="brand-name">{{ appName }}</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+            <a href="/#how" class="hide-sm">How it works</a>
+            {% if bookLink %}<a href="/book">{{ bookLabel }}</a>{% endif %}
+            <a href="/host">{{ hostLabel }}</a>
+            <button type="button" class="icon-btn" data-theme-toggle aria-label="Use dark mode" title="Use dark mode"><span aria-hidden="true">☾</span></button>
+        </nav>
+    </div>
+</header>
+<main id="main">{% block content %}{% endblock %}</main>
+<footer class="footer">
+    <div class="wrap">
+        <span>© {{ year }} {{ appName }}{% if demo %} · Demo mode{% endif %}</span>
+        {#- White-label kits name no video provider on their own pages. #}
+        {% if not whiteLabel %}
+            <span>Video meetings by <a href="https://meethour.io" rel="noopener">Meet Hour</a> · Photo: Unsplash</span>
+        {% else %}
+            <span>Photo: Unsplash</span>
+        {% endif %}
+    </div>
+</footer>
+{% if pageJson -%}
+<script type="application/json" id="kit-data">{{ pageJson|safe }}</script>
+{% endif -%}
+<script src="{{ asset("js/kit.js") }}"></script>
+{% for script in scripts %}<script src="{{ asset(script) }}"></script>
+{% endfor -%}
+</body>
+</html>
