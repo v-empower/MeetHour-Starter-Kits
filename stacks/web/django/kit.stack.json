@@ -5,7 +5,7 @@
   "label": "Django",
   "language": "Python",
   "version": "5.2",
-  "status": "building",
+  "status": "available",
   "port": 8000,
   "kitDir": "kit",
   "photos": "public/themes",
