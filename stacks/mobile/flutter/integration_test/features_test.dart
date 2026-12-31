@@ -120,13 +120,22 @@ void main() {
     await tester.pump();
     await tester.enterText(find.widgetWithText(TextFormField, k.fill(u.copy.book['name'] ?? 'Your name')), name);
     await tester.enterText(find.widgetWithText(TextFormField, k.fill(u.copy.book['email'] ?? 'E-mail')), 'jordan@example.com');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
     FocusManager.instance.primaryFocus?.unfocus();
     await tester.pump(const Duration(milliseconds: 800));
     if (u.sellsBookings) await show(tester, find.byKey(const ValueKey('book-price')));
     final submit = find.widgetWithText(FilledButton, k.fill(u.copy.book['submit']));
-    await show(tester, submit);
-    await shot(tester, '07-book');
-    await tester.tap(submit);
+    // On a slow device the closing keyboard can still move the button: bring it into view and tap until the
+    // waiting room opens (the button is disabled while a booking is being sent, so this never books twice).
+    for (var attempt = 0; attempt < 4 && find.byType(WaitingScreen).evaluate().isEmpty; attempt++) {
+      await show(tester, submit);
+      await tester.pump(const Duration(milliseconds: 800));
+      if (attempt == 0) await shot(tester, '07-book');
+      await tester.tap(submit, warnIfMissed: false);
+      for (var i = 0; i < 40 && find.byType(WaitingScreen).evaluate().isEmpty; i++) {
+        await tester.pump(const Duration(milliseconds: 250));
+      }
+    }
     try {
       await waitFor(tester, find.byType(WaitingScreen));
     } catch (_) {
