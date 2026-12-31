@@ -1,0 +1,86 @@
+{
+  "stack": "wordpress",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "c6e9f96",
+      "tree": "be9583a0ee8c4e07",
+      "dirty": false,
+      "date": "2026-12-31T13:06:39.753Z"
+    },
+    "useCases": {
+      "value": {
+        "telehealth": true,
+        "booking": true,
+        "classroom": true,
+        "webinar": true,
+        "support": true,
+        "interviews": true,
+        "paid-sessions": true,
+        "sales-demos": true,
+        "town-hall": true,
+        "virtual-tours": true,
+        "field-help": true,
+        "live-shopping": true,
+        "marketplace": true,
+        "citizen-services": true,
+        "team-meetings": true,
+        "fundraising": true,
+        "white-label": true,
+        "quality-review": true
+      },
+      "commit": "c6e9f96",
+      "tree": "be9583a0ee8c4e07",
+      "dirty": false,
+      "date": "2026-12-31T13:16:26.582Z"
+    },
+    "themes": {
+      "value": {
+        "education": true,
+        "elearning": true,
+        "hospital": true,
+        "clinic": true,
+        "dental": true,
+        "therapy": true,
+        "yoga": true,
+        "fitness": true,
+        "corporate": true,
+        "coaching": true,
+        "legal": true,
+        "nonprofit": true,
+        "faith": true,
+        "events": true,
+        "restaurant": true,
+        "realestate": true,
+        "salon": true,
+        "travel": true,
+        "petcare": true,
+        "music": true,
+        "kids": true,
+        "tech": true,
+        "my-brand": true
+      },
+      "commit": "c6e9f96",
+      "tree": "be9583a0ee8c4e07",
+      "dirty": false,
+      "date": "2026-12-31T13:26:13.462Z"
+    },
+    "overflow": {
+      "value": 0,
+      "commit": "c6e9f96",
+      "tree": "be9583a0ee8c4e07",
+      "dirty": false,
+      "date": "2026-12-31T14:01:55.338Z",
+      "note": "Generated kit (Docker, WordPress 7.2 + plugin, demo mode with the demo-token stand-in): /, /book, /host, /host?tab=orders, waiting room, visit, and /host/session/<id>/observe for quality-review; telehealth, classroom, webinar, support, paid-sessions, live-shopping, fundraising, quality-review; 390/768/1024/1280/1440/1920 px, light and dark: TOTAL 0"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "c6e9f96",
+      "tree": "be9583a0ee8c4e07",
+      "dirty": false,
+      "date": "2026-12-31T14:08:18.516Z",
+      "note": "Looked at paid-sessions, live-shopping and quality-review at 390 and 1280 px, light and dark (clinic theme, WordPress 7.2 in Docker, demo stand-in tokens): home hero with the theme photo and texts, booking, waiting room with the payment step (Pay, Not paid yet, test-payment note, demo note), visit page with the shop under the meeting frame, host dashboard tabs with the Webinar plan badge and Orders, Observe silently and the observer page with the demo visibility note. Theme colours match the dashboard theme, nothing broken, dark mode readable; the meeting frame is blank because stand-in tokens do not open a meethour.io room."
+    }
+  },
+  "kind": "web"
+}
