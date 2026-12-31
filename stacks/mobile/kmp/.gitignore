@@ -1,0 +1,22 @@
+# Gradle, Kotlin and Android Studio
+.gradle/
+build/
+.kotlin/
+.idea/
+*.iml
+local.properties
+captures/
+.cxx/
+*.hprof
+# Xcode and CocoaPods: iosApp/Pods/ comes from `pod install`; iosApp/Podfile.lock stays in git so everyone gets the
+# same SDK build.
+iosApp/Pods/
+xcuserdata/
+DerivedData/
+*.xcuserstate
+.DS_Store
+# Signing keys
+*.jks
+*.keystore
+# kit/ and kit.config.json are written by the kit generator. They belong in a kit's own repository, so they are not
+# ignored here; the starter kits repository ignores them at its root (stacks/*/*/kit/).

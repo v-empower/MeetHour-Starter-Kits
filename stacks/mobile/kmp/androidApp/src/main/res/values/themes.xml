@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The window behind the Compose screens until the kit's theme is known (the same plain cover the app shows). -->
+    <style name="Theme.Kit" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/kit_cover</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <color name="kit_cover">#ffffff</color>
+</resources>

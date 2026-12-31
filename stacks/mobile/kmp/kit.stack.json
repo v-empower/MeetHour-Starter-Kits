@@ -1,0 +1,49 @@
+{
+  "$comment": "Stack descriptor read by scripts/create-kit.mjs, scripts/package-release.mjs and scripts/stack.mjs (CI). See stacks/README.md.",
+  "id": "kmp",
+  "kind": "mobile",
+  "label": "Kotlin Multiplatform",
+  "language": "Kotlin",
+  "version": "2.4 (Compose Multiplatform 1.13)",
+  "os": "both",
+  "status": "building",
+  "kitDir": "kit",
+  "platforms": false,
+  "sdk": "Meet Hour Android SDK (go.meethour.io.react:meet-hour-sdk 5.0.25 from repo.meethour.io) and Meet Hour iOS SDK (MeetHourSDK 5.0.31 from CocoaPods, used from Kotlin)",
+  "run": [
+    "cd mobile",
+    "./gradlew :androidApp:installDebug          # Android: with an emulator running (or open mobile/ in Android Studio)",
+    "./gradlew :shared:generateDummyFramework     # iOS, once before the first pod install",
+    "cd iosApp && pod install && open MeetHourKit.xcworkspace   # then pick an iPhone simulator and press Run"
+  ],
+  "runNote": "One Kotlin Multiplatform app for Android and iOS: the kit API client (Ktor), the models (kotlinx.serialization), the theme and every screen (Compose Multiplatform) are shared Kotlin code in `mobile/shared/`; `mobile/androidApp/` is the Android app and `mobile/iosApp/` the Xcode project. It needs JDK 17 or newer and the Android SDK with SDK Platform 37.1 (Android Studio writes `mobile/local.properties`; otherwise set `ANDROID_HOME`), also for the iOS build, which runs Gradle to build the shared framework. iOS needs Xcode and CocoaPods (run `pod install` as `LANG=en_US.UTF-8 pod install` if it complains about the encoding); always open `MeetHourKit.xcworkspace`. `mobile/kit.config.json` and `mobile/kit/catalog.json` are packed into both apps when they are built, and the name on the phone comes from kit.config.json. The app finds the kit's web app at `apiUrl` in kit.config.json, else at `http://10.0.2.2:<apiPort>` on the Android emulator and `http://localhost:<apiPort>` on the iOS Simulator; on a phone, set your computer's address in the app's Settings (gear icon) or `apiUrl`. Developer notes: `mobile/README.md`.",
+  "test": [
+    "cd mobile && ./gradlew :shared:testAndroidHostTest :androidApp:testDebugUnitTest"
+  ],
+  "client": "mobile/shared/src/commonMain/kotlin/io/meethour/starterkit/api/KitApi.kt",
+  "ci": {
+    "runner": "macos",
+    "steps": [
+      "./gradlew --no-daemon :shared:testAndroidHostTest :androidApp:testDebugUnitTest",
+      "./gradlew --no-daemon :shared:generateDummyFramework",
+      "cd iosApp && pod install",
+      "cd iosApp && xcodebuild -workspace MeetHourKit.xcworkspace -scheme MeetHourKit -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO -quiet build"
+    ],
+    "android": [
+      "./gradlew --no-daemon :androidApp:assembleDebug"
+    ],
+    "tools": [
+      "java",
+      "cocoapods"
+    ]
+  },
+  "limits": [
+    "Android: the Meet Hour Android SDK is pinned to 5.0.25: the published 5.0.27 crashes when the meeting opens (NoSuchFieldError cameraEnumerator, its WebRTC build lacks the field). The pin moves up with the next SDK release.",
+    "Android: the meeting opens in the Meet Hour SDK's own full-screen screen (MeetHourActivity, with an Up arrow back to the app); the app shows its ended screen when that screen closes. iOS: the SDK's meeting view (MeetHourView) fills the kit's meeting stage under its bar (title, Shop, Leave).",
+    "iOS: the Meet Hour iOS SDK is used from Kotlin through the Kotlin CocoaPods plugin (MeetHourSDK is published on CocoaPods only). Kotlin 2.4 marks that plugin as in maintenance mode and warns that Xcode 27 is newer than it was tested with; both build.",
+    "Gradle configures the Android and iOS parts together, so the iOS build also needs the Android SDK (ANDROID_HOME or mobile/local.properties).",
+    "Stripe Checkout opens in the system browser and returns to the kit's web page (Stripe's return address must be on KIT_PUBLIC_URL), so the person switches back to the app, which then asks for the booking or order again. Test payments need no browser.",
+    "Observe silently opens the meeting with the token's read-only (ghost) buttons, microphone and camera off, and invite, recording and live streaming off; the observer is hidden only with Meet Hour's Ghost mode (live mode, a plan with Ghost mode). In demo mode the observer is visible and the meeting bar says so.",
+    "Meeting settings (toolbar, colours, joining, video) are changed on the kit's web host dashboard (/host, which the app opens in the browser); the app's host screen has the waiting list, Admit, Start, Observe silently, orders, new classes and webinars, contacts, recordings and webhooks."
+  ]
+}
