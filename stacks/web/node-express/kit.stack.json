@@ -5,7 +5,7 @@
   "label": "Node.js (Express)",
   "language": "JavaScript",
   "version": "5",
-  "status": "building",
+  "status": "available",
   "port": 3000,
   "kitDir": "kit",
   "photos": "public/themes",
