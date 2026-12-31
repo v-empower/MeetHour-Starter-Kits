@@ -21,7 +21,7 @@ until re-checked):
 | `prejoinIos` / `prejoinAndroid`: against a running kit, joining opens the Meet Hour SDK pre-join screen, per flow (one_to_one, queue, group, webinar) | `node scripts/coverage.mjs record <id> prejoin ios one_to_one,queue,group,webinar --note "<device, use cases>"` |
 | `screenshots`: looked at, light and dark | `node scripts/coverage.mjs record <id> screenshots --note "<what>"` |
 
-A use case's cell needs the pre-join check of its flow; descriptors with `"os": "ios"` or `"os": "android"` need
+Desktop stacks (Electron, Tauri) record the same checks with `prejoin desktop <flows>` (the meeting opening in the app's window). A use case's cell needs the pre-join check of its flow; descriptors with `"os": "ios"` or `"os": "android"` need
 that platform only. `node scripts/coverage.mjs matrix` prints the counts; `check` (CI) fails when a stack whose
 `kit.stack.json` says `"status": "available"` has an unproven cell. The release manifest carries the matrix, and the
 Meet Hour portal marks only proven stacks and use cases available; the rest stay "coming soon".

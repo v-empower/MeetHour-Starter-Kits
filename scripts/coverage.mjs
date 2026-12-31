@@ -7,7 +7,7 @@
 //   node scripts/coverage.mjs record <stack> overflow <TOTAL> [--note "pages checked"]
 //   node scripts/coverage.mjs record <stack> screenshots --note "looked at: themes, use cases, light/dark, widths"
 //   node scripts/coverage.mjs record <stack> matrixTests --note "tests render every theme × use case"   (mobile)
-//   node scripts/coverage.mjs record <stack> prejoin ios|android one_to_one,queue,group,webinar --note "..."  (mobile)
+//   node scripts/coverage.mjs record <stack> prejoin ios|android|desktop one_to_one,queue,group,webinar --note "..."  (mobile, desktop)
 // Record on committed code: a check run with uncommitted changes in the stack folder does not count.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -88,9 +88,12 @@ export function cellGap(s, theme, u) {
   const gaps = s.kind === 'web'
     ? [need('ci', (v) => v === true), need('useCases', (v) => v?.[u.key] === true), need('themes', (v) => v?.[theme] === true),
        need('overflow', (v) => v === 0), need('screenshots', (v) => v === true)]
-    : [need('ci', (v) => v === true), need('matrixTests', (v) => v === true), need('screenshots', (v) => v === true),
-       ...(s.os === 'android' ? [] : [need('prejoinIos', (v) => Array.isArray(v) && v.includes(u.flow))]),
-       ...(s.os === 'ios' ? [] : [need('prejoinAndroid', (v) => Array.isArray(v) && v.includes(u.flow))])];
+    : s.kind === 'desktop'
+      ? [need('ci', (v) => v === true), need('matrixTests', (v) => v === true), need('screenshots', (v) => v === true),
+         need('prejoinDesktop', (v) => Array.isArray(v) && v.includes(u.flow))]
+      : [need('ci', (v) => v === true), need('matrixTests', (v) => v === true), need('screenshots', (v) => v === true),
+         ...(s.os === 'android' ? [] : [need('prejoinIos', (v) => Array.isArray(v) && v.includes(u.flow))]),
+         ...(s.os === 'ios' ? [] : [need('prejoinAndroid', (v) => Array.isArray(v) && v.includes(u.flow))])];
   return gaps.find(Boolean) ?? null;
 }
 
@@ -147,9 +150,10 @@ if (isMain) {
     else if (key === 'screenshots' || key === 'matrixTests') record(id, { [key]: true }, note);
     else if (key === 'prejoin') {
       const flows = String(b ?? '').split(',').filter((f) => FLOWS.includes(f));
-      if (!['ios', 'android'].includes(a) || !flows.length) throw new Error('prejoin ios|android <flows>');
-      const prev = load(id).checks[a === 'ios' ? 'prejoinIos' : 'prejoinAndroid']?.value ?? [];
-      record(id, { [a === 'ios' ? 'prejoinIos' : 'prejoinAndroid']: [...new Set([...prev, ...flows])] }, note);
+      const key = { ios: 'prejoinIos', android: 'prejoinAndroid', desktop: 'prejoinDesktop' }[a];
+      if (!key || !flows.length) throw new Error('prejoin ios|android|desktop <flows>');
+      const prev = load(id).checks[key]?.value ?? [];
+      record(id, { [key]: [...new Set([...prev, ...flows])] }, note);
     } else throw new Error('record <stack> overflow|screenshots|matrixTests|prejoin ...');
     console.log(`recorded ${key} for ${id}`);
   } else {
