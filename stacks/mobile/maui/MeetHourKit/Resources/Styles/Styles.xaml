@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- The app's look, all from the theme tokens (Services/ThemeResources.cs puts Primary, Card, Text, CardBrush ... into
+     the resources, light or dark): the same parts as the web kit's kit.css (cards, badges, alerts, buttons, chips).
+     Style keys never reuse a token's name (a token would replace the style): cards are "Panel", muted text "MutedLabel". -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:c="clr-namespace:MeetHourKit.Controls">
+
+    <c:IconConverter x:Key="Icon" />
+    <c:HasValueConverter x:Key="Has" />
+    <c:NotConverter x:Key="Not" />
+
+    <x:String x:Key="MonoFont">Courier New</x:String>
+
+    <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
+        <Setter Property="BackgroundColor" Value="{DynamicResource Bg}" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+
+    <Style TargetType="Label">
+        <Setter Property="TextColor" Value="{DynamicResource Text}" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="LineHeight" Value="1.2" />
+    </Style>
+
+    <Style TargetType="Entry">
+        <Setter Property="TextColor" Value="{DynamicResource Text}" />
+        <Setter Property="PlaceholderColor" Value="{DynamicResource Muted}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="MinimumHeightRequest" Value="44" />
+    </Style>
+
+    <Style TargetType="Editor">
+        <Setter Property="TextColor" Value="{DynamicResource Text}" />
+        <Setter Property="PlaceholderColor" Value="{DynamicResource Muted}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="AutoSize" Value="TextChanges" />
+        <Setter Property="MinimumHeightRequest" Value="80" />
+    </Style>
+
+    <Style TargetType="ActivityIndicator">
+        <Setter Property="Color" Value="{DynamicResource Link}" />
+    </Style>
+
+    <!-- Buttons: primary (theme colour), secondary (soft tint), ghost (outline), on the banner (white outline). -->
+    <Style x:Key="BaseButton" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+        <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="18,12" />
+        <Setter Property="MinimumHeightRequest" Value="48" />
+        <Setter Property="LineBreakMode" Value="WordWrap" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.85" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.55" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+    <Style TargetType="Button" BasedOn="{StaticResource BaseButton}" />
+    <Style x:Key="Secondary" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+        <Setter Property="BackgroundColor" Value="{DynamicResource PrimarySoft}" />
+        <Setter Property="TextColor" Value="{DynamicResource Link}" />
+    </Style>
+    <Style x:Key="Ghost" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{DynamicResource Link}" />
+        <Setter Property="BorderColor" Value="{DynamicResource Border}" />
+        <Setter Property="BorderWidth" Value="1" />
+    </Style>
+    <Style x:Key="OnDark" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+        <Setter Property="BackgroundColor" Value="#26FFFFFF" />
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="BorderColor" Value="#80FFFFFF" />
+        <Setter Property="BorderWidth" Value="1" />
+    </Style>
+    <Style x:Key="Small" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="MinimumHeightRequest" Value="38" />
+        <Setter Property="CornerRadius" Value="10" />
+    </Style>
+    <Style x:Key="SmallSecondary" TargetType="Button" BasedOn="{StaticResource Small}">
+        <Setter Property="BackgroundColor" Value="{DynamicResource PrimarySoft}" />
+        <Setter Property="TextColor" Value="{DynamicResource Link}" />
+    </Style>
+    <Style x:Key="SmallGhost" TargetType="Button" BasedOn="{StaticResource Small}">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{DynamicResource Link}" />
+        <Setter Property="BorderColor" Value="{DynamicResource Border}" />
+        <Setter Property="BorderWidth" Value="1" />
+    </Style>
+    <Style x:Key="Chip" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+        <Setter Property="BackgroundColor" Value="{DynamicResource Card}" />
+        <Setter Property="TextColor" Value="{DynamicResource Text}" />
+        <Setter Property="BorderColor" Value="{DynamicResource Border}" />
+        <Setter Property="BorderWidth" Value="1" />
+        <Setter Property="FontAttributes" Value="None" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="Padding" Value="12,8" />
+        <Setter Property="MinimumHeightRequest" Value="44" />
+        <Setter Property="MinimumWidthRequest" Value="76" />
+    </Style>
+    <Style x:Key="ChipSelected" TargetType="Button" BasedOn="{StaticResource Chip}">
+        <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+        <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
+        <Setter Property="BorderColor" Value="{DynamicResource Primary}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+
+    <!-- Text -->
+    <Style x:Key="H1" TargetType="Label">
+        <Setter Property="FontSize" Value="26" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{DynamicResource Text}" />
+        <Setter Property="SemanticProperties.HeadingLevel" Value="Level1" />
+    </Style>
+    <Style x:Key="H2" TargetType="Label">
+        <Setter Property="FontSize" Value="21" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{DynamicResource Text}" />
+        <Setter Property="SemanticProperties.HeadingLevel" Value="Level2" />
+    </Style>
+    <Style x:Key="H3" TargetType="Label">
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{DynamicResource Text}" />
+    </Style>
+    <Style x:Key="MutedLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="TextColor" Value="{DynamicResource Muted}" />
+    </Style>
+    <Style x:Key="SmallMuted" TargetType="Label">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="TextColor" Value="{DynamicResource Muted}" />
+    </Style>
+    <Style x:Key="Mono" TargetType="Label">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
+        <Setter Property="TextColor" Value="{DynamicResource Text}" />
+    </Style>
+    <Style x:Key="FieldLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{DynamicResource Text}" />
+    </Style>
+    <Style x:Key="LinkLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{DynamicResource Link}" />
+    </Style>
+    <Style x:Key="IconLabel" TargetType="Label">
+        <Setter Property="FontFamily" Value="Feather" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="TextColor" Value="{DynamicResource Link}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Setter Property="VerticalTextAlignment" Value="Center" />
+    </Style>
+
+    <!-- Cards, tiles, fields -->
+    <Style x:Key="Panel" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+        <Setter Property="Stroke" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+        <Setter Property="Padding" Value="18" />
+    </Style>
+    <Style x:Key="SurfaceCard" TargetType="Border" BasedOn="{StaticResource Panel}">
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+    </Style>
+    <Style x:Key="Row" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+        <Setter Property="Stroke" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+        <Setter Property="Padding" Value="14" />
+    </Style>
+    <Style x:Key="SelectedRow" TargetType="Border" BasedOn="{StaticResource Row}">
+        <Setter Property="Background" Value="{DynamicResource PrimarySoftBrush}" />
+        <Setter Property="Stroke" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="StrokeThickness" Value="2" />
+    </Style>
+    <Style x:Key="Field" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+        <Setter Property="Stroke" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 10" />
+        <Setter Property="Padding" Value="12,2" />
+    </Style>
+    <Style x:Key="IconTile" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource PrimarySoftBrush}" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+        <Setter Property="WidthRequest" Value="44" />
+        <Setter Property="HeightRequest" Value="44" />
+        <Setter Property="HorizontalOptions" Value="Start" />
+    </Style>
+    <Style x:Key="StepDot" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 17" />
+        <Setter Property="WidthRequest" Value="34" />
+        <Setter Property="HeightRequest" Value="34" />
+        <Setter Property="HorizontalOptions" Value="Start" />
+    </Style>
+
+    <!-- Badges -->
+    <Style x:Key="BadgeWait" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource WaitBgBrush}" />
+        <Setter Property="Stroke" Value="{DynamicResource WaitBorderBrush}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 999" />
+        <Setter Property="Padding" Value="10,3" />
+        <Setter Property="HorizontalOptions" Value="Start" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+    <Style x:Key="BadgeLive" TargetType="Border" BasedOn="{StaticResource BadgeWait}">
+        <Setter Property="Background" Value="{DynamicResource LiveBgBrush}" />
+        <Setter Property="Stroke" Value="{DynamicResource LiveBorderBrush}" />
+    </Style>
+    <Style x:Key="BadgeNeutral" TargetType="Border" BasedOn="{StaticResource BadgeWait}">
+        <Setter Property="Background" Value="{DynamicResource PrimarySoftBrush}" />
+        <Setter Property="Stroke" Value="{DynamicResource BorderBrush}" />
+    </Style>
+    <Style x:Key="BadgeWaitText" TargetType="Label">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{DynamicResource WaitText}" />
+    </Style>
+    <Style x:Key="BadgeLiveText" TargetType="Label" BasedOn="{StaticResource BadgeWaitText}">
+        <Setter Property="TextColor" Value="{DynamicResource LiveText}" />
+    </Style>
+    <Style x:Key="BadgeNeutralText" TargetType="Label" BasedOn="{StaticResource BadgeWaitText}">
+        <Setter Property="TextColor" Value="{DynamicResource Link}" />
+    </Style>
+
+    <!-- Alerts -->
+    <Style x:Key="AlertInfo" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource PrimarySoftBrush}" />
+        <Setter Property="Stroke" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+        <Setter Property="Padding" Value="14,10" />
+    </Style>
+    <Style x:Key="AlertError" TargetType="Border" BasedOn="{StaticResource AlertInfo}">
+        <Setter Property="Background" Value="{DynamicResource DangerSurfaceBrush}" />
+        <Setter Property="Stroke" Value="{DynamicResource DangerBrush}" />
+    </Style>
+    <Style x:Key="AlertErrorText" TargetType="Label">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="TextColor" Value="{DynamicResource DangerText}" />
+    </Style>
+</ResourceDictionary>

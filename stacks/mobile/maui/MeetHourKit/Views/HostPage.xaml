@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Host dashboard (HostViewModel): sign-in, then waiting, upcoming, orders, new sessions and more. -->
+<v:KitPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:v="clr-namespace:MeetHourKit.Views"
+           xmlns:vm="clr-namespace:MeetHourKit.ViewModels"
+           xmlns:c="clr-namespace:MeetHourKit.Controls"
+           x:Class="MeetHourKit.Views.HostPage"
+           x:DataType="vm:HostViewModel"
+           Title="{Binding Title}">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <!-- Sign in with the host code -->
+            <Border Style="{StaticResource Panel}" IsVisible="{Binding SignedOut}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Style="{StaticResource H1}" Text="{Binding Title}" />
+                    <Label Style="{StaticResource MutedLabel}" Text="{Binding SignInText}" />
+                    <Border Style="{StaticResource AlertInfo}" IsVisible="{Binding SignInNotice, Converter={StaticResource Has}}">
+                        <Label Text="{Binding SignInNotice}" FontSize="15" />
+                    </Border>
+                    <Border Style="{StaticResource AlertError}" IsVisible="{Binding SignInError, Converter={StaticResource Has}}">
+                        <Label Style="{StaticResource AlertErrorText}" Text="{Binding SignInError}" />
+                    </Border>
+                    <Label Style="{StaticResource FieldLabel}" Text="Host code" />
+                    <Border Style="{StaticResource Field}">
+                        <Entry Text="{Binding CodeInput}" IsPassword="True" IsSpellCheckEnabled="False" ReturnType="Go" ReturnCommand="{Binding SignIn}" AutomationId="host-code" />
+                    </Border>
+                    <Button Text="Sign in" Command="{Binding SignIn}" AutomationId="sign-in" />
+                </VerticalStackLayout>
+            </Border>
+
+            <ActivityIndicator IsRunning="{Binding Loading}" IsVisible="{Binding Loading}" />
+            <ContentView IsVisible="{Binding ShowProblem}">
+                <VerticalStackLayout Spacing="10">
+                    <c:ProblemView BindingContext="{Binding LoadProblem}" />
+                    <Button Text="Try again" Command="{Binding Retry}" />
+                </VerticalStackLayout>
+            </ContentView>
+
+            <!-- The dashboard -->
+            <VerticalStackLayout Spacing="16" IsVisible="{Binding HasData}">
+                <Border Style="{StaticResource BadgeWait}" IsVisible="{Binding M.PlanBadge, Converter={StaticResource Has}}">
+                    <Label Style="{StaticResource BadgeWaitText}" Text="{Binding M.PlanBadge}" AutomationId="plan-badge" />
+                </Border>
+                <Label Style="{StaticResource MutedLabel}" Text="{Binding ModeText}" />
+                <Label Style="{StaticResource MutedLabel}" FontSize="14" Text="{Binding ObserveHint}" IsVisible="{Binding CanObserve}" />
+                <Border Style="{StaticResource AlertError}" IsVisible="{Binding StillTrying}">
+                    <Label Style="{StaticResource AlertErrorText}" Text="The kit server stopped answering. Still trying…" />
+                </Border>
+                <Border Style="{StaticResource AlertError}" IsVisible="{Binding ActionError, Converter={StaticResource Has}}">
+                    <Label Style="{StaticResource AlertErrorText}" Text="{Binding ActionError}" />
+                </Border>
+                <Border Style="{StaticResource AlertInfo}" IsVisible="{Binding Note, Converter={StaticResource Has}}">
+                    <Label Text="{Binding Note}" FontSize="15" AutomationId="host-note" />
+                </Border>
+
+                <!-- Waiting -->
+                <Border Style="{StaticResource Panel}" IsVisible="{Binding ShowWaiting}">
+                    <VerticalStackLayout Spacing="10">
+                        <HorizontalStackLayout Spacing="10">
+                            <Label Style="{StaticResource H2}" Text="{Binding M.WaitingTitle}" VerticalOptions="Center" />
+                            <Border Style="{StaticResource BadgeWait}">
+                                <Label Style="{StaticResource BadgeWaitText}" Text="{Binding WaitingCount}" />
+                            </Border>
+                        </HorizontalStackLayout>
+                        <Label Style="{StaticResource MutedLabel}" Text="Nobody is waiting." IsVisible="{Binding NobodyWaiting}" />
+                        <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding Waiting}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:WaitingRow">
+                                    <Border Style="{StaticResource Row}">
+                                        <VerticalStackLayout Spacing="8">
+                                            <Label Text="{Binding Name}" FontAttributes="Bold" />
+                                            <Label Style="{StaticResource MutedLabel}" FontSize="14" Text="{Binding Subtitle}" />
+                                            <FlexLayout Wrap="Wrap">
+                                                <Button Style="{StaticResource Small}" Margin="0,0,8,8" Text="{Binding Source={RelativeSource AncestorType={x:Type vm:HostViewModel}}, Path=M.Admit, x:DataType=vm:HostViewModel}"
+                                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HostViewModel}}, Path=Admit, x:DataType=vm:HostViewModel}" CommandParameter="{Binding .}" />
+                                                <Button Style="{StaticResource SmallGhost}" Margin="0,0,8,8" Text="{Binding Source={RelativeSource AncestorType={x:Type vm:HostViewModel}}, Path=M.Join, x:DataType=vm:HostViewModel}"
+                                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HostViewModel}}, Path=Start, x:DataType=vm:HostViewModel}" CommandParameter="{Binding SessionId}" />
+                                                <Button Style="{StaticResource SmallSecondary}" Margin="0,0,8,8" Text="{Binding Source={RelativeSource AncestorType={x:Type vm:HostViewModel}}, Path=ObserveText, x:DataType=vm:HostViewModel}"
+                                                        IsVisible="{Binding Source={RelativeSource AncestorType={x:Type vm:HostViewModel}}, Path=CanObserve, x:DataType=vm:HostViewModel}"
+                                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HostViewModel}}, Path=Watch, x:DataType=vm:HostViewModel}" CommandParameter="{Binding SessionId}" />
+                                            </FlexLayout>
+                                        </VerticalStackLayout>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Upcoming -->
+                <Border Style="{StaticResource Panel}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Style="{StaticResource H2}" Text="{Binding M.UpcomingTitle}" />
+                        <Label Style="{StaticResource MutedLabel}" Text="{Binding M.Empty}" IsVisible="{Binding NoUpcoming}" />
+                        <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding Upcoming}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SessionRow">
+                                    <Border Style="{StaticResource Row}">
+                                        <VerticalStackLayout Spacing="8">
+                                            <Label Text="{Binding Title}" FontAttributes="Bold" />
+                                            <Label Style="{StaticResource MutedLabel}" FontSize="14" Text="{Binding Subtitle}" />
+                                            <FlexLayout Wrap="Wrap" AlignItems="Center">
+                                                <Border Style="{StaticResource BadgeLive}" Margin="0,0,8,8" IsVisible="{Binding Live}">
+                                                    <Label Style="{StaticResource BadgeLiveText}" Text="Live" />
+                                                </Border>
+                                                <Border Style="{StaticResource BadgeNeutral}" Margin="0,0,8,8" IsVisible="{Binding Scheduled, Converter={StaticResource Has}}">
+                                                    <Label Style="{StaticResource BadgeNeutralText}" Text="{Binding Scheduled}" />
+                                                </Border>
+                                                <Button Style="{StaticResource Small}" Margin="0,0,8,8" Text="{Binding Source={RelativeSource AncestorType={x:Type vm:HostViewModel}}, Path=M.Join, x:DataType=vm:HostViewModel}"
+                                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HostViewModel}}, Path=Start, x:DataType=vm:HostViewModel}" CommandParameter="{Binding SessionId}" AutomationId="start" />
+                                                <Button Style="{StaticResource SmallSecondary}" Margin="0,0,8,8" Text="{Binding Source={RelativeSource AncestorType={x:Type vm:HostViewModel}}, Path=ObserveText, x:DataType=vm:HostViewModel}"
+                                                        IsVisible="{Binding Source={RelativeSource AncestorType={x:Type vm:HostViewModel}}, Path=CanObserve, x:DataType=vm:HostViewModel}"
+                                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HostViewModel}}, Path=Watch, x:DataType=vm:HostViewModel}" CommandParameter="{Binding SessionId}" AutomationId="observe" />
+                                            </FlexLayout>
+                                        </VerticalStackLayout>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Orders (live shopping, fundraising) -->
+                <Border Style="{StaticResource Panel}" IsVisible="{Binding ShowOrders}">
+                    <VerticalStackLayout Spacing="10">
+                        <FlexLayout Wrap="Wrap" AlignItems="Center">
+                            <Label Style="{StaticResource H2}" Text="{Binding M.Orders.Title}" Margin="0,0,10,0" />
+                            <Border Style="{StaticResource BadgeNeutral}" Margin="0,0,8,0">
+                                <Label Style="{StaticResource BadgeNeutralText}" Text="{Binding OrdersCount}" />
+                            </Border>
+                            <Border Style="{StaticResource BadgeLive}" IsVisible="{Binding PaidTotal, Converter={StaticResource Has}}">
+                                <Label Style="{StaticResource BadgeLiveText}" Text="{Binding PaidTotal}" />
+                            </Border>
+                        </FlexLayout>
+                        <Label Style="{StaticResource MutedLabel}" Text="{Binding M.Orders.Empty}" IsVisible="{Binding NoOrders}" />
+                        <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding Orders}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:OrderLine">
+                                    <Border Style="{StaticResource Row}">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                            <VerticalStackLayout Spacing="2">
+                                                <Label Text="{Binding Title}" FontAttributes="Bold" />
+                                                <Label Style="{StaticResource MutedLabel}" FontSize="14" Text="{Binding Subtitle}" />
+                                            </VerticalStackLayout>
+                                            <VerticalStackLayout Grid.Column="1" Spacing="6" HorizontalOptions="End">
+                                                <Label Style="{StaticResource MutedLabel}" FontAttributes="Bold" Text="{Binding Amount}" HorizontalOptions="End" />
+                                                <Grid HorizontalOptions="End">
+                                                    <Border Style="{StaticResource BadgeLive}" IsVisible="{Binding Paid}">
+                                                        <Label Style="{StaticResource BadgeLiveText}" Text="{Binding Status}" />
+                                                    </Border>
+                                                    <Border Style="{StaticResource BadgeWait}" IsVisible="{Binding Paid, Converter={StaticResource Not}}">
+                                                        <Label Style="{StaticResource BadgeWaitText}" Text="{Binding Status}" />
+                                                    </Border>
+                                                </Grid>
+                                            </VerticalStackLayout>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- New class / webinar -->
+                <Border Style="{StaticResource Panel}" IsVisible="{Binding CanAdd}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Style="{StaticResource H2}" Text="{Binding NewTitleLabel}" />
+                        <Border Style="{StaticResource AlertError}" IsVisible="{Binding NewError, Converter={StaticResource Has}}">
+                            <Label Style="{StaticResource AlertErrorText}" Text="{Binding NewError}" />
+                        </Border>
+                        <Label Style="{StaticResource FieldLabel}" Text="Title" />
+                        <Border Style="{StaticResource Field}">
+                            <Entry Text="{Binding NewTitle}" MaxLength="120" />
+                        </Border>
+                        <Label Style="{StaticResource FieldLabel}" Text="Day" />
+                        <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                            <HorizontalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding NewDays}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:ChoiceItem">
+                                        <Border Style="{StaticResource Row}" Padding="12,8" MinimumWidthRequest="70" SemanticProperties.Description="{Binding Description}">
+                                            <Border.Triggers>
+                                                <DataTrigger TargetType="Border" Binding="{Binding Selected}" Value="True">
+                                                    <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+                                                    <Setter Property="Stroke" Value="{DynamicResource PrimaryBrush}" />
+                                                </DataTrigger>
+                                            </Border.Triggers>
+                                            <Border.GestureRecognizers>
+                                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HostViewModel}}, Path=PickNewDay, x:DataType=vm:HostViewModel}" CommandParameter="{Binding .}" />
+                                            </Border.GestureRecognizers>
+                                            <Label Text="{Binding Text}" HorizontalTextAlignment="Center" FontSize="15">
+                                                <Label.Triggers>
+                                                    <DataTrigger TargetType="Label" Binding="{Binding Selected}" Value="True">
+                                                        <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
+                                                        <Setter Property="FontAttributes" Value="Bold" />
+                                                    </DataTrigger>
+                                                </Label.Triggers>
+                                            </Label>
+                                        </Border>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </HorizontalStackLayout>
+                        </ScrollView>
+                        <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="10">
+                            <Label Style="{StaticResource FieldLabel}" Text="Starts at" VerticalOptions="Center" />
+                            <Button Grid.Column="1" Style="{StaticResource SmallGhost}" Text="−" WidthRequest="44" Command="{Binding Earlier}" SemanticProperties.Description="Earlier" />
+                            <Label Grid.Column="2" Text="{Binding NewClock}" FontSize="17" FontAttributes="Bold" VerticalOptions="Center" />
+                            <Button Grid.Column="3" Style="{StaticResource SmallGhost}" Text="+" WidthRequest="44" Command="{Binding Later}" SemanticProperties.Description="Later" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="10">
+                            <Label Style="{StaticResource FieldLabel}" Text="Length (minutes)" VerticalOptions="Center" />
+                            <Button Grid.Column="1" Style="{StaticResource SmallGhost}" Text="−" WidthRequest="44" Command="{Binding Shorter}" SemanticProperties.Description="Shorter" />
+                            <Label Grid.Column="2" Text="{Binding NewLength}" FontSize="17" FontAttributes="Bold" VerticalOptions="Center" />
+                            <Button Grid.Column="3" Style="{StaticResource SmallGhost}" Text="+" WidthRequest="44" Command="{Binding Longer}" SemanticProperties.Description="Longer" />
+                        </Grid>
+                        <Label Style="{StaticResource FieldLabel}" Text="Seats" />
+                        <Border Style="{StaticResource Field}">
+                            <Entry Text="{Binding NewSeats}" Keyboard="Numeric" MaxLength="5" />
+                        </Border>
+                        <Label Style="{StaticResource MutedLabel}" FontSize="14" Text="Times on this device's clock." />
+                        <Button Text="{Binding AddText}" Command="{Binding AddSession}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Style="{StaticResource SurfaceCard}" IsVisible="{Binding CannotAdd}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Style="{StaticResource H2}" Text="Share your booking page" />
+                        <Label Style="{StaticResource MutedLabel}" Text="{Binding ShareText}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- More -->
+                <Border Style="{StaticResource Panel}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Style="{StaticResource H2}" Text="More" />
+                        <Button Style="{StaticResource Ghost}" Text="Contacts" Command="{Binding Contacts}" />
+                        <Button Style="{StaticResource Ghost}" Text="Recordings" Command="{Binding Recordings}" IsVisible="{Binding ShowRecordings}" />
+                        <Button Style="{StaticResource Ghost}" Text="Send a test webhook" Command="{Binding WebhookTest}" />
+                        <Label Style="{StaticResource MutedLabel}" FontSize="14" Text="{Binding EventsText}" />
+                        <Label Style="{StaticResource MutedLabel}" FontSize="14" Text="Meeting settings (toolbar, colours, joining and video) are on the kit's web host dashboard (/host)." />
+                    </VerticalStackLayout>
+                </Border>
+                <Label Style="{StaticResource SmallMuted}" Text="{Binding ServerText}" />
+                <Button Style="{StaticResource Ghost}" Text="Sign out" Command="{Binding SignOutCommand}" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</v:KitPage>

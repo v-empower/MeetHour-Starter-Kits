@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<v:KitPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:v="clr-namespace:MeetHourKit.Views"
+           xmlns:vm="clr-namespace:MeetHourKit.ViewModels"
+           x:Class="MeetHourKit.Views.SettingsPage"
+           x:DataType="vm:SettingsViewModel"
+           Title="Settings">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Border Style="{StaticResource Panel}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Style="{StaticResource H2}" Text="Kit server" />
+                    <Label Style="{StaticResource MutedLabel}" Text="The kit's web app, which serves the kit API. On a phone, use your computer's address and the web app's port, for example http://192.168.1.20:3000." />
+                    <Label Style="{StaticResource FieldLabel}" Text="Address" />
+                    <Border Style="{StaticResource Field}">
+                        <Entry Text="{Binding Address}" Keyboard="Url" IsSpellCheckEnabled="False" AutomationId="server-address" />
+                    </Border>
+                    <Label Style="{StaticResource SmallMuted}" Text="{Binding DefaultText}" />
+                    <Label Style="{StaticResource SmallMuted}" Text="{Binding Current}" />
+                    <Button Text="Save and check" Command="{Binding Save}" AutomationId="save-address" />
+                    <Button Style="{StaticResource Ghost}" Text="Use kit.config.json" Command="{Binding Reset}" />
+                    <Border Style="{StaticResource AlertInfo}" IsVisible="{Binding Result, Converter={StaticResource Has}}">
+                        <Label Text="{Binding Result}" FontSize="15" />
+                    </Border>
+                    <Border Style="{StaticResource AlertError}" IsVisible="{Binding Error, Converter={StaticResource Has}}">
+                        <Label Style="{StaticResource AlertErrorText}" Text="{Binding Error}" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Panel}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Style="{StaticResource H3}" Text="This kit" />
+                    <Label Style="{StaticResource MutedLabel}" Text="{Binding KitText}" />
+                    <Label Style="{StaticResource SmallMuted}" Text="Theme and use case come from the kit server (KIT_THEME / KIT_USE_CASE in its .env)." />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</v:KitPage>

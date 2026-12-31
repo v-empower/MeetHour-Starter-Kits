@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- The host's or the silent observer's meeting (HostSessionViewModel). -->
+<v:KitPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:v="clr-namespace:MeetHourKit.Views"
+           xmlns:vm="clr-namespace:MeetHourKit.ViewModels"
+           x:Class="MeetHourKit.Views.HostSessionPage"
+           x:DataType="vm:HostSessionViewModel"
+           Title="{Binding Title}">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <v:MeetingCard />
+        </VerticalStackLayout>
+    </ScrollView>
+</v:KitPage>

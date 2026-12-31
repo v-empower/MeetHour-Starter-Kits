@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Home (HomeViewModel): the web kit's home page, top to bottom. -->
+<v:KitPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:v="clr-namespace:MeetHourKit.Views"
+           xmlns:vm="clr-namespace:MeetHourKit.ViewModels"
+           xmlns:c="clr-namespace:MeetHourKit.Controls"
+           xmlns:screens="clr-namespace:MeetHourKit.Screens;assembly=MeetHourKit.Core"
+           x:Class="MeetHourKit.Views.HomePage"
+           x:DataType="vm:HomeViewModel"
+           Title="{Binding AppName}">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Settings" Command="{Binding Settings}" AutomationId="settings">
+            <ToolbarItem.IconImageSource>
+                <FontImageSource FontFamily="Feather" Glyph="{x:Static c:Glyphs.Settings}" Color="{DynamicResource Link}" Size="22" />
+            </ToolbarItem.IconImageSource>
+        </ToolbarItem>
+    </ContentPage.ToolbarItems>
+
+    <ScrollView x:Name="Scroll">
+        <VerticalStackLayout>
+            <!-- The banner: the theme photo under a dark wash, the theme colours behind it when the photo cannot load. -->
+            <Grid MinimumHeightRequest="420">
+                <BoxView Background="{DynamicResource HeroGradient}" />
+                <Image Source="{Binding PhotoUrl}" Aspect="AspectFill" SemanticProperties.Description="" />
+                <BoxView>
+                    <BoxView.Background>
+                        <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                            <GradientStop Color="#4D000000" Offset="0" />
+                            <GradientStop Color="#8C000000" Offset="0.5" />
+                            <GradientStop Color="#C7000000" Offset="1" />
+                        </LinearGradientBrush>
+                    </BoxView.Background>
+                </BoxView>
+                <VerticalStackLayout Padding="22,72,22,32" Spacing="12" VerticalOptions="End">
+                    <Border IsVisible="{Binding DemoRibbon}" HorizontalOptions="Start" Padding="12,5" StrokeShape="RoundRectangle 999"
+                            Background="#24FFFFFF" Stroke="#4DFFFFFF" StrokeThickness="1">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                            <Ellipse Fill="{DynamicResource KickerBrush}" WidthRequest="8" HeightRequest="8" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="Demo mode: sample data and a 10-minute test meeting" TextColor="White" FontSize="13" LineBreakMode="WordWrap" />
+                        </Grid>
+                    </Border>
+                    <Label Text="{Binding M.Kicker}" TextColor="{DynamicResource Kicker}" FontSize="13" FontAttributes="Bold" CharacterSpacing="1.6" />
+                    <Label Text="{Binding M.Title}" TextColor="White" FontSize="34" FontAttributes="Bold" SemanticProperties.HeadingLevel="Level1" />
+                    <Label Text="{Binding M.Lead}" TextColor="#F1F5F9" FontSize="17" />
+                    <Button Text="{Binding M.Cta}" Command="{Binding Cta}" Margin="0,8,0,0" AutomationId="cta" />
+                    <Button Style="{StaticResource OnDark}" Text="How it works" Clicked="OnHowItWorks" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- The kit server's state and this device's bookings. -->
+            <VerticalStackLayout Padding="20,28" Spacing="14" IsVisible="{Binding ShowTopSection}">
+                <ContentView IsVisible="{Binding HasServerProblem}">
+                    <VerticalStackLayout Spacing="10">
+                        <c:ProblemView BindingContext="{Binding ServerProblem}" />
+                        <Button Text="Try again" Command="{Binding Retry}" />
+                    </VerticalStackLayout>
+                </ContentView>
+                <Border Style="{StaticResource Panel}" IsVisible="{Binding HasRecent}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Style="{StaticResource H2}" Text="{Binding RecentTitle}" />
+                        <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Recent}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SavedRow">
+                                    <Border Style="{StaticResource Row}" SemanticProperties.Description="{Binding Title}">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HomeViewModel}}, Path=OpenSaved, x:DataType=vm:HomeViewModel}" CommandParameter="{Binding .}" />
+                                        </Border.GestureRecognizers>
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <VerticalStackLayout>
+                                                <Label Style="{StaticResource H3}" Text="{Binding Title}" />
+                                                <Label Style="{StaticResource MutedLabel}" Text="{Binding When}" />
+                                            </VerticalStackLayout>
+                                            <Label Grid.Column="1" Style="{StaticResource IconLabel}" TextColor="{DynamicResource Muted}" Text="{x:Static c:Glyphs.ChevronRight}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- The shop (live shopping, fundraising). -->
+            <ContentView Padding="20,28" IsVisible="{Binding M.Shop}">
+                <v:ShopView BindingContext="{Binding Shop}" />
+            </ContentView>
+
+            <!-- The theme's features. -->
+            <VerticalStackLayout Padding="20,28" Spacing="14" BackgroundColor="{DynamicResource Surface}">
+                <Label Style="{StaticResource H2}" Text="{Binding M.FeaturesTitle}" />
+                <Label Style="{StaticResource MutedLabel}" Text="{Binding M.FeaturesText}" />
+                <VerticalStackLayout Spacing="14" BindableLayout.ItemsSource="{Binding M.Features}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="screens:IconText">
+                            <Border Style="{StaticResource Panel}">
+                                <VerticalStackLayout Spacing="8">
+                                    <Border Style="{StaticResource IconTile}">
+                                        <Label Style="{StaticResource IconLabel}" Text="{Binding Icon, Converter={StaticResource Icon}}" />
+                                    </Border>
+                                    <Label Style="{StaticResource H3}" Text="{Binding Title}" />
+                                    <Label Style="{StaticResource MutedLabel}" Text="{Binding Text}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <!-- How it works: the use case's steps. -->
+            <VerticalStackLayout x:Name="How" Padding="20,28" Spacing="14">
+                <Label Style="{StaticResource H2}" Text="How it works" />
+                <Label Style="{StaticResource MutedLabel}" Text="{Binding M.HowText}" />
+                <VerticalStackLayout Spacing="14" BindableLayout.ItemsSource="{Binding Steps}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:StepRow">
+                            <Border Style="{StaticResource Panel}">
+                                <VerticalStackLayout Spacing="8">
+                                    <Border Style="{StaticResource StepDot}">
+                                        <Label Text="{Binding Number}" TextColor="{DynamicResource OnPrimary}" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+                                    <Label Style="{StaticResource H3}" Text="{Binding Title}" />
+                                    <Label Style="{StaticResource MutedLabel}" Text="{Binding Text}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <!-- The video band. -->
+            <VerticalStackLayout Padding="20,28" Spacing="14" BackgroundColor="{DynamicResource BandBg}">
+                <Label Text="{Binding M.VideoTitle}" TextColor="{DynamicResource BandText}" FontSize="21" FontAttributes="Bold" SemanticProperties.HeadingLevel="Level2" />
+                <Label Text="{Binding M.VideoText}" TextColor="{DynamicResource BandMuted}" />
+                <VerticalStackLayout Spacing="14" BindableLayout.ItemsSource="{Binding M.VideoFeatures}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="screens:IconText">
+                            <Border Padding="18" StrokeShape="RoundRectangle 16" Background="#0FFFFFFF" Stroke="#24FFFFFF" StrokeThickness="1">
+                                <VerticalStackLayout Spacing="8">
+                                    <Border Style="{StaticResource IconTile}" Background="#1FFFFFFF">
+                                        <Label Style="{StaticResource IconLabel}" TextColor="White" Text="{Binding Icon, Converter={StaticResource Icon}}" />
+                                    </Border>
+                                    <Label Text="{Binding Title}" TextColor="{DynamicResource BandText}" FontSize="17" FontAttributes="Bold" />
+                                    <Label Text="{Binding Text}" TextColor="{DynamicResource BandMuted}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+                <Label Text="{Binding M.Summary}" TextColor="{DynamicResource BandText}" Margin="0,12,0,0" />
+                <Button Text="{Binding M.Cta}" Command="{Binding Cta}" />
+            </VerticalStackLayout>
+
+            <!-- Footer: no Meet Hour credit for white-label kits. -->
+            <VerticalStackLayout Padding="20,24,20,40" Spacing="6">
+                <BoxView HeightRequest="1" Color="{DynamicResource Border}" Margin="-20,-24,-20,18" />
+                <Label Text="{Binding Footer}" FontSize="14" />
+                <Label Style="{StaticResource MutedLabel}" FontSize="14" Text="{Binding M.Credit}" AutomationId="credit" />
+                <Label Style="{StaticResource LinkLabel}" Text="{Binding M.HostLink}" AutomationId="host-link">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding Host}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</v:KitPage>

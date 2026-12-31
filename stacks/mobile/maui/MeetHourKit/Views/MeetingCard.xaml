@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- The meeting behind the in-app browser (MeetingPageModel): title, notice, Open again, Leave; or why it could not open. -->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MeetHourKit.ViewModels"
+             xmlns:c="clr-namespace:MeetHourKit.Controls"
+             x:Class="MeetHourKit.Views.MeetingCard"
+             x:DataType="vm:MeetingPageModel">
+    <VerticalStackLayout Spacing="16">
+        <VerticalStackLayout Spacing="12" IsVisible="{Binding Loading}" Padding="0,40">
+            <ActivityIndicator IsRunning="{Binding Loading}" HorizontalOptions="Center" />
+            <Label Style="{StaticResource MutedLabel}" Text="{Binding LoadingText}" HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+
+        <ContentView IsVisible="{Binding HasProblem}">
+            <VerticalStackLayout Spacing="10">
+                <c:ProblemView BindingContext="{Binding LoadProblem}" />
+                <Button Text="Try again" Command="{Binding Retry}" />
+                <Button Style="{StaticResource Ghost}" Text="{Binding BackText}" Command="{Binding Back}" />
+            </VerticalStackLayout>
+        </ContentView>
+
+        <Border Style="{StaticResource Panel}" IsVisible="{Binding HasJoin}">
+            <VerticalStackLayout Spacing="12">
+                <Border Style="{StaticResource IconTile}">
+                    <Label Style="{StaticResource IconLabel}" Text="{x:Static c:Glyphs.Video}" />
+                </Border>
+                <Label Style="{StaticResource H1}" Text="{Binding Title}" AutomationId="meeting-title" />
+                <Border Style="{StaticResource BadgeWait}" IsVisible="{Binding Notice, Converter={StaticResource Has}}">
+                    <Label Style="{StaticResource BadgeWaitText}" Text="{Binding Notice}" AutomationId="meeting-notice" />
+                </Border>
+                <Label Style="{StaticResource MutedLabel}" Text="{Binding Explain}" />
+                <Label Style="{StaticResource MutedLabel}" FontSize="14" Text="{Binding DemoEnds}" IsVisible="{Binding DemoEnds, Converter={StaticResource Has}}" />
+                <Button Text="Open the meeting again" Command="{Binding Open}" AutomationId="open-meeting" />
+                <Button Style="{StaticResource Ghost}" Text="{Binding LeaveText}" Command="{Binding Leave}" AutomationId="leave" />
+            </VerticalStackLayout>
+        </Border>
+    </VerticalStackLayout>
+</ContentView>

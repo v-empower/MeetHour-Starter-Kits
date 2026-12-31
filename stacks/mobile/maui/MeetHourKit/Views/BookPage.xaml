@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Booking (BookViewModel): the picker for the use case's flow, then name, e-mail and notes. -->
+<v:KitPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:v="clr-namespace:MeetHourKit.Views"
+           xmlns:vm="clr-namespace:MeetHourKit.ViewModels"
+           xmlns:c="clr-namespace:MeetHourKit.Controls"
+           x:Class="MeetHourKit.Views.BookPage"
+           x:DataType="vm:BookViewModel"
+           Title="{Binding M.Title}">
+    <ContentPage.Resources>
+        <Style x:Key="ChipBox" TargetType="Border" BasedOn="{StaticResource Row}">
+            <Setter Property="Padding" Value="12,8" />
+            <Setter Property="MinimumWidthRequest" Value="76" />
+            <Setter Property="MinimumHeightRequest" Value="44" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Label Style="{StaticResource MutedLabel}" Text="{Binding M.Intro}" IsVisible="{Binding M.Intro, Converter={StaticResource Has}}" />
+
+            <ContentView IsVisible="{Binding LoadProblem, Converter={StaticResource Has}}">
+                <VerticalStackLayout Spacing="10">
+                    <c:ProblemView BindingContext="{Binding LoadProblem}" />
+                    <Button Text="Try again" Command="{Binding Retry}" />
+                </VerticalStackLayout>
+            </ContentView>
+
+            <!-- Free times (one-to-one) -->
+            <Border Style="{StaticResource Panel}" IsVisible="{Binding ShowSlots}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Style="{StaticResource H2}" Text="{Binding M.PickerTitle}" />
+                    <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                        <HorizontalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Days}" SemanticProperties.Description="Day">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ChoiceItem">
+                                    <Border Style="{StaticResource ChipBox}" SemanticProperties.Description="{Binding Description}">
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding Selected}" Value="True">
+                                                <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+                                                <Setter Property="Stroke" Value="{DynamicResource PrimaryBrush}" />
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BookViewModel}}, Path=PickDay, x:DataType=vm:BookViewModel}" CommandParameter="{Binding .}" />
+                                        </Border.GestureRecognizers>
+                                        <Label Text="{Binding Text}" HorizontalTextAlignment="Center" FontSize="15">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding Selected}" Value="True">
+                                                    <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
+                                                    <Setter Property="FontAttributes" Value="Bold" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </HorizontalStackLayout>
+                    </ScrollView>
+                    <ActivityIndicator IsRunning="{Binding Loading}" IsVisible="{Binding Loading}" HorizontalOptions="Start" />
+                    <Label Style="{StaticResource MutedLabel}" Text="{Binding M.NoSlots}" IsVisible="{Binding NoSlots}" />
+                    <FlexLayout Wrap="Wrap" BindableLayout.ItemsSource="{Binding Slots}" SemanticProperties.Description="Time">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ChoiceItem">
+                                <Border Style="{StaticResource ChipBox}" MinimumWidthRequest="84" Margin="0,0,8,8" SemanticProperties.Description="{Binding Description}">
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Selected}" Value="True">
+                                            <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+                                            <Setter Property="Stroke" Value="{DynamicResource PrimaryBrush}" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Enabled}" Value="False">
+                                            <Setter Property="Opacity" Value="0.45" />
+                                        </DataTrigger>
+                                    </Border.Triggers>
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BookViewModel}}, Path=PickSlot, x:DataType=vm:BookViewModel}" CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+                                    <Label Text="{Binding Label}" HorizontalTextAlignment="Center" FontSize="15">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Selected}" Value="True">
+                                                <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
+                                                <Setter Property="FontAttributes" Value="Bold" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Enabled}" Value="False">
+                                                <Setter Property="TextDecorations" Value="Strikethrough" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </FlexLayout>
+                    <Label Style="{StaticResource MutedLabel}" FontSize="14" Text="{Binding ZoneNote}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Timetable with seats (classes, webinars) -->
+            <Border Style="{StaticResource Panel}" IsVisible="{Binding ShowSessions}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Style="{StaticResource H2}" Text="{Binding M.PickerTitle}" />
+                    <ActivityIndicator IsRunning="{Binding Loading}" IsVisible="{Binding Loading}" HorizontalOptions="Start" />
+                    <Label Style="{StaticResource MutedLabel}" Text="Nothing scheduled yet." IsVisible="{Binding NoSessions}" />
+                    <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding Sessions}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:SessionItem">
+                                <Border Style="{StaticResource Row}" SemanticProperties.Description="{Binding Description}">
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Selected}" Value="True">
+                                            <Setter Property="Background" Value="{DynamicResource PrimarySoftBrush}" />
+                                            <Setter Property="Stroke" Value="{DynamicResource PrimaryBrush}" />
+                                            <Setter Property="StrokeThickness" Value="2" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Full}" Value="True">
+                                            <Setter Property="Opacity" Value="0.55" />
+                                        </DataTrigger>
+                                    </Border.Triggers>
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BookViewModel}}, Path=PickSession, x:DataType=vm:BookViewModel}" CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+                                    <VerticalStackLayout Spacing="6">
+                                        <Label Text="{Binding Session.Title}" FontAttributes="Bold" />
+                                        <Label Style="{StaticResource MutedLabel}" FontSize="14" Text="{Binding When}" />
+                                        <Grid>
+                                            <Border Style="{StaticResource BadgeLive}" IsVisible="{Binding Live}">
+                                                <Label Style="{StaticResource BadgeLiveText}" Text="{Binding Badge}" />
+                                            </Border>
+                                            <Border Style="{StaticResource BadgeNeutral}" IsVisible="{Binding Live, Converter={StaticResource Not}}">
+                                                <Label Style="{StaticResource BadgeNeutralText}" Text="{Binding Badge}" />
+                                            </Border>
+                                        </Grid>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Who is booking -->
+            <Border Style="{StaticResource Panel}">
+                <VerticalStackLayout Spacing="10">
+                    <Border Style="{StaticResource AlertError}" IsVisible="{Binding Error, Converter={StaticResource Has}}">
+                        <Label Style="{StaticResource AlertErrorText}" Text="{Binding Error}" AutomationId="book-error" />
+                    </Border>
+                    <Label Style="{StaticResource FieldLabel}" Text="{Binding M.Name}" />
+                    <Border Style="{StaticResource Field}">
+                        <Entry Text="{Binding Name}" MaxLength="60" AutomationId="name" ReturnType="Next" />
+                    </Border>
+                    <Label Style="{StaticResource FieldLabel}" Text="{Binding M.Email}" />
+                    <Border Style="{StaticResource Field}">
+                        <Entry Text="{Binding Email}" Keyboard="Email" IsSpellCheckEnabled="False" AutomationId="email" />
+                    </Border>
+                    <Label Style="{StaticResource FieldLabel}" Text="{Binding M.Notes}" IsVisible="{Binding HasNotes}" />
+                    <Border Style="{StaticResource Field}" IsVisible="{Binding HasNotes}">
+                        <Editor Text="{Binding Notes}" MaxLength="500" AutomationId="notes" />
+                    </Border>
+                    <Button Text="{Binding SubmitText}" Command="{Binding Submit}" Margin="0,6,0,0" AutomationId="submit" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource AlertInfo}" IsVisible="{Binding DemoNote, Converter={StaticResource Has}}">
+                <Label Text="{Binding DemoNote}" FontSize="14" />
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</v:KitPage>

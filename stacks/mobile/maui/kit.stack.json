@@ -1,0 +1,46 @@
+{
+  "$comment": "Stack descriptor read by scripts/create-kit.mjs, scripts/package-release.mjs and scripts/stack.mjs (CI). See stacks/README.md.",
+  "id": "maui",
+  "kind": "mobile",
+  "label": ".NET MAUI",
+  "language": "C#",
+  "version": ".NET 10",
+  "status": "building",
+  "os": "both",
+  "kitDir": "kit",
+  "platforms": false,
+  "sdk": "Meet Hour web conference in the in-app browser (SFSafariViewController / Custom Tabs); no .NET binding of the Meet Hour mobile SDKs yet",
+  "run": [
+    "cd mobile",
+    "dotnet workload install maui      # once (sudo on macOS)",
+    "dotnet build MeetHourKit/MeetHourKit.csproj -t:Run -f net10.0-ios      # iOS Simulator (Mac with Xcode)",
+    "dotnet build MeetHourKit/MeetHourKit.csproj -t:Run -f net10.0-android  # with an Android emulator running"
+  ],
+  "runNote": "A .NET MAUI app in C# (.NET 10, MVVM) for iPhone, iPad and Android from one project; it needs the .NET 10 SDK with the MAUI workload, Xcode for iOS and the Android SDK with JDK 17+ for Android (Android Studio brings both). You can also open `mobile/MeetHourKit/MeetHourKit.csproj` in VS Code (C# Dev Kit + .NET MAUI), Rider or Visual Studio and press Run. `mobile/kit.config.json` and `mobile/kit/catalog.json` are packed into the app when it is built, and the name and icon colour on the phone come from kit.config.json. The app finds the kit's web app at `apiUrl` in kit.config.json, else at localhost (iOS Simulator) or 10.0.2.2 (Android emulator) on `apiPort`; on a phone, set your computer's address in the app's Settings (gear icon). Meetings open in the browser inside the app, where the Meet Hour web conference runs. Developer notes: `mobile/README.md`.",
+  "test": [
+    "cd mobile && dotnet test MeetHourKit.Tests"
+  ],
+  "client": "mobile/MeetHourKit.Core/Api/KitApiClient.cs",
+  "ci": {
+    "runner": "macos",
+    "steps": [
+      "dotnet test MeetHourKit.Tests/MeetHourKit.Tests.csproj",
+      "dotnet build MeetHourKit/MeetHourKit.csproj -f net10.0-ios -c Debug -p:RuntimeIdentifier=iossimulator-arm64"
+    ],
+    "android": [
+      "dotnet build MeetHourKit/MeetHourKit.csproj -f net10.0-android -c Debug"
+    ],
+    "tools": [
+      "dotnet",
+      "java"
+    ]
+  },
+  "limits": [
+    "No .NET binding of the Meet Hour mobile SDKs exists yet: the meeting opens in the browser inside the app (SFSafariViewController on iOS, Custom Tabs on Android) with the join answer's joinUrl (meeting, passcode and the person's token on join.domain), where the Meet Hour web conference runs with its pre-join page. The options a native SDK takes (room, server URL from join.domain, token, passcode, display name, and only the feature flags the SDK acts on) are built and tested in mobile/MeetHourKit.Core/Meeting/JoinOptions.cs; binding the Meet Hour iOS and Android SDKs for .NET is the next step.",
+    "Because the meeting is the web conference, the mobile SDK feature flags (recording, live streaming, tile view, invite, video share, toolbox) do not apply in the app; the token's toolbar (ui_config.TOOLBAR_BUTTONS) and the kit's Config Settings decide the meeting, as on the kit's web page.",
+    "The app cannot see when someone hangs up inside the browser: closing the browser comes back to the meeting page (Open the meeting again, Leave, the shop), where Leave ends the visit.",
+    "Stripe Checkout opens in the system browser and returns to the kit's web page (Stripe's return address must be on KIT_PUBLIC_URL), so the person switches back to the app, which then asks for the booking or order again. Test payments need no browser.",
+    "Observe silently opens the meeting with the token's read-only (ghost) buttons, and its link asks the conference to start with microphone and camera off; the observer is hidden only with Meet Hour's Ghost mode (live mode, a plan with Ghost mode). In demo mode the observer is visible and the page says so.",
+    "Meeting settings (toolbar, colours, joining and video) are changed on the kit's web host dashboard (/host); the app's host screen has the waiting list, Admit, Start, Observe silently, orders, new classes and webinars, contacts, recordings and a test webhook."
+  ]
+}
