@@ -57,11 +57,3 @@ available right now"); booking, the waiting room and the host dashboard still wo
 flutter analyze
 flutter test
 ```
-
-## Known issue: Meet Hour Android SDK pinned to 5.0.25
-`meet_hour` asks for the Meet Hour Android SDK 5.0.27, which sets `WebRTCModuleOptions.cameraEnumerator` /
-`screenCaptureListener`, fields its own `react-native-webrtc` build (124.0.7-meethour-24344445, the only one published)
-does not have: the meeting screen would close at once with `NoSuchFieldError`. `android/build.gradle.kts` therefore
-forces `go.meethour.io.react:meet-hour-sdk:5.0.25` (`resolutionStrategy.force`), which is built for the same React
-Native and WebRTC and does not use those fields. Remove that block once Meet Hour publishes an Android SDK with a
-matching WebRTC build. iOS is not affected.

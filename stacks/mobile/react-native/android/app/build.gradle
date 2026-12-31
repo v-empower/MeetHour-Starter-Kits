@@ -93,12 +93,6 @@ android {
             keyPassword 'android'
         }
     }
-    packagingOptions {
-        // React Native and the Meet Hour SDK both ship these native libraries; the SDK also ships the codegen
-        // libraries of react-native-screens / safe-area-context (the same versions this app links).
-        pickFirsts += ["**/libc++_shared.so", "**/libfbjni.so", "**/libjsc.so",
-                       "**/libreact_codegen_rnscreens.so", "**/libreact_codegen_safeareacontext.so"]
-    }
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
@@ -124,10 +118,8 @@ dependencies {
     }
 }
 
-// The Meet Hour SDK's AAR brings its own builds of modules this app also links itself (navigation and the home
-// banner use them); keep one copy of each.
+// The Meet Hour SDK brings its own build of react-native-linear-gradient, which this app also links itself (the home
+// banner uses it); keep the app's.
 configurations.configureEach {
-    exclude group: "com.facebook.react", module: "react-native-screens"
-    exclude group: "com.facebook.react", module: "react-native-safe-area-context"
     exclude group: "com.facebook.react", module: "react-native-linear-gradient"
 }

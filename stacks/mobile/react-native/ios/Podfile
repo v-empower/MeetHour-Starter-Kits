@@ -5,8 +5,7 @@ require Pod::Executable.execute_command('node', ['-p',
     {paths: [process.argv[1]]},
   )', __dir__]).strip
 
-# React Native 0.84 (prebuilt React.framework, Hermes V1) is what the Meet Hour iOS SDK (MeetHourSDK/ReactNative) is
-# built against: keep this project on 0.84.x until the SDK ships a build for a newer React Native.
+# The Meet Hour iOS SDK (MeetHourSDK/ReactNative, 5.0.32 and later) runs on this app's React Native: 0.84 or 0.85.
 platform :ios, min_ios_version_supported
 prepare_react_native_project!
 

@@ -27,8 +27,6 @@
 	<!-- The Meet Hour SDK embeds the Google Mobile Ads SDK, which stops the app at launch without an app id. This is
 	     Google's published sample id, as in the Meet Hour Flutter SDK example; put your own AdMob app id here if you
 	     have one. -->
-	<key>GADApplicationIdentifier</key>
-	<string>ca-app-pub-3940256099942544~1458002511</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>
