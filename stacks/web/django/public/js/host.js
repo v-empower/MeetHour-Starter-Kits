@@ -5,7 +5,8 @@
 (function () {
   'use strict';
   const { api, fill, formatMoney, formatTime, h, param } = window.Kit;
-  // { title, flow, admit, copy, vars, timezone, hint, hostLabel, guestLabel, session, live, colors, sells, observer, planBadge, shopCopy, payCopy, observerCopy }
+  // { title, flow, admit, copy, vars, timezone, hint, hostLabel, guestLabel, session, live, colors, sells, observer, planBadge, scheduledLabel,
+  //   shopCopy, payCopy, observerCopy }
   const p = window.Kit.data();
   const f = (s, extra = {}) => fill(s, { ...p.vars, ...extra });
   const root = document.getElementById('host');
@@ -171,6 +172,7 @@
           h('span', { class: 'muted' }, `${formatTime(session.startsAt, p.timezone)} · ${session.durationMin} min · ${bookings.length ? bookings.map((b) => b.name + (b.paymentStatus === 'unpaid' ? ` (${f(payCopy.unpaid || 'not paid')})` : '')).join(', ') : `No ${p.guestLabel.toLowerCase()}s yet`}`)),
         h('span', { style: { display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' } },
           session.status === 'live' ? h('span', { class: 'badge live' }, 'Live') : null,
+          data.mode === 'live' && session.hasMeeting ? h('span', { class: 'badge' }, f(p.scheduledLabel || 'Scheduled on Meet Hour')) : null,
           h('button', { class: 'btn small', type: 'button', onclick: () => goToSession(session.id) }, f(p.copy.join)),
           p.observer ? h('button', { class: 'btn ghost small', type: 'button', onclick: () => { location.href = `/host/session/${session.id}?observe=1`; } }, f(observerCopy.button || 'Observe silently')) : null))))));
     return out;

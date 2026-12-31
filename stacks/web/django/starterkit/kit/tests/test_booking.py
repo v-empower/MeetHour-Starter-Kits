@@ -50,6 +50,38 @@ class BookingFlowTests(KitTestCase):
         self.assertEqual('MH26123099', self.sent('demo/token')['meeting_id'])
         self.assertEqual('live', Session.objects.get(id=booking['sessionId']).status)
 
+    def test_demo_joins_use_the_conference_domain_of_the_demo_answer(self):
+        self.set_env(MEETHOUR_CONFERENCE_DOMAIN='own.example.com')
+
+        def answer(sent):
+            now = timeutil.now_ms()
+            return 200, {'success': True, 'meeting_id': 'MHD1', 'passcode': 'pc', 'jwt': f"jwt-{sent.json()['role']}", 'domain': 'demo.meethour.io',
+                         'api_key': None, 'expires_at': timeutil.iso(now + 600_000), 'starts_at': timeutil.iso(now)}
+        self.http.route('demo/token', answer)
+        session = service.overview()['upcoming'][0]['session']['id']
+        join = service.host_join(session)['join']
+        self.assertEqual('demo.meethour.io', join['domain'])
+        self.assertEqual('https://demo.meethour.io/MHD1?pcode=pc&mt=jwt-host', join['joinUrl'])
+
+    def test_host_and_guests_get_tokens_by_role_in_the_same_meeting(self):
+        self.fake_demo()
+        waiting = service.overview()['waiting'][0]
+        bid, sid = waiting['booking']['id'], waiting['session']['id']
+        host = self.post(f'/api/kit/host/sessions/{sid}/join', {}, self.host_headers()).json()['join']
+        self.assertEqual(('host', 'host'), (host['role'], self.sent('demo/token')['role']))
+        # No host token without the host code, whatever the body says.
+        self.assertEqual(401, self.post(f'/api/kit/host/sessions/{sid}/join', {'role': 'host'}).status_code)
+        r = service.create_booking({'name': 'Lena Fischer', 'email': 'lena@example.com', 'startsAt': self.first_free_slot()})
+        service.admit(r['booking']['id'])
+        guest = service.join(r['booking']['id'], r['guestToken'])['join']
+        self.assertEqual(('guest', 'guest'), (guest['role'], self.sent('demo/token')['role']))
+        # The waiting guest's session: the host's demo meeting is reused for its guests.
+        service.admit(bid)
+        token_join = self.sent_count('demo/token')
+        self.assertEqual(host['meetingId'], service.host_join(sid)['join']['meetingId'])
+        self.assertEqual(host['meetingId'], self.sent('demo/token')['meeting_id'])
+        self.assertEqual(token_join + 1, self.sent_count('demo/token'))
+
     def test_says_demo_meetings_are_unavailable_when_the_portal_refuses(self):
         self.http.route('api.meethour.test', (503, {'success': False, 'reason': 'unavailable', 'message': 'Demo meetings are not available right now.'}))
         waiting = service.overview()['waiting'][0]

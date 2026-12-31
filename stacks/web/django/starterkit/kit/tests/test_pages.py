@@ -76,6 +76,8 @@ class PageTests(KitTestCase):
         self.assertEqual(kit.theme()['colors']['primary'], host['colors']['primary'])
         waiting = page_data(self.get('/visit/b_1/waiting').content.decode())
         self.assertIs(True, waiting['admit'])
+        self.assertTrue(waiting['demoNote'].startswith('Demo mode: no Meet Hour account is connected'))  # copy.demo.booked
+        self.assertEqual('Scheduled on Meet Hour', page_data(self.get('/host').content.decode())['scheduledLabel'])
         self.assertIn('doneText', waiting['copy'])
         self.assertEqual('b_1', waiting['id'])
         book = page_data(self.get('/book').content.decode())
@@ -84,6 +86,7 @@ class PageTests(KitTestCase):
         live = self.get('/host')
         self.assertEqual((None, True), (page_data(live.content.decode())['hint'], page_data(live.content.decode())['live']))
         self.assertNotContains(self.get('/'), 'Demo mode: sample data')
+        self.assertIsNone(page_data(self.get('/visit/b_1/waiting').content.decode())['demoNote'])
 
     def test_the_page_data_carries_the_use_case_features(self):
         # Paid sessions: the payment step in the waiting room.

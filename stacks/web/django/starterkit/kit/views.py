@@ -69,7 +69,8 @@ def waiting(request, booking_id):
     return render(request, 'kit/waiting.html', {
         'title': 'Waiting room',
         'page': {'id': booking_id, 'admit': bool(u['admit']), 'flow': u['flow'], 'copy': copy, 'vars': kit.text_vars(), 'timezone': kit.timezone(),
-                 'payments': pay.config(kit.origin(request)), 'payCopy': u['copy'].get('pay') or {}},
+                 'payments': pay.config(kit.origin(request)), 'payCopy': u['copy'].get('pay') or {},
+                 'demoNote': (u['copy'].get('demo') or {}).get('booked') if kit.mode() == 'demo' else None},
     })
 
 
@@ -93,6 +94,7 @@ def host(request):
             'colors': {'primary': c['primary'], 'dark': c['dark'], 'accent': c['accent']},
             'sells': (pay.payment() or {}).get('mode') == 'products', 'observer': bool(u.get('observer')),
             'planBadge': (u['copy'].get('plan') or {}).get('webinar') if u.get('plan') == 'webinar' else None,
+            'scheduledLabel': (u['copy'].get('demo') or {}).get('scheduled'),
             'shopCopy': u['copy'].get('shop') or {}, 'payCopy': u['copy'].get('pay') or {}, 'observerCopy': u['copy'].get('observer') or {},
         },
     })

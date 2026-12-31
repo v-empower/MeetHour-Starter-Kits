@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const { api, bookingToken, fill, formatTime, h, param, payment } = window.Kit;
-  const page = window.Kit.data(); // { id, admit, flow, copy, vars, timezone, payments, payCopy }
+  const page = window.Kit.data(); // { id, admit, flow, copy, vars, timezone, payments, payCopy, demoNote }
   const { id, admit, copy, vars, timezone, payments } = page;
   const payCopy = page.payCopy || {};
   const root = document.getElementById('waiting');
@@ -61,6 +61,8 @@
         ];
     root.replaceChildren(h('div', { class: 'layout-2' },
       h('section', { class: 'card', 'aria-live': 'polite' }, status,
+        // Demo mode schedules nothing ahead: the room is made at the first join.
+        page.demoNote ? h('p', { class: 'pay-test', style: { marginTop: '16px' } }, page.demoNote) : null,
         error ? h('div', { class: 'alert error', role: 'alert', style: { marginTop: '14px' } }, error) : null),
       h('aside', { class: 'card' },
         h('h2', { style: { fontSize: '20px' } }, data.session.title),
