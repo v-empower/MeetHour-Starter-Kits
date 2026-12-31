@@ -76,7 +76,10 @@
                     <VerticalStackLayout Spacing="4" BindableLayout.ItemsSource="{Binding M.Tips}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="x:String">
-                                <Label Text="{Binding StringFormat='•  {0}'}" FontSize="15" />
+                                <Grid ColumnDefinitions="18,*">
+                                    <Label Text="•" FontSize="15" />
+                                    <Label Grid.Column="1" Text="{Binding .}" FontSize="15" />
+                                </Grid>
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
                     </VerticalStackLayout>

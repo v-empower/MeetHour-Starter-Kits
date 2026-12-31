@@ -78,6 +78,6 @@
 
   <ItemGroup>
     <!-- Keep the kit API models (read with reflection-based System.Text.Json) in trimmed builds. -->
-    <TrimmerRootAssembly Include="MeetHourKit.Core" />
+    <TrimmerRootAssembly Include="MeetHourKit.Core" RootMode="All" />
   </ItemGroup>
 </Project>
