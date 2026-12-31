@@ -42,7 +42,10 @@ import platform.Security.kSecValueData
 
 @OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
 class KeychainValues(private val service: String = "io.meethour.starterkit") : SecureValues {
+    /** Values that could not go to the Keychain, for this run. */
     private val memory = mutableMapOf<String, String>()
+    /** What was read from or written to the Keychain already (null = none), so each value is read once. */
+    private val cache = mutableMapOf<String, String?>()
 
     /** A Keychain query for [name]; [extra] adds more keys. The caller releases it. */
     private fun query(name: String, extra: CFMutableDictionaryRef.() -> Unit = {}): CFMutableDictionaryRef? {
@@ -62,6 +65,11 @@ class KeychainValues(private val service: String = "io.meethour.starterkit") : S
 
     override fun get(name: String): String? {
         memory[name]?.let { return it }
+        if (cache.containsKey(name)) return cache[name]
+        return read(name).also { cache[name] = it }
+    }
+
+    private fun read(name: String): String? {
         val q = query(name) {
             CFDictionaryAddValue(this, kSecReturnData, kCFBooleanTrue)
             CFDictionaryAddValue(this, kSecMatchLimit, kSecMatchLimitOne)
@@ -78,6 +86,7 @@ class KeychainValues(private val service: String = "io.meethour.starterkit") : S
 
     override fun set(name: String, value: String) {
         remove(name)
+        cache[name] = value
         val data = NSString.create(string = value).dataUsingEncoding(NSUTF8StringEncoding)
         val q = query(name) {
             if (data != null) addObject(this, kSecValueData, data)
@@ -90,6 +99,7 @@ class KeychainValues(private val service: String = "io.meethour.starterkit") : S
 
     override fun remove(name: String) {
         memory.remove(name)
+        cache[name] = null
         val q = query(name) ?: return
         SecItemDelete(q)
         CFRelease(q)
