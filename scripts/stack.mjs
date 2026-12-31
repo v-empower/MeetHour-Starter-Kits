@@ -26,7 +26,8 @@ const rest = argv.slice(id ? 2 : 1);
 const flag = (name, fallback) => { const i = rest.indexOf(`--${name}`); return i >= 0 ? (rest[i + 1] && !rest[i + 1].startsWith('--') ? rest[i + 1] : true) : fallback; };
 const all = Object.values(STACKS).flatMap((k) => Object.values(k));
 const find = (key) => all.find((s) => s.id === key) ?? (() => { throw new Error(`Unknown stack ${key}`); })();
-const sh = (command, opts = {}) => execFileSync('sh', ['-c', command], { stdio: 'inherit', ...opts });
+// LANG: CocoaPods (pod install) stops without a UTF-8 locale.
+const sh = (command, opts = {}) => execFileSync('sh', ['-c', command], { stdio: 'inherit', ...opts, env: { LANG: 'en_US.UTF-8', LC_ALL: 'en_US.UTF-8', ...process.env, ...(opts.env ?? {}) } });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 if (cmd === 'list') {
