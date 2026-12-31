@@ -1,0 +1,22 @@
+{
+  "name": "meethour-starter-kit-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Meet Hour starter kit: Sails.js web app and kit API (pages, booking, waiting room, embedded meeting, host dashboard, payments, webhooks).",
+  "main": "app.js",
+  "scripts": {
+    "dev": "node --watch app.js",
+    "start": "node app.js",
+    "check": "for f in app.js config/*.js api/*/*.js assets/js/*.js; do node --check \"$f\" || exit 1; done",
+    "test": "node --test --test-concurrency=1 test/*.test.js"
+  },
+  "dependencies": {
+    "sails": "^1.5.18"
+  },
+  "devDependencies": {
+    "supertest": "^7.1.4"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

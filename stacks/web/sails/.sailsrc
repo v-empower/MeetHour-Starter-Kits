@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "grunt": false,
+    "orm": false,
+    "sockets": false,
+    "pubsub": false,
+    "blueprints": false,
+    "session": false,
+    "i18n": false
+  },
+  "paths": {
+    "public": "assets"
+  }
+}

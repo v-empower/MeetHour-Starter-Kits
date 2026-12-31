@@ -1,0 +1,86 @@
+{
+  "stack": "sails",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "28bcaf7",
+      "tree": "9ae57d1d9fa4626c",
+      "dirty": false,
+      "date": "2026-12-31T16:16:39.539Z"
+    },
+    "useCases": {
+      "value": {
+        "telehealth": true,
+        "booking": true,
+        "classroom": true,
+        "webinar": true,
+        "support": true,
+        "interviews": true,
+        "paid-sessions": true,
+        "sales-demos": true,
+        "town-hall": true,
+        "virtual-tours": true,
+        "field-help": true,
+        "live-shopping": true,
+        "marketplace": true,
+        "citizen-services": true,
+        "team-meetings": true,
+        "fundraising": true,
+        "white-label": true,
+        "quality-review": true
+      },
+      "commit": "28bcaf7",
+      "tree": "9ae57d1d9fa4626c",
+      "dirty": false,
+      "date": "2026-12-31T16:17:22.342Z"
+    },
+    "themes": {
+      "value": {
+        "education": true,
+        "elearning": true,
+        "hospital": true,
+        "clinic": true,
+        "dental": true,
+        "therapy": true,
+        "yoga": true,
+        "fitness": true,
+        "corporate": true,
+        "coaching": true,
+        "legal": true,
+        "nonprofit": true,
+        "faith": true,
+        "events": true,
+        "restaurant": true,
+        "realestate": true,
+        "salon": true,
+        "travel": true,
+        "petcare": true,
+        "music": true,
+        "kids": true,
+        "tech": true,
+        "my-brand": true
+      },
+      "commit": "28bcaf7",
+      "tree": "9ae57d1d9fa4626c",
+      "dirty": false,
+      "date": "2026-12-31T16:18:10.988Z"
+    },
+    "overflow": {
+      "value": 0,
+      "commit": "28bcaf7",
+      "tree": "9ae57d1d9fa4626c",
+      "dirty": false,
+      "date": "2026-12-31T17:32:06.539Z",
+      "note": "TOTAL 0 at 390/768/1024/1280/1440/1920, light and dark, on a kit made by create-kit from 28bcaf7 (web/ run with NODE_ENV=production node app.js on :1341, demo token stand-in; Docker's disk on this machine was full): /, /book, /host (sign-in form and signed in), /host?tab=orders, /host?tab=settings, waiting room, visit (meeting embed; paid-sessions also unpaid with the payment step), /host/session/{id}/observe for quality-review; use cases telehealth/clinic, classroom/education, webinar/events, support/tech, paid-sessions/yoga, live-shopping/salon, fundraising/nonprofit, quality-review/corporate"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "28bcaf7",
+      "tree": "9ae57d1d9fa4626c",
+      "dirty": false,
+      "date": "2026-12-31T17:32:06.624Z",
+      "note": "Looked at paid-sessions (yoga), live-shopping (salon) and quality-review (corporate) at 390 and 1280, light and dark: home hero and shop section, booking timetable, waiting room and meeting page with the payment step (Pay $25.00, test-payment note) and the demo note, meeting page after paying, host dashboard with Paid badges, Webinar plan badge, Orders tab with paid orders, Observe silently and the observer page with the visible-in-demo notice; theme colours match the dashboard themes, nothing cut off, dark mode readable. The meeting frame stays dark: stand-in tokens open no real meeting"
+    }
+  },
+  "kind": "web"
+}
