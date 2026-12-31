@@ -1,0 +1,46 @@
+{
+  "$comment": "Stack descriptor read by scripts/create-kit.mjs, scripts/package-release.mjs and scripts/stack.mjs (CI). See stacks/README.md.",
+  "id": "java-servlet",
+  "kind": "web",
+  "label": "Core Java (Servlets / JSP)",
+  "language": "Java",
+  "version": "Servlet 6.1 / JSP 4.0",
+  "status": "available",
+  "port": 8080,
+  "kitDir": "kit",
+  "photos": "src/main/webapp/themes",
+  "sdk": "Meet Hour Java SDK (go.meethour.io.javasdk:meethour_sdk) + Meet Hour REST API and Stripe Checkout over HTTPS with java.net.http.HttpClient (server), Meet Hour External API script (embed)",
+  "embed": "the Meet Hour External API script (`external_api.min.js`)",
+  "run": [
+    "cd web",
+    "./mvnw -q package -Dmaven.test.skip=true   # Java 21 or newer; the wrapper downloads Maven",
+    "java -jar target/kit.jar"
+  ],
+  "test": [
+    "cd web && ./mvnw test"
+  ],
+  "client": "web/src/main/java/io/meethour/starterkit/kit/MeetHour.java",
+  "store": "SQLite (`web/data/kit.sqlite`)",
+  "compose": {
+    "environment": {
+      "KIT_DB_PATH": "/app/data/kit.sqlite"
+    },
+    "volumes": [
+      "kit-data:/app/data"
+    ]
+  },
+  "dev": {
+    "start": "sh ./mvnw -q -B package -Dmaven.test.skip=true && PORT={port} java -jar target/kit.jar",
+    "env": {
+      "KIT_DB_PATH": "{tmp}/kit.sqlite"
+    }
+  },
+  "ci": {
+    "image": "maven:3.9-eclipse-temurin-21",
+    "setup": [],
+    "steps": [
+      "mvn -B -ntp verify"
+    ]
+  },
+  "limits": []
+}
