@@ -1,0 +1,16 @@
+# Gradle and Android Studio
+.gradle/
+build/
+.kotlin/
+.idea/
+*.iml
+local.properties
+.cxx/
+*.hprof
+captures/
+.externalNativeBuild/
+# Signing keys (the standard Android debug keystore in app/ is fine to keep)
+*.jks
+*.keystore
+!app/debug.keystore
+.DS_Store
