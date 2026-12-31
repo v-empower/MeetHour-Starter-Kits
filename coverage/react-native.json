@@ -3,11 +3,11 @@
   "checks": {
     "matrixTests": {
       "value": true,
-      "commit": "a5a63e7",
-      "tree": "54a8532f7139b6f5",
+      "commit": "8e96fb7",
+      "tree": "c7e6c0b2928cc870",
       "dirty": false,
-      "date": "2026-12-31T05:38:10.911Z",
-      "note": "stacks/mobile/react-native/__tests__/matrix.test.ts: 414 tests, every theme (22 + my-brand) x every use case (18): light/dark tokens, home, booking, waiting room, meeting options, host dashboard, plus payment step, shop and silent observer where the use case has them (screen models in src/screens.ts). Full suite 524/524, tsc clean."
+      "date": "2026-12-31T22:04:54.270Z",
+      "note": "stacks/mobile/react-native/__tests__/matrix.test.ts: 414 cells; whole jest suite 524/524 on 8e96fb7 with the 1.1.0 catalog"
     },
     "ci": {
       "value": true,
