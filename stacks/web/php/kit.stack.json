@@ -1,0 +1,46 @@
+{
+  "$comment": "Stack descriptor read by scripts/create-kit.mjs, scripts/package-release.mjs and scripts/stack.mjs (CI). See stacks/README.md.",
+  "id": "php",
+  "kind": "web",
+  "label": "Core PHP",
+  "language": "PHP",
+  "version": "8.3",
+  "status": "building",
+  "port": 8000,
+  "kitDir": "kit",
+  "photos": "public/themes",
+  "sdk": "Meet Hour External API script (embed) + Meet Hour REST API and Stripe Checkout over HTTPS with curl (server)",
+  "embed": "the Meet Hour External API script (`external_api.min.js`)",
+  "run": [
+    "cd web",
+    "php -S localhost:8000 -t public public/index.php"
+  ],
+  "test": [
+    "cd web && composer install && vendor/bin/phpunit"
+  ],
+  "client": "web/src/MeetHour.php",
+  "store": "SQLite (`web/data/kit.sqlite`)",
+  "compose": {
+    "volumes": [
+      "kit-data:/app/data"
+    ]
+  },
+  "dev": {
+    "start": "php -S 127.0.0.1:{port} -t public public/index.php"
+  },
+  "ci": {
+    "image": "php:8.3-cli-alpine",
+    "setup": [
+      "apk add --no-cache git unzip",
+      "curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer"
+    ],
+    "steps": [
+      "find src public templates tests -name '*.php' -exec php -l {} +",
+      "composer install --no-interaction --prefer-dist --no-progress",
+      "vendor/bin/phpunit"
+    ]
+  },
+  "limits": [
+    "PHP's built-in server runs the app (`php -S`, 4 workers in Docker). It is fine for a kit and small sites; for heavy traffic put the same `public/` folder behind nginx + PHP-FPM or Apache (`public/.htaccess` is included)."
+  ]
+}
