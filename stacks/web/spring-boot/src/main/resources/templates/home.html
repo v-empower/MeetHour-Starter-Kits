@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!--/* Home: the theme's banner photo and texts (the same as the dashboard theme), the use case's call to action,
+       the theme's two feature sections and "How it works". */-->
+<html th:replace="~{layout :: page(~{::content})}">
+<body>
+<th:block th:fragment="content">
+    <section class="hero" th:style="|background-image: url(${photo})|">
+        <div class="wrap">
+            <span class="demo-ribbon" th:if="${demo}">● Demo mode: sample data and a 10-minute test meeting</span>
+            <div class="kicker" th:text="${texts['title']}"></div>
+            <h1 th:text="${texts['text1']}"></h1>
+            <p th:text="${texts['text2']}"></p>
+            <div class="actions">
+                <a class="btn" th:href="${cta}" th:text="${ctaText + ' →'}"></a>
+                <a class="btn secondary" href="#how">How it works</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="shop" th:if="${shop}">
+        <div class="wrap"><div data-shop></div></div>
+    </section>
+
+    <section class="section surface">
+        <div class="wrap">
+            <h2 th:text="${texts['features_title']}"></h2>
+            <p class="lead" th:text="${texts['features_text']}"></p>
+            <div class="grid3">
+                <article class="card" th:each="item : ${features}">
+                    <span class="ico" th:utext="${icons.svg(item['icon'])}"></span>
+                    <h3 th:text="${item['title']}"></h3>
+                    <p class="muted" th:text="${item['text']}"></p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="how">
+        <div class="wrap">
+            <h2>How it works</h2>
+            <p class="lead" th:text="${u['summary']}"></p>
+            <div class="grid3">
+                <article class="card" th:each="item : ${steps}">
+                    <span class="step-no" th:text="${item['no']}"></span>
+                    <h3 th:text="${item['title']}"></h3>
+                    <p class="muted" th:text="${item['text']}"></p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section band">
+        <div class="wrap">
+            <h2 th:text="${texts['video_title']}"></h2>
+            <p class="lead" th:text="${texts['video_text']}"></p>
+            <div class="grid3">
+                <article class="card" th:each="item : ${videoFeatures}">
+                    <span class="ico" th:utext="${icons.svg(item['icon'])}"></span>
+                    <h3 th:text="${item['title']}"></h3>
+                    <p th:text="${item['text']}"></p>
+                </article>
+            </div>
+            <div class="cta-row" style="margin-top: 32px">
+                <p style="margin: 0" th:text="${t['summary']}"></p>
+                <a class="btn" th:href="${cta}" th:text="${ctaText}"></a>
+            </div>
+        </div>
+    </section>
+</th:block>
+</body>
+</html>

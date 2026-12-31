@@ -1,0 +1,44 @@
+{
+  "$comment": "Stack descriptor read by scripts/create-kit.mjs, scripts/package-release.mjs and scripts/stack.mjs (CI). See stacks/README.md.",
+  "id": "spring-boot",
+  "kind": "web",
+  "label": "Spring Boot",
+  "language": "Java",
+  "version": "3.5",
+  "status": "building",
+  "port": 8080,
+  "kitDir": "kit",
+  "photos": "public/themes",
+  "sdk": "Meet Hour Java SDK (go.meethour.io.javasdk:meethour_sdk) + Meet Hour REST API (server), Meet Hour External API script (embed)",
+  "embed": "the Meet Hour External API script (`external_api.min.js`)",
+  "run": [
+    "cd web",
+    "./mvnw spring-boot:run   # Java 21 or newer"
+  ],
+  "test": [
+    "cd web && ./mvnw test"
+  ],
+  "client": "web/src/main/java/io/meethour/starterkit/kit/MeetHour.java",
+  "store": "a JSON file (`web/data/kit-store.json`)",
+  "compose": {
+    "environment": {
+      "KIT_STORE_PATH": "/app/data/kit-store.json"
+    },
+    "volumes": [
+      "kit-data:/app/data"
+    ]
+  },
+  "dev": {
+    "start": "sh ./mvnw -q -B package -DskipTests && PORT={port} java -jar target/kit.jar",
+    "env": {
+      "KIT_STORE_PATH": "{tmp}/kit-store.json"
+    }
+  },
+  "ci": {
+    "image": "maven:3-eclipse-temurin-21",
+    "steps": [
+      "sh ./mvnw -B -ntp verify"
+    ]
+  },
+  "limits": []
+}

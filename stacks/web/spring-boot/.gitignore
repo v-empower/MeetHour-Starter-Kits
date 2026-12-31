@@ -1,0 +1,8 @@
+/target/
+/data/*.json
+/data/*.tmp
+.env
+.env.local
+.idea/
+.vscode/
+*.iml
