@@ -1,0 +1,18 @@
+@page "/visit/{id}"
+@model VisitModel
+@* The guest's meeting: wwwroot/js/visit.js asks the kit API for a join token and embeds the Meet Hour meeting (an unpaid
+   booking goes back to the waiting room to pay). Use cases that sell show the shop under the meeting. *@
+@{
+    ViewData["Title"] = "Video call";
+}
+<div class="page"><div class="wrap">
+    <div id="visit"><p class="muted">Getting your @Model.Noun ready…</p></div>
+</div></div>
+
+@section Scripts {
+    @if (Model.Sells)
+    {
+        <script src="~/js/shop.js" asp-append-version="true"></script>
+    }
+    <script src="~/js/visit.js" asp-append-version="true"></script>
+}

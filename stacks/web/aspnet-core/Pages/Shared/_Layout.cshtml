@@ -1,0 +1,59 @@
+@* Page frame: theme colours (light and dark), header with the brand and links, footer with credits. *@
+@inject Kit Kit
+@inject KitEnv Env
+@{
+    var theme = Kit.Theme();
+    var u = Kit.UseCase();
+    var appName = Kit.AppName();
+    var title = ViewData["Title"] as string;
+    var text2 = theme.Obj("texts").Str("text2");
+    var description = text2.Length > 0 ? text2 : theme.Str("summary");
+    var flow = u.Str("flow");
+    var bookLink = u.Strings("pages").Contains("book") || flow == "queue";
+    var bookLabel = Kit.Fill(flow == "queue" ? u.Obj("copy").Str("cta") : u.Obj("copy").Obj("book").Str("title"));
+    var logo = theme.StrOrNull("logo");
+    var page = (Model as KitPage)?.Data;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@(string.IsNullOrEmpty(title) ? appName : $"{title} · {appName}")</title>
+    <meta name="description" content="@description">
+    @* Light by default, dark with the system setting, and the switch's choice (data-scheme) over both. *@
+    <style>@Html.Raw(ThemeTokens.Css(theme))</style>
+    <script>try{var s=localStorage.getItem('kit-scheme');if(s)document.documentElement.dataset.scheme=s}catch(e){}</script>
+    <link rel="stylesheet" href="~/css/kit.css" asp-append-version="true">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+    <div class="wrap">
+        <a href="/" class="brand" aria-label="@appName, home">
+            <span class="brand-mark">@if (!string.IsNullOrEmpty(logo)) {<img src="@logo" alt="">} else {@Icons.Svg(theme.StrOrNull("icon") ?? "video", 20)}</span>
+            <span class="brand-name">@appName</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+            <a href="/#how" class="hide-sm">How it works</a>
+            @if (bookLink) {<a href="/book">@bookLabel</a>}
+            <a href="/host">@u.Str("hostLabel")</a>
+            <button type="button" class="icon-btn" data-theme-toggle aria-label="Use dark mode" title="Use dark mode"><span aria-hidden="true">☾</span></button>
+        </nav>
+    </div>
+</header>
+<main id="main">@RenderBody()</main>
+<footer class="footer">
+    <div class="wrap">
+        <span>© @DateTime.UtcNow.Year @(appName + (Env.Demo ? " · Demo mode" : ""))</span>
+        @if (u.True("whiteLabel")) {<span>Photo: Unsplash</span>} else {<span>Video meetings by <a href="https://meethour.io" rel="noopener">Meet Hour</a> · Photo: Unsplash</span>}
+    </div>
+</footer>
+@if (page is not null)
+{
+<script type="application/json" id="kit-data">@Html.Raw(KitPage.DataJson(page))</script>
+}
+<script src="~/js/kit.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

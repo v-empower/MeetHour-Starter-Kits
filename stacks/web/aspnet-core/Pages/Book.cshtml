@@ -1,0 +1,46 @@
+@page "/book"
+@model BookModel
+@* Booking: free times (one-to-one), a timetable (classes), registration (webinars) or the queue (support).
+   wwwroot/js/book.js loads the times or sessions and sends the booking. *@
+@{
+    ViewData["Title"] = "Book";
+    var copy = Model.BookCopy;
+    var flow = Model.Flow;
+    var picker = flow is "one_to_one" or "group" or "webinar";
+    var notes = copy.Str("notes");
+    string Or(string text, string fallback) => text.Length > 0 ? text : fallback;
+}
+<div class="page"><div class="wrap">
+    <div class="page-head"><div><h1>@Model.Heading</h1><p class="muted" style="margin: 8px 0 0">@Model.Fill(copy.Str("intro"))</p></div></div>
+    <form id="book-form" class="@(picker ? "layout-2" : "")" novalidate>
+        @if (flow == "one_to_one")
+        {
+            <section class="card" aria-labelledby="slots-title">
+                <h2 id="slots-title" style="font-size: 20px">@Model.Fill(copy.Str("slots"))</h2>
+                <div class="days" role="group" aria-label="Day" data-days></div>
+                <div data-slots><p class="muted">Loading…</p></div>
+                <p class="muted" style="margin-top: 12px; font-size: 14px">Times in @(Model.Timezone).</p>
+            </section>
+        }
+        else if (flow is "group" or "webinar")
+        {
+            <section class="card" aria-labelledby="sessions-title">
+                <h2 id="sessions-title" style="font-size: 20px">@Model.Fill(Model.Vars["nounPlural"])</h2>
+                <div data-sessions><p class="muted">Loading…</p></div>
+            </section>
+        }
+        <section class="card" aria-label="Your details" data-details style="@(picker ? null : "max-width: 560px")">
+            <div class="field"><label for="name">@Model.Fill(Or(copy.Str("name"), "Your name"))</label><input class="input" id="name" name="name" autocomplete="name" required maxlength="60"></div>
+            <div class="field"><label for="email">@Model.Fill(Or(copy.Str("email"), "E-mail"))</label><input class="input" id="email" name="email" type="email" autocomplete="email" required="@(flow != "queue")"></div>
+            @if (notes.Length > 0)
+            {
+                <div class="field"><label for="notes">@Model.Fill(notes)</label><textarea class="input" id="notes" name="notes" maxlength="500"></textarea></div>
+            }
+            <button class="btn" type="submit" style="width: 100%">@Model.Fill(Or(copy.Str("submit"), "Book"))</button>
+        </section>
+    </form>
+</div></div>
+
+@section Scripts {
+    <script src="~/js/book.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,14 @@
+@page "/visit/{id}/waiting"
+@model WaitingModel
+@* Waiting room: shows the booking, checks the guest in, and opens the meeting when the host admits them (use cases with
+   admit) or when it is time to join (the rest). wwwroot/js/waiting.js keeps it up to date. *@
+@{
+    ViewData["Title"] = "Waiting room";
+}
+<div class="page"><div class="wrap">
+    <div id="waiting"><p class="muted">Loading…</p></div>
+</div></div>
+
+@section Scripts {
+    <script src="~/js/waiting.js" asp-append-version="true"></script>
+}

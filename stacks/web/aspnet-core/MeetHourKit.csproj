@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- Meet Hour starter kit: ASP.NET Core web app (Razor Pages) and the kit API (minimal API endpoints). -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>MeetHourKit</RootNamespace>
+    <!-- dotnet run from the kit folder (with the project option) still finds kit/, kit.config.json and wwwroot/. -->
+    <RunWorkingDirectory>$(MSBuildProjectDirectory)</RunWorkingDirectory>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The Meet Hour .NET SDK (NuGet: meethour). See Core/MeetHourClient.cs for what the kit uses from it. -->
+    <PackageReference Include="meethour" Version="1.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The tests are their own project (tests/MeetHourKit.Tests); data/ is the JSON store. -->
+    <Compile Remove="tests/**" />
+    <Content Remove="tests/**;data/**;Resources/**;kit.stack.json" />
+    <None Remove="tests/**;data/**;Resources/**" />
+    <EmbeddedResource Include="Resources/feather.json" LogicalName="feather.json" />
+    <!-- Read at runtime from the content root (kit/catalog.json and kit.config.json are written by the kit generator). -->
+    <Content Update="kit.config.json;kit/**" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
