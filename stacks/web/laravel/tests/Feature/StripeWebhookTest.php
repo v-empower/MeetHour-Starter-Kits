@@ -20,6 +20,13 @@ class StripeWebhookTest extends TestCase
     {
         parent::setUp();
         config(['kit.stripe.webhook_secret' => self::SECRET]);
+        $this->freezeTime(); // the 300 s window is measured from the kit's clock: no drift on a slow machine
+    }
+
+    /** The header Stripe would send now. */
+    private function sig(string $body, string $secret = self::SECRET): string
+    {
+        return Stripe::signatureHeader($body, $secret, now()->getTimestamp());
     }
 
     private function deliver(string $body, ?string $signature)
@@ -65,7 +72,7 @@ class StripeWebhookTest extends TestCase
         $this->assertSame('unpaid', $b->fresh()->payment_status);
 
         config(['kit.stripe.webhook_secret' => '']); // no secret: nothing can be checked, nothing is accepted
-        $this->deliver($body, Stripe::signatureHeader($body, ''))->assertStatus(400);
+        $this->deliver($body, $this->sig($body, ''))->assertStatus(400);
         $this->assertSame('unpaid', $b->fresh()->payment_status);
     }
 
@@ -82,7 +89,7 @@ class StripeWebhookTest extends TestCase
     {
         $b = $this->unpaidBooking();
         $unpaid = $this->completed(['booking_id' => $b->id], 'unpaid');
-        $this->deliver($unpaid, Stripe::signatureHeader($unpaid, self::SECRET))->assertOk();
+        $this->deliver($unpaid, $this->sig($unpaid))->assertOk();
         $this->assertSame('unpaid', $b->fresh()->payment_status);
 
         $body = $this->completed(['booking_id' => $b->id]);
@@ -98,14 +105,14 @@ class StripeWebhookTest extends TestCase
             'buyer_name' => 'Jordan', 'buyer_email' => 'jordan@example.com', 'status' => 'unpaid', 'created_at' => now()->toIso8601ZuluString(),
             'token_hash' => str_repeat('0', 64), 'checkout_id' => 'cs_test_1']);
         $body = $this->completed(['order_id' => $o->id]);
-        $this->deliver($body, Stripe::signatureHeader($body, self::SECRET))->assertOk();
+        $this->deliver($body, $this->sig($body))->assertOk();
         $this->assertSame('paid', $o->fresh()->status);
         $this->assertNotNull($o->fresh()->paid_at);
         // Other events and unknown ids are acknowledged and ignored.
         $other = json_encode(['type' => 'payment_intent.created', 'data' => ['object' => []]]);
-        $this->deliver($other, Stripe::signatureHeader($other, self::SECRET))->assertOk()->assertExactJson(['received' => true]);
+        $this->deliver($other, $this->sig($other))->assertOk()->assertExactJson(['received' => true]);
         $missing = $this->completed(['order_id' => 'o_missing', 'booking_id' => 'b_missing']);
-        $this->deliver($missing, Stripe::signatureHeader($missing, self::SECRET))->assertOk();
+        $this->deliver($missing, $this->sig($missing))->assertOk();
     }
 
     public function test_the_signature_check_itself(): void
