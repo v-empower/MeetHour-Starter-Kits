@@ -540,6 +540,10 @@
     "plan": {
       "webinar": "Needs the Meet Hour Webinar plan in live mode",
       "developer": "Needs the Meet Hour Developer plan in live mode"
+    },
+    "demo": {
+      "booked": "Demo mode: no Meet Hour account is connected, so nothing is scheduled ahead. The video room is created when the first person joins, and lasts 10 minutes. With your Meet Hour account, booking schedules the meeting on Meet Hour right away.",
+      "scheduled": "Scheduled on Meet Hour"
     }
   }
 }

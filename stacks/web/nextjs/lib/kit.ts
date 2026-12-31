@@ -36,6 +36,7 @@ export interface Copy {
   shop?: Record<string, string>;
   observer?: Record<string, string>;
   plan?: Record<string, string>;
+  demo?: Record<string, string>;
 }
 
 /** A product a use case sells (live shopping) or a gift amount (fundraising); amounts in minor units (cents). */

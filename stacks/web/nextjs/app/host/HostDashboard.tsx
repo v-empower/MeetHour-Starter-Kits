@@ -9,7 +9,7 @@ import MeetingSettings from './MeetingSettings';
 
 interface Booking { id: string; name: string; email: string; status: string; notes: string; paymentStatus?: string }
 interface Order { id: string; productName: string; quantity: number; amount: number; currency: string; buyerName: string; buyerEmail: string; status: string; createdAt: string }
-interface Session { id: string; title: string; startsAt: string; durationMin: number; seatsLeft: number; capacity: number; status: string }
+interface Session { id: string; title: string; startsAt: string; durationMin: number; seatsLeft: number; capacity: number; status: string; hasMeeting?: boolean }
 interface Overview { waiting: { booking: Booking; session: Session }[]; upcoming: { session: Session; bookings: Booking[] }[]; events: { id: string; type: string; meetingId: string; receivedAt: string }[]; orders?: Order[]; mode: string }
 
 type Tab = 'today' | 'orders' | 'settings' | 'webhooks' | 'contacts' | 'recordings';
@@ -17,7 +17,7 @@ const TAB_NAMES: Record<Tab, string> = { today: '', orders: 'Orders', settings: 
 
 export default function HostDashboard(p: { title: string; flow: string; admit: boolean; copy: Record<string, string>; vars: Vars; timezone: string; hint: string | null;
   hostLabel: string; guestLabel: string; session: { durationMin: number; capacity: number }; live: boolean; colors: { primary: string; dark: string; accent: string };
-  sells?: boolean; observer?: boolean; planBadge?: string | null; shopCopy?: Record<string, string>; payCopy?: Record<string, string>; observerCopy?: Record<string, string> }) {
+  sells?: boolean; observer?: boolean; planBadge?: string | null; scheduledLabel?: string; shopCopy?: Record<string, string>; payCopy?: Record<string, string>; observerCopy?: Record<string, string> }) {
   const router = useRouter();
   const f = (s: string | undefined, extra: Vars = {}) => fillWith(s, { ...p.vars, ...extra });
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
@@ -130,6 +130,7 @@ export default function HostDashboard(p: { title: string; flow: string; admit: b
                       <span className="muted">{formatTime(session.startsAt, p.timezone)} · {session.durationMin} min · {bookings.length ? bookings.map((b) => b.name + (b.paymentStatus === 'unpaid' ? ` (${f(p.payCopy?.unpaid ?? 'not paid')})` : '')).join(', ') : `No ${p.guestLabel.toLowerCase()}s yet`}</span></span>
                     <span style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                       {session.status === 'live' ? <span className="badge live">Live</span> : null}
+                      {data.mode === 'live' && session.hasMeeting ? <span className="badge">{f(p.scheduledLabel ?? 'Scheduled on Meet Hour')}</span> : null}
                       <button className="btn small" onClick={() => router.push(`/host/session/${session.id}`)}>{f(p.copy.join)}</button>
                       {p.observer ? <button className="btn ghost small" onClick={() => router.push(`/host/session/${session.id}?observe=1`)}>{f(p.observerCopy?.button ?? 'Observe silently')}</button> : null}
                     </span>

@@ -15,7 +15,7 @@ export default function HostPage() {
           hint={mode() === 'demo' ? env.hostCode : null} hostLabel={u.hostLabel} guestLabel={u.guestLabel} session={u.session} live={mode() === 'live'}
           colors={{ primary: theme().colors.primary, dark: theme().colors.dark, accent: theme().colors.accent }}
           sells={payments()?.mode === 'products'} observer={Boolean(u.observer)} planBadge={u.plan === 'webinar' ? u.copy.plan?.webinar ?? null : null}
-          shopCopy={u.copy.shop} payCopy={u.copy.pay} observerCopy={u.copy.observer} /></Suspense>
+          shopCopy={u.copy.shop} payCopy={u.copy.pay} observerCopy={u.copy.observer} scheduledLabel={u.copy.demo?.scheduled} /></Suspense>
       </div></div>
     </Shell>
   );

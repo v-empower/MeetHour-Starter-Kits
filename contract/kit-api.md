@@ -70,6 +70,20 @@ everyone else). Id and role come from the kit's records (booking token, host sig
 Tokens are requested with the meeting owner's access token. The join answer carries `joinUrl` =
 `https://<domain>/<meetingId>?pcode=<passcode>&mt=<jwt>`, that person's own link.
 
+**Tokens by role** (every stack; `scripts/smoke.mjs` decodes the JWT and checks `context.user.moderator`):
+| Who | How the kit knows | Token |
+|---|---|---|
+| Host / instructor | host code (cookie or `X-Host-Code`) | moderator (`context.user.moderator: true`) |
+| Guest / member | booking token | participant (`false`) |
+| Observer (quality review) | host code, `/observe` | live: hidden moderator (Ghost mode); demo: visible guest (`false`) |
+No host or observer token without the host code. Host and guests of a session join the same meeting.
+
+**Scheduling.** Live mode: booking a slot, joining a queue, registering for a webinar and creating a class or webinar
+schedule the Meet Hour meeting at once (the host dashboard shows "Scheduled on Meet Hour"). Demo mode has no account,
+so nothing is scheduled ahead: the demo meeting is created at the first join and shared by the host and the guests of
+that session for its 10 minutes. The booking confirmation says so (`copy.demo.booked`). Use the meeting `domain` from
+the demo answer (the conference the portal issues tokens for), not `MEETHOUR_CONFERENCE_DOMAIN`.
+
 Booking rules: one_to_one needs `startsAt` (a free slot; creates the session), group/webinar need `sessionId` with seats
 left (`409 full`), queue needs neither (a session starting now, booking status `waiting`). `name` 1-60 chars, `email`
 valid (optional for queue). `guestToken` is a random secret (32+ bytes, url-safe); only its hash is stored.
