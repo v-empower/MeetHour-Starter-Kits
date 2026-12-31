@@ -6,6 +6,11 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
   preprocess: vitePreprocess(),
+  compilerOptions: {
+    // SvelteKit 2 writes its own root component into .svelte-kit with {@const}, which current Svelte 5 reports as
+    // deprecated. That file is not the kit's code: keep the dev and build output quiet about it.
+    warningFilter: (warning) => !(warning.code === 'const_tag_deprecated' && warning.filename?.includes('.svelte-kit')),
+  },
   kit: {
     adapter: adapter(),
   },
