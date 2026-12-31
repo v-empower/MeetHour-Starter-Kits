@@ -34,7 +34,8 @@
   "ci": {
     "image": "rust:1-alpine",
     "setup": [
-      "apk add --no-cache musl-dev"
+      "apk add --no-cache musl-dev",
+      "rustup component add rustfmt"
     ],
     "steps": [
       "cargo fmt --check",
