@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!-- Drupal coding standards for the module (drupal/coder): vendor/bin/phpcs; vendor/bin/phpcbf fixes the layout. -->
+<ruleset name="Meet Hour starter kit (Drupal)">
+  <arg name="extensions" value="php,module,install,yml"/>
+  <arg value="sp"/>
+  <exclude-pattern>*/kit/*</exclude-pattern>
+  <exclude-pattern>*/themes/*</exclude-pattern>
+  <exclude-pattern>*/assets/*</exclude-pattern>
+  <exclude-pattern>*/resources/*</exclude-pattern>
+  <exclude-pattern>*/tests/fixtures/*</exclude-pattern>
+
+  <rule ref="Drupal">
+    <!-- Arrays that fit on one line of code stay on one line, as in the kit's other stacks. -->
+    <exclude name="Drupal.Arrays.Array.LongLineDeclaration"/>
+  </rule>
+  <rule ref="DrupalPractice">
+    <!-- The kit's pages and public API are open to everyone by design; host routes need _meethour_kit_host. -->
+    <exclude name="DrupalPractice.Yaml.RoutingAccess.OpenCallback"/>
+  </rule>
+  <!-- Comments may use the width of the code (120 characters) instead of 80. -->
+  <rule ref="Drupal.Files.LineLength">
+    <properties>
+      <property name="lineLimit" value="120"/>
+    </properties>
+  </rule>
+</ruleset>

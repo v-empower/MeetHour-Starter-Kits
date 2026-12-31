@@ -1,0 +1,31 @@
+# The kit's services, named by their class so controllers and each other get them by type (autowiring).
+services:
+  _defaults:
+    autowire: true
+
+  logger.channel.meethour_kit:
+    parent: logger.channel_base
+    arguments: ['meethour_kit']
+
+  Drupal\meethour_kit\Kit\KitEnv: {}
+  Drupal\meethour_kit\Kit\Kit: {}
+  Drupal\meethour_kit\Kit\Store: {}
+  Drupal\meethour_kit\Kit\Conference: {}
+  Drupal\meethour_kit\Kit\MeetHour: {}
+  Drupal\meethour_kit\Kit\Stripe: {}
+  Drupal\meethour_kit\Kit\KitService: {}
+  Drupal\meethour_kit\Kit\Icon: {}
+  Drupal\meethour_kit\Twig\PageRenderer: {}
+
+  Drupal\meethour_kit\Twig\KitTwigExtension:
+    tags:
+      - { name: twig.extension }
+
+  # Route requirement _meethour_kit_host: the host code (kit_host cookie or X-Host-Code).
+  Drupal\meethour_kit\Access\HostAccessCheck:
+    tags:
+      - { name: access_check, applies_to: _meethour_kit_host }
+
+  Drupal\meethour_kit\EventSubscriber\KitExceptionSubscriber:
+    tags:
+      - { name: event_subscriber }

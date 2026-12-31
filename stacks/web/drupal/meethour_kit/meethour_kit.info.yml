@@ -1,0 +1,6 @@
+name: 'Meet Hour starter kit'
+type: module
+description: 'Video bookings, waiting room, meetings and a host dashboard on Meet Hour: the starter kit pages and the kit API (/api/kit).'
+package: 'Meet Hour'
+core_version_requirement: ^11
+php: 8.3

@@ -1,0 +1,338 @@
+# The kit's pages and the kit API at the contract's paths. no_cache: answers depend on the kit's data and settings, so
+# Drupal's page cache never keeps them.
+
+# Pages (the site front page "/" is /kit, set when the module is installed). Pages are public; the host pages ask for the host code themselves.
+meethour_kit.page.home:
+  path: '/kit'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\PageController::home'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.page.book:
+  path: '/book'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\PageController::book'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.page.waiting:
+  path: '/visit/{id}/waiting'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\PageController::waiting'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+    id: '[A-Za-z0-9_-]+'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.page.visit:
+  path: '/visit/{id}'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\PageController::visit'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+    id: '[A-Za-z0-9_-]+'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.page.host:
+  path: '/host'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\PageController::host'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.page.host_session:
+  path: '/host/session/{id}'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\PageController::hostSession'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+    id: '[A-Za-z0-9_-]+'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.page.host_observe:
+  path: '/host/session/{id}/observe'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\PageController::hostObserve'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+    id: '[A-Za-z0-9_-]+'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.page.photo:
+  path: '/themes/{file}'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\PageController::photo'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+    file: '[a-z0-9-]+\.jpg'
+  options:
+    no_cache: 'TRUE'
+
+# Kit API: public endpoints (contract/kit-api.md).
+meethour_kit.api.health:
+  path: '/api/kit/health'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\KitApiController::health'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.api.config:
+  path: '/api/kit/config'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\KitApiController::config'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.api.slots:
+  path: '/api/kit/slots'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\KitApiController::slots'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.api.sessions:
+  path: '/api/kit/sessions'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\KitApiController::sessions'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.api.book:
+  path: '/api/kit/bookings'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\KitApiController::book'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.api.booking:
+  path: '/api/kit/bookings/{id}'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\KitApiController::booking'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+    id: '[A-Za-z0-9_-]+'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.api.checkin:
+  path: '/api/kit/bookings/{id}/checkin'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\KitApiController::checkin'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+    id: '[A-Za-z0-9_-]+'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.api.join:
+  path: '/api/kit/bookings/{id}/join'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\KitApiController::join'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+    id: '[A-Za-z0-9_-]+'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.api.pay:
+  path: '/api/kit/bookings/{id}/pay'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\KitApiController::pay'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+    id: '[A-Za-z0-9_-]+'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.api.products:
+  path: '/api/kit/products'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\KitApiController::products'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.api.order_create:
+  path: '/api/kit/orders'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\KitApiController::createOrder'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.api.order:
+  path: '/api/kit/orders/{id}'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\KitApiController::order'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+    id: '[A-Za-z0-9_-]+'
+  options:
+    no_cache: 'TRUE'
+
+# Kit API: host sign-in (open) and host endpoints (_meethour_kit_host: the kit_host cookie or X-Host-Code).
+meethour_kit.host.login:
+  path: '/api/kit/host/login'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\HostApiController::login'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.host.logout:
+  path: '/api/kit/host/logout'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\HostApiController::logout'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.host.overview:
+  path: '/api/kit/host/overview'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\HostApiController::overview'
+  methods: [GET]
+  requirements:
+    _meethour_kit_host: 'TRUE'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.host.session_create:
+  path: '/api/kit/host/sessions'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\HostApiController::createSession'
+  methods: [POST]
+  requirements:
+    _meethour_kit_host: 'TRUE'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.host.admit:
+  path: '/api/kit/host/bookings/{id}/admit'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\HostApiController::admit'
+  methods: [POST]
+  requirements:
+    _meethour_kit_host: 'TRUE'
+    id: '[A-Za-z0-9_-]+'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.host.join:
+  path: '/api/kit/host/sessions/{id}/join'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\HostApiController::join'
+  methods: [POST]
+  requirements:
+    _meethour_kit_host: 'TRUE'
+    id: '[A-Za-z0-9_-]+'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.host.observe:
+  path: '/api/kit/host/sessions/{id}/observe'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\HostApiController::observe'
+  methods: [POST]
+  requirements:
+    _meethour_kit_host: 'TRUE'
+    id: '[A-Za-z0-9_-]+'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.host.contacts:
+  path: '/api/kit/host/contacts'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\HostApiController::contacts'
+  methods: [GET]
+  requirements:
+    _meethour_kit_host: 'TRUE'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.host.recordings:
+  path: '/api/kit/host/recordings'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\HostApiController::recordings'
+  methods: [GET]
+  requirements:
+    _meethour_kit_host: 'TRUE'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.host.webhook_test:
+  path: '/api/kit/host/webhook-test'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\HostApiController::webhookTest'
+  methods: [POST]
+  requirements:
+    _meethour_kit_host: 'TRUE'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.host.conference:
+  path: '/api/kit/host/conference'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\HostApiController::conference'
+  methods: [GET]
+  requirements:
+    _meethour_kit_host: 'TRUE'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.host.conference_save:
+  path: '/api/kit/host/conference'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\HostApiController::saveConference'
+  methods: [POST]
+  requirements:
+    _meethour_kit_host: 'TRUE'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.host.conference_reset:
+  path: '/api/kit/host/conference/reset'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\HostApiController::resetConference'
+  methods: [POST]
+  requirements:
+    _meethour_kit_host: 'TRUE'
+  options:
+    no_cache: 'TRUE'
+
+# Webhook receivers: the signature is checked before anything is stored.
+meethour_kit.webhook.meethour:
+  path: '/api/webhooks/meethour'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\WebhookController::meethour'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: 'TRUE'
+meethour_kit.webhook.stripe:
+  path: '/api/webhooks/stripe'
+  defaults:
+    _controller: '\Drupal\meethour_kit\Controller\WebhookController::stripe'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: 'TRUE'

@@ -1,0 +1,12 @@
+{# The guest's meeting: assets/js/visit.js asks the kit API for a join token and embeds the Meet Hour meeting (or shows
+   the payment step while a paid booking is unpaid). Use cases that sell show the shop under the meeting. #}
+{% extends '@meethour_kit/layout.html.twig' %}
+
+{% block content %}
+  <div class="page"><div class="wrap">
+    <div id="visit"><p class="muted">Getting your {{ page.vars.noun }} ready…</p></div>
+    {% if shop %}
+      {% include '@meethour_kit/shop.html.twig' with {shop: shop, compact: true} only %}
+    {% endif %}
+  </div></div>
+{% endblock %}

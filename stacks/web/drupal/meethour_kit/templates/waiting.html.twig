@@ -1,0 +1,10 @@
+{# Waiting room: shows the booking, checks the guest in, and opens the meeting when the host admits them (use cases
+   with admit) or when it is time to join (the rest); the payment step first for unpaid paid bookings.
+   assets/js/waiting.js keeps it up to date. #}
+{% extends '@meethour_kit/layout.html.twig' %}
+
+{% block content %}
+  <div class="page"><div class="wrap">
+    <div id="waiting"><p class="muted">Loading…</p></div>
+  </div></div>
+{% endblock %}
