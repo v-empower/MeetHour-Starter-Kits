@@ -58,8 +58,8 @@ export function bookModel(u) {
     pickerTitle: picker === 'slots' ? f(c.slots || 'Choose a time') : f(u.session.nounPlural),
     noSlots: f(c.noSlots || 'No free times on this day. Try another day.'),
     name: f(c.name || 'Your name'),
-    email: f(c.email || 'E-mail'),
-    /** Queues take the e-mail as optional. */
+    /** Queues take the e-mail as optional, and the label says so (once: the catalog's own text may already). */
+    email: u.flow === 'queue' && !/optional/i.test(c.email || '') ? `${f(c.email || 'E-mail')} (optional)` : f(c.email || 'E-mail'),
     emailRequired: u.flow !== 'queue',
     notes: c.notes ? f(c.notes) : null,
     submit: f(c.submit || u.copy.cta),

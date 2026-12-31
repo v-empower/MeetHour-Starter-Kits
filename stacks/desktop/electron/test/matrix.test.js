@@ -125,6 +125,8 @@ describe.each(THEMES)('theme %s', (themeKey) => {
       nonEmpty(book.title, book.name, book.email, book.submit);
       expect(book.picker).toBe(u.flow === 'one_to_one' ? 'slots' : u.flow === 'queue' ? 'none' : 'sessions');
       expect(book.emailRequired).toBe(u.flow !== 'queue');
+      expect((book.email.match(/optional/gi) ?? []).length).toBe(u.flow === 'queue' ? 1 : 0);
+      if (book.notes) expect((book.notes.match(/optional/gi) ?? []).length).toBeLessThanOrEqual(1);
       expect(book.next(booking(u))).toBe(sellsBookings ? '/pay/[id]' : '/waiting/[id]');
       if (book.picker === 'sessions') expect(seatsLabel(u, 3)).not.toMatch(/\{/);
     }

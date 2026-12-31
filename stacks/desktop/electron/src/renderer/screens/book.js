@@ -23,7 +23,7 @@ export function bookScreen(view, ctx) {
   const error = h('div', { 'aria-live': 'polite' });
 
   const name = field(m.name, { autocomplete: 'name', maxLength: 60, testId: 'book-name' });
-  const email = field(`${m.email}${m.emailRequired ? '' : ' (optional)'}`, { kind: 'email', autocomplete: 'email', testId: 'book-email' });
+  const email = field(m.email, { kind: 'email', autocomplete: 'email', testId: 'book-email' });
   const notes = m.notes ? field(m.notes, { kind: 'textarea', maxLength: 500, testId: 'book-notes' }) : null;
   const submit = button(m.submit, null, { testId: 'book-submit' });
   submit.addEventListener('click', () => busy(submit, book));
