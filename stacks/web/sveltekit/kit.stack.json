@@ -5,7 +5,7 @@
   "label": "SvelteKit",
   "language": "TypeScript",
   "version": "2",
-  "status": "building",
+  "status": "available",
   "port": 5173,
   "kitDir": "kit",
   "photos": "static/themes",
