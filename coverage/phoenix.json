@@ -1,0 +1,86 @@
+{
+  "stack": "phoenix",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "bc05dad",
+      "tree": "4ba3b1ce33a0ac29",
+      "dirty": false,
+      "date": "2026-12-31T22:48:16.529Z"
+    },
+    "useCases": {
+      "value": {
+        "telehealth": true,
+        "booking": true,
+        "classroom": true,
+        "webinar": true,
+        "support": true,
+        "interviews": true,
+        "paid-sessions": true,
+        "sales-demos": true,
+        "town-hall": true,
+        "virtual-tours": true,
+        "field-help": true,
+        "live-shopping": true,
+        "marketplace": true,
+        "citizen-services": true,
+        "team-meetings": true,
+        "fundraising": true,
+        "white-label": true,
+        "quality-review": true
+      },
+      "commit": "bc05dad",
+      "tree": "4ba3b1ce33a0ac29",
+      "dirty": false,
+      "date": "2026-12-31T22:49:23.688Z"
+    },
+    "themes": {
+      "value": {
+        "education": true,
+        "elearning": true,
+        "hospital": true,
+        "clinic": true,
+        "dental": true,
+        "therapy": true,
+        "yoga": true,
+        "fitness": true,
+        "corporate": true,
+        "coaching": true,
+        "legal": true,
+        "nonprofit": true,
+        "faith": true,
+        "events": true,
+        "restaurant": true,
+        "realestate": true,
+        "salon": true,
+        "travel": true,
+        "petcare": true,
+        "music": true,
+        "kids": true,
+        "tech": true,
+        "my-brand": true
+      },
+      "commit": "bc05dad",
+      "tree": "4ba3b1ce33a0ac29",
+      "dirty": false,
+      "date": "2026-12-31T22:50:34.654Z"
+    },
+    "overflow": {
+      "value": 0,
+      "commit": "bc05dad",
+      "tree": "4ba3b1ce33a0ac29",
+      "dirty": false,
+      "date": "2026-12-31T23:06:55.847Z",
+      "note": "generated kit (clinic), docker compose (mix release) on 6031 + demo stand-in; pages /, /book, /host (sign-in form and signed in), /host?tab=orders, /host/session/<id>, waiting room, visit (meeting; paid-sessions also unpaid with the payment step and paid), /host/session/<id>/observe (quality-review); use cases telehealth, classroom, webinar, support, paid-sessions, live-shopping, fundraising, quality-review; 390/768/1024/1280/1440/1920 px, light and dark: TOTAL 0"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "bc05dad",
+      "tree": "4ba3b1ce33a0ac29",
+      "dirty": false,
+      "date": "2026-12-31T23:10:05.341Z",
+      "note": "looked at (generated kit, clinic theme, docker compose + demo stand-in): paid-sessions (home, /book, waiting room with the payment step and the demo note, unpaid meeting page with Pay $25.00 and the test-payment note, meeting page after paying, host dashboard with Paid / Not paid yet badges), live-shopping (home shop section, meeting page with the shop under it, Orders tab, Webinar plan badge), quality-review (host dashboard with Observe silently, observer page with the visible-in-demo note); 390 and 1280 px, light and dark: theme colours as the dashboard theme, nothing cut off, dark mode readable. The meeting frame stays dark: stand-in tokens open no real meeting"
+    }
+  },
+  "kind": "web"
+}

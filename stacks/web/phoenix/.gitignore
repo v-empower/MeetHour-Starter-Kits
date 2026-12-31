@@ -1,0 +1,11 @@
+/_build/
+/deps/
+/data/*.json
+/data/*.tmp
+erl_crash.dump
+.env
+.env.local
+# Written into the stack by scripts/create-kit.mjs --in-place (each kit gets its own copy)
+/kit/
+/kit.config.json
+/priv/static/themes/

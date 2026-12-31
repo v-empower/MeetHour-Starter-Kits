@@ -1,0 +1,37 @@
+<%!-- Shop panel (payment.mode "products": live shopping, fundraising): the buyer's name and e-mail, the products as
+     cards (an icon tile, or the product's own picture when kit.config.json gives one), Buy, and this device's orders
+     with their status. priv/static/js/shop.js sends the orders. Test payments say so; Stripe opens its payment page. --%>
+<section class={if @compact, do: "shop-panel card", else: "section shop-section"} id="shop" aria-labelledby="shop-title" data-shop>
+  <div class={if @compact, do: "", else: "wrap"}>
+    <div class="shop-head">
+      <h2 id="shop-title">{fill(@shop.copy["title"] || "Shop")}</h2>
+      <p :if={@shop.provider == "test"} class="pay-note">{icon("info", 16)}<span>{@shop.pay["test"] || "Test payment: no money is taken."}</span></p>
+    </div>
+    <div class="shop">
+      <form class="card shop-buyer" data-shop-buyer novalidate aria-label="Your details">
+        <div class="field"><label for="shop-name">Your name</label><input class="input" id="shop-name" name="name" autocomplete="name" maxlength="60" required /></div>
+        <div class="field"><label for="shop-email">E-mail</label><input class="input" id="shop-email" name="email" type="email" autocomplete="email" required /></div>
+        <div data-shop-status aria-live="polite"></div>
+      </form>
+      <div class="products">
+        <article :for={p <- @shop.products} class="card product" data-product={p["id"]}>
+          <div class="product-top">
+            <span class="product-tile"><img :if={p["imageUrl"] != ""} src={p["imageUrl"]} alt="" />{if p["imageUrl"] == "", do: icon("gift", 22)}</span>
+            <div class="product-body">
+              <h3>{p["name"]}</h3>
+              <p :if={p["description"] != ""} class="muted">{p["description"]}</p>
+            </div>
+          </div>
+          <div class="product-buy">
+            <strong class="price">{money(p["price"], p["currency"])}</strong>
+            <select class="input qty" id={"qty-#{p["id"]}"} data-qty title={fill(@shop.copy["quantity"] || "Quantity")} aria-label={"#{fill(@shop.copy["quantity"] || "Quantity")}: #{p["name"]}"}>
+              <option :for={q <- 1..10} value={q}>{q}</option>
+            </select>
+            <button class="btn" type="button" data-buy={p["id"]}>{fill(@shop.copy["buy"] || "Buy")}</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+<script type="application/json" id="kit-shop"><%= page_json(Map.take(@shop, [:copy, :pay, :provider, :vars])) %></script>
