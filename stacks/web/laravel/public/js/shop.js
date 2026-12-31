@@ -26,13 +26,14 @@
   }
 
   function render() {
-    status.replaceChildren(
+    status.replaceChildren(...[
       message,
       orders.length ? h('div', { class: 'list order-list' },
         h('strong', null, f(shop.copy.orders || 'Orders')),
         orders.map((o) => h('div', { class: 'order-row' },
           h('span', { class: 'who' }, h('span', null, `${o.productName} × ${o.quantity}`), h('span', { class: 'muted' }, money(o.amount, o.currency))),
-          h('span', { class: o.status === 'paid' ? 'badge live' : 'badge wait' }, o.status === 'paid' ? shop.pay.paid : shop.pay.unpaid)))) : null);
+          h('span', { class: o.status === 'paid' ? 'badge live' : 'badge wait' }, o.status === 'paid' ? shop.pay.paid : shop.pay.unpaid)))) : null,
+    ].filter(Boolean)); // (null would show as "null")
   }
 
   /** Read this device's orders again (an unpaid Stripe order is checked with Stripe by the kit). */

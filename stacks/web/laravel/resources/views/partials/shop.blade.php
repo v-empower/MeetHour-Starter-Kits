@@ -32,8 +32,7 @@
                         </div>
                         <div class="product-buy">
                             <strong class="price">{{ \App\Support\Money::format($p['price'], $p['currency']) }}</strong>
-                            <label class="sr-only" for="qty-{{ $p['id'] }}">{{ $fill($c['quantity'] ?? 'Quantity') }}: {{ $p['name'] }}</label>
-                            <select class="input qty" id="qty-{{ $p['id'] }}" data-qty title="{{ $fill($c['quantity'] ?? 'Quantity') }}">
+                            <select class="input qty" id="qty-{{ $p['id'] }}" data-qty title="{{ $fill($c['quantity'] ?? 'Quantity') }}" aria-label="{{ $fill($c['quantity'] ?? 'Quantity') }}: {{ $p['name'] }}">
                                 @for ($q = 1; $q <= 10; $q++)<option value="{{ $q }}">{{ $q }}</option>@endfor
                             </select>
                             <button class="btn" type="button" data-buy="{{ $p['id'] }}">{{ $fill($c['buy'] ?? 'Buy') }}</button>

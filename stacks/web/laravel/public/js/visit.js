@@ -8,7 +8,7 @@
   const page = window.Kit.data(); // { id, role, copy, vars, hostLabel?, timezone?, pay?, payments?, observer?, icons? }
   const root = document.getElementById('visit');
   const f = (s) => fill(s, page.vars);
-  const show = (...nodes) => root.replaceChildren(...nodes);
+  const show = (...nodes) => root.replaceChildren(...nodes.filter(Boolean)); // (null would show as "null")
   const problem = (code, message) => { closeMeeting(root); show(joinProblem(code, message)); };
 
   function guest() {
