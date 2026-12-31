@@ -1,0 +1,385 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		4B1D0C0D2F00000000000001 /* MeetHourKitApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B1D0C0D2F00000000000002 /* MeetHourKitApp.swift */; };
+		4B1D0C0D2F00000000000003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4B1D0C0D2F00000000000004 /* Assets.xcassets */; };
+		4B1D0C0D2F00000000000005 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4B1D0C0D2F00000000000006 /* PrivacyInfo.xcprivacy */; };
+		76826D709C5B1F004C18FF32 /* Pods_MeetHourKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 47853629B1388D90BA1FC47F /* Pods_MeetHourKit.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1B5E1BD7A24DB9F82AA94706 /* Pods-MeetHourKit.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MeetHourKit.release.xcconfig"; path = "Target Support Files/Pods-MeetHourKit/Pods-MeetHourKit.release.xcconfig"; sourceTree = "<group>"; };
+		47853629B1388D90BA1FC47F /* Pods_MeetHourKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MeetHourKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		4B1D0C0D2F00000000000002 /* MeetHourKitApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetHourKitApp.swift; sourceTree = "<group>"; };
+		4B1D0C0D2F00000000000004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4B1D0C0D2F00000000000006 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		4B1D0C0D2F00000000000007 /* MeetHourKit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MeetHourKit.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4B1D0C0D2F00000000000008 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		784D79DE83A8357500AEFB34 /* Pods-MeetHourKit.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MeetHourKit.debug.xcconfig"; path = "Target Support Files/Pods-MeetHourKit/Pods-MeetHourKit.debug.xcconfig"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4B1D0C0D2F00000000000009 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				76826D709C5B1F004C18FF32 /* Pods_MeetHourKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2BD2A81DD98FDC0EB373A80D /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				47853629B1388D90BA1FC47F /* Pods_MeetHourKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		4B1D0C0D2F0000000000000A = {
+			isa = PBXGroup;
+			children = (
+				4B1D0C0D2F0000000000000B /* MeetHourKit */,
+				4B1D0C0D2F0000000000000C /* Products */,
+				F9ABA31182249E1BD268754A /* Pods */,
+				2BD2A81DD98FDC0EB373A80D /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
+		4B1D0C0D2F0000000000000B /* MeetHourKit */ = {
+			isa = PBXGroup;
+			children = (
+				4B1D0C0D2F00000000000002 /* MeetHourKitApp.swift */,
+				4B1D0C0D2F00000000000004 /* Assets.xcassets */,
+				4B1D0C0D2F00000000000008 /* Info.plist */,
+				4B1D0C0D2F00000000000006 /* PrivacyInfo.xcprivacy */,
+			);
+			path = MeetHourKit;
+			sourceTree = "<group>";
+		};
+		4B1D0C0D2F0000000000000C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4B1D0C0D2F00000000000007 /* MeetHourKit.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F9ABA31182249E1BD268754A /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				784D79DE83A8357500AEFB34 /* Pods-MeetHourKit.debug.xcconfig */,
+				1B5E1BD7A24DB9F82AA94706 /* Pods-MeetHourKit.release.xcconfig */,
+			);
+			name = Pods;
+			path = Pods;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4B1D0C0D2F0000000000000D /* MeetHourKit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4B1D0C0D2F0000000000000E /* Build configuration list for PBXNativeTarget "MeetHourKit" */;
+			buildPhases = (
+				39EF544881DAA53D8D2DCD78 /* [CP] Check Pods Manifest.lock */,
+				4B1D0C0D2F0000000000000F /* Kit files */,
+				4B1D0C0D2F00000000000010 /* Sources */,
+				4B1D0C0D2F00000000000009 /* Frameworks */,
+				4B1D0C0D2F00000000000011 /* Resources */,
+				4B1D0C0D2F00000000000012 /* App name from kit.config.json */,
+				81BCFD46CCFBCEF58332A030 /* [CP] Embed Pods Frameworks */,
+				8E17A1655091708CAB214E23 /* [CP] Copy Pods Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MeetHourKit;
+			productName = MeetHourKit;
+			productReference = 4B1D0C0D2F00000000000007 /* MeetHourKit.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4B1D0C0D2F00000000000013 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					4B1D0C0D2F0000000000000D = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 4B1D0C0D2F00000000000014 /* Build configuration list for PBXProject "MeetHourKit" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 4B1D0C0D2F0000000000000A;
+			productRefGroup = 4B1D0C0D2F0000000000000C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4B1D0C0D2F0000000000000D /* MeetHourKit */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4B1D0C0D2F00000000000011 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4B1D0C0D2F00000000000003 /* Assets.xcassets in Resources */,
+				4B1D0C0D2F00000000000005 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		39EF544881DAA53D8D2DCD78 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-MeetHourKit-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		4B1D0C0D2F0000000000000F /* Kit files */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/../kit.config.json",
+				"$(SRCROOT)/../kit/catalog.json",
+			);
+			name = "Kit files";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# The kit's own files, written into mobile/ by the kit tool (scripts/create-kit.mjs): kit.config.json (theme, use\n# case, apiUrl / apiPort) and kit/catalog.json (the 22 themes and the use cases), packed into the app so\n# mobile/kit.config.json stays the one file to edit.\nsrc=\"${SRCROOT}/..\"\ndest=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}\"\nif [ ! -f \"$src/kit.config.json\" ] || [ ! -f \"$src/kit/catalog.json\" ]; then\n  echo \"error: kit.config.json or kit/catalog.json is missing next to iosApp/: run node scripts/create-kit.mjs --in-place --stack kmp\"\n  exit 1\nfi\nmkdir -p \"$dest/kit\"\ncp \"$src/kit.config.json\" \"$dest/kit.config.json\"\ncp \"$src/kit/catalog.json\" \"$dest/kit/catalog.json\"\n";
+		};
+		4B1D0C0D2F00000000000012 /* App name from kit.config.json */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/../kit.config.json",
+				"$(SRCROOT)/../kit/catalog.json",
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "App name from kit.config.json";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# The name under the app icon follows the kit: kit.config.json \"appName\", else the \"My brand\" name, else the\n# theme's name from kit/catalog.json (the same rule as the screens use).\nconfig=\"${SRCROOT}/../kit.config.json\"\ncatalog=\"${SRCROOT}/../kit/catalog.json\"\nplist=\"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\nif [ ! -f \"$config\" ] || [ ! -f \"$catalog\" ]; then\n  echo \"warning: kit.config.json or kit/catalog.json is missing: run node scripts/create-kit.mjs --in-place --stack kmp\"\n  exit 0\nfi\nread_json() { plutil -extract \"$2\" raw -o - \"$1\" 2>/dev/null; }\nname=$(read_json \"$config\" appName)\ntheme=$(read_json \"$config\" theme)\n[ -z \"$theme\" ] && theme=clinic\nif [ -z \"$name\" ] && [ \"$theme\" = \"my-brand\" ]; then name=$(read_json \"$config\" brand.name); fi\nif [ -z \"$name\" ]; then\n  i=0\n  while key=$(read_json \"$catalog\" \"themes.$i.key\"); do\n    if [ \"$key\" = \"$theme\" ]; then name=$(read_json \"$catalog\" \"themes.$i.name\"); break; fi\n    i=$((i + 1))\n  done\nfi\n[ -z \"$name\" ] && name=\"Meet Hour Kit\"\nplutil -replace CFBundleDisplayName -string \"$name\" \"$plist\"\necho \"App name: $name\"\n";
+		};
+		81BCFD46CCFBCEF58332A030 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-MeetHourKit/Pods-MeetHourKit-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-MeetHourKit/Pods-MeetHourKit-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MeetHourKit/Pods-MeetHourKit-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		8E17A1655091708CAB214E23 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-MeetHourKit/Pods-MeetHourKit-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-MeetHourKit/Pods-MeetHourKit-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MeetHourKit/Pods-MeetHourKit-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4B1D0C0D2F00000000000010 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4B1D0C0D2F00000000000001 /* MeetHourKitApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		4B1D0C0D2F00000000000015 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		4B1D0C0D2F00000000000016 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		4B1D0C0D2F00000000000017 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 784D79DE83A8357500AEFB34 /* Pods-MeetHourKit.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MeetHourKit/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.meethour.starterkit;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4B1D0C0D2F00000000000018 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1B5E1BD7A24DB9F82AA94706 /* Pods-MeetHourKit.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MeetHourKit/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.meethour.starterkit;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4B1D0C0D2F0000000000000E /* Build configuration list for PBXNativeTarget "MeetHourKit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4B1D0C0D2F00000000000017 /* Debug */,
+				4B1D0C0D2F00000000000018 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4B1D0C0D2F00000000000014 /* Build configuration list for PBXProject "MeetHourKit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4B1D0C0D2F00000000000015 /* Debug */,
+				4B1D0C0D2F00000000000016 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4B1D0C0D2F00000000000013 /* Project object */;
+}

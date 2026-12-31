@@ -1,0 +1,25 @@
+# The iOS app: the shared Kotlin framework (shared/, built by Gradle during the Xcode build) and, with it, the Meet Hour
+# iOS SDK (MeetHourSDK from CocoaPods: the SDK, WebRTC and the React Native runtime it runs on, as prebuilt
+# xcframeworks), built for iOS 15.1. Before the first `pod install`: ./gradlew :shared:generateDummyFramework
+platform :ios, '15.1'
+
+# CocoaPods analytics send network stats synchronously; not needed here.
+ENV['COCOAPODS_DISABLE_STATS'] = 'true'
+
+target 'MeetHourKit' do
+  use_frameworks!
+
+  pod 'shared', :path => '../shared'
+end
+
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      # The SDK has no bitcode, and current Xcode refuses pods that declare an iOS version older than the app's.
+      config.build_settings['ENABLE_BITCODE'] = 'NO'
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.1'
+      # The shared Kotlin framework is built for Apple silicon simulators (iosSimulatorArm64) and iPhones (iosArm64).
+      config.build_settings['EXCLUDED_ARCHS[sdk=iphonesimulator*]'] = 'x86_64'
+    end
+  end
+end

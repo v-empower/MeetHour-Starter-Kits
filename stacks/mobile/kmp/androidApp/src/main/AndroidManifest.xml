@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Video meetings (the Meet Hour SDK asks for the camera and microphone when a meeting opens). -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+    <!-- The Meet Hour SDK's own manifest sets a label and allowBackup: this app's win (tools:replace). No backup, so the
+         booking tokens and the host code kept on the device never move to another phone. Plain http only for local
+         development (androidApp/build.gradle.kts: debug builds any http server, release builds the hosts in
+         kit.config.json). -->
+    <application
+        android:name=".KitApplication"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:networkSecurityConfig="${networkSecurityConfig}"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Kit"
+        tools:replace="android:label,android:allowBackup"
+        tools:targetApi="31">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- The Meet Hour SDK's meeting screen: its title bar's Up arrow leads back to the app. -->
+        <activity
+            android:name="go.meethour.io.MeetHourSDK.android.MeetHourActivity"
+            android:parentActivityName=".MainActivity"
+            tools:node="merge" />
+    </application>
+</manifest>
