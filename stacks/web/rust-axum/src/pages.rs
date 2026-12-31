@@ -418,10 +418,6 @@ pub async fn observe(State(k): S, Path(id): Path<String>) -> Response {
     k.render(StatusCode::OK, "host_session.html", &view)
 }
 
-pub fn not_found(k: &Kit) -> Response {
-    k.not_found_page()
-}
-
 // ---- Files ----------------------------------------------------------------------------------------------------------
 
 /// `css/kit.css`, the page scripts, `favicon.ico`, `robots.txt`, from the binary.

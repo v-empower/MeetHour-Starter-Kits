@@ -1087,9 +1087,9 @@ impl Kit {
     }
 
     pub async fn host_join(&self, session_id: &str, name: &Value) -> Result<Value> {
-        let s = self.session_row(session_id).ok_or_else(|| Error::not_found("This session was not found."))?;
-        let display = cut(first_of(&[&text_of(name), s_of(&self.use_case()["hostLabel"])]), 60);
-        let answer = self.meeting_join(&s.id, "host", &display, "", "host").await?;
+        let session = self.session_row(session_id).ok_or_else(|| Error::not_found("This session was not found."))?;
+        let display = cut(first_of(&[&text_of(name), s(&self.use_case()["hostLabel"])]), 60);
+        let answer = self.meeting_join(&session.id, "host", &display, "", "host").await?;
         self.store.write(|d| {
             if let Some(s) = d.session_mut(session_id) {
                 s.status = "live".into();
@@ -1104,9 +1104,10 @@ impl Kit {
         if !self.observer_use_case() {
             return Err(Error::not_found("This kit has no silent observer."));
         }
-        let s = self.session_row(session_id).ok_or_else(|| Error::not_found("This session was not found."))?;
-        let display = cut(first_of(&[&text_of(name), s_of(&self.use_case()["hostLabel"])]), 48);
-        let answer = self.meeting_join(&s.id, "observer", &display, &self.env("MEETHOUR_USERNAME"), "observer").await?;
+        let session = self.session_row(session_id).ok_or_else(|| Error::not_found("This session was not found."))?;
+        let display = cut(first_of(&[&text_of(name), s(&self.use_case()["hostLabel"])]), 48);
+        let answer =
+            self.meeting_join(&session.id, "observer", &display, &self.env("MEETHOUR_USERNAME"), "observer").await?;
         Ok(json!({ "join": answer }))
     }
 
@@ -1203,10 +1204,6 @@ impl Kit {
         }
         Ok(json!({ "event": self.store.read(|d| d.events.last().map(event_public)) }))
     }
-}
-
-fn s_of(v: &Value) -> &str {
-    s(v)
 }
 
 #[cfg(test)]

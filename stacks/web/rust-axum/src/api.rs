@@ -322,7 +322,7 @@ async fn fallback(State(k): S, request: Request) -> Response {
         }
         return k.reply(404, Err(Error::not_found("No such kit API route.")));
     }
-    pages::not_found(&k)
+    k.not_found_page()
 }
 
 // ---- Public ---------------------------------------------------------------------------------------------------------
