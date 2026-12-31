@@ -1,0 +1,29 @@
+{
+  "stack": "react-native",
+  "checks": {
+    "matrixTests": {
+      "value": true,
+      "commit": "a5a63e7",
+      "tree": "54a8532f7139b6f5",
+      "dirty": false,
+      "date": "2026-12-31T05:38:10.911Z",
+      "note": "stacks/mobile/react-native/__tests__/matrix.test.ts: 414 tests, every theme (22 + my-brand) x every use case (18): light/dark tokens, home, booking, waiting room, meeting options, host dashboard, plus payment step, shop and silent observer where the use case has them (screen models in src/screens.ts). Full suite 524/524, tsc clean."
+    },
+    "ci": {
+      "value": true,
+      "commit": "a5a63e7",
+      "tree": "54a8532f7139b6f5",
+      "dirty": false,
+      "date": "2026-12-31T08:34:54.620Z"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "a5a63e7",
+      "tree": "54a8532f7139b6f5",
+      "dirty": false,
+      "date": "2026-12-31T09:27:52.218Z",
+      "note": "Looked at, stand-in demo tokens (live demo service answered 404): Android Kit_RN light - paid-sessions home, booking, payment step unpaid/paid, waiting room with demo note, join opens the Meet Hour SDK (stand-in room: Invalid Meeting ID); live-shopping shop, order form prefilled from the booking, order paid, device orders list, host orders card and Webinar plan badge; quality-review host Observe silently with the demo notice in the meeting bar. Android dark - white-label home and footer (no Meet Hour credit), booking screens for telehealth, support, classroom, webinar. iOS Kit-RN light - paid-sessions booking, payment step unpaid/paid, waiting room, join opens the SDK; live-shopping order paid; quality-review observe with notice. iOS dark - white-label home and footer, webinar and support booking screens."
+    }
+  },
+  "kind": "mobile"
+}
