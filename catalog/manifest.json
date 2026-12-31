@@ -3144,6 +3144,12 @@
                     "required": true
                 },
                 {
+                    "key": "book",
+                    "name": "Register for the show",
+                    "default": true,
+                    "required": true
+                },
+                {
                     "key": "visit",
                     "name": "Live show",
                     "default": true,
@@ -3705,7 +3711,7 @@
             "key": "nextjs",
             "kind": "web",
             "name": "Next.js",
-            "version": "15",
+            "version": "16",
             "language": "TypeScript",
             "badge": "▲",
             "status": "available",
@@ -4446,10 +4452,6 @@
                 "label": "Volume"
             },
             {
-                "value": "closeaudio",
-                "label": "Close audio"
-            },
-            {
                 "value": "mute-everyone",
                 "label": "Mute everyone"
             },
@@ -4668,6 +4670,7 @@
                 "kind": "enum",
                 "values": [
                     "auto",
+                    "theme",
                     "white",
                     "dark",
                     "transparent",
@@ -4711,6 +4714,10 @@
             },
             {
                 "key": "applyMeetingSettings",
+                "kind": "bool"
+            },
+            {
+                "key": "APPLY_ON_MEET_HOUR",
                 "kind": "bool"
             },
             {
@@ -4888,7 +4895,7 @@
     },
     "demo": {
         "available": false,
-        "token_endpoint": "http://localhost/api/v1.2/starter-kits/demo/token",
+        "token_endpoint": "https://api.meethour.io/api/v1.2/starter-kits/demo/token",
         "meeting_minutes": 10
     }
 }

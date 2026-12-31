@@ -3373,6 +3373,7 @@
       "guestLabel": "Shopper",
       "pages": [
         "home",
+        "book",
         "visit",
         "payments",
         "host",
@@ -4469,10 +4470,6 @@
         "label": "Volume"
       },
       {
-        "value": "closeaudio",
-        "label": "Close audio"
-      },
-      {
         "value": "mute-everyone",
         "label": "Mute everyone"
       },
@@ -4732,6 +4729,7 @@
         "kind": "enum",
         "values": [
           "auto",
+          "theme",
           "white",
           "dark",
           "transparent",
@@ -4775,6 +4773,10 @@
       },
       {
         "key": "applyMeetingSettings",
+        "kind": "bool"
+      },
+      {
+        "key": "APPLY_ON_MEET_HOUR",
         "kind": "bool"
       },
       {
