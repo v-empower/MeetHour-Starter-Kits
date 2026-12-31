@@ -187,7 +187,7 @@ fun BookScreen() {
                 // Paid bookings (contract 1.1): the price, paid in the next step.
                 model.price?.let { Muted(it, size = 14) }
                 Field(model.name, name, { name = it }, maxLength = 60)
-                Field(model.email, email, { email = it }, keyboardType = KeyboardType.Email, hint = if (model.emailOptional) "Optional" else null)
+                Field(model.email, email, { email = it }, keyboardType = KeyboardType.Email, hint = if (model.emailOptional && !model.email.contains("optional", ignoreCase = true)) "Optional" else null)
                 model.notes?.let { Field(it, notes, { v -> notes = v }, multiline = true, maxLength = 500, imeAction = ImeAction.Default) }
                 KitButton(if (busy) "Please wait…" else model.submit, { submit() }, busy = busy)
             }
