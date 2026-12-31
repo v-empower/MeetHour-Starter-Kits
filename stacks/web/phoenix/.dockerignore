@@ -1,0 +1,9 @@
+_build
+deps
+data/*.json
+.env
+.env.*
+.git
+.elixir_ls
+test
+erl_crash.dump

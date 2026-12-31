@@ -1,0 +1,51 @@
+{
+  "$comment": "Stack descriptor read by scripts/create-kit.mjs, scripts/package-release.mjs and scripts/stack.mjs (CI). See stacks/README.md.",
+  "id": "phoenix",
+  "kind": "web",
+  "label": "Phoenix",
+  "language": "Elixir",
+  "version": "1.8",
+  "status": "building",
+  "port": 4000,
+  "kitDir": "kit",
+  "photos": "priv/static/themes",
+  "sdk": "Meet Hour External API script (embed) + Meet Hour REST API and Stripe Checkout over HTTPS with Req (server)",
+  "embed": "the Meet Hour External API script (`external_api.min.js`)",
+  "run": [
+    "cd web",
+    "mix deps.get",
+    "mix phx.server"
+  ],
+  "test": [
+    "cd web && mix test"
+  ],
+  "client": "web/lib/kit/meet_hour.ex",
+  "store": "a JSON file (`web/data/kit.json`)",
+  "compose": {
+    "volumes": [
+      "kit-data:/app/data"
+    ]
+  },
+  "dev": {
+    "start": "mix phx.server",
+    "env": {
+      "PORT": "{port}",
+      "KIT_STORE_PATH": "{tmp}/kit.json"
+    }
+  },
+  "ci": {
+    "image": "elixir:1.18-otp-27-slim",
+    "setup": [
+      "DEBIAN_FRONTEND=noninteractive apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ca-certificates >/dev/null",
+      "mix local.hex --force && mix local.rebar --force",
+      "mix deps.get"
+    ],
+    "steps": [
+      "mix format --check-formatted",
+      "MIX_ENV=test mix compile --warnings-as-errors",
+      "mix test",
+      "MIX_ENV=prod mix release --overwrite"
+    ]
+  },
+  "limits": []
+}
