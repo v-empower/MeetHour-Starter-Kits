@@ -1,0 +1,5 @@
+# Tests: pip install -r requirements-dev.txt && python -m pytest
+-r requirements.txt
+pytest>=8.3,<9
+# Lint: unused names, undefined names
+pyflakes>=3.2,<4
