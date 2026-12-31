@@ -1,0 +1,53 @@
+{
+  "name": "meethour-starter-kit-ionic",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Meet Hour starter kit: Ionic React + Capacitor app with the same screens as the web kit, talking to the kit API and joining meetings through the meeting link in Capacitor's in-app browser.",
+  "type": "module",
+  "scripts": {
+    "postinstall": "node scripts/set-app-name.mjs",
+    "set-app-name": "node scripts/set-app-name.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "ios": "npm run build && npx cap sync ios && npx cap run ios",
+    "android": "npm run build && npx cap sync android && npx cap run android"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/app": "7.1.2",
+    "@capacitor/app-launcher": "7.0.4",
+    "@capacitor/browser": "7.0.5",
+    "@capacitor/core": "7.6.11",
+    "@capacitor/ios": "7.6.11",
+    "@capacitor/keyboard": "7.0.6",
+    "@capacitor/preferences": "7.0.4",
+    "@capacitor/status-bar": "7.0.6",
+    "@ionic/react": "8.8.22",
+    "@ionic/react-router": "8.8.22",
+    "ionicons": "8.1.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-router": "5.3.4",
+    "react-router-dom": "5.3.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.11",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@types/react-router": "5.1.20",
+    "@types/react-router-dom": "5.3.3",
+    "@vitejs/plugin-react": "5.2.0",
+    "jsdom": "26.1.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vitest": "3.2.7"
+  },
+  "engines": {
+    "node": ">= 20.19.0"
+  }
+}

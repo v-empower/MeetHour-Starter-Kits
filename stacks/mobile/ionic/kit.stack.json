@@ -1,0 +1,56 @@
+{
+  "$comment": "Stack descriptor read by scripts/create-kit.mjs, scripts/package-release.mjs and scripts/stack.mjs (CI). See stacks/README.md.",
+  "id": "ionic",
+  "kind": "mobile",
+  "label": "Ionic + Capacitor",
+  "language": "TypeScript",
+  "version": "Ionic 8 (React) + Capacitor 7",
+  "status": "building",
+  "os": "both",
+  "kitDir": "kit",
+  "platforms": true,
+  "skip": ["dist", "ios/App/App/public", "android/app/src/main/assets/public"],
+  "sdk": "Meet Hour web conference in Capacitor's in-app browser (@capacitor/browser; there is no Meet Hour Capacitor plugin)",
+  "run": [
+    "cd mobile",
+    "npm install",
+    "npm run build && npx cap sync",
+    "npx cap run ios      # or: npx cap run android"
+  ],
+  "runNote": "An Ionic 8 app in React, wrapped for iOS and Android with Capacitor 7 (the `ios/` and `android/` projects are included). Meetings open the person's own meeting link (the join answer's `joinUrl`) in Capacitor's in-app browser, where the Meet Hour web conference runs: there is no Meet Hour Capacitor plugin, so no native Meet Hour SDK. iOS needs Xcode and CocoaPods; Android needs Android Studio (JDK 21, which Android Studio brings). `npx cap open ios` / `npx cap open android` opens the native project instead. The name on the phone comes from `mobile/kit.config.json` (`npm run set-app-name` runs after `npm install`); after changing kit.config.json, build and sync again. On a phone, set the kit server's address in the app's Settings (or `apiUrl` in `mobile/kit.config.json`) to your computer's address, for example `http://192.168.1.20:3000`. `npm run dev` shows the screens in a desktop browser.",
+  "test": [
+    "cd mobile && npm test"
+  ],
+  "client": "mobile/src/lib/api.ts",
+  "ci": {
+    "runner": "macos",
+    "steps": [
+      "npm ci",
+      "npx tsc --noEmit",
+      "npx vitest run",
+      "npx vite build",
+      "npx cap sync ios",
+      "xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO -quiet build"
+    ],
+    "android": [
+      "npm ci",
+      "npx vite build",
+      "npx cap sync android",
+      "cd android && JAVA_HOME=\"${JAVA_HOME_21_X64:-${JAVA_HOME_21_arm64:-$JAVA_HOME}}\" ./gradlew assembleDebug --no-daemon"
+    ],
+    "tools": [
+      "node",
+      "java",
+      "cocoapods"
+    ]
+  },
+  "limits": [
+    "There is no Meet Hour Capacitor plugin, so the app has no native Meet Hour SDK: meetings open the person's own meeting link (joinUrl) in Capacitor's in-app browser (SFSafariViewController on iOS, Chrome Custom Tabs on Android), where the Meet Hour web conference runs and asks for the camera and microphone. The toolbar and the look are the token's (Conference UI Settings); the SDK feature flags (join.conference.featureFlags) do not apply, and there is no picture-in-picture, CallKit or native events. A native plugin wrapping the Meet Hour iOS and Android SDKs is the next step.",
+    "The app cannot tell how the meeting ended: when the person closes the in-app browser, the meeting screen offers Rejoin (a fresh token) and Leave.",
+    "Observe silently opens the meeting with the token's read-only (ghost) buttons, and the link asks the conference to start with microphone and camera off; the observer is hidden only with Meet Hour's Ghost mode (live mode, a plan with Ghost mode). In demo mode the observer is visible and the observe screen says so before the meeting opens.",
+    "Live shopping: the shop is on the meeting screen under the in-app browser; close the browser to shop, then rejoin.",
+    "Stripe Checkout opens in the system browser and returns to the kit's web page (Stripe's return address must be on KIT_PUBLIC_URL), so the person switches back to the app, which then asks for the booking or order again. Test payments need no browser.",
+    "Tokens (booking, order, host code) are kept in Capacitor Preferences, private to the app but not in the keychain / keystore; add a secure storage plugin for production.",
+    "Meeting settings (toolbar, colours, joining, video) are on the kit's web host dashboard (/host); the app's host screen has the waiting list, Admit, Start, Observe silently, orders, new classes and webinars, contacts, recordings and webhooks."
+  ]
+}

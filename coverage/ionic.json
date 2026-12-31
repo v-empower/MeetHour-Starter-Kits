@@ -1,0 +1,36 @@
+{
+  "stack": "ionic",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "b1fdfa5",
+      "tree": "19e997aeeb695cd6",
+      "dirty": false,
+      "date": "2026-12-31T20:54:04.966Z"
+    },
+    "matrixTests": {
+      "value": true,
+      "commit": "b1fdfa5",
+      "tree": "19e997aeeb695cd6",
+      "dirty": false,
+      "date": "2026-12-31T20:56:11.854Z",
+      "note": "stacks/mobile/ionic/tests/matrix.test.tsx (Vitest + Testing Library, jsdom): 414 tests, one per theme (22 + my-brand) x use case (18): light/dark theme tokens and the Ionic CSS variables, the screen models (src/lib/screens.ts), and the home, booking, waiting room, payment step, shop, meeting, host dashboard (live and demo) and silent observer screens rendered with Ionic React in light and dark under the theme's CSS variables (texts filled in, buttons and sections per use case, no Meet Hour credit for white-label, Scheduled on Meet Hour in live mode, demo note, test payment notice, plan badge, Observe silently with the demo notice, the meeting link with config.disableDeepLinking). Full suite 550/550: api 45 (every endpoint, 401/402/409, pay/orders/observe, native HTTP), join 7, photo 3, features 18, fill 12, theme 50."
+    },
+    "ciAndroid": {
+      "value": true,
+      "commit": "b1fdfa5",
+      "tree": "19e997aeeb695cd6",
+      "dirty": false,
+      "date": "2026-12-31T20:57:37.094Z"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "b1fdfa5",
+      "tree": "19e997aeeb695cd6",
+      "dirty": false,
+      "date": "2026-12-31T21:59:22.968Z",
+      "note": "Looked at, stand-in demo tokens (rooms do not exist on meethour.io, so the conference shows Invalid Meeting ID; prejoin not recorded). iOS Simulator Kit-Ionic against the Next.js kit on 3830, light and dark: telehealth home (theme photo), booking slots, waiting room with demo note, I'm here, admitted guest opens the meeting link in the in-app browser (meethour.io, camera/mic prompt, deep-link page skipped), Rejoin/Leave, ended screen; telehealth host sign-in, dashboard, Start opens the meeting; support queue form (keyboard), queue waiting room, host Pick up (admit), admitted guest auto-opens the meeting; classroom timetable; webinar register and host with the Webinar plan badge; paid-sessions payment step unpaid, test payment paid, waiting room, Join opens the meeting; live-shopping shop, order form prefilled, orders paid, host orders card; quality-review host Observe silently, observe screen with the demo visible notice, opens the meeting; white-label footer without the Meet Hour credit; Settings (server address, connection check, appearance); yoga theme from KIT_THEME. Android Kit_Ionic (shared machine overloaded, emulator system not responding at times, so Android was checked partly): home light with the theme photo (native HTTP), booking slots and form, waiting room with demo note, check-in, admit, the app opens the meeting link in Chrome Custom Tabs (Chrome stopped at its own first-run screen, its terms not accepted); white-label home dark on the previous build (dark mode, edge-to-edge)."
+    }
+  },
+  "kind": "mobile"
+}
