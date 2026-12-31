@@ -5,7 +5,7 @@
   "label": "ASP.NET Core",
   "language": "C#",
   "version": "8",
-  "status": "building",
+  "status": "available",
   "port": 5000,
   "kitDir": "kit",
   "photos": "wwwroot/themes",
@@ -43,5 +43,7 @@
       "dotnet publish MeetHourKit.csproj -c Release -o /tmp/publish"
     ]
   },
-  "limits": []
+  "limits": [
+    "On macOS, port 5000 may be taken by AirPlay Receiver (System Settings › General › AirDrop & Handoff): turn it off or run on another port (ASPNETCORE_URLS and KIT_PUBLIC_URL)."
+  ]
 }
