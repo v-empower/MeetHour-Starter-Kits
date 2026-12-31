@@ -1,0 +1,29 @@
+{
+  "stack": "ios-objc",
+  "checks": {
+    "matrixTests": {
+      "value": true,
+      "commit": "5f555e2",
+      "tree": "51f50f1a5d607166",
+      "dirty": false,
+      "date": "2026-12-31T13:31:43.241Z",
+      "note": "stacks/mobile/ios-objc/MeetHourKitTests/MHKScreenMatrixTests.m: 414 tests, one per theme (22 + my-brand) x use case (18): light/dark theme tokens, screen models (home, booking, waiting room, meeting options, host dashboard, payment step, shop, silent observer), and the home, booking, waiting, payment, host, meeting and observe screens rendered in light and dark at 390x844 (texts filled in, nothing cut off, theme background). Full suite 456/456 on Kit-ObjC (iOS Simulator): MHKClientTests 18, MHKKitTests 19, MHKThemeTokensTests 4 (tokens equal the React Native app's)."
+    },
+    "ci": {
+      "value": true,
+      "commit": "5f555e2",
+      "tree": "51f50f1a5d607166",
+      "dirty": false,
+      "date": "2026-12-31T13:49:16.334Z"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "5f555e2",
+      "tree": "51f50f1a5d607166",
+      "dirty": false,
+      "date": "2026-12-31T13:50:06.524Z",
+      "note": "Looked at, iOS Simulator Kit-ObjC against the Next.js kit on port 3280 with the demo token stand-in (its rooms do not exist on meethour.io, so the SDK shows Invalid Meeting ID; prejoin not recorded). Light and dark: telehealth home, booking (slots), waiting room with demo note, admitted guest opens the Meet Hour SDK under the meeting bar; support queue form, classroom timetable, webinar register form, webinar host dashboard with the Webinar plan badge; paid-sessions payment step unpaid, test payment paid, Join opens the SDK; live-shopping shop, order form prefilled from the booking, order paid, device orders list, host orders card; quality-review host Observe silently and the observer meeting bar with the demo visible notice; white-label home and footer without the Meet Hour credit; Settings (kit server address, health check). Field stays above the keyboard."
+    }
+  },
+  "kind": "mobile"
+}
