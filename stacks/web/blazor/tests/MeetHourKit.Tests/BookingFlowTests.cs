@@ -177,7 +177,7 @@ public sealed class BookingFlowTests : IDisposable
     }
 
     [Fact]
-    public void Slots_are_weekdays_09_to_17_in_the_kit_time_zone_future_only_with_taken_ones_unavailable()
+    public async Task Slots_are_weekdays_09_to_17_in_the_kit_time_zone_future_only_with_taken_ones_unavailable()
     {
         var monday = DateTimeOffset.UtcNow.Date.AddDays(1);
         while (monday.DayOfWeek != DayOfWeek.Monday) monday = monday.AddDays(1);
@@ -191,7 +191,7 @@ public sealed class BookingFlowTests : IDisposable
         Assert.Equal(KitTime.Iso(new DateTimeOffset(nine, TimeSpan.Zero).ToUnixTimeMilliseconds()), r.Slots[0].StartsAt);
         Assert.EndsWith(".000Z", r.Slots[0].StartsAt);
         Assert.Empty(K.Slots(monday.AddDays(5).ToString("yyyy-MM-dd")).Slots); // Saturday
-        K.CreateBooking(TestKit.Body(new { name = "Jo", email = "jo@example.com", startsAt = r.Slots[2].StartsAt })).GetAwaiter().GetResult();
+        await K.CreateBooking(TestKit.Body(new { name = "Jo", email = "jo@example.com", startsAt = r.Slots[2].StartsAt }));
         Assert.False(K.Slots(day).Slots[2].Available);
         TestKit.Fails(() => K.Slots("2026-02-31"), "invalid_date", 422);
         TestKit.Fails(() => K.Slots("tomorrow"), "invalid_date", 422);

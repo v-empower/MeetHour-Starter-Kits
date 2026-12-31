@@ -36,6 +36,8 @@ kit's own README is written by `scripts/create-kit.mjs`.
 - The host signs in with a plain form post (`Pages/Host.razor`, antiforgery token) that sets the httpOnly `kit_host`
   cookie; the dashboard is only rendered for a signed-in host. **Sign out** posts to `/host/logout`.
 - Enhanced navigation is off (`data-enhance-nav="false"`), so every link loads its page and its scripts.
+- A circuit is a WebSocket to the server (long polling when WebSockets are blocked). Behind a reverse proxy, forward
+  WebSocket upgrades; with more than one server instance, use sticky sessions for the waiting room and the dashboard.
 
 ## Run and test
 Needs the .NET 10 SDK.

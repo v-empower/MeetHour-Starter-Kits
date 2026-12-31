@@ -41,5 +41,7 @@
       "dotnet publish MeetHourKit.csproj -c Release -o /tmp/publish"
     ]
   },
-  "limits": []
+  "limits": [
+    "The waiting room and the host dashboard are interactive server components: they keep a Blazor circuit (a WebSocket, with long polling as the fallback) open to the server. Behind a reverse proxy, forward WebSocket upgrades; with more than one server, use sticky sessions for those two pages."
+  ]
 }

@@ -335,12 +335,12 @@ public sealed class ComponentTests : IDisposable
     }
 
     [Fact]
-    public void The_dashboard_follows_new_bookings_without_a_reload()
+    public async Task The_dashboard_follows_new_bookings_without_a_reload()
     {
         t.UseCase("support");
         using var ctx = t.Components();
         var cut = ctx.Render<HostDashboard>();
-        t.Service.CreateBooking(TestKit.Body(new { name = "Sam Okafor" })).GetAwaiter().GetResult();
+        await t.Service.CreateBooking(TestKit.Body(new { name = "Sam Okafor" }));
         cut.WaitForAssertion(() => Assert.Contains("Sam Okafor", cut.Find("[aria-labelledby=waiting-title]").TextContent), TimeSpan.FromSeconds(10));
     }
 
