@@ -1,0 +1,86 @@
+{
+  "stack": "nuxt",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "9ba322e",
+      "tree": "1cc1128bb4bb0d22",
+      "dirty": false,
+      "date": "2026-12-31T18:38:19.634Z"
+    },
+    "useCases": {
+      "value": {
+        "telehealth": true,
+        "booking": true,
+        "classroom": true,
+        "webinar": true,
+        "support": true,
+        "interviews": true,
+        "paid-sessions": true,
+        "sales-demos": true,
+        "town-hall": true,
+        "virtual-tours": true,
+        "field-help": true,
+        "live-shopping": true,
+        "marketplace": true,
+        "citizen-services": true,
+        "team-meetings": true,
+        "fundraising": true,
+        "white-label": true,
+        "quality-review": true
+      },
+      "commit": "9ba322e",
+      "tree": "1cc1128bb4bb0d22",
+      "dirty": false,
+      "date": "2026-12-31T18:39:19.997Z"
+    },
+    "themes": {
+      "value": {
+        "education": true,
+        "elearning": true,
+        "hospital": true,
+        "clinic": true,
+        "dental": true,
+        "therapy": true,
+        "yoga": true,
+        "fitness": true,
+        "corporate": true,
+        "coaching": true,
+        "legal": true,
+        "nonprofit": true,
+        "faith": true,
+        "events": true,
+        "restaurant": true,
+        "realestate": true,
+        "salon": true,
+        "travel": true,
+        "petcare": true,
+        "music": true,
+        "kids": true,
+        "tech": true,
+        "my-brand": true
+      },
+      "commit": "9ba322e",
+      "tree": "1cc1128bb4bb0d22",
+      "dirty": false,
+      "date": "2026-12-31T18:40:09.815Z"
+    },
+    "overflow": {
+      "value": 0,
+      "commit": "9ba322e",
+      "tree": "1cc1128bb4bb0d22",
+      "dirty": false,
+      "date": "2026-12-31T18:55:53.019Z",
+      "note": "Generated kit (create-kit --part web, committed 9ba322e), built with nuxt build and run with node .output/server/index.mjs, demo stand-in tokens: TOTAL 0 at 390/768/1024/1280/1440/1920 px, light and dark, for telehealth, classroom, webinar, support, paid-sessions, live-shopping, fundraising, quality-review; pages /, /book, /visit/<id>/waiting, /visit/<id>, /host, /host?tab=orders, /host/session/<id>, /host/session/<id>/observe (quality review)"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "9ba322e",
+      "tree": "1cc1128bb4bb0d22",
+      "dirty": false,
+      "date": "2026-12-31T18:55:53.105Z",
+      "note": "Looked at paid-sessions, live-shopping and quality-review at 390 and 1280 px, light and dark (generated kit, demo stand-in): clinic theme colours and photo as on the dashboard theme; home with the shop (products, prices, quantity, Buy, test-payment note); waiting room and meeting page with the payment step (Seat · $25.00, Not paid yet, Pay $25.00, test-payment note) and the demo note; meeting page with the compact shop under the meeting frame; host dashboard tabs, paid/unpaid badges, plan badge and Orders tab; Observe silently page with the demo note that the observer is visible; nothing cut off, dark mode readable. The meeting frame stays dark because stand-in tokens are not valid on meethour.io"
+    }
+  },
+  "kind": "web"
+}
