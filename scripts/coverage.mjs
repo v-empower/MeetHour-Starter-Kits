@@ -21,7 +21,8 @@ const FLOWS = ['one_to_one', 'queue', 'group', 'webinar'];
 const themes = () => [...catalog.themes.map((t) => t.key), 'my-brand'];
 const useCases = () => Object.values(catalog.useCases);
 const all = () => Object.values(STACKS).flatMap((k) => Object.values(k));
-const git = (...args) => { try { return execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim(); } catch { return ''; } };
+const gitRaw = (...args) => { try { return execFileSync('git', args, { cwd: root, encoding: 'utf8' }); } catch { return ''; } };
+const git = (...args) => gitRaw(...args).trim();
 
 function stackOf(id) {
   const s = all().find((x) => x.id === id);
@@ -47,7 +48,8 @@ function codeTreeNow(s) {
 
 /** The stack folder's state: its code at HEAD, and whether that code has uncommitted changes. */
 function stackState(s) {
-  const dirty = git('status', '--porcelain', '--', s.dir).split('\n').filter(Boolean).some((l) => isCode(s, l.slice(3).trim()));
+  // Porcelain lines are "XY path": parse each line untrimmed (a leading space is part of XY).
+  const dirty = gitRaw('status', '--porcelain', '--', s.dir).split('\n').filter(Boolean).some((l) => isCode(s, l.slice(3).trim()));
   return { commit: git('rev-parse', '--short', 'HEAD'), tree: codeTree(s), dirty };
 }
 
