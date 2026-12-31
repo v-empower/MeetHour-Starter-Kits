@@ -1,0 +1,11 @@
+meethour_kit/tests
+docker/run-tests.sh
+phpcs.xml.dist
+README.md
+.env
+.env.*
+.git
+.idea
+.vscode
+*.log
+.DS_Store

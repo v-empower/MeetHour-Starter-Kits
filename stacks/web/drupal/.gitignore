@@ -1,0 +1,7 @@
+.DS_Store
+*.log
+# Written into the stack by scripts/create-kit.mjs --in-place (each kit gets its own copy)
+/meethour_kit/kit/
+/meethour_kit/themes/
+/meethour_kit/kit.config.json
+/kit.config.json

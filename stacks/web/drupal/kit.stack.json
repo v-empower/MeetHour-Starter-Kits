@@ -1,0 +1,48 @@
+{
+  "$comment": "Stack descriptor read by scripts/create-kit.mjs, scripts/package-release.mjs and scripts/stack.mjs (CI). See stacks/README.md.",
+  "id": "drupal",
+  "kind": "web",
+  "label": "Drupal",
+  "language": "PHP",
+  "version": "11.5",
+  "status": "available",
+  "port": 8080,
+  "kitDir": "meethour_kit/kit",
+  "photos": "meethour_kit/themes",
+  "sdk": "Meet Hour External API script (embed) + Meet Hour REST API and Stripe Checkout over HTTPS with Drupal's HTTP client, Guzzle (server)",
+  "embed": "the Meet Hour External API script (`external_api.min.js`)",
+  "run": [
+    "# Your own Drupal 11 site (installed at the domain root): add the module and enable it",
+    "cp -r web/meethour_kit /path/to/drupal/web/modules/custom/",
+    "cp web/kit.config.json /path/to/drupal/web/modules/custom/meethour_kit/",
+    "cd /path/to/drupal && vendor/bin/drush pm:install meethour_kit -y",
+    "# Settings: $settings['meethour_kit']['MEETHOUR_CLIENT_ID'] = '...'; and the other .env names in settings.php (see web/README.md)"
+  ],
+  "test": [
+    "cd web && docker run --rm -v \"$PWD\":/app -w /app drupal:11.5-php8.4-apache sh docker/run-tests.sh"
+  ],
+  "client": "web/meethour_kit/src/Kit/MeetHour.php",
+  "store": "the Drupal site's own database through Drupal's database API (tables `meethour_kit_*`; in Docker SQLite, `/var/lib/meethour-kit/drupal.sqlite` in the `kit-data` volume)",
+  "env": [
+    "# Drupal admin made on the first start (/user/login; the kit itself does not need it). Empty password: a random one, printed once in docker compose logs web",
+    "DRUPAL_ADMIN_USER=admin",
+    "DRUPAL_ADMIN_PASSWORD=",
+    "DRUPAL_ADMIN_EMAIL=admin@example.com"
+  ],
+  "compose": {
+    "volumes": [
+      "kit-data:/var/lib/meethour-kit"
+    ]
+  },
+  "ci": {
+    "image": "drupal:11.5-php8.4-apache",
+    "setup": [],
+    "steps": [
+      "sh docker/run-tests.sh"
+    ]
+  },
+  "limits": [
+    "The module takes over the site's front page (\"/\" shows /kit) and the paths /book, /visit, /host, /themes, /api/kit and /api/webhooks (Drupal's own pages, /user and /admin keep working). Drupal must be installed at the domain root, because the kit's pages and the mobile app call /api/kit/* there.",
+    "Kit pages are whole pages of their own (the kit's look in every theme, light and dark); they do not use the active Drupal theme."
+  ]
+}

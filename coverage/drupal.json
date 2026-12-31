@@ -1,0 +1,86 @@
+{
+  "stack": "drupal",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "7f008f7",
+      "tree": "af365b640cbfd6f3",
+      "dirty": false,
+      "date": "2026-12-31T23:07:28.622Z"
+    },
+    "useCases": {
+      "value": {
+        "telehealth": true,
+        "booking": true,
+        "classroom": true,
+        "webinar": true,
+        "support": true,
+        "interviews": true,
+        "paid-sessions": true,
+        "sales-demos": true,
+        "town-hall": true,
+        "virtual-tours": true,
+        "field-help": true,
+        "live-shopping": true,
+        "marketplace": true,
+        "citizen-services": true,
+        "team-meetings": true,
+        "fundraising": true,
+        "white-label": true,
+        "quality-review": true
+      },
+      "commit": "7f008f7",
+      "tree": "af365b640cbfd6f3",
+      "dirty": false,
+      "date": "2026-12-31T23:09:13.018Z"
+    },
+    "themes": {
+      "value": {
+        "education": true,
+        "elearning": true,
+        "hospital": true,
+        "clinic": true,
+        "dental": true,
+        "therapy": true,
+        "yoga": true,
+        "fitness": true,
+        "corporate": true,
+        "coaching": true,
+        "legal": true,
+        "nonprofit": true,
+        "faith": true,
+        "events": true,
+        "restaurant": true,
+        "realestate": true,
+        "salon": true,
+        "travel": true,
+        "petcare": true,
+        "music": true,
+        "kids": true,
+        "tech": true,
+        "my-brand": true
+      },
+      "commit": "7f008f7",
+      "tree": "af365b640cbfd6f3",
+      "dirty": false,
+      "date": "2026-12-31T23:13:35.695Z"
+    },
+    "overflow": {
+      "value": 0,
+      "commit": "7f008f7",
+      "tree": "af365b640cbfd6f3",
+      "dirty": false,
+      "date": "2026-12-31T23:26:39.713Z",
+      "note": "TOTAL 0 at 390/768/1024/1280/1440/1920 px, light and dark, on a kit from scripts/create-kit.mjs (docker compose, fresh site per use case): /, /book, /host, /host?tab=orders (signed in), waiting room, visit, and /host/session/<id>/observe for quality-review; use cases telehealth, classroom, webinar, support, paid-sessions, live-shopping, fundraising, quality-review. Demo tokens from the stand-in (scripts/verify/mock-demo-token.mjs): the live demo service is not deployed yet"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "7f008f7",
+      "tree": "af365b640cbfd6f3",
+      "dirty": false,
+      "date": "2026-12-31T23:30:03.833Z",
+      "note": "Looked at 390 and 1280 px, light and dark (stand-in demo tokens), for paid-sessions, live-shopping and quality-review in the clinic theme: home (hero photo, theme texts, shop panel with test-payment note), waiting room and visit (payment step: Seat $25.00, Not paid yet, Pay, test-payment note; demo note), visit with the meeting frame and the compact shop, host dashboard (tabs, Paid/Not paid yet badges, Webinar plan badge, Orders tab with paid orders), Observe silently page (ghost view, demo visible-observer note). Same look as the WordPress and Laravel kits; nothing cut off, dark mode readable"
+    }
+  },
+  "kind": "web"
+}

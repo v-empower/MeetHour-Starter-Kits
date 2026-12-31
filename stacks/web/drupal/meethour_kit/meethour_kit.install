@@ -1,0 +1,130 @@
+<?php
+
+/**
+ * @file
+ * The kit's tables, and the site's front page while the module is installed.
+ */
+
+/**
+ * Implements hook_schema().
+ *
+ * The kit's data (src/Kit/Store.php): sessions, bookings, orders, received webhooks and small settings. Times are
+ * ISO-8601 UTC text (2026-12-30T10:00:00.000Z), amounts integers in minor units (cents).
+ */
+function meethour_kit_schema(): array {
+  $id = ['type' => 'varchar_ascii', 'length' => 32, 'not null' => TRUE];
+  $time = ['type' => 'varchar_ascii', 'length' => 32, 'not null' => TRUE];
+  $optionalTime = ['type' => 'varchar_ascii', 'length' => 32, 'not null' => FALSE];
+  $hash = ['type' => 'varchar_ascii', 'length' => 64, 'not null' => TRUE, 'description' => 'SHA-256 of the private token; the token itself is never stored.'];
+
+  $schema['meethour_kit_sessions'] = [
+    'description' => 'One meeting: a booked slot, a class, a webinar or a queue call.',
+    'fields' => [
+      'id' => $id,
+      'title' => ['type' => 'varchar', 'length' => 255, 'not null' => TRUE],
+      'kind' => ['type' => 'varchar_ascii', 'length' => 16, 'not null' => TRUE, 'description' => 'slot, group, webinar or queue.'],
+      'starts_at' => $time,
+      'duration_min' => ['type' => 'int', 'not null' => TRUE],
+      'capacity' => ['type' => 'int', 'not null' => TRUE],
+      'status' => ['type' => 'varchar_ascii', 'length' => 16, 'not null' => TRUE, 'default' => 'scheduled', 'description' => 'scheduled, live or ended.'],
+      'created_at' => $time,
+      'meeting_id' => ['type' => 'varchar', 'length' => 128, 'not null' => FALSE, 'description' => 'The Meet Hour meeting (never sent to browsers).'],
+      'passcode' => ['type' => 'varchar', 'length' => 64, 'not null' => FALSE],
+      'demo_expires_at' => $optionalTime,
+    ],
+    'primary key' => ['id'],
+    'indexes' => ['starts_at' => ['starts_at'], 'meeting_id' => ['meeting_id']],
+  ];
+  $schema['meethour_kit_bookings'] = [
+    'description' => "One guest's place in a session.",
+    'fields' => [
+      'id' => $id,
+      'session_id' => $id,
+      'name' => ['type' => 'varchar', 'length' => 128, 'not null' => TRUE],
+      'email' => ['type' => 'varchar', 'length' => 254, 'not null' => TRUE, 'default' => ''],
+      'notes' => ['type' => 'varchar', 'length' => 1024, 'not null' => TRUE, 'default' => ''],
+      'status' => ['type' => 'varchar_ascii', 'length' => 16, 'not null' => TRUE, 'default' => 'booked', 'description' => 'booked, waiting, admitted, joined, left or cancelled.'],
+      'created_at' => $time,
+      'updated_at' => $time,
+      'token_hash' => $hash,
+      'payment_status' => ['type' => 'varchar_ascii', 'length' => 8, 'not null' => TRUE, 'default' => 'none', 'description' => 'none, unpaid or paid.'],
+      'amount' => ['type' => 'int', 'not null' => FALSE],
+      'currency' => ['type' => 'varchar_ascii', 'length' => 3, 'not null' => FALSE],
+      'checkout_id' => ['type' => 'varchar_ascii', 'length' => 255, 'not null' => FALSE, 'description' => 'The Stripe Checkout Session (never sent out).'],
+      'paid_at' => $optionalTime,
+    ],
+    'primary key' => ['id'],
+    'indexes' => ['session_id' => ['session_id'], 'status' => ['status']],
+  ];
+  $schema['meethour_kit_orders'] = [
+    'description' => 'One purchase of a product (live shopping, fundraising donations).',
+    'fields' => [
+      'id' => $id,
+      'product_id' => ['type' => 'varchar', 'length' => 64, 'not null' => TRUE],
+      'product_name' => ['type' => 'varchar', 'length' => 255, 'not null' => TRUE],
+      'quantity' => ['type' => 'int', 'not null' => TRUE],
+      'amount' => ['type' => 'int', 'not null' => TRUE],
+      'currency' => ['type' => 'varchar_ascii', 'length' => 3, 'not null' => TRUE],
+      'buyer_name' => ['type' => 'varchar', 'length' => 128, 'not null' => TRUE],
+      'buyer_email' => ['type' => 'varchar', 'length' => 254, 'not null' => TRUE],
+      'status' => ['type' => 'varchar_ascii', 'length' => 8, 'not null' => TRUE, 'default' => 'unpaid', 'description' => 'unpaid or paid.'],
+      'created_at' => $time,
+      'paid_at' => $optionalTime,
+      'token_hash' => $hash,
+      'checkout_id' => ['type' => 'varchar_ascii', 'length' => 255, 'not null' => FALSE],
+    ],
+    'primary key' => ['id'],
+    'indexes' => ['created_at' => ['created_at']],
+  ];
+  $schema['meethour_kit_webhook_events'] = [
+    'description' => 'Webhooks received from Meet Hour (signature checked), the latest 200.',
+    'fields' => [
+      'seq' => ['type' => 'serial', 'not null' => TRUE],
+      'event_id' => ['type' => 'varchar', 'length' => 128, 'not null' => TRUE],
+      'type' => ['type' => 'varchar', 'length' => 64, 'not null' => TRUE],
+      'meeting_id' => ['type' => 'varchar', 'length' => 128, 'not null' => TRUE, 'default' => ''],
+      'received_at' => $time,
+      'verified' => ['type' => 'int', 'size' => 'tiny', 'not null' => TRUE, 'default' => 1],
+      'data' => ['type' => 'text', 'size' => 'big', 'not null' => FALSE],
+    ],
+    'primary key' => ['seq'],
+  ];
+  $schema['meethour_kit_settings'] = [
+    'description' => "Small JSON values by name: sample data added, the host's Meeting settings, the Meet Hour access token.",
+    'fields' => [
+      'name' => ['type' => 'varchar_ascii', 'length' => 191, 'not null' => TRUE],
+      'value' => ['type' => 'text', 'size' => 'big', 'not null' => FALSE],
+    ],
+    'primary key' => ['name'],
+  ];
+
+  return $schema;
+}
+
+/**
+ * Implements hook_install().
+ *
+ * The kit's home page becomes the site's front page ("/" shows /kit); the previous front page comes back on uninstall.
+ */
+function meethour_kit_install(bool $is_syncing): void {
+  if ($is_syncing) {
+    return;
+  }
+  $site = \Drupal::configFactory()->getEditable('system.site');
+  \Drupal::state()->set('meethour_kit.previous_front', (string) $site->get('page.front'));
+  $site->set('page.front', '/kit')->save();
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function meethour_kit_uninstall(bool $is_syncing): void {
+  if ($is_syncing) {
+    return;
+  }
+  $site = \Drupal::configFactory()->getEditable('system.site');
+  if ($site->get('page.front') === '/kit') {
+    $site->set('page.front', \Drupal::state()->get('meethour_kit.previous_front') ?: '/user/login')->save();
+  }
+  \Drupal::state()->delete('meethour_kit.previous_front');
+}
