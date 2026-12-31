@@ -7,7 +7,7 @@ import { expect, test, type AppWindow } from './app';
 const scheme = (process.env.KIT_SCHEME === 'dark' ? 'dark' : 'light') as 'light' | 'dark';
 
 async function book(app: AppWindow, flow: 'one_to_one' | 'group' | 'queue' | 'webinar'): Promise<void> {
-  await app.click('[data-testid="cta"]');
+  if (!(await app.exists('[data-testid="book-form"]'))) await app.click('[data-testid="cta"]');
   await app.text('[data-testid="book-form"]');
   if (flow === 'one_to_one') await app.click('[data-testid="slots"] .slot:not([disabled])');
   if (flow === 'group' || flow === 'webinar') await app.text('[data-testid="sessions"]');
@@ -148,6 +148,6 @@ test('security: the core calls the kit server only, the CSP blocks other scripts
     const f = document.createElement('iframe'); f.src = 'https://example.com/'; document.body.append(f);
     await new Promise((r) => setTimeout(r, 1500));
     s.remove(); f.remove();
-    return (window.__kitCspViolations || []).map((v) => v.directive.split(' ')[0]);`);
+    return (window.__kitCspViolations || []).map((v) => v.directive.split(' ')[0].replace(/-elem$/, ''));`);
   expect(blocked).toEqual(expect.arrayContaining(['script-src', 'frame-src']));
 });

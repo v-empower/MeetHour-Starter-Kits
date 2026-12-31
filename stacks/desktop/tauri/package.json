@@ -25,7 +25,6 @@
   "devDependencies": {
     "@playwright/test": "^1.66.1",
     "@tauri-apps/cli": "~2.13.1",
-    "@types/feather-icons": "^4.29.4",
     "@types/node": "^24.10.1",
     "happy-dom": "^21.0.4",
     "typescript": "~5.9.3",

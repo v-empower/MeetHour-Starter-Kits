@@ -37,5 +37,15 @@
       "rust"
     ]
   },
-  "limits": []
+  "limits": [
+    "The meeting runs the Meet Hour web conference inside the app window (WKWebView on macOS) with the External API script, not a Meet Hour mobile SDK. Of join.conference.featureFlags it acts on the pre-join page and invite (they go into configOverwrite); recording, live streaming, tile view, shared video and the toolbox follow the toolbar (configOverwrite.toolbarButtons = join.conference.toolbar).",
+    "Camera and microphone: WebKit asks macOS before the app's own rule (the meeting's https address only) applies, so the first meeting shows the macOS prompt for the camera and microphone; until the person allows the app (System Settings › Privacy & Security), the meeting opens without them. A test machine with nobody to answer the prompt (CI) cannot check the camera: the window tests check that the meeting frame opens.",
+    "Stripe Checkout opens in the system browser and returns to the kit's web page (Stripe's return address must be on KIT_PUBLIC_URL), so the person switches back to the app, which then asks for the booking or order again. Test payments need no browser.",
+    "Observe silently opens the meeting with the token's read-only (ghost) buttons, microphone and camera off, and invite, recording and live streaming off; the observer is hidden only with Meet Hour's Ghost mode (live mode, a plan with Ghost mode). In demo mode the observer is visible and the meeting bar says so.",
+    "Meeting settings, contacts, recordings and webhooks are on the kit's web host dashboard (/host), which the app opens in the browser; the app's host screen has the waiting list, Admit, Start, Observe silently, orders, the plan badge and new classes and webinars.",
+    "The window's Content Security Policy allows meetings from https://meethour.io; a white-label kit whose meetings run on its own conference domain asks once to allow that domain, and the app restarts. Images come from the kit server only (the theme photo); product or brand images on other addresses are not shown.",
+    "Built and checked on macOS (WKWebView). Windows (WebView2) and Linux (WebKitGTK) builds use the same code but were not checked; the camera and microphone rule there is \"only while a meeting is open\" (no per-address check).",
+    "The macOS build is unsigned: macOS asks before opening it the first time (right-click › Open). Sign and notarise it with your Apple Developer ID for distribution (desktop/README.md).",
+    "Playwright has no Tauri driver and macOS has no WebDriver for WKWebView: the window tests drive the real window through a control port that only the e2e debug build has (src-tauri/src/e2e.rs)."
+  ]
 }

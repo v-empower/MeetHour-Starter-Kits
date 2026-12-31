@@ -49,6 +49,11 @@ export function loadExternalApi(join: Join): Promise<ExternalApiClass> {
 
 const clock = (d: Date) => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
+/** External API events the app notes (the conference's own names). */
+export const MEETING_EVENTS = ['prejoinScreenLoaded', 'videoConferenceJoined', 'videoConferenceLeft', 'readyToClose', 'errorOccurred', 'cameraError', 'micError', 'browserSupport'];
+const meetingLog: { event: string; at: string; data?: string }[] = [];
+(window as unknown as { __kitMeetingEvents: typeof meetingLog }).__kitMeetingEvents = meetingLog;
+
 interface StageOptions {
   title: string;
   leaveLabel?: string;
@@ -81,6 +86,12 @@ function meetingStage(ctx: ScreenContext, join: Join, opts: StageOptions): HTMLE
   const sidePanel = h('aside', { class: 'meeting-side', hidden: true, 'aria-label': opts.side?.label ?? '' });
   let meeting: ExternalApi | null = null;
   let ended = false;
+  const note = (event: string, data?: unknown) => {
+    let text = '';
+    try { text = data === undefined ? '' : JSON.stringify(data).slice(0, 300); } catch { /* not JSON */ }
+    meetingLog.push({ event, at: new Date().toISOString(), ...(text ? { data: text } : {}) });
+    frameBox.dataset.meeting = event;
+  };
   const close = () => {
     try { meeting?.dispose?.(); } catch { /* already closed */ }
     meeting = null;
@@ -125,7 +136,13 @@ function meetingStage(ctx: ScreenContext, join: Join, opts: StageOptions): HTMLE
       if (!ctx.alive() || ended) return;
       meeting = new MeetHourExternalAPI(domain, { ...options, parentNode: frameBox, width: '100%', height: '100%' });
       const frame = frameBox.querySelector('iframe');
-      if (frame) frame.style.display = 'block';
+      if (frame) {
+        frame.style.display = 'block';
+        frame.addEventListener('load', () => note('frameLoaded'));
+      }
+      // What the meeting reports (the pre-join screen, joined, errors), on the frame's data-meeting attribute and in
+      // window.__kitMeetingEvents, for support and for the window tests.
+      for (const event of MEETING_EVENTS) meeting.on?.(event, (data: unknown) => note(event, data));
       meeting.on?.('videoConferenceJoined', () => { if (!endsAt) sub.textContent = ''; });
       meeting.on?.('readyToClose', () => end('left'));
     })

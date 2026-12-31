@@ -121,8 +121,10 @@ export function startApp(root: HTMLElement): { render: () => void; go: (path: st
       onDispose: (fn) => { cleanups.push(fn); },
       poll(fn, ms) {
         let running = false;
+        // A desktop window keeps checking while it is behind other windows (macOS reports an occluded window as
+        // hidden): the waiting room still opens the meeting when the host lets the guest in.
         const tick = async () => {
-          if (!alive || running || document.visibilityState === 'hidden') return;
+          if (!alive || running) return;
           running = true;
           try { await fn(); } finally { running = false; }
         };

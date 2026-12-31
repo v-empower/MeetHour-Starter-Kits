@@ -2,7 +2,9 @@
 // and the building blocks every screen uses (cards, buttons, fields, badges, alerts), with the web kit's classes so
 // kit.css styles them. No innerHTML with outside text anywhere: texts are text nodes, styles go through the CSSOM (the
 // window's Content Security Policy allows no inline styles or scripts).
-import feather from 'feather-icons';
+// The icons' SVG markup (name → inner SVG) from the feather-icons package (MIT licence): the data file only, so no
+// library code that probes the global object with eval (which the CSP blocks) ends up in the app.
+import icons from 'feather-icons/dist/icons.json';
 
 type Child = Node | string | number | null | undefined | false | Child[];
 type Props = Record<string, unknown> | null | undefined;
@@ -56,9 +58,9 @@ export function icon(name: string, size = 22, label?: string): HTMLSpanElement {
     svg.setAttribute('role', 'img');
     svg.setAttribute('aria-label', label);
   } else svg.setAttribute('aria-hidden', 'true');
-  // The markup comes from the feather-icons package built into the app (MIT licence), never from a server.
-  const icons = feather.icons as Record<string, { contents: string }>;
-  const markup = (icons[name] ?? icons.circle).contents;
+  // The markup is built into the app, never from a server.
+  const all = icons as Record<string, string>;
+  const markup = all[name] ?? all.circle;
   const parsed = new DOMParser().parseFromString(`<svg xmlns="${SVG}">${markup}</svg>`, 'image/svg+xml');
   for (const node of Array.from(parsed.documentElement.childNodes)) svg.append(document.importNode(node, true));
   return h('span', { class: 'ic', 'aria-hidden': label ? null : 'true' }, svg);

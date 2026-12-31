@@ -18,6 +18,7 @@ mod settings;
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Mutex;
+use tauri::utils::config::BackgroundThrottlingPolicy;
 use tauri::webview::{NewWindowResponse, PermissionKind, PermissionResponse};
 use tauri::{State, WebviewUrl, WebviewWindowBuilder};
 
@@ -160,6 +161,9 @@ pub fn run() {
                 .title(&title)
                 .inner_size(1200.0, 820.0)
                 .min_inner_size(820.0, 600.0)
+                // A meeting, or a waiting room about to open one, keeps running while the window is behind others
+                // (WKWebView otherwise throttles an occluded page's timers and frames; macOS 14+).
+                .background_throttling(BackgroundThrottlingPolicy::Disabled)
                 .on_navigation(navigation_allowed)
                 // window.open / target=_blank from the meeting: https pages open in the system browser, nothing in the app.
                 .on_new_window(|url, _features| {

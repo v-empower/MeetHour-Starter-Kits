@@ -4,8 +4,9 @@
 //! when the meeting closes. On macOS the window's WKWebView asks its UI delegate before any page uses the camera or
 //! microphone (webView:requestMediaCapturePermissionForOrigin:initiatedByFrame:type:decisionHandler:, macOS 12+); the
 //! app answers that question itself: Grant for a frame on https://<meeting host> while the meeting is open, Deny for
-//! everything else. macOS then asks the person once (NSCameraUsageDescription / NSMicrophoneUsageDescription in
-//! Info.plist). On other systems the window's permission handler allows them while a meeting is open.
+//! everything else. macOS asks the person once (NSCameraUsageDescription / NSMicrophoneUsageDescription in
+//! Info.plist); WebKit asks macOS first, so until the person allows the app, no page gets the camera at all.
+//! On other systems the window's permission handler allows them while a meeting is open.
 use std::sync::Mutex;
 
 static MEETING_HOST: Mutex<Option<String>> = Mutex::new(None);
@@ -77,6 +78,9 @@ mod mac {
                 decide as unsafe extern "C-unwind" fn(*mut AnyObject, Sel, *mut AnyObject, *mut AnyObject, *mut WKFrameInfo, isize, *mut block2::Block<dyn Fn(isize)>),
             );
             class_replaceMethod(class, selector, imp, method_getTypeEncoding(method));
+            if cfg!(debug_assertions) {
+                eprintln!("media: the camera and microphone answer is the app's (meeting address only)");
+            }
         }
     }
 }
