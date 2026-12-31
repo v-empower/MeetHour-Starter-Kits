@@ -56,7 +56,9 @@ class KitApiRoutesTest extends TestCase
     {
         $r = $this->book();
         $this->assertSame(['booking', 'session', 'guestToken'], array_keys($r));
-        $this->assertSame(['id', 'sessionId', 'name', 'email', 'notes', 'status', 'createdAt', 'updatedAt'], array_keys($r['booking']));
+        $this->assertSame(['id', 'sessionId', 'name', 'email', 'notes', 'status', 'paymentStatus', 'amount', 'currency', 'createdAt', 'updatedAt'], array_keys($r['booking']));
+        $this->assertSame('none', $r['booking']['paymentStatus']); // telehealth takes no payments
+        $this->assertNull($r['booking']['amount']);
         $this->assertSame('slot', $r['session']['kind']);
         $this->assertSame(0, $r['session']['seatsLeft']);
         $this->assertFalse($r['session']['hasMeeting']);
@@ -95,7 +97,8 @@ class KitApiRoutesTest extends TestCase
             $this->assertArrayHasKey($key, $join, $key);
         }
         $this->assertSame(['toolbar', 'config', 'featureFlags'], array_keys($join['conference']));
-        $this->assertArrayHasKey('chat.enabled', $join['conference']['featureFlags']);
+        $this->assertArrayHasKey('tile-view.enabled', $join['conference']['featureFlags']);
+        $this->assertArrayNotHasKey('chat.enabled', $join['conference']['featureFlags']);
         $this->assertArrayHasKey('prejoinPageEnabled', $join['conference']['config']);
     }
 

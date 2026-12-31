@@ -64,6 +64,10 @@ settings, pay / shop / observe), theme from `GET /api/kit/config`, `apiUrl` / `a
 `X-Host-Code` for the host, `checkoutUrl` opened in the system browser. Android uses the Meet Hour Android SDK pinned
 to 5.0.25; iOS needs `GADApplicationIdentifier` in Info.plist; app id `io.meethour.starterkit`.
 
+**Live Meet Hour only.** Every default, `.env.example`, README and test uses `https://api.meethour.io`, the
+`meethour.io` conference and the live demo service `https://api.meethour.io/api/v1.2/starter-kits/demo/token`; never a
+Meet Hour test or staging address.
+
 ## 3. Develop
 ```bash
 node scripts/create-kit.mjs --in-place --stack <id> --theme clinic --use-case telehealth   # catalog, photos, kit.config.json into the stack

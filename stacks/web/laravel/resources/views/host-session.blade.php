@@ -1,5 +1,6 @@
-{{-- The host's side of a session: joins as moderator (admits from the lobby, ends the meeting for everyone). --}}
-@extends('layout', ['title' => 'Host'])
+{{-- The host's side of a session: joins as moderator (admits from the lobby, ends the meeting for everyone), or, at
+     /host/session/{id}/observe, watches silently with the read-only ghost toolbar (quality review). --}}
+@extends('layout', ['title' => $page['role'] === 'observer' ? ($page['observer']['title'] ?? 'Observing') : 'Host'])
 
 @section('content')
     <div class="page"><div class="wrap">

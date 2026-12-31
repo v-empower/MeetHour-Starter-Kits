@@ -1,0 +1,76 @@
+{#- Home: the theme's banner photo and texts (the same as the dashboard theme), the use case's call to action, the shop
+    (use cases that sell or take gifts), the theme's two feature sections and "How it works". -#}
+{% extends 'layout.html' %}
+
+{% block content %}
+    <section class="hero" style="background-image: url({{ photo }})">
+        <div class="wrap">
+            {% if mode == 'demo' %}
+                <span class="demo-ribbon">● Demo mode: sample data and a 10-minute test meeting</span>
+            {% endif %}
+            <div class="kicker">{{ t['texts']['title'] }}</div>
+            <h1>{{ t['texts']['text1'] }}</h1>
+            <p>{{ t['texts']['text2'] }}</p>
+            <div class="actions">
+                <a class="btn" href="{{ cta }}">{{ fill(u['copy']['cta']) }} →</a>
+                <a class="btn secondary" href="#how">How it works</a>
+            </div>
+        </div>
+    </section>
+
+    {% if shop %}
+        {% with compact = false %}{% include 'partials/shop.html' %}{% endwith %}
+    {% endif %}
+
+    <section class="section surface">
+        <div class="wrap">
+            <h2>{{ t['texts']['features_title'] }}</h2>
+            <p class="lead">{{ t['texts']['features_text'] }}</p>
+            <div class="grid3">
+                {% for item_title, item_text in t['texts']['features'] %}
+                    <article class="card">
+                        <span class="ico">{{ icon((t['featureIcons'] or [])[loop.index0] or 'check') }}</span>
+                        <h3>{{ item_title }}</h3>
+                        <p class="muted">{{ item_text }}</p>
+                    </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="how">
+        <div class="wrap">
+            <h2>How it works</h2>
+            <p class="lead">{{ u['summary'] }}</p>
+            <div class="grid3">
+                {% for item_title, item_text in u['copy']['steps'] %}
+                    <article class="card">
+                        <span class="step-no">{{ loop.index }}</span>
+                        <h3>{{ fill(item_title) }}</h3>
+                        <p class="muted">{{ fill(item_text) }}</p>
+                    </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="section band">
+        <div class="wrap">
+            <h2>{{ t['texts']['video_title'] }}</h2>
+            <p class="lead">{{ t['texts']['video_text'] }}</p>
+            <div class="grid3">
+                {% for item_title, item_text in t['texts']['videofeatures'] %}
+                    <article class="card">
+                        <span class="ico">{{ icon((t['videoFeatureIcons'] or [])[loop.index0] or 'video') }}</span>
+                        <h3>{{ item_title }}</h3>
+                        <p>{{ item_text }}</p>
+                    </article>
+                {% endfor %}
+            </div>
+            <div class="cta-row" style="margin-top: 32px">
+                <p style="margin: 0">{{ t['summary'] }}</p>
+                <a class="btn" href="{{ cta }}">{{ fill(u['copy']['cta']) }}</a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

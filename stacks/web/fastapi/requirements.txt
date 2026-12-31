@@ -1,0 +1,10 @@
+# Meet Hour starter kit: FastAPI web app + kit API (Python 3.11-3.13).
+fastapi>=0.170,<1
+# The server (development and the Docker image).
+uvicorn>=0.50,<1
+# The pages (Jinja2 templates).
+jinja2>=3.1,<4
+# HTTPS calls to the Meet Hour REST API, the demo token service and Stripe Checkout.
+httpx>=0.28,<1
+# Time zone data where the system has none (Windows, slim images).
+tzdata>=2024.1

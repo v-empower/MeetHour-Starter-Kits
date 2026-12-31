@@ -9,9 +9,11 @@ use Tests\TestCase;
 /** Every page renders with the theme and the use case's texts. */
 class PagesTest extends TestCase
 {
+    /** All 18 use cases of the catalog (each flow, and the paid, shop, white-label and observer ones). */
     public static function useCases(): array
     {
-        return [['telehealth'], ['booking'], ['classroom'], ['webinar'], ['support']];
+        return array_map(fn ($k) => [$k], ['telehealth', 'booking', 'classroom', 'webinar', 'support', 'interviews', 'paid-sessions', 'sales-demos', 'town-hall',
+            'virtual-tours', 'field-help', 'live-shopping', 'marketplace', 'citizen-services', 'team-meetings', 'fundraising', 'white-label', 'quality-review']);
     }
 
     #[DataProvider('useCases')]
@@ -56,6 +58,26 @@ class PagesTest extends TestCase
         $this->get('/visit/b_1/waiting')->assertSee('"admit":true', false)->assertSee('"doneText":', false);
         $this->liveMode();
         $this->get('/host')->assertSee('"hint":null', false)->assertSee('"live":true', false)->assertDontSee('Demo mode: sample data');
+    }
+
+    public function test_demo_bookings_say_nothing_is_scheduled_ahead_and_live_hosts_see_scheduled_meetings(): void
+    {
+        $booked = Kit::useCase()['copy']['demo']['booked'];
+        $this->get('/visit/b_1/waiting')->assertOk()->assertSee('"demoNote":"Demo mode: no Meet Hour account is connected', false)
+            ->assertDontSee('"demoNote":null', false);
+        $this->assertStringStartsWith('Demo mode:', $booked);
+        $this->get('/host')->assertSee('"scheduledLabel":"Scheduled on Meet Hour"', false);
+        $this->liveMode();
+        $this->get('/visit/b_1/waiting')->assertSee('"demoNote":null', false);
+    }
+
+    public function test_no_host_or_observer_token_without_the_host_code(): void
+    {
+        $session = $this->getJson('/api/kit/host/overview', $this->signHost())->json('upcoming.0.session.id');
+        $this->postJson("/api/kit/host/sessions/$session/join")->assertStatus(401)->assertJson(['error' => 'host_auth']);
+        $this->postJson("/api/kit/host/sessions/$session/join", [], ['X-Host-Code' => 'wrong'])->assertStatus(401);
+        $this->useCase('quality-review');
+        $this->postJson("/api/kit/host/sessions/$session/observe")->assertStatus(401);
     }
 
     public function test_unknown_pages_are_themed_404s(): void

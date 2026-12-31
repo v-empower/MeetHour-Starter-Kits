@@ -18,6 +18,8 @@ dependencies:
   flutter_secure_storage: ^11.2.0
   feather_icons: ^1.2.1
   intl: ^0.20.2
+  # Stripe Checkout opens in the system browser.
+  url_launcher: ^6.3.2
 
 dev_dependencies:
   flutter_test:

@@ -34,7 +34,7 @@ final joinAnswer = {
     'role': 'guest',
     'demo': true,
     'expiresAt': '2030-01-07T09:10:00Z',
-    'conference': {'toolbar': ['chat'], 'config': {'prejoinPageEnabled': true}, 'featureFlags': {'chat.enabled': true}},
+    'conference': {'toolbar': ['chat'], 'config': {'prejoinPageEnabled': true}, 'featureFlags': {'tile-view.enabled': true}},
   },
 };
 

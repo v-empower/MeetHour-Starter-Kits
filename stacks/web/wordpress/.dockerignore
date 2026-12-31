@@ -1,0 +1,15 @@
+vendor
+tests
+phpunit.xml
+phpcs.xml.dist
+composer.json
+composer.lock
+.phpunit.result.cache
+.phpunit.cache
+.env
+.env.*
+.git
+.idea
+.vscode
+*.log
+README.md

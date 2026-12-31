@@ -97,6 +97,47 @@ void main() {
     });
   });
 
+  group('use case features (catalog 1.1)', () {
+    test('payment, products, observer and white-label', () {
+      expect(fakeKit(useCase: 'paid-calls').useCase.sellsBookings, isTrue);
+      expect(fakeKit(useCase: 'paid-calls').useCase.payment!.price, 2500);
+      expect(fakeKit(useCase: 'paid-calls').useCase.payment!.label, 'Seat');
+      expect(fakeKit(useCase: 'harbor-shop').useCase.sellsProducts, isTrue);
+      expect(fakeKit(useCase: 'harbor-shop').useCase.sellsBookings, isFalse);
+      expect(fakeKit(useCase: 'harbor-review').useCase.observer, isTrue);
+      expect(fakeKit(useCase: 'harbor-brand').useCase.whiteLabel, isTrue);
+      final plain = fakeKit(useCase: 'harbor-visits').useCase;
+      expect([plain.payment, plain.observer, plain.whiteLabel], [null, false, false]);
+    });
+    test('texts for pay, shop, observer and plan; defaults when the catalog has none (1.0)', () {
+      final give = fakeKit(useCase: 'harbor-give').copy;
+      expect(give.shop['buy'], 'Give');
+      expect(give.shop['title'], 'Give');
+      expect(fakeKit(useCase: 'paid-calls').fill(fakeKit(useCase: 'paid-calls').copy.pay['button'], {'amount': r'$25.00'}), r'Pay $25.00');
+      final old = fakeKit(useCase: 'harbor-visits').copy; // no pay/shop/observer/plan texts in this fixture use case
+      expect(old.pay['test'], 'Test payment: no money is taken.');
+      expect(old.shop['buy'], 'Buy');
+      expect(old.observer['button'], 'Observe silently');
+      expect(old.plan['webinar'], 'Needs the Meet Hour Webinar plan in live mode');
+      expect(old.demo['scheduled'], 'Scheduled on Meet Hour');
+      expect(old.demo['booked'], startsWith('Demo mode: no Meet Hour account is connected'));
+    });
+    test('the real catalog: every use case reads, and the 1.1 features are where the contract puts them', () {
+      final json = realCatalogJson();
+      if (json == null) return markTestSkipped('No catalog: run node scripts/create-kit.mjs --in-place');
+      final u = Catalog.fromJson(json).useCases;
+      expect(u, hasLength(18));
+      expect([for (final e in u.entries) if (e.value.sellsBookings) e.key]..sort(), ['marketplace', 'paid-sessions']);
+      expect([for (final e in u.entries) if (e.value.sellsProducts) e.key]..sort(), ['fundraising', 'live-shopping']);
+      expect([for (final e in u.entries) if (e.value.observer) e.key], ['quality-review']);
+      expect([for (final e in u.entries) if (e.value.whiteLabel) e.key], ['white-label']);
+      expect(u['fundraising']!.copy.shop['buy'], 'Give');
+      for (final uc in u.values) {
+        expect(uc.copy.pay['button'], contains('{amount}'), reason: uc.key);
+      }
+    });
+  });
+
   group('kit API address', () {
     KitConfig config(Map<String, dynamic> j) => KitConfig.fromJson(j);
     test('simulator defaults on the web stack port', () {

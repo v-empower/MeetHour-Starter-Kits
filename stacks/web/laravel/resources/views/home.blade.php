@@ -1,5 +1,5 @@
 {{-- Home: the theme's banner photo and texts (the same as the dashboard theme), the use case's call to action,
-     the theme's two feature sections and "How it works". --}}
+     the shop (use cases that sell or take gifts), the theme's two feature sections and "How it works". --}}
 @extends('layout')
 
 @php
@@ -24,6 +24,10 @@
             </div>
         </div>
     </section>
+
+    @if ($shop)
+        @include('partials.shop', ['shop' => $shop, 'compact' => false])
+    @endif
 
     <section class="section surface">
         <div class="wrap">

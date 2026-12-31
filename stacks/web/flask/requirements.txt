@@ -1,0 +1,8 @@
+# Meet Hour starter kit: Flask web app + kit API (Python 3.10-3.13).
+Flask>=3.1,<4
+# HTTPS calls to the Meet Hour REST API and Stripe Checkout.
+requests>=2.32,<3
+# The production server in the Docker image.
+gunicorn>=23,<24
+# Time zone data where the system has none (Windows, slim images).
+tzdata>=2024.1

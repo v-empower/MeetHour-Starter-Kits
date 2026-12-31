@@ -1,7 +1,7 @@
 <?php
 
-// The kit API (contract/kit-api.md) under /api/kit, and the Meet Hour webhook receiver. The web pages and the
-// mobile app both call it. JSON in and out; errors are { error, message }.
+// The kit API (contract/kit-api.md, 1.1) under /api/kit, and the Meet Hour and Stripe webhook receivers. The web pages
+// and the mobile app both call it. JSON in and out; errors are { error, message }.
 
 use App\Http\Controllers\KitApiController as Kit;
 use App\Http\Controllers\WebhookController;
@@ -19,6 +19,10 @@ Route::prefix('kit')->group(function () use ($id) {
     Route::get('bookings/{id}', [Kit::class, 'booking'])->where('id', $id);
     Route::post('bookings/{id}/checkin', [Kit::class, 'checkin'])->where('id', $id);
     Route::post('bookings/{id}/join', [Kit::class, 'join'])->where('id', $id);
+    Route::post('bookings/{id}/pay', [Kit::class, 'pay'])->where('id', $id);
+    Route::get('products', [Kit::class, 'products']);
+    Route::post('orders', [Kit::class, 'createOrder']);
+    Route::get('orders/{id}', [Kit::class, 'order'])->where('id', $id);
 
     Route::post('host/login', [Kit::class, 'hostLogin'])->middleware('throttle:30,1');
     Route::post('host/logout', [Kit::class, 'hostLogout']);
@@ -28,6 +32,7 @@ Route::prefix('kit')->group(function () use ($id) {
         Route::post('sessions', [Kit::class, 'createSession']);
         Route::post('bookings/{id}/admit', [Kit::class, 'admit'])->where('id', $id);
         Route::post('sessions/{id}/join', [Kit::class, 'hostJoin'])->where('id', $id);
+        Route::post('sessions/{id}/observe', [Kit::class, 'hostObserve'])->where('id', $id);
         Route::get('contacts', [Kit::class, 'contacts']);
         Route::get('recordings', [Kit::class, 'recordings']);
         Route::post('webhook-test', [Kit::class, 'webhookTest']);
@@ -41,3 +46,4 @@ Route::prefix('kit')->group(function () use ($id) {
 });
 
 Route::post('webhooks/meethour', WebhookController::class);
+Route::post('webhooks/stripe', [WebhookController::class, 'stripe']);

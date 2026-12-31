@@ -3,6 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { randomBytes } from 'node:crypto';
+import { setting } from './kit';
 
 export type SessionKind = 'slot' | 'group' | 'webinar' | 'queue';
 
@@ -69,7 +70,7 @@ export interface WebhookEvent {
 export interface Db { sessions: Session[]; bookings: Booking[]; events: WebhookEvent[]; orders?: Order[]; seeded: string | null; settings?: { conference?: unknown } }
 
 export function storePath(): string {
-  return process.env.KIT_STORE_PATH || join(process.cwd(), 'data', 'kit-store.json');
+  return setting('KIT_STORE_PATH') || join(process.cwd(), 'data', 'kit-store.json');
 }
 
 export function load(): Db {

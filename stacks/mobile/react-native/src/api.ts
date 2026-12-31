@@ -1,7 +1,8 @@
-// Kit API client (contract/kit-api.md). The app talks to the kit's web backend only: guest calls carry the booking's
-// private token (X-Booking-Token), host calls the host code (X-Host-Code). Every failure becomes a KitApiError with a
-// code the screens can act on: the API's own `error` ("not_admitted", "demo_unavailable", "host_auth" ...), or
-// "network" when the server could not be reached at all (with the URL that was tried).
+// Kit API client (contract/kit-api.md, 1.1). The app talks to the kit's web backend only: guest calls carry the
+// booking's private token (X-Booking-Token), order look-ups the order's token (X-Order-Token), host calls the host code
+// (X-Host-Code). Every failure becomes a KitApiError with a code the screens can act on: the API's own `error`
+// ("not_admitted", "payment_required", "plan_required", "demo_unavailable", "host_auth" ...), or "network" when the
+// server could not be reached at all (with the URL that was tried).
 import type { Catalog, ConfigOption, Theme, UseCase } from './kit';
 
 export type Mode = 'demo' | 'live';
@@ -10,24 +11,46 @@ export interface Session {
   id: string; title: string; kind: 'slot' | 'group' | 'webinar' | 'queue'; startsAt: string; durationMin: number;
   capacity: number; seatsLeft: number; status: 'scheduled' | 'live' | 'ended'; hasMeeting: boolean;
 }
+export type PaymentStatus = 'none' | 'unpaid' | 'paid';
 export interface Booking {
   id: string; sessionId: string; name: string; email: string; notes: string;
-  status: 'booked' | 'waiting' | 'admitted' | 'joined' | 'left' | 'cancelled'; createdAt: string; updatedAt: string;
+  status: 'booked' | 'waiting' | 'admitted' | 'joined' | 'left' | 'cancelled';
+  /** Paid bookings (use cases with payment.mode "booking"): "unpaid" until paid; "none" for use cases without payments. */
+  paymentStatus?: PaymentStatus; amount?: number; currency?: string;
+  createdAt: string; updatedAt: string;
+}
+/** A product a use case sells (live shopping) or a gift (fundraising). Amounts in minor units (cents). */
+export interface Product { id: string; name: string; description?: string; price: number; currency: string; imageUrl?: string }
+/** One purchase of a product. */
+export interface Order {
+  id: string; productId: string; productName: string; quantity: number; amount: number; currency: string;
+  buyerName: string; buyerEmail: string; status: 'unpaid' | 'paid'; createdAt: string; paidAt: string | null;
+}
+/** GET /api/kit/config › payments: how this use case takes payments, null when it takes none. */
+export interface Payments {
+  provider: 'stripe' | 'test'; mode: 'booking' | 'products' | null; price?: number | null; currency?: string | null; label?: string | null;
 }
 export interface Join {
   domain: string; meetingId: string; jwt: string; passcode: string; apiKey?: string; displayName: string;
-  role: 'host' | 'guest'; demo: boolean; expiresAt?: string; scriptUrl?: string; apiBase?: string;
+  role: 'host' | 'guest' | 'observer'; demo: boolean; expiresAt?: string; scriptUrl?: string; apiBase?: string;
   conference?: { toolbar?: string[]; config?: Record<string, unknown>; featureFlags?: Record<string, unknown> };
+  joinUrl?: string;
+  /** Observer joins in demo mode: the demo token has no ghost mode, so the observer is visible to the others. */
+  observerVisible?: boolean;
 }
 export interface WebhookEvent { id: string; type: string; meetingId: string; receivedAt: string; verified?: boolean; data?: unknown }
 export interface ServerConfig {
   mode: Mode; appName?: string; theme: Theme; useCase: UseCase; conference: { domain: string }; hostCodeHint: string | null;
+  /** 1.1: absent on 1.0 servers, null when the use case takes no payments. */
+  payments?: Payments | null;
 }
 export interface Slot { startsAt: string; available: boolean }
 export interface Overview {
   waiting: { booking: Booking; session: Session }[];
   upcoming: { session: Session; bookings: Booking[] }[];
   events: WebhookEvent[];
+  /** 1.1: the latest orders (use cases that sell); absent on 1.0 servers. */
+  orders?: Order[];
   mode: Mode;
 }
 export interface ConferenceSettings {
@@ -60,11 +83,35 @@ export class KitApiError extends Error {
 export const isUnreachable = (e: unknown): e is KitApiError => e instanceof KitApiError && (e.code === 'network' || e.code === 'timeout');
 export const isDemoUnavailable = (e: unknown): e is KitApiError => e instanceof KitApiError && e.code === 'demo_unavailable';
 export const isHostAuth = (e: unknown): e is KitApiError => e instanceof KitApiError && (e.code === 'host_auth' || e.status === 401);
+/** 402 payment_required: the booking must be paid before joining. */
+export const isPaymentRequired = (e: unknown): e is KitApiError =>
+  e instanceof KitApiError && (e.code === 'payment_required' || (e.status === 402 && e.code !== 'plan_required'));
+/** 402 plan_required (live mode): the Meet Hour account lacks the plan this use case needs (body.plan). */
+export const isPlanRequired = (e: unknown): e is KitApiError => e instanceof KitApiError && e.code === 'plan_required';
+
+/** "Webinar" from "webinar": the plan's name as Meet Hour writes it. */
+export const planName = (plan: unknown): string =>
+  typeof plan === 'string' && plan ? plan.charAt(0).toUpperCase() + plan.slice(1) : '';
+
+/** A clear sentence for plan_required, whatever the server put in message. */
+export function planRequiredMessage(e: KitApiError): string {
+  const name = planName(e.body.plan);
+  const fromServer = e.message && !/^The kit server answered/.test(e.message) ? e.message : '';
+  return fromServer || (name ? `This needs the Meet Hour ${name} plan.` : 'This needs a Meet Hour plan with this feature.');
+}
+
+/** The text to show for a failed call: plan_required and payment_required get clear sentences. */
+export function errorMessage(e: unknown): string {
+  if (isPlanRequired(e)) return planRequiredMessage(e);
+  if (isPaymentRequired(e)) return e.message && !/^The kit server answered/.test(e.message) ? e.message : 'Please pay to join.';
+  return e instanceof Error ? e.message : String(e);
+}
 
 export interface RequestOptions {
   method?: 'GET' | 'POST';
   body?: unknown;
   bookingToken?: string | null;
+  orderToken?: string | null;
   hostCode?: string | null;
   timeoutMs?: number;
 }
@@ -101,6 +148,7 @@ export function createClient({ baseUrl, fetch: fetchImpl = globalThis.fetch, tim
     const headers: Record<string, string> = { Accept: 'application/json' };
     if (opts.body !== undefined || method === 'POST') headers['Content-Type'] = 'application/json';
     if (opts.bookingToken) headers['X-Booking-Token'] = opts.bookingToken;
+    if (opts.orderToken) headers['X-Order-Token'] = opts.orderToken;
     if (opts.hostCode) headers['X-Host-Code'] = opts.hostCode;
 
     const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -164,12 +212,24 @@ export function createClient({ baseUrl, fetch: fetchImpl = globalThis.fetch, tim
       post<{ booking: Booking }>(`/api/kit/bookings/${id(bookingId)}/checkin`, {}, guest(token)),
     join: (bookingId: string, token: string | null | undefined) =>
       post<{ join: Join }>(`/api/kit/bookings/${id(bookingId)}/join`, {}, guest(token)),
+    /** Stripe: { booking, checkoutUrl } (open it in the browser); test payments: { booking } paid at once. */
+    pay: (bookingId: string, token: string | null | undefined, returnUrl?: string) =>
+      post<{ booking: Booking; checkoutUrl?: string | null }>(`/api/kit/bookings/${id(bookingId)}/pay`, returnUrl ? { returnUrl } : {}, guest(token)),
+    products: () => request<{ products: Product[] }>('/api/kit/products'),
+    /** 201 { order, orderToken, checkoutUrl? }: keep orderToken, it is the only key to the order. */
+    order: (body: { productId: string; quantity?: number; name: string; email: string; returnUrl?: string }) =>
+      post<{ order: Order; orderToken: string; checkoutUrl?: string | null }>('/api/kit/orders', body),
+    getOrder: (orderId: string, orderToken: string | null | undefined) =>
+      request<{ order: Order }>(`/api/kit/orders/${id(orderId)}`, { orderToken: orderToken ?? '' }),
     host: {
       login: (code: string) => post<{ ok: true }>('/api/kit/host/login', { code }),
       overview: (code: string) => request<Overview>('/api/kit/host/overview', host(code)),
       admit: (code: string, bookingId: string) => post<{ booking: Booking }>(`/api/kit/host/bookings/${id(bookingId)}/admit`, {}, host(code)),
       join: (code: string, sessionId: string, name?: string) =>
         post<{ join: Join }>(`/api/kit/host/sessions/${id(sessionId)}/join`, name ? { name } : {}, host(code)),
+      /** Silent observer (use cases with observer: true, else 404): a join with role "observer". */
+      observe: (code: string, sessionId: string, name?: string) =>
+        post<{ join: Join }>(`/api/kit/host/sessions/${id(sessionId)}/observe`, name ? { name } : {}, host(code)),
       createSession: (code: string, body: { title: string; startsAt: string; durationMin: number; capacity: number }) =>
         post<{ session: Session }>('/api/kit/host/sessions', body, host(code)),
       conference: (code: string) => request<ConferenceAnswer>('/api/kit/host/conference', host(code)),

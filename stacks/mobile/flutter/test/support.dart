@@ -1,5 +1,5 @@
 // Test helpers: a kit from the fake catalog (test/fixtures/fake_catalog.json), a fake kit server (http MockClient with
-// routes), a fake meeting launcher, and the app wrapped for widget tests.
+// routes), a fake meeting launcher, a fake browser for Stripe Checkout, and the app wrapped for widget tests.
 import 'dart:convert';
 import 'dart:io';
 
@@ -14,6 +14,7 @@ import 'package:meethour_starter_kit/app_state.dart';
 import 'package:meethour_starter_kit/kit/catalog.dart';
 import 'package:meethour_starter_kit/kit/kit.dart';
 import 'package:meethour_starter_kit/meeting/meeting_launcher.dart';
+import 'package:meethour_starter_kit/payments/checkout.dart';
 import 'package:meethour_starter_kit/storage/kit_store.dart';
 import 'package:meethour_starter_kit/theme.dart';
 
@@ -69,8 +70,28 @@ class FakeServer {
 }
 
 /// GET /api/kit/config for a kit.
-Map<String, dynamic> configAnswer({String mode = 'demo', String? hostCodeHint = 'demo'}) =>
-    {'mode': mode, 'hostCodeHint': hostCodeHint, 'conference': {'domain': 'meethour.io'}};
+Map<String, dynamic> configAnswer({String mode = 'demo', String? hostCodeHint = 'demo', Map<String, dynamic>? payments}) =>
+    {'mode': mode, 'hostCodeHint': hostCodeHint, 'conference': {'domain': 'meethour.io'}, 'payments': payments};
+
+/// GET /api/kit/config `payments` of a paid-bookings kit (test payments unless [provider] is stripe).
+Map<String, dynamic> bookingPayments({String provider = 'test'}) =>
+    {'provider': provider, 'mode': 'booking', 'price': 2500, 'currency': 'USD', 'label': 'Seat'};
+
+/// GET /api/kit/config `payments` of a kit that sells products.
+Map<String, dynamic> productPayments({String provider = 'test'}) =>
+    {'provider': provider, 'mode': 'products', 'price': null, 'currency': 'USD', 'label': null};
+
+/// Stripe Checkout pages the app asked the browser to open.
+class FakeCheckout implements CheckoutOpener {
+  final List<Uri> opened = [];
+  bool result = true;
+
+  @override
+  Future<bool> open(Uri url) async {
+    opened.add(url);
+    return result;
+  }
+}
 
 class FakeLauncher implements MeetingLauncher {
   final List<JoinInfo> opened = [];
@@ -91,11 +112,12 @@ class FakeLauncher implements MeetingLauncher {
   void end() => callbacks?.onTerminated?.call();
 }
 
-KitServices fakeServices(Kit kit, FakeServer server, {FakeLauncher? launcher, MemoryKitStore? store}) => KitServices(
+KitServices fakeServices(Kit kit, FakeServer server, {FakeLauncher? launcher, MemoryKitStore? store, FakeCheckout? checkout}) => KitServices(
       kit: kit,
       api: server.api(),
       store: store ?? MemoryKitStore(),
       meetings: launcher ?? FakeLauncher(),
+      checkout: checkout ?? FakeCheckout(),
     );
 
 /// The whole app with fake services.

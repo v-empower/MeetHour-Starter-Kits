@@ -1,0 +1,55 @@
+{
+  "$comment": "Stack descriptor read by scripts/create-kit.mjs, scripts/package-release.mjs and scripts/stack.mjs (CI). See stacks/README.md.",
+  "id": "wordpress",
+  "kind": "web",
+  "label": "WordPress",
+  "language": "PHP",
+  "version": "7.2",
+  "status": "available",
+  "port": 8080,
+  "kitDir": "meethour-starter-kit/kit",
+  "photos": "meethour-starter-kit/themes",
+  "sdk": "Meet Hour External API script (embed) + Meet Hour REST API and Stripe Checkout over HTTPS with the WordPress HTTP API (server)",
+  "embed": "the Meet Hour External API script (`external_api.min.js`)",
+  "run": [
+    "# Your own WordPress (7.x, PHP 8.2+, pretty permalinks, installed at the domain root): add the plugin and activate it",
+    "cp -r web/meethour-starter-kit /path/to/wordpress/wp-content/plugins/",
+    "cp web/kit.config.json /path/to/wordpress/wp-content/plugins/meethour-starter-kit/",
+    "wp plugin activate meethour-starter-kit --path=/path/to/wordpress",
+    "# Settings: define( 'MEETHOUR_CLIENT_ID', '...' ); and the other .env names in wp-config.php (see web/README.md)"
+  ],
+  "test": [
+    "cd web && composer install && vendor/bin/phpcs && vendor/bin/phpunit"
+  ],
+  "client": "web/meethour-starter-kit/includes/MeetHour.php",
+  "store": "SQLite (`/var/lib/meethour-kit/kit.sqlite` in the `kit-data` volume, `KIT_DB_PATH`), separate from the WordPress database (MariaDB)",
+  "env": [
+    "# WordPress admin made on the first start (wp-admin). Empty password: a random one, printed once in docker compose logs web",
+    "WP_ADMIN_USER=admin",
+    "WP_ADMIN_PASSWORD=",
+    "WP_ADMIN_EMAIL=admin@example.com"
+  ],
+  "compose": {
+    "file": "docker-compose.kit.yml"
+  },
+  "skip": [
+    "docker-compose.kit.yml"
+  ],
+  "ci": {
+    "image": "php:8.3-cli-alpine",
+    "setup": [
+      "apk add --no-cache git unzip",
+      "curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer"
+    ],
+    "steps": [
+      "find meethour-starter-kit tests -name '*.php' -not -path '*/kit/*' -exec php -l {} +",
+      "composer install --no-interaction --prefer-dist --no-progress",
+      "vendor/bin/phpcs",
+      "vendor/bin/phpunit"
+    ]
+  },
+  "limits": [
+    "The plugin takes over the site's front page and the paths /book, /visit, /host, /themes, /api/kit and /api/webhooks (WordPress posts, pages, wp-admin and /wp-json keep working). WordPress must be installed at the domain root with pretty permalinks, because the kit's pages and the mobile app call /api/kit/* there.",
+    "Kit pages are whole pages of their own (the kit's look in every theme, light and dark); they do not use the active WordPress theme."
+  ]
+}

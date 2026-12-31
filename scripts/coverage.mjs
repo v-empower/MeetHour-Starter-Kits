@@ -95,7 +95,8 @@ export function cellGap(s, theme, u) {
 export function matrix() {
   const ts = themes();
   const us = useCases();
-  const stacks = all().filter((s) => s.kind !== 'desktop' || s.status !== 'planned');
+  // Parked stacks (a documented limit, no kit offered) are not part of the matrix.
+  const stacks = all().filter((s) => s.status !== 'parked');
   const out = { themes: ts.length, useCases: us.length, stacks: {}, totals: { cells: 0, proven: 0 } };
   for (const s of stacks) {
     const row = { kind: s.kind, status: s.status, cells: ts.length * us.length, proven: 0, useCases: [], gaps: {} };
