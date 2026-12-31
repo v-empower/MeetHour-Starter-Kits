@@ -163,7 +163,8 @@ void main() {
 
     // White-label: no credit line.
     if (u.whiteLabel) {
-      await waitFor(tester, find.text('Photo: Unsplash'));
+      final page = find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down).hitTestable().first;
+      await tester.scrollUntilVisible(find.text('Photo: Unsplash'), 700, scrollable: page, maxScrolls: 30);
       await show(tester, find.text('Photo: Unsplash'));
       expect(find.textContaining('Meet Hour'), findsNothing);
       await shot(tester, '02-home-footer');
