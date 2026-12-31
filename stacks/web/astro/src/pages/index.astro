@@ -1,0 +1,78 @@
+---
+// Home: the theme's banner photo and texts (the same as the dashboard theme), the use case's call to action, the shop
+// (use cases that sell or take gifts), the theme's two feature sections and "How it works".
+import Layout from '../layouts/Layout.astro';
+import Shop from '../components/Shop.astro';
+import { home } from '../lib/server/pages';
+
+const p = home();
+const t = p.theme.texts;
+---
+<Layout frame={p.frame}>
+  <section class="hero" style={`background-image: url(${p.photo})`}>
+    <div class="wrap">
+      {p.demo && <span class="demo-ribbon">● Demo mode: sample data and a 10-minute test meeting</span>}
+      <div class="kicker">{t.title}</div>
+      <h1>{t.text1}</h1>
+      <p>{t.text2}</p>
+      <div class="actions">
+        <a class="btn" href={p.cta}>{p.ctaLabel} →</a>
+        <a class="btn secondary" href="#how">How it works</a>
+      </div>
+    </div>
+  </section>
+
+  {p.shop && <Shop shop={p.shop} compact={false} />}
+
+  <section class="section surface">
+    <div class="wrap">
+      <h2>{t.features_title}</h2>
+      <p class="lead">{t.features_text}</p>
+      <div class="grid3">
+        {p.features.map((f) => (
+          <article class="card">
+            <span class="ico" set:html={f.icon} />
+            <h3>{f.title}</h3>
+            <p class="muted">{f.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="lead">{p.useCase.summary}</p>
+      <div class="grid3">
+        {p.steps.map((s, i) => (
+          <article class="card">
+            <span class="step-no">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p class="muted">{s.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <h2>{t.video_title}</h2>
+      <p class="lead">{t.video_text}</p>
+      <div class="grid3">
+        {p.videoFeatures.map((f) => (
+          <article class="card">
+            <span class="ico" set:html={f.icon} />
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </article>
+        ))}
+      </div>
+      <div class="cta-row" style="margin-top: 32px">
+        <p style="margin: 0">{p.theme.summary}</p>
+        <a class="btn" href={p.cta}>{p.ctaLabel}</a>
+      </div>
+    </div>
+  </section>
+</Layout>

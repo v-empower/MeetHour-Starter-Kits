@@ -1,0 +1,18 @@
+---
+// Observe silently (quality review): the supervisor watches the session with the read-only ghost toolbar (hidden in
+// live mode; visible in demo mode, and the page says so). Use cases without the silent observer answer 404.
+import Layout from '../../../../layouts/Layout.astro';
+import NotFound from '../../../../components/NotFound.astro';
+import { hostObserve, validId } from '../../../../lib/server/pages';
+
+const { id } = Astro.params;
+const p = validId(id) ? hostObserve(id) : null;
+if (!p) Astro.response.status = 404;
+---
+{p ? (
+  <Layout frame={p.frame} page={p.page}>
+    <div class="page"><div class="wrap">
+      <div id="visit"><p class="muted">Starting…</p></div>
+    </div></div>
+  </Layout>
+) : <NotFound />}

@@ -1,0 +1,12 @@
+node_modules
+dist
+.astro
+data/*.json
+data/*.tmp
+.env
+.env.*
+.git
+.idea
+.vscode
+test
+coverage

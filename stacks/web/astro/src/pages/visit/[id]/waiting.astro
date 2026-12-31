@@ -1,0 +1,18 @@
+---
+// Waiting room: shows the booking, checks the guest in, and opens the meeting when the host admits them (use cases with
+// admit) or when it is time to join (the rest); paid bookings show the payment step first. public/js/waiting.js runs it.
+import Layout from '../../../layouts/Layout.astro';
+import NotFound from '../../../components/NotFound.astro';
+import { validId, waiting } from '../../../lib/server/pages';
+
+const { id } = Astro.params;
+const p = validId(id) ? waiting(id) : null;
+if (!p) Astro.response.status = 404;
+---
+{p ? (
+  <Layout frame={p.frame} page={p.page}>
+    <div class="page"><div class="wrap">
+      <div id="waiting"><p class="muted">Loading…</p></div>
+    </div></div>
+  </Layout>
+) : <NotFound />}

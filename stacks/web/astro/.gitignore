@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+data/*.json
+data/*.tmp
+.env
+.env.local
+*.tsbuildinfo
+# Written into the stack by scripts/create-kit.mjs --in-place (each kit gets its own copy)
+/kit/
+/kit.config.json
+/public/themes/

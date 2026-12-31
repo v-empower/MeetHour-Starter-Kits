@@ -1,0 +1,14 @@
+---
+// Host dashboard: sign in with the host code, see who is waiting and admit them, start a session as host, add
+// sessions, Meeting settings, webhooks, contacts and recordings; orders, Observe silently and the plan badge where the
+// use case has them. public/js/host.js runs it (?tab=settings|orders|webhooks|contacts|recordings opens a tab).
+import Layout from '../../layouts/Layout.astro';
+import { host } from '../../lib/server/pages';
+
+const p = host();
+---
+<Layout frame={p.frame} page={p.page}>
+  <div class="page"><div class="wrap">
+    <div id="host"><p class="muted">Loading…</p></div>
+  </div></div>
+</Layout>

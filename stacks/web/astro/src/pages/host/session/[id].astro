@@ -1,0 +1,18 @@
+---
+// The host's side of a session: joins as moderator (admits from the lobby, ends the meeting for everyone).
+// public/js/visit.js embeds the meeting.
+import Layout from '../../../layouts/Layout.astro';
+import NotFound from '../../../components/NotFound.astro';
+import { hostSession, validId } from '../../../lib/server/pages';
+
+const { id } = Astro.params;
+const p = validId(id) ? hostSession(id) : null;
+if (!p) Astro.response.status = 404;
+---
+{p ? (
+  <Layout frame={p.frame} page={p.page}>
+    <div class="page"><div class="wrap">
+      <div id="visit"><p class="muted">Starting…</p></div>
+    </div></div>
+  </Layout>
+) : <NotFound />}
