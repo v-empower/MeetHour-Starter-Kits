@@ -9,7 +9,11 @@
   "os": "both",
   "kitDir": "kit",
   "platforms": true,
-  "skip": ["dist", "ios/App/App/public", "android/app/src/main/assets/public"],
+  "skip": [
+    "dist",
+    "ios/App/App/public",
+    "android/app/src/main/assets/public"
+  ],
   "sdk": "Meet Hour web conference in Capacitor's in-app browser (@capacitor/browser; there is no Meet Hour Capacitor plugin)",
   "run": [
     "cd mobile",
@@ -42,7 +46,8 @@
       "node",
       "java",
       "cocoapods"
-    ]
+    ],
+    "java": 21
   },
   "limits": [
     "There is no Meet Hour Capacitor plugin, so the app has no native Meet Hour SDK: meetings open the person's own meeting link (joinUrl) in Capacitor's in-app browser (SFSafariViewController on iOS, Chrome Custom Tabs on Android), where the Meet Hour web conference runs and asks for the camera and microphone. The toolbar and the look are the token's (Conference UI Settings); the SDK feature flags (join.conference.featureFlags) do not apply, and there is no picture-in-picture, CallKit or native events. A native plugin wrapping the Meet Hour iOS and Android SDKs is the next step.",

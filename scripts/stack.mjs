@@ -34,7 +34,7 @@ if (cmd === 'list') {
   const kind = flag('kind');
   const status = flag('status');
   const list = all.filter((s) => (!kind || s.kind === kind) && (!status || s.status === status) && (!flag('checked') || s.status !== 'parked'));
-  if (flag('json')) console.log(JSON.stringify(list.map((s) => ({ id: s.id, kind: s.kind, status: s.status, runner: s.ci?.runner ?? 'linux', image: s.ci?.image ?? null, tools: (s.ci?.tools ?? []).join(' '), android: Boolean(s.ci?.android?.length) }))));
+  if (flag('json')) console.log(JSON.stringify(list.map((s) => ({ id: s.id, kind: s.kind, status: s.status, runner: s.ci?.runner ?? 'linux', image: s.ci?.image ?? null, tools: (s.ci?.tools ?? []).join(' '), java: String(s.ci?.java ?? 17), android: Boolean(s.ci?.android?.length) }))));
   else for (const s of list) console.log(`${s.kind.padEnd(8)} ${s.id.padEnd(16)} ${String(s.status).padEnd(12)} ${s.label}`);
 } else if (cmd === 'ci') {
   const s = find(id);
