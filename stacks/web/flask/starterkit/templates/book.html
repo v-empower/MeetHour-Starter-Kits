@@ -1,0 +1,36 @@
+{#- Booking: free times (one-to-one), a timetable (classes), registration (webinars) or the queue (support).
+    public/js/book.js loads the times or sessions and sends the booking. -#}
+{% extends 'layout.html' %}
+
+{% block content %}
+    <div class="page"><div class="wrap">
+        <div class="page-head"><div><h1>{{ heading }}</h1><p class="muted" style="margin: 8px 0 0">{{ fill(copy['intro'] or '') }}</p></div></div>
+        <form id="book-form" class="{{ 'layout-2' if picker else '' }}" novalidate>
+            {% if flow == 'one_to_one' %}
+                <section class="card" aria-labelledby="slots-title">
+                    <h2 id="slots-title" style="font-size: 20px">{{ fill(copy['slots'] or '') }}</h2>
+                    <div class="days" role="group" aria-label="Day" data-days></div>
+                    <div data-slots><p class="muted">Loading…</p></div>
+                    <p class="muted" style="margin-top: 12px; font-size: 14px">Times in {{ page['timezone'] }}.</p>
+                </section>
+            {% elif flow == 'group' or flow == 'webinar' %}
+                <section class="card" aria-labelledby="sessions-title">
+                    <h2 id="sessions-title" style="font-size: 20px">{{ fill(page['vars']['nounPlural']) }}</h2>
+                    <div data-sessions><p class="muted">Loading…</p></div>
+                </section>
+            {% endif %}
+            <section class="card" aria-label="Your details" data-details{% if not picker %} style="max-width: 560px"{% endif %}>
+                <div class="field"><label for="name">{{ fill(copy['name'] or 'Your name') }}</label><input class="input" id="name" name="name" autocomplete="name" required maxlength="60"></div>
+                <div class="field"><label for="email">{{ fill(copy['email'] or 'E-mail') }}</label><input class="input" id="email" name="email" type="email" autocomplete="email"{% if flow != 'queue' %} required{% endif %}></div>
+                {% if copy['notes'] %}
+                    <div class="field"><label for="notes">{{ fill(copy['notes']) }}</label><textarea class="input" id="notes" name="notes" maxlength="500"></textarea></div>
+                {% endif %}
+                <button class="btn" type="submit" style="width: 100%">{{ fill(copy['submit'] or 'Book') }}</button>
+            </section>
+        </form>
+    </div></div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ asset('js/book.js') }}"></script>
+{% endblock %}
