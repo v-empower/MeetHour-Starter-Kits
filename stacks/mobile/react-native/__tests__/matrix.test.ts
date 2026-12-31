@@ -6,7 +6,7 @@ import { describe, expect, it } from '@jest/globals';
 import type { Booking, Join, Payments, Session } from '../src/api';
 import { catalog, resolveKit, type Kit, type UseCase } from '../src/kit';
 import { contrast, tokens, type Tokens } from '../src/theme';
-import { formatMoney, observerCopy, payCopy, planCopy, resolvePayments, shopCopy } from '../src/features';
+import { demoCopy, formatMoney, observerCopy, payCopy, planCopy, resolvePayments, shopCopy } from '../src/features';
 import { IGNORED_FLAGS, OBSERVER_OFF, meetHourOptions } from '../src/join';
 import {
   bookModel, catalogProducts, homeModel, hostModel, observeModel, payModel, seatsLabel, shopModel, visitModel, waitingModel,
@@ -130,9 +130,12 @@ describe.each(THEMES)('theme %s', (themeKey) => {
 
     // Waiting room: pay first for paid bookings, else check in / wait / join by the use case's rules.
     const s = session(u);
-    const first = waitingModel(u, booking(u), s, payments);
+    const first = waitingModel(u, booking(u), s, payments, 'demo');
     expectFilled(first, 'waiting');
     nonEmpty(first.title, first.text);
+    // Demo bookings say nothing is scheduled ahead; live ones do not.
+    expect(first.demoNote).toBe(demoCopy(u).booked);
+    expect(waitingModel(u, booking(u), s, payments, 'live').demoNote).toBeNull();
     if (sellsBookings) {
       expect(first.action).toBe('pay');
       expect(first.button).toBe(`Pay ${formatMoney(u.payment!.price!, u.payment!.currency)}`);
@@ -150,8 +153,9 @@ describe.each(THEMES)('theme %s', (themeKey) => {
 
     // Payment step.
     if (sellsBookings) {
-      const pay = payModel(u, booking(u), payments);
+      const pay = payModel(u, booking(u), payments, 'demo');
       expectFilled(pay, 'pay');
+      expect(pay.demoNote).toBe(demoCopy(u).booked);
       expect(pay.paid).toBe(false);
       expect(pay.amount).toBe(formatMoney(u.payment!.price!, u.payment!.currency));
       expect(pay.button).toBe(`Pay ${pay.amount}`);
@@ -185,8 +189,11 @@ describe.each(THEMES)('theme %s', (themeKey) => {
     expect(options.room).toBe('MHR261231001');
 
     // Host dashboard: plan badge, Observe silently, orders, adding sessions.
-    const host = hostModel(u, payments);
-    expectFilled({ ...host, showWaiting: undefined, guestLine: undefined }, 'host');
+    const host = hostModel(u, payments, 'live');
+    expectFilled({ ...host, showWaiting: undefined, guestLine: undefined, scheduled: undefined }, 'host');
+    expect(host.scheduled({ hasMeeting: true })).toBe(demoCopy(u).scheduled);
+    expect(host.scheduled({ hasMeeting: false })).toBeNull();
+    expect(hostModel(u, payments, 'demo').scheduled({ hasMeeting: true })).toBeNull();
     nonEmpty(host.title, host.upcomingTitle, host.join);
     expect(host.planBadge).toBe(u.plan === 'webinar' ? planCopy(u).webinar : null);
     expect(host.observe !== null).toBe(u.observer === true);

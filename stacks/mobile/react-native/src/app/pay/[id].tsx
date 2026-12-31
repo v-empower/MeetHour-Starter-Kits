@@ -19,7 +19,7 @@ interface Data { booking: Booking; session: Session }
 
 export default function Pay() {
   const { id, t: tokenParam } = useLocalSearchParams<{ id: string; t?: string }>();
-  const { api, useCase: u, payments, t } = useKit();
+  const { api, useCase: u, payments, t, mode } = useKit();
   const mounted = useMounted();
   const [token, setToken] = useState<string | null | undefined>(tokenParam || undefined);
   const [data, setData] = useState<Data | null>(null);
@@ -126,7 +126,7 @@ export default function Pay() {
   if (!data) return <Screen><Loading text="Loading…" /></Screen>;
 
   const { booking, session } = data;
-  const m = payModel(u, booking, payments);
+  const m = payModel(u, booking, payments, mode);
   const paid = m.paid;
   return (
     <Screen>
@@ -163,6 +163,7 @@ export default function Pay() {
           ...(booking.email ? [['E-mail', booking.email] as [string, string]] : []),
         ]} />
         <Muted style={{ fontSize: 14 }}>Your place is held while you pay. This {u.session.noun} is saved on this device.</Muted>
+        {m.demoNote ? <Muted style={{ fontSize: 14 }}>{m.demoNote}</Muted> : null}
       </Card>
     </Screen>
   );

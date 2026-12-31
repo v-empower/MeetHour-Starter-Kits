@@ -1,12 +1,12 @@
 // What the main screens show for a kit (one theme × one use case), as plain data the screens render: texts filled in,
 // which buttons and sections appear, what a tap does. Keeping these decisions out of the components lets the tests go
 // through every theme with every use case (__tests__/matrix.test.ts), pay, shop and observe included.
-import type { Booking, Join, Product, Session } from './api';
+import type { Booking, Join, Mode, Product, Session } from './api';
 import { formatTime } from './fill';
 import { hasBooking, makeFill, type Kit, type UseCase } from './kit';
 import {
-  bookingPrice, formatMoney, hasObserver, isPaid, isTestPayments, isWhiteLabel, needsPayment, observerCopy, orderTotal,
-  payCopy, payLabel, planBadge, sellsProducts, shopCopy, type KitPayments,
+  bookingPrice, demoBookedNote, formatMoney, hasObserver, isPaid, isTestPayments, isWhiteLabel, needsPayment, observerCopy,
+  orderTotal, payCopy, payLabel, planBadge, scheduledLabel, sellsProducts, shopCopy, type KitPayments,
 } from './features';
 import { meetHourOptions, type MeetHourOptions } from './join';
 
@@ -100,9 +100,11 @@ export interface WaitingModel {
   rows: [string, string][]; tips: string[];
   /** Admitted and paid: open the meeting by itself. */
   autoOpen: boolean;
+  /** Demo mode: nothing is scheduled ahead, the room is made at the first join. */
+  demoNote: string | null;
 }
 
-export function waitingModel(u: UseCase, booking: Booking, session: Session, payments: KitPayments | null): WaitingModel {
+export function waitingModel(u: UseCase, booking: Booking, session: Session, payments: KitPayments | null, mode: Mode | null = null): WaitingModel {
   const f = makeFill(u);
   const fill = (s: unknown) => f(text(s), { time: formatTime(session.startsAt), title: session.title });
   const w = u.copy.waiting ?? {};
@@ -117,7 +119,10 @@ export function waitingModel(u: UseCase, booking: Booking, session: Session, pay
   if (isPaid(booking) || needsPayment(booking)) {
     rows.push([pay.title, `${price ? `${formatMoney(price.amount, price.currency)} · ` : ''}${needsPayment(booking) ? pay.unpaid : pay.paid}`]);
   }
-  const base = { pulse: false, live: session.status === 'live', testNotice: null, rows, tips: Array.isArray(w.tips) ? w.tips : [], autoOpen: false, badge: null };
+  const base = {
+    pulse: false, live: session.status === 'live', testNotice: null, rows, tips: Array.isArray(w.tips) ? w.tips : [], autoOpen: false, badge: null,
+    demoNote: demoBookedNote(u, mode),
+  };
   if (needsPayment(booking)) {
     return {
       ...base, title: fill(u.copy.book?.done), text: pay.required, action: 'pay', button: payLabel(pay, price), badge: pay.unpaid,
@@ -145,9 +150,11 @@ export function waitingModel(u: UseCase, booking: Booking, session: Session, pay
 export interface PayModel {
   title: string; amount: string | null; label: string | null; paid: boolean; status: string; required: string;
   button: string; testNotice: string | null; redirect: string; back: string;
+  /** Demo mode: nothing is scheduled ahead, the room is made at the first join. */
+  demoNote: string | null;
 }
 
-export function payModel(u: UseCase, booking: Booking, payments: KitPayments | null): PayModel {
+export function payModel(u: UseCase, booking: Booking, payments: KitPayments | null, mode: Mode | null = null): PayModel {
   const pay = payCopy(u);
   const price = bookingPrice(booking, payments);
   const paid = isPaid(booking) || booking.paymentStatus === 'none';
@@ -162,6 +169,7 @@ export function payModel(u: UseCase, booking: Booking, payments: KitPayments | n
     testNotice: isTestPayments(payments) ? pay.test : null,
     redirect: pay.redirect,
     back: pay.back,
+    demoNote: demoBookedNote(u, mode),
   };
 }
 
@@ -219,9 +227,11 @@ export interface HostModel {
   showWaiting: (waitingCount: number) => boolean;
   /** "Jordan Reyes (Paid)": a guest with the booking's payment status. */
   guestLine: (b: Pick<Booking, 'name' | 'paymentStatus'>) => string;
+  /** Live mode: "Scheduled on Meet Hour" for a session whose meeting exists. */
+  scheduled: (session: Pick<Session, 'hasMeeting'>) => string | null;
 }
 
-export function hostModel(u: UseCase, payments: KitPayments | null): HostModel {
+export function hostModel(u: UseCase, payments: KitPayments | null, mode: Mode | null = null): HostModel {
   const f = makeFill(u);
   const pay = payCopy(u);
   const shop = shopCopy(u);
@@ -240,6 +250,7 @@ export function hostModel(u: UseCase, payments: KitPayments | null): HostModel {
     canAdd: u.flow === 'group' || u.flow === 'webinar',
     showWaiting: (count) => u.admit || count > 0,
     guestLine: (b) => (b.paymentStatus === 'paid' ? `${b.name} (${pay.paid})` : b.paymentStatus === 'unpaid' ? `${b.name} (${pay.unpaid})` : b.name),
+    scheduled: (session) => scheduledLabel(u, mode, session),
   };
 }
 

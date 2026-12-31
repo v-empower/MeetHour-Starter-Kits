@@ -74,7 +74,6 @@ function SignIn({ notice }: { notice?: string }) {
 
 function Dashboard({ code }: { code: string }) {
   const { api, useCase: u, signOut, t, payments } = useKit();
-  const m = hostModel(u, payments);
   const [data, setData] = useState<Overview | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [actionError, setActionError] = useState('');
@@ -109,6 +108,7 @@ function Dashboard({ code }: { code: string }) {
     }
   }
 
+  const m = hostModel(u, payments, data?.mode ?? null);
   if (signedOut) return <SignIn notice="The host code changed on the kit server. Please sign in again." />;
   if (error && !data) return <Screen><LoadProblem error={error} onRetry={load} /></Screen>;
   if (!data) return <Screen><Loading text="Loading…" /></Screen>;
@@ -161,6 +161,7 @@ function Dashboard({ code }: { code: string }) {
             right={
               <>
                 {session.status === 'live' ? <Badge tone="live">Live</Badge> : null}
+                {m.scheduled(session) ? <Badge>{m.scheduled(session)}</Badge> : null}
                 <Button small title={m.join} onPress={() => start(session.id)} />
                 {observeButton(session.id)}
               </>

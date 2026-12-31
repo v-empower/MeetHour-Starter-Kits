@@ -15,7 +15,7 @@ interface Data { booking: Booking; session: Session }
 
 export default function Waiting() {
   const { id, t: tokenParam } = useLocalSearchParams<{ id: string; t?: string }>();
-  const { useCase: u, api, payments } = useKit();
+  const { useCase: u, api, payments, mode } = useKit();
   const [token, setToken] = useState<string | null | undefined>(tokenParam || undefined);
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState<unknown>(null);
@@ -89,7 +89,7 @@ export default function Waiting() {
   }
   if (!data) return <Screen><Loading text="Loading…" /></Screen>;
 
-  const m = waitingModel(u, data.booking, data.session, payments);
+  const m = waitingModel(u, data.booking, data.session, payments, mode);
   const payNow = () => router.push({ pathname: '/pay/[id]', params: { id: String(id), ...(token ? { t: token } : {}) } });
   const onPress = m.action === 'pay' ? payNow : m.action === 'checkin' ? checkin : openMeeting;
   return (
@@ -106,6 +106,7 @@ export default function Waiting() {
             <Button title={m.button} icon={m.action === 'pay' ? 'credit-card' : undefined} onPress={onPress} busy={m.action === 'checkin' && busy} />
           ) : null}
           {m.testNotice ? <Muted style={{ fontSize: 14 }}>{m.testNotice}</Muted> : null}
+          {m.demoNote ? <Alert>{m.demoNote}</Alert> : null}
           {actionError ? <Alert tone="error">{actionError}</Alert> : null}
         </View>
       </Card>

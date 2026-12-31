@@ -34,12 +34,17 @@ export const DEFAULT_COPY = {
     webinar: 'Needs the Meet Hour Webinar plan in live mode',
     developer: 'Needs the Meet Hour Developer plan in live mode',
   },
+  demo: {
+    booked: 'Demo mode: no Meet Hour account is connected, so nothing is scheduled ahead. The video room is created when the first person joins, and lasts 10 minutes. With your Meet Hour account, booking schedules the meeting on Meet Hour right away.',
+    scheduled: 'Scheduled on Meet Hour',
+  },
 };
 
 export type PayCopy = typeof DEFAULT_COPY.pay;
 export type ShopCopy = typeof DEFAULT_COPY.shop;
 export type ObserverCopy = typeof DEFAULT_COPY.observer;
 export type PlanCopy = typeof DEFAULT_COPY.plan & Record<string, string>;
+export type DemoCopy = typeof DEFAULT_COPY.demo;
 
 /** The defaults with every non-empty text of the use case's own copy on top. */
 function withDefaults<T extends Record<string, string>>(defaults: T, own: unknown): T {
@@ -54,6 +59,15 @@ export const payCopy = (u: Pick<UseCase, 'copy'>): PayCopy => withDefaults(DEFAU
 export const shopCopy = (u: Pick<UseCase, 'copy'>): ShopCopy => withDefaults(DEFAULT_COPY.shop, u.copy?.shop);
 export const observerCopy = (u: Pick<UseCase, 'copy'>): ObserverCopy => withDefaults(DEFAULT_COPY.observer, u.copy?.observer);
 export const planCopy = (u: Pick<UseCase, 'copy'>): PlanCopy => withDefaults(DEFAULT_COPY.plan, u.copy?.plan) as PlanCopy;
+export const demoCopy = (u: Pick<UseCase, 'copy'>): DemoCopy => withDefaults(DEFAULT_COPY.demo, u.copy?.demo);
+
+/** Demo mode has no Meet Hour account: nothing is scheduled ahead, the room is made at the first join (copy.demo.booked). */
+export const demoBookedNote = (u: Pick<UseCase, 'copy'>, mode: string | null | undefined): string | null =>
+  mode === 'demo' ? demoCopy(u).booked : null;
+
+/** Live mode: a session whose Meet Hour meeting is scheduled says so on the host dashboard (copy.demo.scheduled). */
+export const scheduledLabel = (u: Pick<UseCase, 'copy'>, mode: string | null | undefined, session: { hasMeeting?: boolean }): string | null =>
+  mode === 'live' && session.hasMeeting ? demoCopy(u).scheduled : null;
 
 // ---- What the use case does -------------------------------------------------------------------------------------
 

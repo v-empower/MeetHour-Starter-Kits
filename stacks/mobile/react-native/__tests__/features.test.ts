@@ -2,7 +2,7 @@ import { describe, expect, it } from '@jest/globals';
 import type { Booking, Order } from '../src/api';
 import { catalog, type UseCase } from '../src/kit';
 import {
-  bookingPrice, buyerPrefill, buyerProblem, clampQuantity, DEFAULT_COPY, formatMoney, hasObserver, isPaid, isTestPayments,
+  bookingPrice, buyerPrefill, demoBookedNote, demoCopy, scheduledLabel, buyerProblem, clampQuantity, DEFAULT_COPY, formatMoney, hasObserver, isPaid, isTestPayments,
   isWhiteLabel, minorDigits, needsPayment, observerCopy, orderOutcome, ordersToRefresh, orderTotal, payCopy, payLabel,
   payOutcome, planBadge, planCopy, resolvePayments, sellsBookings, sellsProducts, shopCopy,
 } from '../src/features';
@@ -71,11 +71,26 @@ describe('copy fallbacks', () => {
     expect(shopCopy(old)).toEqual(DEFAULT_COPY.shop);
     expect(observerCopy(old)).toEqual(DEFAULT_COPY.observer);
     expect(planCopy(old)).toEqual(DEFAULT_COPY.plan);
+    expect(demoCopy(old)).toEqual(DEFAULT_COPY.demo);
     const partial = { copy: { ...old.copy, pay: { title: 'Checkout', test: '  ' }, shop: { buy: 'Give', title: 7 } } } as unknown as UseCase;
     expect(payCopy(partial).title).toBe('Checkout');
     expect(payCopy(partial).test).toBe(DEFAULT_COPY.pay.test);
     expect(shopCopy(partial).buy).toBe('Give');
     expect(shopCopy(partial).title).toBe(DEFAULT_COPY.shop.title);
+  });
+});
+
+describe('demo and live scheduling texts', () => {
+  it('tells demo bookings that the room is made at the first join', () => {
+    expect(demoBookedNote(uc('telehealth'), 'demo')).toBe(uc('telehealth').copy.demo?.booked);
+    expect(demoBookedNote(uc('telehealth'), 'demo')).toMatch(/nothing is scheduled ahead/);
+    expect(demoBookedNote(uc('telehealth'), 'live')).toBeNull();
+    expect(demoBookedNote(uc('telehealth'), null)).toBeNull();
+  });
+  it('shows Scheduled on Meet Hour only in live mode, for sessions with a meeting', () => {
+    expect(scheduledLabel(uc('classroom'), 'live', { hasMeeting: true })).toBe('Scheduled on Meet Hour');
+    expect(scheduledLabel(uc('classroom'), 'live', { hasMeeting: false })).toBeNull();
+    expect(scheduledLabel(uc('classroom'), 'demo', { hasMeeting: true })).toBeNull();
   });
 });
 

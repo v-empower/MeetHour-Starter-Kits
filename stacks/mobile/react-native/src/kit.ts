@@ -40,6 +40,8 @@ export interface Copy {
   shop?: Record<string, string>;
   observer?: Record<string, string>;
   plan?: Record<string, string>;
+  /** Demo-mode texts: what a booking means without a Meet Hour account, "Scheduled on Meet Hour" in live mode. */
+  demo?: Record<string, string>;
 }
 
 /** What a use case takes payments for (contract "Payments"). Amounts in minor units (cents). */
