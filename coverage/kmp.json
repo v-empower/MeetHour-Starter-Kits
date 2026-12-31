@@ -1,0 +1,36 @@
+{
+  "stack": "kmp",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "c5d2ff5",
+      "tree": "32f3f8845d7056f2",
+      "dirty": false,
+      "date": "2026-12-31T22:18:11.830Z"
+    },
+    "ciAndroid": {
+      "value": true,
+      "commit": "c5d2ff5",
+      "tree": "32f3f8845d7056f2",
+      "dirty": false,
+      "date": "2026-12-31T22:19:25.095Z"
+    },
+    "matrixTests": {
+      "value": true,
+      "commit": "c5d2ff5",
+      "tree": "32f3f8845d7056f2",
+      "dirty": false,
+      "date": "2026-12-31T22:19:48.282Z",
+      "note": "stacks/mobile/kmp/shared/src/commonTest/kotlin/io/meethour/starterkit/ScreenMatrixTest.kt: every theme (22 + my-brand) x every use case (18) = 414 cells, light and dark, demo and live: theme tokens readable, home, booking, waiting room with the payment step, host dashboard (plan badge, observer, orders, Scheduled on Meet Hour), meeting SDK options (only flags the SDK acts on), shop, silent observer (models in shared/src/commonMain/.../kit/Screens.kt). Compose UI tests (Robolectric, androidApp/src/test): ScreensTest renders the real screens for all 18 use cases light+dark (36) and all 23 themes light+dark (46); FlowsTest pay then join, buy, observe, admit and start, plan badge, white-label. Full suite 79/79 (shared 71, androidApp 8)."
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "c5d2ff5",
+      "tree": "32f3f8845d7056f2",
+      "dirty": false,
+      "date": "2026-12-31T22:19:48.358Z",
+      "note": "Looked at, stand-in demo tokens (meethour.io rejects them, so no prejoin recorded): iOS Simulator Kit-KMP (iOS 26.5) against nextjs on 3930 - light: telehealth booking with slots, waiting room with the demo note, check-in, Clinician dashboard sign-in and Admit, the waiting room opening the meeting by itself: the Meet Hour iOS SDK (MeetHourView from Kotlin) in the kit's stage, camera/microphone prompts, the SDK's pre-join screen (stand-in room: Invalid Meeting ID), Leave -> ended screen; paid-sessions timetable with the seat price, unpaid payment step with the test payment notice, Pay -> Paid, Join now opens the SDK; live-shopping shop on home, order form, Pay -> Paid with the thank-you line; quality-review Supervisor dashboard, Observe silently -> meeting bar 'Demo: the observer is visible to others' over the SDK. Dark: booking for support (queue) and its waiting room, classroom (group) timetable, webinar (webinar) registration, Organiser dashboard with the Webinar plan badge, white-label home footer without the Meet Hour credit. Android emulator Kit_KMP (API 35), light: telehealth home with the theme photo, booking with slots and the form, waiting room with the demo note, paid-sessions home and timetable with the seat price. The Android emulator's display stalled under the shared machine's load (system watchdog kills on android.display, 'Process system isn't responding'), so Android dark mode and the Android SDK meeting screen were not looked at on the device this run; FlowsTest covers pay -> join -> meeting options on Android."
+    }
+  },
+  "kind": "mobile"
+}
