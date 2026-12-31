@@ -5,7 +5,7 @@
   "label": "Sails.js",
   "language": "JavaScript",
   "version": "1.5",
-  "status": "building",
+  "status": "available",
   "port": 1337,
   "kitDir": "kit",
   "photos": "assets/themes",
