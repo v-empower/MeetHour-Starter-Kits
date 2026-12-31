@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- The guest's meeting (VisitViewModel), with the shop for use cases that sell. -->
+<v:KitPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:v="clr-namespace:MeetHourKit.Views"
+           xmlns:vm="clr-namespace:MeetHourKit.ViewModels"
+           x:Class="MeetHourKit.Views.VisitPage"
+           x:DataType="vm:VisitViewModel"
+           Title="{Binding Title}">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <v:MeetingCard />
+            <Button Style="{StaticResource Secondary}" Text="{Binding M.ShopButton}" Command="{Binding ToggleShop}"
+                    IsVisible="{Binding Sells}" AutomationId="shop-button" />
+            <ContentView IsVisible="{Binding ShopOpen}">
+                <v:ShopView BindingContext="{Binding Shop}" />
+            </ContentView>
+        </VerticalStackLayout>
+    </ScrollView>
+</v:KitPage>

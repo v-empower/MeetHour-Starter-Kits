@@ -237,6 +237,7 @@ public class ScreenMatrixTests
         Assert.Equal(options.PrejoinPageEnabled, options.FeatureFlags["prejoinpage.enabled"]);
         Assert.Equal("MHR261231001", options.Room);
         Assert.StartsWith("https://meethour.io/MHR261231001?pcode=k3Q9xT2mPa&mt=", JoinOptions.MeetingLink(join));
+        Assert.EndsWith("#config.disableDeepLinking=true", JoinOptions.MeetingLink(join));
 
         // Host dashboard: plan badge, Observe silently, orders, adding sessions, Scheduled on Meet Hour (live only).
         var host = ScreenModels.Host(u, payments, Modes.Live);
@@ -264,7 +265,7 @@ public class ScreenMatrixTests
             Assert.True(obs.Options.AudioMuted);
             Assert.True(obs.Options.VideoMuted);
             Assert.True(obs.Options.DisableInviteFunctions);
-            Assert.EndsWith("#config.startWithAudioMuted=true&config.startWithVideoMuted=true", JoinOptions.MeetingLink(observerJoin));
+            Assert.EndsWith("#config.disableDeepLinking=true&config.startWithAudioMuted=true&config.startWithVideoMuted=true", JoinOptions.MeetingLink(observerJoin));
         }
     }
 }

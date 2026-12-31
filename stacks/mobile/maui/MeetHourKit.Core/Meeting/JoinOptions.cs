@@ -139,7 +139,8 @@ public static partial class JoinOptions
     /// <summary>
     /// The meeting link the app opens in the in-app browser (SFSafariViewController / Custom Tabs), where the Meet Hour
     /// web conference runs: the server's joinUrl (that person's own link), else https://&lt;domain&gt;/&lt;meetingId&gt;?pcode=&lt;passcode&gt;&amp;mt=&lt;jwt&gt;.
-    /// The silent observer's link asks the conference to start with microphone and camera off.
+    /// The link's #config part keeps the person in the browser (no "open the Meet Hour app" page: the app is already
+    /// open) and, for the silent observer, asks the conference to start with microphone and camera off.
     /// </summary>
     public static string MeetingLink(Join join, bool? observer = null)
     {
@@ -147,8 +148,10 @@ public static partial class JoinOptions
         var link = join.JoinUrl is { } given && given.StartsWith("https://", StringComparison.OrdinalIgnoreCase)
             ? given
             : $"{o.ServerUrl}/{Uri.EscapeDataString(o.Room)}?pcode={Uri.EscapeDataString(o.Pcode)}&mt={Uri.EscapeDataString(o.Token)}";
-        if (o.AudioMuted == true && !link.Contains('#')) link += "#config.startWithAudioMuted=true&config.startWithVideoMuted=true";
-        return link;
+        if (link.Contains('#')) return link;
+        var hash = new List<string> { "config.disableDeepLinking=true" };
+        if (o.AudioMuted == true) hash.AddRange(["config.startWithAudioMuted=true", "config.startWithVideoMuted=true"]);
+        return $"{link}#{string.Join("&", hash)}";
     }
 
     /// <summary>When a demo meeting ends, or null for live meetings.</summary>

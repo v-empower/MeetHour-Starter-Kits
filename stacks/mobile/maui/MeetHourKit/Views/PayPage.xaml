@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Payment step (PayViewModel). -->
+<v:KitPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:v="clr-namespace:MeetHourKit.Views"
+           xmlns:vm="clr-namespace:MeetHourKit.ViewModels"
+           xmlns:c="clr-namespace:MeetHourKit.Controls"
+           x:Class="MeetHourKit.Views.PayPage"
+           x:DataType="vm:PayViewModel"
+           Title="{Binding M.Title}">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <ActivityIndicator IsRunning="{Binding Loading}" IsVisible="{Binding Loading}" />
+            <Border Style="{StaticResource Panel}" IsVisible="{Binding NotOnDevice}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Style="{StaticResource H2}" Text="{Binding NotOnDeviceTitle}" />
+                    <Label Style="{StaticResource MutedLabel}" Text="{Binding NotOnDeviceText}" />
+                    <Button Style="{StaticResource Ghost}" Text="Back to home" Command="{Binding GoHome}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Panel}" IsVisible="{Binding NotFound}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Style="{StaticResource H2}" Text="This booking was not found" />
+                    <Label Style="{StaticResource MutedLabel}" Text="It may have been removed on the kit server. You can book again." />
+                    <Button Style="{StaticResource Ghost}" Text="Back to home" Command="{Binding GoHome}" />
+                </VerticalStackLayout>
+            </Border>
+            <ContentView IsVisible="{Binding ShowProblem}">
+                <VerticalStackLayout Spacing="10">
+                    <c:ProblemView BindingContext="{Binding LoadProblem}" />
+                    <Button Text="Try again" Command="{Binding Retry}" />
+                </VerticalStackLayout>
+            </ContentView>
+
+            <Border Style="{StaticResource Panel}" IsVisible="{Binding HasData}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Style="{StaticResource H2}" Text="{Binding SessionTitle}" />
+                    <Label Style="{StaticResource MutedLabel}" Text="{Binding When}" />
+                    <FlexLayout Wrap="Wrap" AlignItems="Center">
+                        <Label Text="{Binding M.Amount}" FontSize="30" FontAttributes="Bold" Margin="0,0,12,0" AutomationId="pay-amount"
+                               IsVisible="{Binding M.Amount, Converter={StaticResource Has}}" />
+                        <Label Style="{StaticResource MutedLabel}" Text="{Binding M.Label}" Margin="0,0,12,0" VerticalOptions="Center"
+                               IsVisible="{Binding M.Label, Converter={StaticResource Has}}" />
+                        <Grid VerticalOptions="Center">
+                            <Border Style="{StaticResource BadgeLive}" IsVisible="{Binding Paid}">
+                                <Label Style="{StaticResource BadgeLiveText}" Text="{Binding M.Status}" AutomationId="pay-status" />
+                            </Border>
+                            <Border Style="{StaticResource BadgeWait}" IsVisible="{Binding Unpaid}">
+                                <Label Style="{StaticResource BadgeWaitText}" Text="{Binding M.Status}" />
+                            </Border>
+                        </Grid>
+                    </FlexLayout>
+                    <Button Text="Continue" Command="{Binding Continue}" IsVisible="{Binding Paid}" AutomationId="continue" />
+                    <Label Style="{StaticResource MutedLabel}" Text="{Binding M.Required}" IsVisible="{Binding Unpaid}" />
+                    <Button Text="{Binding M.Button}" Command="{Binding PayNow}" IsVisible="{Binding Unpaid}" AutomationId="pay" />
+                    <Border Style="{StaticResource AlertInfo}" IsVisible="{Binding M.TestNotice, Converter={StaticResource Has}}">
+                        <Label Text="{Binding M.TestNotice}" FontSize="14" AutomationId="test-notice" />
+                    </Border>
+                    <Border Style="{StaticResource AlertInfo}" IsVisible="{Binding Note, Converter={StaticResource Has}}">
+                        <Label Text="{Binding Note}" FontSize="14" />
+                    </Border>
+                    <Button Style="{StaticResource Ghost}" Text="Refresh" Command="{Binding Check}" IsVisible="{Binding ShowRefresh}" />
+                    <Border Style="{StaticResource AlertError}" IsVisible="{Binding ActionError, Converter={StaticResource Has}}">
+                        <Label Style="{StaticResource AlertErrorText}" Text="{Binding ActionError}" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Panel}" IsVisible="{Binding HasData}">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="90,*" ColumnSpacing="12">
+                        <Label Style="{StaticResource MutedLabel}" Text="Name" />
+                        <Label Grid.Column="1" Text="{Binding BuyerName}" FontAttributes="Bold" />
+                    </Grid>
+                    <Grid ColumnDefinitions="90,*" ColumnSpacing="12" IsVisible="{Binding HasEmail}">
+                        <Label Style="{StaticResource MutedLabel}" Text="E-mail" />
+                        <Label Grid.Column="1" Text="{Binding BuyerEmail}" FontAttributes="Bold" />
+                    </Grid>
+                    <Label Style="{StaticResource MutedLabel}" FontSize="14" Text="{Binding HeldNote}" />
+                    <Label Style="{StaticResource MutedLabel}" FontSize="14" Text="{Binding M.DemoNote}" IsVisible="{Binding M.DemoNote, Converter={StaticResource Has}}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</v:KitPage>

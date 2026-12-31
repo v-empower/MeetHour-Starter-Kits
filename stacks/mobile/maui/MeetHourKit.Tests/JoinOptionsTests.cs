@@ -125,11 +125,11 @@ public class JoinOptionsTests
     [Fact]
     public void Opens_the_server_joinUrl_else_builds_the_same_link_on_meethour_io()
     {
-        Assert.Equal("https://meethour.io/MHR1?pcode=p&mt=j", JoinOptions.MeetingLink(MakeJoin(joinUrl: "https://meethour.io/MHR1?pcode=p&mt=j")));
-        Assert.Equal("https://meethour.io/MHR261230981?pcode=k3Q9xT2mPa&mt=eyJhbGciOi.test.sig", JoinOptions.MeetingLink(MakeJoin()));
+        // The browser stays on the web conference (no "open the Meet Hour app" page).
+        Assert.Equal("https://meethour.io/MHR1?pcode=p&mt=j#config.disableDeepLinking=true", JoinOptions.MeetingLink(MakeJoin(joinUrl: "https://meethour.io/MHR1?pcode=p&mt=j")));
+        Assert.Equal("https://meethour.io/MHR261230981?pcode=k3Q9xT2mPa&mt=eyJhbGciOi.test.sig#config.disableDeepLinking=true", JoinOptions.MeetingLink(MakeJoin()));
         // Not an https link (an odd server): the app builds its own.
         Assert.StartsWith("https://meethour.io/MHR261230981?", JoinOptions.MeetingLink(MakeJoin(joinUrl: "javascript:alert(1)")));
-        Assert.DoesNotContain("meethour.org", JoinOptions.MeetingLink(MakeJoin()));
     }
 
     static readonly List<string> Ghost = ["closedcaptions", "filmstrip", "fullscreen", "hangup", "horizontalstrip", "stage", "stageview", "tileview", "videoquality"];
@@ -147,7 +147,7 @@ public class JoinOptionsTests
         Assert.True(o.VideoMuted);
         Assert.True(o.PrejoinPageEnabled);
         var link = JoinOptions.MeetingLink(MakeJoin(role: "observer", joinUrl: "https://meethour.io/MHR1?pcode=p&mt=j"));
-        Assert.Equal("https://meethour.io/MHR1?pcode=p&mt=j#config.startWithAudioMuted=true&config.startWithVideoMuted=true", link);
+        Assert.Equal("https://meethour.io/MHR1?pcode=p&mt=j#config.disableDeepLinking=true&config.startWithAudioMuted=true&config.startWithVideoMuted=true", link);
     }
 
     [Fact]
@@ -172,6 +172,6 @@ public class JoinOptionsTests
         Assert.False(host.DisableInviteFunctions);
         Assert.Null(host.AudioMuted);
         Assert.Null(JoinOptions.For(MakeJoin()).VideoMuted);
-        Assert.DoesNotContain("#", JoinOptions.MeetingLink(MakeJoin(role: "host")));
+        Assert.DoesNotContain("startWithAudioMuted", JoinOptions.MeetingLink(MakeJoin(role: "host")));
     }
 }

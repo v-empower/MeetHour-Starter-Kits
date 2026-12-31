@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Navigation: home at the root, every other page pushed on top (routes in AppShell.xaml.cs). -->
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:MeetHourKit.Views"
+       x:Class="MeetHourKit.AppShell"
+       Shell.FlyoutBehavior="Disabled"
+       Shell.BackgroundColor="{DynamicResource Card}"
+       Shell.ForegroundColor="{DynamicResource Link}"
+       Shell.TitleColor="{DynamicResource Text}"
+       Shell.DisabledColor="{DynamicResource Muted}"
+       Shell.UnselectedColor="{DynamicResource Muted}"
+       Shell.NavBarHasShadow="False">
+    <ShellContent Route="home" ContentTemplate="{DataTemplate views:HomePage}" />
+</Shell>

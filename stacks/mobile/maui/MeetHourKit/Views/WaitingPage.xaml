@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Waiting room (WaitingViewModel). -->
+<v:KitPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:v="clr-namespace:MeetHourKit.Views"
+           xmlns:vm="clr-namespace:MeetHourKit.ViewModels"
+           xmlns:c="clr-namespace:MeetHourKit.Controls"
+           xmlns:screens="clr-namespace:MeetHourKit.Screens;assembly=MeetHourKit.Core"
+           x:Class="MeetHourKit.Views.WaitingPage"
+           x:DataType="vm:WaitingViewModel"
+           Title="{Binding SessionTitle}">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <ActivityIndicator IsRunning="{Binding Loading}" IsVisible="{Binding Loading}" />
+
+            <Border Style="{StaticResource Panel}" IsVisible="{Binding NotOnDevice}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Style="{StaticResource H2}" Text="{Binding NotOnDeviceTitle}" />
+                    <Label Style="{StaticResource MutedLabel}" Text="{Binding NotOnDeviceText}" />
+                    <Button Style="{StaticResource Ghost}" Text="Back to home" Command="{Binding GoHome}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Panel}" IsVisible="{Binding NotFound}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Style="{StaticResource H2}" Text="This booking was not found" />
+                    <Label Style="{StaticResource MutedLabel}" Text="It may have been removed on the kit server. You can book again." />
+                    <Button Style="{StaticResource Ghost}" Text="Back to home" Command="{Binding GoHome}" />
+                </VerticalStackLayout>
+            </Border>
+            <ContentView IsVisible="{Binding ShowProblem}">
+                <VerticalStackLayout Spacing="10">
+                    <c:ProblemView BindingContext="{Binding LoadProblem}" />
+                    <Button Text="Try again" Command="{Binding Retry}" />
+                </VerticalStackLayout>
+            </ContentView>
+
+            <Border Style="{StaticResource AlertError}" IsVisible="{Binding StillTrying}">
+                <Label Style="{StaticResource AlertErrorText}" Text="The kit server stopped answering. Still trying…" />
+            </Border>
+
+            <Border Style="{StaticResource Panel}" IsVisible="{Binding HasData}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Style="{StaticResource H1}" Text="{Binding M.Title}" AutomationId="waiting-title" />
+                    <ActivityIndicator IsRunning="{Binding M.Pulse}" IsVisible="{Binding M.Pulse}" HorizontalOptions="Start" />
+                    <Label Style="{StaticResource MutedLabel}" Text="{Binding M.Text}" />
+                    <Border Style="{StaticResource BadgeLive}" IsVisible="{Binding M.Live}">
+                        <Label Style="{StaticResource BadgeLiveText}" Text="Live now" />
+                    </Border>
+                    <Border Style="{StaticResource BadgeWait}" IsVisible="{Binding M.Badge, Converter={StaticResource Has}}">
+                        <Label Style="{StaticResource BadgeWaitText}" Text="{Binding M.Badge}" />
+                    </Border>
+                    <Button Text="{Binding M.Button}" Command="{Binding Act}" IsVisible="{Binding M.Button, Converter={StaticResource Has}}" AutomationId="waiting-action" />
+                    <Label Style="{StaticResource MutedLabel}" FontSize="14" Text="{Binding M.TestNotice}" IsVisible="{Binding M.TestNotice, Converter={StaticResource Has}}" />
+                    <Border Style="{StaticResource AlertInfo}" IsVisible="{Binding M.DemoNote, Converter={StaticResource Has}}">
+                        <Label Text="{Binding M.DemoNote}" FontSize="14" AutomationId="demo-note" />
+                    </Border>
+                    <Border Style="{StaticResource AlertError}" IsVisible="{Binding ActionError, Converter={StaticResource Has}}">
+                        <Label Style="{StaticResource AlertErrorText}" Text="{Binding ActionError}" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Panel}" IsVisible="{Binding HasData}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Style="{StaticResource H2}" Text="{Binding SessionTitle}" />
+                    <VerticalStackLayout Spacing="6" BindableLayout.ItemsSource="{Binding M.Rows}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="screens:Row">
+                                <Grid ColumnDefinitions="90,*" ColumnSpacing="12">
+                                    <Label Style="{StaticResource MutedLabel}" Text="{Binding Label}" />
+                                    <Label Grid.Column="1" Text="{Binding Value}" FontAttributes="Bold" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="4" BindableLayout.ItemsSource="{Binding M.Tips}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Label Text="{Binding StringFormat='•  {0}'}" FontSize="15" />
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <Label Style="{StaticResource MutedLabel}" FontSize="14" Text="{Binding SavedNote}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</v:KitPage>

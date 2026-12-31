@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- The shop (ShopViewModel): products, the order form, this device's orders with their status. -->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MeetHourKit.ViewModels"
+             xmlns:c="clr-namespace:MeetHourKit.Controls"
+             x:Class="MeetHourKit.Views.ShopView"
+             x:DataType="vm:ShopViewModel">
+    <VerticalStackLayout Spacing="14" AutomationId="shop">
+        <Label Style="{StaticResource H2}" Text="{Binding Model.Title}" />
+        <Label Style="{StaticResource MutedLabel}" FontSize="14" Text="{Binding Model.TestNotice}" IsVisible="{Binding Model.TestNotice, Converter={StaticResource Has}}" />
+        <ContentView IsVisible="{Binding LoadProblem, Converter={StaticResource Has}}">
+            <c:ProblemView BindingContext="{Binding LoadProblem}" />
+        </ContentView>
+        <Button Text="Try again" IsVisible="{Binding LoadProblem, Converter={StaticResource Has}}" Command="{Binding RetryLoad}" />
+        <Border Style="{StaticResource AlertInfo}" IsVisible="{Binding Note, Converter={StaticResource Has}}">
+            <Label Text="{Binding Note}" FontSize="15" />
+        </Border>
+        <ActivityIndicator IsRunning="{Binding Loading}" IsVisible="{Binding Loading}" HorizontalOptions="Start" />
+        <Label Style="{StaticResource MutedLabel}" Text="Nothing on offer right now." IsVisible="{Binding Empty}" />
+
+        <VerticalStackLayout Spacing="14" BindableLayout.ItemsSource="{Binding Products}">
+            <BindableLayout.ItemTemplate>
+                <DataTemplate x:DataType="vm:ProductItem">
+                    <Border Style="{StaticResource Panel}">
+                        <VerticalStackLayout Spacing="12">
+                            <Grid ColumnDefinitions="56,*" ColumnSpacing="14">
+                                <Border Style="{StaticResource IconTile}" WidthRequest="56" HeightRequest="56" VerticalOptions="Start">
+                                    <Grid>
+                                        <Label Style="{StaticResource IconLabel}" Text="{Binding Icon, Converter={StaticResource Icon}}" IsVisible="{Binding HasImage, Converter={StaticResource Not}}" />
+                                        <Image Source="{Binding Product.ImageUrl}" Aspect="AspectFill" IsVisible="{Binding HasImage}" />
+                                    </Grid>
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                    <Label Style="{StaticResource H3}" Text="{Binding Item.Name}" />
+                                    <Label Style="{StaticResource MutedLabel}" Text="{Binding Item.Description}" IsVisible="{Binding HasDescription}" />
+                                    <Label Text="{Binding Item.Price}" FontSize="17" FontAttributes="Bold" Margin="0,2,0,0" />
+                                </VerticalStackLayout>
+                            </Grid>
+                            <Button Style="{StaticResource Secondary}" Text="{Binding Shop.Model.Buy}" Command="{Binding Choose}"
+                                    SemanticProperties.Description="{Binding Item.BuyLabel}" IsVisible="{Binding IsClosed}" />
+                            <VerticalStackLayout Spacing="10" IsVisible="{Binding IsOpen}">
+                                <Border Style="{StaticResource AlertError}" IsVisible="{Binding Shop.Error, Converter={StaticResource Has}}">
+                                    <Label Style="{StaticResource AlertErrorText}" Text="{Binding Shop.Error}" />
+                                </Border>
+                                <Label Style="{StaticResource FieldLabel}" Text="{Binding Shop.Model.NameLabel}" />
+                                <Border Style="{StaticResource Field}">
+                                    <Entry Text="{Binding Shop.Name}" MaxLength="60" Keyboard="Text" AutomationId="shop-name" />
+                                </Border>
+                                <Label Style="{StaticResource FieldLabel}" Text="{Binding Shop.Model.EmailLabel}" />
+                                <Border Style="{StaticResource Field}">
+                                    <Entry Text="{Binding Shop.Email}" Keyboard="Email" IsSpellCheckEnabled="False" AutomationId="shop-email" />
+                                </Border>
+                                <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="10">
+                                    <Label Style="{StaticResource FieldLabel}" Text="{Binding Shop.Model.Quantity}" VerticalOptions="Center" />
+                                    <Button Grid.Column="1" Style="{StaticResource SmallGhost}" Text="−" WidthRequest="44" Command="{Binding Less}" SemanticProperties.Description="Less" />
+                                    <Label Grid.Column="2" Text="{Binding Shop.Quantity}" FontSize="17" FontAttributes="Bold" VerticalOptions="Center" MinimumWidthRequest="24" HorizontalTextAlignment="Center" />
+                                    <Button Grid.Column="3" Style="{StaticResource SmallGhost}" Text="+" WidthRequest="44" Command="{Binding More}" SemanticProperties.Description="More" />
+                                </Grid>
+                                <Button Text="{Binding OrderButton}" Command="{Binding Buy}" IsEnabled="{Binding Shop.Busy, Converter={StaticResource Not}}" AutomationId="buy" />
+                                <Button Style="{StaticResource SmallGhost}" Text="Cancel" Command="{Binding Cancel}" />
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+        </VerticalStackLayout>
+
+        <Border Style="{StaticResource Panel}" IsVisible="{Binding HasOrders}">
+            <VerticalStackLayout Spacing="10">
+                <Label Style="{StaticResource H3}" Text="{Binding Model.OrdersTitle}" />
+                <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Orders}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:OrderRow">
+                            <Border Style="{StaticResource Row}">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label Text="{Binding Title}" FontAttributes="Bold" />
+                                        <Label Style="{StaticResource MutedLabel}" FontSize="14" Text="{Binding Subtitle}" />
+                                    </VerticalStackLayout>
+                                    <Grid Grid.Column="1" VerticalOptions="Center">
+                                        <Border Style="{StaticResource BadgeLive}" IsVisible="{Binding Paid}">
+                                            <Label Style="{StaticResource BadgeLiveText}" Text="{Binding Status}" />
+                                        </Border>
+                                        <Border Style="{StaticResource BadgeWait}" IsVisible="{Binding Paid, Converter={StaticResource Not}}">
+                                            <Label Style="{StaticResource BadgeWaitText}" Text="{Binding Status}" />
+                                        </Border>
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+                <Label Style="{StaticResource MutedLabel}" FontSize="14" Text="{Binding Model.Back}" IsVisible="{Binding HasUnpaid}" />
+                <Button Style="{StaticResource SmallGhost}" Text="Refresh" Command="{Binding Refresh}" IsVisible="{Binding HasUnpaid}" />
+            </VerticalStackLayout>
+        </Border>
+    </VerticalStackLayout>
+</ContentView>
