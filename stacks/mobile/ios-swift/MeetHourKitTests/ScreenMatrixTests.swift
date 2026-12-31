@@ -8,12 +8,18 @@ import XCTest
 final class ScreenMatrixTests: XCTestCase {
     private let catalog = Bundled.catalog()
     private var window: UIWindow!
+    /// One hosting controller for every screen: each render replaces its root view (a new identity, so nothing carries
+    /// over), which keeps SwiftUI's memory flat across the thousands of renders.
+    private var host: UIHostingController<AnyView>!
+    private var renders = 0
 
     override func setUp() async throws {
         try await super.setUp()
         let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
         window = scene.map { UIWindow(windowScene: $0) } ?? UIWindow()
         window.frame = CGRect(x: 0, y: 0, width: 390, height: 844)
+        host = UIHostingController(rootView: AnyView(EmptyView()))
+        window.rootViewController = host
         window.isHidden = false
         StubURLProtocol.answers = [:]
     }
@@ -21,6 +27,7 @@ final class ScreenMatrixTests: XCTestCase {
     override func tearDown() async throws {
         window.isHidden = true
         window.rootViewController = nil
+        host = nil
         window = nil
         try await super.tearDown()
     }
@@ -143,25 +150,28 @@ final class ScreenMatrixTests: XCTestCase {
     // MARK: - Rendering
 
     private func render(_ view: AnyView, kit: KitState, scheme: ColorScheme) -> ([String], Pixels) {
-        let palette = Palette(tokens: kit.tokens(for: scheme))
-        let root = NavigationStack { view.kitHeader(palette) }
-            .environmentObject(kit)
-            .environmentObject(Router())
-            .environment(\.t, palette)
-            .environment(\.colorScheme, scheme)
-        // The texts the screen's views draw while it is laid out (ScreenTexts, off in the app).
-        ScreenTexts.recording = []
-        defer { ScreenTexts.recording = nil }
-        let host = UIHostingController(rootView: root)
-        host.overrideUserInterfaceStyle = scheme == .dark ? .dark : .light
-        window.rootViewController = host
-        host.view.frame = window.bounds
-        host.view.setNeedsLayout()
-        host.view.layoutIfNeeded()
-        RunLoop.main.run(until: Date().addingTimeInterval(0.01))
-        host.view.layoutIfNeeded()
-        let pixels = Pixels(host.view)
-        return (ScreenTexts.recording ?? [], pixels)
+        autoreleasepool {
+            renders += 1
+            let palette = Palette(tokens: kit.tokens(for: scheme))
+            let root = NavigationStack { view.kitHeader(palette) }
+                .environmentObject(kit)
+                .environmentObject(Router())
+                .environment(\.t, palette)
+                .environment(\.colorScheme, scheme)
+                .id(renders)
+            // The texts the screen's views draw while it is laid out (ScreenTexts, off in the app).
+            ScreenTexts.recording = []
+            defer { ScreenTexts.recording = nil }
+            host.overrideUserInterfaceStyle = scheme == .dark ? .dark : .light
+            host.rootView = AnyView(root)
+            host.view.frame = window.bounds
+            host.view.setNeedsLayout()
+            host.view.layoutIfNeeded()
+            RunLoop.main.run(until: Date().addingTimeInterval(0.01))
+            host.view.layoutIfNeeded()
+            let pixels = Pixels(host.view)
+            return (ScreenTexts.recording ?? [], pixels)
+        }
     }
 }
 
