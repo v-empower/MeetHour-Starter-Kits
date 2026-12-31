@@ -8,5 +8,6 @@ export default defineConfig(({ isSsrBuild }) => ({
   plugins: [vue()],
   // The theme photos (public/themes) belong to the app only, not next to the server bundle.
   build: { outDir: 'dist/client', emptyOutDir: true, copyPublicDir: !isSsrBuild },
-  test: { environment: 'node', include: ['test/**/*.test.ts'] },
+  // One test file at a time and generous timeouts: CI runs the tests in Docker on a mounted folder, which can be slow.
+  test: { environment: 'node', include: ['test/**/*.test.ts'], fileParallelism: false, testTimeout: 60_000, hookTimeout: 60_000 },
 }));
