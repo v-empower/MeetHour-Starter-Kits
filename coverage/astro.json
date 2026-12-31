@@ -1,0 +1,86 @@
+{
+  "stack": "astro",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "04d9f86",
+      "tree": "a4ec9df3eade7f4d",
+      "dirty": false,
+      "date": "2026-12-31T18:18:16.935Z"
+    },
+    "useCases": {
+      "value": {
+        "telehealth": true,
+        "booking": true,
+        "classroom": true,
+        "webinar": true,
+        "support": true,
+        "interviews": true,
+        "paid-sessions": true,
+        "sales-demos": true,
+        "town-hall": true,
+        "virtual-tours": true,
+        "field-help": true,
+        "live-shopping": true,
+        "marketplace": true,
+        "citizen-services": true,
+        "team-meetings": true,
+        "fundraising": true,
+        "white-label": true,
+        "quality-review": true
+      },
+      "commit": "04d9f86",
+      "tree": "a4ec9df3eade7f4d",
+      "dirty": false,
+      "date": "2026-12-31T18:19:42.834Z"
+    },
+    "themes": {
+      "value": {
+        "education": true,
+        "elearning": true,
+        "hospital": true,
+        "clinic": true,
+        "dental": true,
+        "therapy": true,
+        "yoga": true,
+        "fitness": true,
+        "corporate": true,
+        "coaching": true,
+        "legal": true,
+        "nonprofit": true,
+        "faith": true,
+        "events": true,
+        "restaurant": true,
+        "realestate": true,
+        "salon": true,
+        "travel": true,
+        "petcare": true,
+        "music": true,
+        "kids": true,
+        "tech": true,
+        "my-brand": true
+      },
+      "commit": "04d9f86",
+      "tree": "a4ec9df3eade7f4d",
+      "dirty": false,
+      "date": "2026-12-31T18:20:55.597Z"
+    },
+    "overflow": {
+      "value": 0,
+      "commit": "04d9f86",
+      "tree": "a4ec9df3eade7f4d",
+      "dirty": false,
+      "date": "2026-12-31T18:34:06.356Z",
+      "note": "generated kit (create-kit --part web), node dist/server/entry.mjs, stand-in demo tokens: / /book /host /host?tab=orders /host/session/<id> waiting room, visit, /host/session/<id>/observe (quality-review); telehealth, classroom, webinar, support, paid-sessions (unpaid: payment step), live-shopping, fundraising (with an order), quality-review; 390/768/1024/1280/1440/1920, light and dark: TOTAL 0"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "04d9f86",
+      "tree": "a4ec9df3eade7f4d",
+      "dirty": false,
+      "date": "2026-12-31T18:36:34.229Z",
+      "note": "looked at on a generated kit (stand-in demo tokens), clinic theme, 390 and 1280, light and dark: paid-sessions (home, timetable, waiting room and visit with the payment step and test-payment note, instructor dashboard with Paid / Not paid yet), live-shopping (home shop, visit with the shop under the meeting, host Orders tab with the Webinar plan badge), quality-review (home, supervisor dashboard with Observe silently, observer page with the demo visibility note); theme colours as the dashboard theme, nothing cut off, dark mode readable; the meeting frame stays empty with stand-in tokens"
+    }
+  },
+  "kind": "web"
+}

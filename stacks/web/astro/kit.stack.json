@@ -5,7 +5,7 @@
   "label": "Astro",
   "language": "TypeScript",
   "version": "5",
-  "status": "building",
+  "status": "available",
   "port": 4321,
   "kitDir": "kit",
   "photos": "public/themes",
