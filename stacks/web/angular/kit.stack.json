@@ -5,7 +5,7 @@
   "label": "Angular",
   "language": "TypeScript",
   "version": "22",
-  "status": "building",
+  "status": "available",
   "port": 4200,
   "kitDir": "kit",
   "photos": "public/themes",
