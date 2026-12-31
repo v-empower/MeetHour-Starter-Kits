@@ -1,6 +1,7 @@
 // The Meet Hour meeting with the official React Native SDK (react-native-meet-hour-sdk › MeetHourView), under a slim
 // bar with the title and a Leave button (the web kit's meeting bar). The options come from the kit API's join answer
-// (src/join.ts); leaving, from the bar or from the meeting's own hang-up button, calls onEnd.
+// (src/join.ts); leaving, from the bar or from the meeting's own hang-up button, calls onEnd. The bar can carry a notice
+// (the silent observer's "visible to others" in demo mode) and one more button (the shop in live shopping).
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BackHandler, NativeModules, Platform, Pressable, StyleSheet, Text, UIManager, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -20,8 +21,14 @@ export function meetHourSdkLinked(): boolean {
   }
 }
 
-export function Meeting({ join, title, leaveLabel = 'Leave', onEnd, onJoined }: {
+export function Meeting({ join, title, leaveLabel = 'Leave', onEnd, onJoined, notice, action, observer }: {
   join: Join; title: string; leaveLabel?: string; onEnd: (reason: 'left' | 'error', detail?: string) => void; onJoined?: () => void;
+  /** One line under the title (shown the whole time). */
+  notice?: string;
+  /** One more button in the bar, before Leave. */
+  action?: { label: string; onPress: () => void };
+  /** The silent observer: chat, raise hand and invite off, microphone and camera off. */
+  observer?: boolean;
 }) {
   const insets = useSafeAreaInsets();
   const [joined, setJoined] = useState(false);
@@ -32,7 +39,7 @@ export function Meeting({ join, title, leaveLabel = 'Leave', onEnd, onJoined }: 
   }, []);
   const endsAt = demoEndsAt(join);
   // MeetHourView joins again whenever `options` changes identity, so it is built once per join answer.
-  const options = useMemo(() => meetHourOptions(join), [join]);
+  const options = useMemo(() => meetHourOptions(join, observer ? { observer: true } : {}), [join, observer]);
   const ended = useRef(false);
   const end = (reason: 'left' | 'error', detail?: string) => {
     if (ended.current) return;
@@ -78,7 +85,19 @@ export function Meeting({ join, title, leaveLabel = 'Leave', onEnd, onJoined }: 
           ) : !joined ? (
             <Text style={styles.sub}>{slow ? 'This is taking longer than usual…' : 'Connecting…'}</Text>
           ) : null}
+          {notice ? <Text style={styles.notice} accessibilityLiveRegion="polite">{notice}</Text> : null}
         </View>
+        {action ? (
+          <Pressable
+            onPress={action.onPress}
+            accessibilityRole="button"
+            accessibilityLabel={action.label}
+            hitSlop={8}
+            style={({ pressed }) => [styles.action, pressed && { opacity: 0.7 }]}
+          >
+            <Text style={styles.leaveText}>{action.label}</Text>
+          </Pressable>
+        ) : null}
         <Pressable
           onPress={leave}
           accessibilityRole="button"
@@ -123,6 +142,8 @@ const styles = StyleSheet.create({
   bar: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingBottom: 8, backgroundColor: '#0b1220' },
   title: { color: '#ffffff', fontSize: 16, fontWeight: '700' },
   sub: { color: '#cbd5e1', fontSize: 13 },
+  notice: { color: '#fde68a', fontSize: 13, fontWeight: '600' },
+  action: { borderColor: '#ffffff', borderWidth: 1, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 7 },
   leave: { backgroundColor: '#dc2626', borderRadius: 10, paddingHorizontal: 14, paddingVertical: 8 },
   leaveText: { color: '#ffffff', fontSize: 15, fontWeight: '700' },
   meeting: { flex: 1 },

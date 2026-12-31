@@ -35,7 +35,19 @@ export interface Copy {
   waiting: Record<string, string | string[]> & { tips?: string[] };
   visit: Record<string, string>;
   host: Record<string, string>;
+  // 1.1 (use case features); older catalogs lack them, src/features.ts fills the gaps.
+  pay?: Record<string, string>;
+  shop?: Record<string, string>;
+  observer?: Record<string, string>;
+  plan?: Record<string, string>;
+  /** Demo-mode texts: what a booking means without a Meet Hour account, "Scheduled on Meet Hour" in live mode. */
+  demo?: Record<string, string>;
 }
+
+/** What a use case takes payments for (contract "Payments"). Amounts in minor units (cents). */
+export interface Payment { mode: 'booking' | 'products'; price?: number; currency?: string; label?: string }
+/** A product in the catalog (the API answers imageUrl instead of image). */
+export interface CatalogProduct { id: string; name: string; description?: string; price: number; currency: string; image?: string }
 
 export type Flow = 'one_to_one' | 'queue' | 'group' | 'webinar';
 
@@ -54,6 +66,11 @@ export interface UseCase {
   copy: Copy;
   session: { noun: string; nounPlural: string; durationMin: number; capacity: number };
   conference?: { toolbar: string[]; ui: Record<string, unknown>; config: Record<string, unknown>; meeting_options: string[] };
+  // Use case features (contract/kit-api.md "Use case features").
+  payment?: Payment | null;
+  products?: CatalogProduct[];
+  observer?: boolean;
+  whiteLabel?: boolean;
 }
 
 export interface ConfigOption { key: string; kind: 'bool' | 'int' | 'enum'; label: string; values?: string[]; min?: number; max?: number }
@@ -72,7 +89,8 @@ export interface KitConfig {
   apiUrl?: string;
   /** The web stack's port (written by the kit generator), used when apiUrl is empty. */
   apiPort?: number;
-  brand?: Partial<Theme> & { name?: string };
+  /** "My brand" kits: name, logo, texts and colours over the corporate theme (colours may be just primary and accent). */
+  brand?: Omit<Partial<Theme>, 'colors'> & { name?: string; colors?: Partial<Theme['colors']> };
 }
 
 export interface Kit {
@@ -90,7 +108,12 @@ export function resolveTheme(catalog: Catalog, config: KitConfig): Theme {
   const key = config.theme || 'clinic';
   if (key === 'my-brand' && config.brand) {
     const base = catalog.themes.find((t) => t.key === 'corporate') ?? catalog.themes[0];
-    return { ...base, ...config.brand, key: 'my-brand', texts: { ...base.texts, ...stripEmpty(config.brand.texts ?? {}) } } as Theme;
+    // Like the kit server: the brand's colours over the corporate palette (a brand may give only primary and accent).
+    return {
+      ...base, ...config.brand, key: 'my-brand', name: config.brand.name || base.name,
+      colors: { ...base.colors, ...stripEmpty(config.brand.colors ?? {}) },
+      texts: { ...base.texts, ...stripEmpty(config.brand.texts ?? {}) },
+    } as Theme;
   }
   return catalog.themes.find((t) => t.key === key) ?? catalog.themes.find((t) => t.key === 'clinic') ?? catalog.themes[0];
 }

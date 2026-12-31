@@ -193,7 +193,7 @@ export default function MeetingSettings() {
           </View>
         </View>
         <Muted style={{ fontSize: 14 }}>{draft.toolbar.length} buttons · meeting options: {draft.meetingOptions.join(', ') || 'none'}</Muted>
-        <Muted style={{ fontSize: 14 }}>In this app the toolbar choice becomes the Meet Hour SDK's feature flags (chat, raise hand, recording, tile view ...).</Muted>
+        <Muted style={{ fontSize: 14 }}>In this app the meeting takes these buttons from its join token; recording, live streaming, tile view, invite and video sharing also become the Meet Hour SDK's feature flags.</Muted>
       </Card>
 
       {error ? <Alert tone="error">{error}</Alert> : null}

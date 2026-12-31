@@ -1,9 +1,11 @@
 // Why something could not load, and what to do about it: the kit server is not reachable, demo meetings are switched
-// off, it is too early to join, the meeting could not open.
+// off, the Meet Hour plan lacks a feature (plan_required), the booking is not paid (payment_required), it is too early
+// to join, the meeting could not open.
 import { View } from 'react-native';
 import { router } from '../nav';
-import { isUnreachable, KitApiError } from '../api';
+import { isPlanRequired, isUnreachable, KitApiError, planName, planRequiredMessage } from '../api';
 import { useKit } from '../kit-context';
+import { payCopy } from '../features';
 import { Body, Button, Card, H2, Icon, Mono, Muted } from './ui';
 
 function Panel({ icon, title, children, actions }: { icon: string; title: string; children: React.ReactNode; actions: React.ReactNode }) {
@@ -60,10 +62,50 @@ export function DemoUnavailable({ message, backTo = '/' }: { message?: string; b
   );
 }
 
+/** 402 plan_required (live mode): the kit's Meet Hour account needs another plan for this use case. */
+export function PlanRequired({ error, backTo = '/' }: { error: KitApiError; backTo?: '/' | '/host' }) {
+  const name = planName(error.body.plan);
+  return (
+    <Panel
+      icon="lock"
+      title={name ? `Needs the Meet Hour ${name} plan` : 'Needs another Meet Hour plan'}
+      actions={<Button title={backTo === '/host' ? 'Back to the dashboard' : 'Back to home'} variant="ghost" onPress={() => router.dismissTo(backTo)} />}
+    >
+      <Body>{planRequiredMessage(error)}</Body>
+      <Muted>
+        The kit's Meet Hour account does not have this feature. Upgrade the account (Meet Hour dashboard › Plans), or try
+        the kit in demo mode, which works without any plan.
+      </Muted>
+    </Panel>
+  );
+}
+
+/** 402 payment_required: the booking must be paid first. */
+export function PaymentRequired({ error, onPay }: { error: KitApiError; onPay?: () => void }) {
+  const { useCase } = useKit();
+  const copy = payCopy(useCase);
+  return (
+    <Panel
+      icon="credit-card"
+      title={copy.required}
+      actions={
+        <>
+          {onPay ? <Button title={copy.title} icon="credit-card" onPress={onPay} /> : null}
+          <Button title="Back to home" variant="ghost" onPress={() => router.dismissTo('/')} />
+        </>
+      }
+    >
+      {error.message && error.message !== copy.required ? <Muted>{error.message}</Muted> : null}
+    </Panel>
+  );
+}
+
 /** Any error from joining a meeting, with the right panel for it. */
-export function JoinProblem({ error, onRetry, backTo = '/' }: { error: KitApiError; onRetry?: () => void; backTo?: '/' | '/host' }) {
+export function JoinProblem({ error, onRetry, backTo = '/', onPay }: { error: KitApiError; onRetry?: () => void; backTo?: '/' | '/host'; onPay?: () => void }) {
   if (error.code === 'network' || error.code === 'timeout') return <ServerUnreachable error={error} onRetry={onRetry} />;
   if (error.code === 'demo_unavailable') return <DemoUnavailable message={error.message} backTo={backTo} />;
+  if (error.code === 'plan_required') return <PlanRequired error={error} backTo={backTo} />;
+  if (error.code === 'payment_required' || error.status === 402) return <PaymentRequired error={error} onPay={onPay} />;
   const early = error.code === 'too_early';
   const startsAt = typeof error.body.startsAt === 'string' ? new Date(error.body.startsAt) : null;
   return (
@@ -88,6 +130,7 @@ export function JoinProblem({ error, onRetry, backTo = '/' }: { error: KitApiErr
 /** A load error on a regular screen: the unreachable panel for network failures, the message otherwise. */
 export function LoadProblem({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
   if (isUnreachable(error)) return <ServerUnreachable error={error} onRetry={onRetry} />;
+  if (isPlanRequired(error)) return <PlanRequired error={error} />;
   const message = error instanceof Error ? error.message : String(error);
   return (
     <Panel icon="alert-triangle" title="Something went wrong" actions={onRetry ? <Button title="Try again" icon="refresh-cw" onPress={onRetry} /> : null}>
