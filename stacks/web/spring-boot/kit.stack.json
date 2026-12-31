@@ -5,7 +5,7 @@
   "label": "Spring Boot",
   "language": "Java",
   "version": "3.5",
-  "status": "building",
+  "status": "available",
   "port": 8080,
   "kitDir": "kit",
   "photos": "public/themes",
