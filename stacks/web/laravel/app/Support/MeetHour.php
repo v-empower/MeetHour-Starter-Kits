@@ -68,15 +68,24 @@ class MeetHour
         return ['meeting_date' => $t->format('d-m-Y'), 'meeting_time' => $t->format('h:i'), 'meeting_meridiem' => $t->format('A')];
     }
 
-    /** @return array{meetingId: string, passcode: string} */
-    public function scheduleMeeting(string $title, int $startsAtMs, int $durationMin, string $passcode, array $options = []): array
+    /**
+     * Schedule a meeting on the account. $ghostOwner (silent observer use cases): ghost_owner 1, so a token issued for
+     * the owner's own e-mail joins in Ghost mode (not shown to others).
+     *
+     * @return array{meetingId: string, passcode: string}
+     */
+    public function scheduleMeeting(string $title, int $startsAtMs, int $durationMin, string $passcode, array $options = [], bool $ghostOwner = false): array
     {
         $tz = Kit::timezone();
-        $json = $this->post('api/v1.2/meeting/schedulemeeting', [
+        $body = [
             'meeting_name' => $title, 'agenda' => $title, 'passcode' => $passcode, ...self::scheduleParts($startsAtMs, $tz), 'timezone' => $tz,
             'duration_hr' => intdiv($durationMin, 60), 'duration_min' => $durationMin % 60,
             'options' => count($options) ? array_values($options) : ['ALLOW_GUEST'], 'is_show_portal' => 0, 'send_calendar_invite' => 0,
-        ]);
+        ];
+        if ($ghostOwner) {
+            $body['ghost_owner'] = 1;
+        }
+        $json = $this->post('api/v1.2/meeting/schedulemeeting', $body);
 
         return ['meetingId' => (string) ($json['data']['meeting_id'] ?? ''), 'passcode' => (string) ($json['data']['passcode'] ?? $passcode)];
     }
@@ -94,6 +103,22 @@ class MeetHour
         if ($ui) {
             $body['ui_config'] = (object) $ui;
         }
+        if ($config) {
+            $body['config'] = (object) $config;
+        }
+
+        return (string) ($this->post('api/v1.2/getjwt', $body)['jwt'] ?? '');
+    }
+
+    /**
+     * The silent observer's token (Generate JWT): app user "observer" with the meeting owner's own e-mail
+     * (MEETHOUR_USERNAME) as moderator. On a meeting scheduled with ghost_owner, Meet Hour marks this token GHOST_MODE
+     * (the observer is not shown); ui_config carries the read-only ghost toolbar.
+     */
+    public function observerToken(string $meetingId, string $name, array $ui, ?array $config = null): string
+    {
+        $body = ['meeting_id' => $meetingId, 'app_user_id' => 'observer', 'app_user_name' => $name, 'app_user_email' => Kit::username(), 'is_host' => 1,
+            'role' => 'moderator', 'ui_config' => (object) $ui];
         if ($config) {
             $body['config'] = (object) $config;
         }

@@ -17,6 +17,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $created_at
  * @property string $updated_at
  * @property string $token_hash
+ * @property string $payment_status none|unpaid|paid
+ * @property int|null $amount minor units (cents)
+ * @property string|null $currency
+ * @property string|null $checkout_id Stripe Checkout Session id (never sent to browsers or apps)
+ * @property string|null $paid_at
  */
 class Booking extends Model
 {
@@ -30,7 +35,9 @@ class Booking extends Model
 
     protected $guarded = [];
 
-    protected $hidden = ['token_hash'];
+    protected $hidden = ['token_hash', 'checkout_id'];
+
+    protected $casts = ['amount' => 'integer'];
 
     public function session(): BelongsTo
     {
@@ -51,6 +58,9 @@ class Booking extends Model
             'email' => $this->email,
             'notes' => (string) $this->notes,
             'status' => $this->status,
+            'paymentStatus' => $this->payment_status ?: 'none',
+            'amount' => $this->payment_status && $this->payment_status !== 'none' ? (int) $this->amount : null,
+            'currency' => $this->payment_status && $this->payment_status !== 'none' ? $this->currency : null,
             'createdAt' => $this->created_at,
             'updatedAt' => $this->updated_at,
         ];

@@ -30,6 +30,18 @@ return [
     // Code the host types to open the host dashboard ("demo" in demo mode when empty; required in live mode).
     'host_access_code' => env('HOST_ACCESS_CODE'),
 
+    // Paid bookings (paid sessions, marketplace): the price in minor units (cents) and its currency. Empty: the use
+    // case's own price. Products (live shopping, fundraising) come from kit.config.json "products" or the use case.
+    'price' => env('KIT_PRICE'),
+    'currency' => env('KIT_CURRENCY'),
+
+    // Stripe Checkout on the kit owner's own Stripe account (test keys work). Empty secret key: test payments, nothing
+    // is charged. The webhook secret checks POST /api/webhooks/stripe (Stripe-Signature).
+    'stripe' => [
+        'secret_key' => env('STRIPE_SECRET_KEY'),
+        'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
+    ],
+
     'meethour' => [
         // All four set: live mode (meetings on that Meet Hour account). Any empty: demo mode.
         'client_id' => env('MEETHOUR_CLIENT_ID'),

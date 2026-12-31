@@ -14,7 +14,7 @@ class KitSetup extends Command
 {
     protected $signature = 'kit:setup';
 
-    protected $description = 'Prepare the kit: .env, app key, SQLite database, tables and demo data';
+    protected $description = 'Prepare the kit: .env, app key, storage folders, SQLite database, tables and demo data';
 
     public function handle(): int
     {
@@ -22,6 +22,16 @@ class KitSetup extends Command
         if (! is_file($env)) {
             copy(base_path('.env.example'), $env);
             $this->components->info('Created '.basename($env).' from .env.example.');
+        }
+
+        // Laravel's own folders (a kit may come without the empty ones): cache, sessions, compiled views, logs.
+        foreach (['framework/cache/data', 'framework/sessions', 'framework/views', 'logs'] as $dir) {
+            if (! is_dir(storage_path($dir))) {
+                mkdir(storage_path($dir), 0775, true);
+            }
+        }
+        if (! is_dir(base_path('bootstrap/cache'))) {
+            mkdir(base_path('bootstrap/cache'), 0775, true);
         }
 
         if (! config('app.key')) {

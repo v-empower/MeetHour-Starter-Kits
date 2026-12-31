@@ -39,6 +39,8 @@ class KitApiController
             'conference' => ['domain' => Kit::domain()],
             'hostCodeHint' => Kit::mode() === 'demo' ? Kit::hostCode() : null,
             'timezone' => Kit::timezone(),
+            // { provider: stripe|test, mode: booking|products, price, currency, label }, or null (no payments).
+            'payments' => Kit::payments(),
         ]);
     }
 
@@ -70,6 +72,28 @@ class KitApiController
     public function join(Request $request, string $id): JsonResponse
     {
         return $this->json($this->kit->join($id, $this->bookingToken($request)));
+    }
+
+    public function pay(Request $request, string $id): JsonResponse
+    {
+        return $this->json($this->kit->pay($id, $this->bookingToken($request), $this->body($request)['returnUrl'] ?? null, $this->origin($request)));
+    }
+
+    public function products(Request $request): JsonResponse
+    {
+        return $this->json($this->kit->products($this->origin($request)));
+    }
+
+    public function createOrder(Request $request): JsonResponse
+    {
+        return $this->json($this->kit->createOrder($this->body($request), $this->origin($request)), 201);
+    }
+
+    public function order(Request $request, string $id): JsonResponse
+    {
+        $token = $request->header('X-Order-Token');
+
+        return $this->json($this->kit->getOrder($id, is_string($token) && $token !== '' ? $token : null));
     }
 
     // ---- Host ------------------------------------------------------------------------------------------------------
@@ -111,6 +135,11 @@ class KitApiController
     public function hostJoin(Request $request, string $id): JsonResponse
     {
         return $this->json($this->kit->hostJoin($id, $this->body($request)['name'] ?? null));
+    }
+
+    public function hostObserve(Request $request, string $id): JsonResponse
+    {
+        return $this->json($this->kit->hostObserve($id, $this->body($request)['name'] ?? null));
     }
 
     public function contacts(): JsonResponse

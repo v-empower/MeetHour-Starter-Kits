@@ -239,6 +239,100 @@ final class Kit
         return rtrim(self::setting('public_url'), '/');
     }
 
+    // ---- Payments (contract › Use case features › Payments) -------------------------------------------------
+
+    /** "stripe" with STRIPE_SECRET_KEY, else "test" (the Pay button marks it paid, nothing is charged). */
+    public static function paymentProvider(): string
+    {
+        return self::stripeSecret() !== '' ? 'stripe' : 'test';
+    }
+
+    public static function stripeSecret(): string
+    {
+        return trim((string) config('kit.stripe.secret_key'));
+    }
+
+    public static function stripeWebhookSecret(): string
+    {
+        return trim((string) config('kit.stripe.webhook_secret'));
+    }
+
+    /**
+     * The use case's payment with the .env overrides, or null when it takes no payments.
+     *
+     * @return array{mode: string, price: ?int, currency: ?string, label: ?string}|null
+     */
+    public static function payment(): ?array
+    {
+        $p = self::useCase()['payment'] ?? null;
+        if (! is_array($p) || ! in_array($p['mode'] ?? null, ['booking', 'products'], true)) {
+            return null;
+        }
+        if ($p['mode'] === 'products') {
+            $first = self::products()[0] ?? null;
+
+            return ['mode' => 'products', 'price' => null, 'currency' => $first['currency'] ?? null, 'label' => null];
+        }
+        $price = self::setting('price');
+        $currency = strtoupper(self::setting('currency'));
+
+        return [
+            'mode' => 'booking',
+            'price' => ctype_digit($price) && (int) $price > 0 ? (int) $price : max(0, (int) ($p['price'] ?? 0)),
+            'currency' => preg_match('/^[A-Z]{3}$/', $currency) ? $currency : strtoupper((string) ($p['currency'] ?? 'USD')),
+            'label' => (string) ($p['label'] ?? 'Booking'),
+        ];
+    }
+
+    /** GET /api/kit/config › payments: { provider, mode, price, currency, label }, or null. */
+    public static function payments(): ?array
+    {
+        $p = self::payment();
+
+        return $p === null ? null : ['provider' => self::paymentProvider(), ...$p];
+    }
+
+    /** Paid bookings: a new booking is unpaid until the guest pays. */
+    public static function paidBookings(): bool
+    {
+        return (self::payment()['mode'] ?? null) === 'booking' && self::payment()['price'] > 0;
+    }
+
+    /**
+     * The products for sale (payment.mode "products"): kit.config.json "products" replaces the use case's list.
+     *
+     * @return list<array{id: string, name: string, description: string, price: int, currency: string, imageUrl: string}>
+     */
+    public static function products(): array
+    {
+        $u = self::useCase();
+        if (($u['payment']['mode'] ?? null) !== 'products') {
+            return [];
+        }
+        $own = self::config()['products'] ?? null;
+        $list = is_array($own) && array_is_list($own) ? $own : ($u['products'] ?? []);
+        $out = [];
+        foreach ($list as $p) {
+            $id = is_array($p) && is_scalar($p['id'] ?? null) ? trim((string) $p['id']) : '';
+            $price = is_array($p) && is_numeric($p['price'] ?? null) ? (int) $p['price'] : 0;
+            if ($id === '' || $price <= 0) {
+                continue;
+            }
+            $currency = strtoupper(is_string($p['currency'] ?? null) ? $p['currency'] : '');
+            $image = (string) ($p['imageUrl'] ?? $p['image'] ?? '');
+            $out[] = [
+                'id' => mb_substr($id, 0, 64),
+                'name' => mb_substr((string) ($p['name'] ?? $id), 0, 120),
+                'description' => mb_substr((string) ($p['description'] ?? ''), 0, 300),
+                'price' => $price,
+                'currency' => preg_match('/^[A-Z]{3}$/', $currency) ? $currency : 'USD',
+                'imageUrl' => preg_match('#^(https://|/)#', $image) ? $image : '',
+            ];
+        }
+
+        return $out;
+    }
+
     private static function setting(string $key): string
     {
         return trim((string) config("kit.$key"));
