@@ -63,5 +63,10 @@ export function jwtFor(moderator: boolean): string {
 
 export const moderatorOf = (jwt: string) => JSON.parse(Buffer.from(jwt.split('.')[1]!, 'base64url').toString('utf8')).context.user.moderator;
 
-/** A weekday at least a day ahead (free slots exist). */
-export const nextWeekday = () => new Date(Date.now() + 86_400_000 * (new Date().getDay() >= 5 ? 3 : 1)).toISOString().slice(0, 10);
+/** The first weekday (in UTC, the kit's default time zone) at least a day ahead: it has free slots. */
+export function nextWeekday(): string {
+  for (let d = 1; ; d++) {
+    const day = new Date(Date.now() + d * 86_400_000);
+    if (day.getUTCDay() % 6 !== 0) return day.toISOString().slice(0, 10);
+  }
+}

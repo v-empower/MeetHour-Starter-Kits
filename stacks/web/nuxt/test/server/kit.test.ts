@@ -6,7 +6,7 @@ import * as mh from '../../server/utils/meethour';
 import * as look from '../../server/utils/conference';
 import * as kit from '../../server/utils/service';
 import { load } from '../../server/utils/store';
-import { calls, cleanup, demoAnswer, fakeMeetHour, fresh } from './helpers';
+import { calls, cleanup, demoAnswer, fakeMeetHour, fresh, nextWeekday } from './helpers';
 
 const fakeFetch = fakeMeetHour;
 const jwtOf = (role: string) => demoAnswer({ role }).jwt;
@@ -65,7 +65,7 @@ describe('conference settings (Conference UI Settings + Config Settings)', () =>
 describe('booking and joining (demo mode)', () => {
   it('books a free slot, waits, is admitted and joins a demo meeting with the kit settings', async () => {
     fakeFetch({ 'starter-kits/demo/token': demoAnswer });
-    const day = new Date(Date.now() + 86_400_000 * (new Date().getDay() >= 5 ? 3 : 1)).toISOString().slice(0, 10);
+    const day = nextWeekday();
     const slot = kit.slots(day).slots.find((s) => s.available)!;
     const { booking, guestToken } = await kit.createBooking({ name: 'Jordan Reyes', email: 'jordan@example.com', startsAt: slot.startsAt });
     await expect(kit.createBooking({ name: 'Sam', email: 'sam@example.com', startsAt: slot.startsAt })).rejects.toMatchObject({ code: 'taken' });
@@ -113,7 +113,7 @@ describe('live mode', () => {
       'meeting/schedulemeeting': { success: true, data: { meeting_id: 'MHR1', passcode: 'pw' } },
       getjwt: { success: true, jwt: 'live-jwt' },
     });
-    const day = new Date(Date.now() + 86_400_000 * (new Date().getDay() >= 5 ? 3 : 1)).toISOString().slice(0, 10);
+    const day = nextWeekday();
     const slot = kit.slots(day).slots.find((s) => s.available)!;
     const { booking } = await kit.createBooking({ name: 'Jordan Reyes', email: 'jordan@example.com', startsAt: slot.startsAt });
     const schedule = calls.find((c) => c.url.includes('schedulemeeting'))!.body;
@@ -137,7 +137,7 @@ describe('live mode', () => {
       'meeting/schedulemeeting': { success: true, data: { meeting_id: 'MHR2', passcode: 'pw' } },
       getjwt: { success: true, jwt: 'guest-jwt' },
     });
-    const slot = kit.slots(new Date(Date.now() + 86_400_000 * (new Date().getDay() >= 5 ? 3 : 1)).toISOString().slice(0, 10)).slots.find((x) => x.available)!;
+    const slot = kit.slots(nextWeekday()).slots.find((x) => x.available)!;
     const { booking, guestToken } = await kit.createBooking({ name: 'Priya Nair', email: 'priya@example.com', startsAt: slot.startsAt });
     vi.setSystemTime(new Date(Date.parse(slot.startsAt) - 5 * 60_000));
     const { join } = await kit.join(booking.id, guestToken);

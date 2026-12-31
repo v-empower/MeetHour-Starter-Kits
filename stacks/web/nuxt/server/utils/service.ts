@@ -1,6 +1,6 @@
 // The kit API's logic (contract/kit-api.md 1.1): slots, sessions, bookings, waiting room, joining, payments and orders,
 // the silent observer, host dashboard, webhooks.
-// Routes in app/api/kit/[...path]/route.ts call these functions; nothing here knows about HTTP.
+// server/utils/router.ts (behind server/api/kit/[...path].ts) calls these functions; nothing here knows about HTTP.
 import { createHash, randomBytes } from 'node:crypto';
 import { env, mode, payments, productList, theme, useCase } from './kit';
 import * as mh from './meethour';

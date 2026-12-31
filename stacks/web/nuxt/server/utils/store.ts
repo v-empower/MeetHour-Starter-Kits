@@ -1,5 +1,5 @@
-// A small JSON file store (data/kit-store.json, or KIT_STORE_PATH) so the kit runs with no database. Swap it for your own database:
-// every read and write goes through load() / save() here.
+// A small JSON file store (data/kit-store.json, or KIT_STORE_PATH) so the kit runs with no database. Swap it for your
+// own database: every read and write goes through load() / save() here.
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { randomBytes } from 'node:crypto';
