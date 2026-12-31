@@ -1,0 +1,36 @@
+{
+  "stack": "android-java",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "a02ac1a",
+      "tree": "343d828a869b1f8d",
+      "dirty": false,
+      "date": "2026-12-31T15:53:34.943Z"
+    },
+    "matrixTests": {
+      "value": true,
+      "commit": "a02ac1a",
+      "tree": "343d828a869b1f8d",
+      "dirty": false,
+      "date": "2026-12-31T15:56:17.608Z",
+      "note": "stacks/mobile/android-java/app/src/test/java/io/meethour/starterkit/ScreenMatrixTest.java: 414 tests, every theme (22 + my-brand) x every use case (18): light/dark tokens readable, home, booking, waiting room, payment step, shop, meeting options (only flags the SDK acts on), host dashboard, silent observer (models in kit/Screens.java). Robolectric: ScreensTest renders the real screens for all 18 use cases light+dark (36), ThemeScreensTest every theme light+dark (46), ServerChangeTest (2). Full suite 538/538."
+    },
+    "ciAndroid": {
+      "value": true,
+      "commit": "a02ac1a",
+      "tree": "343d828a869b1f8d",
+      "dirty": false,
+      "date": "2026-12-31T15:56:06.454Z"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "a02ac1a",
+      "tree": "343d828a869b1f8d",
+      "dirty": false,
+      "date": "2026-12-31T15:56:17.693Z",
+      "note": "Looked at, stand-in demo tokens (meethour.io rejects them; no prejoin recorded): Android Kit_Java (API 35) against nextjs on 3270. Light - telehealth home (theme photo), booking with slots, validation, waiting room with demo note, check-in, admitted -> meeting opens the Meet Hour SDK 5.0.25 under the kit bar (stand-in room: Invalid Meeting ID), Leave -> ended screen; paid-sessions timetable, payment step unpaid (test payment notice), Pay -> Paid, waiting room, Join opens the SDK; live-shopping shop, order form prefilled from the booking, quantity 2, order paid, device orders list, host Webinar plan badge and orders card; quality-review supervisor dashboard Observe silently -> meeting bar 'Demo: the observer is visible to others'. Dark - booking for telehealth (one_to_one), support (queue), classroom (group), webinar (webinar); white-label home and footer without the Meet Hour credit. SDK 5.0.27 crashed on open (NoSuchFieldError cameraEnumerator), hence the 5.0.25 pin."
+    }
+  },
+  "kind": "mobile"
+}
