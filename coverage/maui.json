@@ -1,0 +1,36 @@
+{
+  "stack": "maui",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "f761ded",
+      "tree": "1b3bad9b755e0b65",
+      "dirty": false,
+      "date": "2026-12-31T23:10:31.153Z"
+    },
+    "ciAndroid": {
+      "value": true,
+      "commit": "f761ded",
+      "tree": "1b3bad9b755e0b65",
+      "dirty": false,
+      "date": "2026-12-31T23:11:09.251Z"
+    },
+    "matrixTests": {
+      "value": true,
+      "commit": "f761ded",
+      "tree": "1b3bad9b755e0b65",
+      "dirty": false,
+      "date": "2026-12-31T23:11:19.937Z",
+      "note": "stacks/mobile/maui/MeetHourKit.Tests/ScreenMatrixTests.cs: one xUnit test per theme x use case (22 themes + My brand x 18 use cases = 414): theme tokens readable in light and dark, and the home, booking, waiting room with payment step and demo note, shop, meeting (SDK options and meeting link), host dashboard (plan badge, Observe silently, orders, Scheduled on Meet Hour) and observer screen models, every text filled in; run by dotnet test in stack ci (523 tests passed)"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "f761ded",
+      "tree": "1b3bad9b755e0b65",
+      "dirty": false,
+      "date": "2026-12-31T23:11:20.009Z",
+      "note": "Looked at screenshots of the app on iOS Simulator Kit-MAUI and Android emulator Kit_MAUI against the Next.js kit on port 4130 with the demo-token stand-in (meetings open in the in-app browser on meethour.io and show Invalid Meeting ID there, so no prejoin recorded): telehealth booking, waiting room, check-in, admitted auto-open, meeting page, ended, host dashboard (iOS light, Android dark); support queue booking and waiting (iOS dark, Android light); classroom timetable (iOS light, Android dark); webinar registration and Webinar plan badge (iOS dark, Android light); paid sessions unpaid with test-payment notice, paid, join opening the browser (iOS light, Android dark); live shopping buy form, order paid, orders (iOS dark, Android light); quality review Observe silently with the demo notice (iOS light, Android dark); white-label footer without the Meet Hour line (iOS dark, Android light); settings server address (Android dark); live light/dark switching on both"
+    }
+  },
+  "kind": "mobile"
+}
