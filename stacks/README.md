@@ -6,7 +6,9 @@ once, here, as a template: `stacks/<web|mobile|desktop>/<id>/`. Themes (22 + My 
 `catalog/kit-catalog.json`: never hard-code a theme, a use case, a text or a colour.
 
 Reference implementations: **`web/nextjs`** (TypeScript) and **`web/laravel`** (server-rendered PHP + vanilla JS; its
-`public/css/kit.css` and `public/js/*.js` are plain files any server-rendered stack can reuse as they are),
+`public/css/kit.css` and `public/js/*.js` are plain files any server-rendered stack can reuse as they are; stacks whose
+pages are client components (Inertia, Vue, React, Svelte islands) reuse `kit.css` and port the `js/*.js` logic into
+their components, keeping the same markup and classes),
 **`mobile/react-native`** and **`mobile/flutter`**.
 
 ## 1. The descriptor: `kit.stack.json`
