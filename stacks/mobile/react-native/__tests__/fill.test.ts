@@ -70,7 +70,7 @@ describe('the kit', () => {
   it('knows which kits have public booking', () => {
     expect(hasBooking(catalog.useCases.telehealth)).toBe(true);
     expect(hasBooking(catalog.useCases.support)).toBe(true);
-    expect(hasBooking(catalog.useCases['live-shopping'])).toBe(false);
+    expect(hasBooking(catalog.useCases['live-shopping'])).toBe(true); // viewers register before the show
   });
 });
 
