@@ -1,0 +1,43 @@
+{
+  "$comment": "Stack descriptor read by scripts/create-kit.mjs, scripts/package-release.mjs and scripts/stack.mjs (CI). See stacks/README.md.",
+  "id": "electron",
+  "kind": "desktop",
+  "label": "Electron (desktop)",
+  "language": "JavaScript",
+  "version": "45",
+  "status": "building",
+  "os": "desktop",
+  "kitDir": "kit",
+  "platforms": false,
+  "sdk": "Meet Hour External API script (external_api.min.js) in the app window",
+  "embed": "the Meet Hour External API script (`external_api.min.js`) inside the app window",
+  "run": [
+    "cd desktop",
+    "npm install",
+    "npm start"
+  ],
+  "runNote": "The desktop app is Electron 45. It opens the meeting inside its own window with the Meet Hour External API script, like the web kit's meeting page; the camera and microphone are granted to the meeting's own address only. `npm run dist` builds the macOS app (unsigned; signing and notarising are in `desktop/README.md`). The app name comes from `desktop/kit.config.json`; the screens follow the kit server's theme. It finds the kit's web app at `apiUrl` in kit.config.json, else at localhost on `apiPort`; Settings (gear icon) changes it. Developer notes: `desktop/README.md`.",
+  "test": [
+    "cd desktop && npm test && npm run e2e"
+  ],
+  "client": "desktop/src/shared/api.js",
+  "ci": {
+    "runner": "macos",
+    "steps": [
+      "npm ci",
+      "npx vitest run",
+      "npx playwright test",
+      "CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --config electron-builder.config.cjs --mac dir --publish never"
+    ],
+    "tools": [
+      "node"
+    ]
+  },
+  "limits": [
+    "Stripe Checkout opens in the system browser and returns to the kit's web page (Stripe's return address must be on KIT_PUBLIC_URL), so the person switches back to the app, which then asks for the booking or order again. Test payments need no browser.",
+    "The meeting runs the Meet Hour web conference inside the app window (External API script). Of the mobile feature flags it acts on the pre-join page and invite; recording, live streaming, tile view, shared video and the toolbox follow the toolbar (configOverwrite.toolbarButtons = join.conference.toolbar).",
+    "Observe silently opens the meeting with the token's read-only (ghost) buttons, microphone and camera off, and invite, recording and live streaming off; the observer is hidden only with Meet Hour's Ghost mode (live mode, a plan with Ghost mode). In demo mode the observer is visible and the meeting bar says so.",
+    "Meeting settings (toolbar, colours, joining and video) are changed on the kit's web host dashboard (/host), which the app opens in the browser; the app's host screen has the waiting list, Admit, Start, Observe silently, orders, new classes and webinars, contacts, recordings and the webhook test.",
+    "The macOS build is unsigned: macOS asks before opening it the first time (right-click › Open). Sign and notarise it with your Apple Developer ID for distribution (desktop/README.md)."
+  ]
+}

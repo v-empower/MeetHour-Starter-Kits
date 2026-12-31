@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- The same policy as src/shared/security.js contentSecurityPolicy() (the main process also sends it as a header). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: http: https:; frame-src https:; connect-src 'self' https:; media-src 'self' https: blob:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meet Hour Starter Kit</title>
+  <link rel="stylesheet" href="./kit.css">
+  <link rel="stylesheet" href="./app.css">
+  <style id="theme-css"></style>
+</head>
+<body>
+  <div id="app" data-testid="app"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
