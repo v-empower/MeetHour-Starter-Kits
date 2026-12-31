@@ -1,0 +1,86 @@
+{
+  "stack": "rust-axum",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "294612a",
+      "tree": "fdc55f5cede45a7f",
+      "dirty": false,
+      "date": "2026-12-31T22:59:53.990Z"
+    },
+    "useCases": {
+      "value": {
+        "telehealth": true,
+        "booking": true,
+        "classroom": true,
+        "webinar": true,
+        "support": true,
+        "interviews": true,
+        "paid-sessions": true,
+        "sales-demos": true,
+        "town-hall": true,
+        "virtual-tours": true,
+        "field-help": true,
+        "live-shopping": true,
+        "marketplace": true,
+        "citizen-services": true,
+        "team-meetings": true,
+        "fundraising": true,
+        "white-label": true,
+        "quality-review": true
+      },
+      "commit": "294612a",
+      "tree": "fdc55f5cede45a7f",
+      "dirty": false,
+      "date": "2026-12-31T23:01:16.318Z"
+    },
+    "themes": {
+      "value": {
+        "education": true,
+        "elearning": true,
+        "hospital": true,
+        "clinic": true,
+        "dental": true,
+        "therapy": true,
+        "yoga": true,
+        "fitness": true,
+        "corporate": true,
+        "coaching": true,
+        "legal": true,
+        "nonprofit": true,
+        "faith": true,
+        "events": true,
+        "restaurant": true,
+        "realestate": true,
+        "salon": true,
+        "travel": true,
+        "petcare": true,
+        "music": true,
+        "kids": true,
+        "tech": true,
+        "my-brand": true
+      },
+      "commit": "294612a",
+      "tree": "fdc55f5cede45a7f",
+      "dirty": false,
+      "date": "2026-12-31T23:04:10.127Z"
+    },
+    "overflow": {
+      "value": 0,
+      "commit": "294612a",
+      "tree": "fdc55f5cede45a7f",
+      "dirty": false,
+      "date": "2026-12-31T23:20:09.762Z",
+      "note": "TOTAL 0 at 390/768/1024/1280/1440/1920 px, light and dark, on a kit from scripts/create-kit.mjs at 294612a (docker compose, demo stand-in tokens): /, /book, /host, /host?tab=orders, /host?tab=settings, waiting room, visit (admit use cases admitted first; paid-sessions unpaid, so the payment step shows), host meeting /host/session/<id>, and /host/session/<id>/observe for quality-review; use cases telehealth, classroom, webinar, support, paid-sessions, live-shopping, fundraising, quality-review"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "294612a",
+      "tree": "fdc55f5cede45a7f",
+      "dirty": false,
+      "date": "2026-12-31T23:20:09.843Z",
+      "note": "Looked at (kit from 294612a, 390 and 1280 px, light and dark, demo stand-in tokens): paid-sessions waiting room and visit with the payment step (Seat $25.00, Not paid yet, Pay $25.00, Test payment note, demo note); live-shopping home with the shop (4 products, quantity, Buy, test payment note), the visit page with the meeting frame and the compact shop, and the host Orders tab with the two paid sample orders and the Webinar plan badge; quality-review observer page (Observing, eye-off icon, 'Demo: the observer is visible to others'). Clinic theme colours as the dashboard theme, dark mode readable, nothing cut off. The meeting frame stays dark: stand-in demo tokens are not valid on meethour.io"
+    }
+  },
+  "kind": "web"
+}
