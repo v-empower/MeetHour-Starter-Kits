@@ -9,17 +9,14 @@
 //  - Podfile: every pod target (resource bundles included) builds for at least the app's iOS version; recent Xcode
 //    refuses the old deployment targets some of the SDK's peers still declare (9.0, 12.0 ...).
 // Android
-//  - Meet Hour's maven repository (go.meethour.io.react:meet-hour-sdk), minSdk 24, and a jcenter() stand-in for the
-//    SDK module's build script (Gradle 9 removed jcenter()).
-//  - The SDK's AAR brings its own copies of react-native-screens and react-native-safe-area-context; the app links
-//    those itself (expo-router), so the SDK's copies are left out to avoid duplicate classes.
+//  - Meet Hour's maven repository (go.meethour.io.react:meet-hour-sdk-react-native) and minSdk 24. The SDK's peer
+//    modules (react-native-svg, -screens, -webview, ...) are autolinked like any other module.
 //  - tools:replace on the <application> label and allowBackup (the SDK's manifest sets them too), and pickFirst for
 //    native libraries that both React Native and the SDK ship.
 //  - Clear-text http stays debug-only (Expo's debug manifest): the emulator reaches the kit server on 10.0.2.2.
 const {
   createRunOncePlugin,
   withAndroidManifest,
-  withAppBuildGradle,
   withGradleProperties,
   withInfoPlist,
   withPodfile,
@@ -32,22 +29,10 @@ const DEFAULTS = {
   iosDeploymentTarget: '15.1',
   androidMinSdk: 24,
   allowLocalHttp: true,
-  // Modules the app links itself; the SDK's bundled copies of them are excluded on Android.
-  androidExcludeFromSdk: ['react-native-screens', 'react-native-safe-area-context'],
   pickFirsts: ['**/libc++_shared.so', '**/libfbjni.so', '**/libjsc.so'],
 };
 const MARK = '// @meethour-kit';
 const RUBY_MARK = '# @meethour-kit';
-// react-native-meet-hour-sdk's android/build.gradle still lists jcenter(), which Gradle 9 (React Native 0.85) removed;
-// for that module only, jcenter() now means Maven Central (where the old JCenter packages live on).
-const JCENTER_SHIM = `
-${MARK} jcenter: the Meet Hour SDK module's build script calls jcenter(), removed in Gradle 9
-subprojects { sub ->
-  if (sub.name == 'react-native-meet-hour-sdk') {
-    sub.repositories.ext.jcenter = { -> sub.repositories.mavenCentral() }
-  }
-}
-`;
 const PODFILE_DEPLOYMENT_TARGETS = `    ${RUBY_MARK} deployment targets: no pod below the app's iOS version (Xcode refuses targets under 15.0)
     app_target = podfile_properties['ios.deploymentTarget'] || '16.4'
     installer.pods_project.targets.each do |target|
@@ -130,16 +115,6 @@ function withMeetHourAndroid(config, props) {
       if (!c.modResults.contents.includes(MAVEN_URL)) {
         c.modResults.contents += `\nallprojects {\n  repositories {\n    maven { url '${MAVEN_URL}' } ${MARK}: Meet Hour Android SDK\n  }\n}\n`;
       }
-    }
-    if (!c.modResults.contents.includes(`${MARK} jcenter`)) c.modResults.contents += JCENTER_SHIM;
-    return c;
-  });
-
-  config = withAppBuildGradle(config, (c) => {
-    if (c.modResults.language !== 'groovy') throw new Error('with-meethour: android/app/build.gradle must be Groovy.');
-    if (!c.modResults.contents.includes(`${MARK} exclusions`)) {
-      const lines = props.androidExcludeFromSdk.map((m) => `    exclude group: 'com.facebook.react', module: '${m}'`).join('\n');
-      c.modResults.contents += `\n${MARK} exclusions: the Meet Hour SDK's own copies of modules this app links itself\nconfigurations.configureEach {\n${lines}\n}\n`;
     }
     return c;
   });

@@ -13,7 +13,7 @@ dependencies:
     sdk: flutter
   material_ui: ^1.14.0
   # The official Meet Hour Flutter SDK (https://pub.dev/packages/meet_hour).
-  meet_hour: ^5.0.43
+  meet_hour: ^5.1.0
   http: ^1.7.0
   flutter_secure_storage: ^11.2.0
   feather_icons: ^1.2.1

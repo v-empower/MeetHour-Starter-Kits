@@ -20,7 +20,7 @@ buildscript {
 
 allprojects {
     repositories {
-        // Meet Hour Android SDK (go.meethour.io.react:meet-hour-sdk), used by react-native-meet-hour-sdk
+        // Meet Hour Android SDK (go.meethour.io.react:meet-hour-sdk-react-native), used by react-native-meet-hour-sdk
         maven { url "https://repo.meethour.io/maven/releases/" }
         google()
         mavenCentral()
@@ -28,18 +28,3 @@ allprojects {
 }
 
 apply plugin: "com.facebook.react.rootproject"
-
-// react-native-meet-hour-sdk's android/build.gradle still lists jcenter(), which Gradle 9 removed. For that module
-// only, jcenter() means Maven Central (where the old JCenter packages live on).
-subprojects { sub ->
-    if (sub.name == 'react-native-meet-hour-sdk') {
-        sub.repositories.ext.jcenter = { -> sub.repositories.mavenCentral() }
-    }
-    // meet-hour-sdk 5.0.27 sets WebRTCModuleOptions.cameraEnumerator / screenCaptureListener, which the
-    // react-native-webrtc build it depends on (124.0.7-meethour-24344445, the only one published) does not have:
-    // opening a meeting stops with NoSuchFieldError. 5.0.25 is built for the same React Native (0.84.1) and WebRTC
-    // and does not use those fields. Remove this line once a meet-hour-sdk release ships with a matching WebRTC.
-    sub.configurations.configureEach {
-        resolutionStrategy.force "go.meethour.io.react:meet-hour-sdk:5.0.25"
-    }
-}
