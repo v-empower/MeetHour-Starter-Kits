@@ -32,7 +32,15 @@ export interface Copy {
   waiting: Record<string, string | string[]> & { tips?: string[] };
   visit: Record<string, string>;
   host: Record<string, string>;
+  pay?: Record<string, string>;
+  shop?: Record<string, string>;
+  observer?: Record<string, string>;
+  plan?: Record<string, string>;
 }
+
+/** A product a use case sells (live shopping) or a gift amount (fundraising); amounts in minor units (cents). */
+export interface Product { id: string; name: string; description?: string; price: number; currency: string; image?: string }
+export interface Payment { mode: 'booking' | 'products'; price?: number; currency?: string; label?: string }
 
 export interface UseCase {
   key: string;
@@ -49,6 +57,11 @@ export interface UseCase {
   copy: Copy;
   session: { noun: string; nounPlural: string; durationMin: number; capacity: number };
   conference: { toolbar: string[]; ui: Record<string, string>; config: Record<string, string | number | boolean>; meeting_options: string[] };
+  // Use case features (contract/kit-api.md "Use case features").
+  payment?: Payment | null;
+  products?: Product[];
+  observer?: boolean;
+  whiteLabel?: boolean;
 }
 
 export interface ConfigOption { key: string; kind: 'bool' | 'int' | 'enum'; label: string; values?: string[]; min?: number; max?: number }
@@ -60,6 +73,8 @@ interface Catalog {
 type Settings = Record<string, any>;
 export interface KitConfig {
   theme?: string; useCase?: string; appName?: string; brand?: Partial<Theme> & { name?: string };
+  /** Replaces the use case's product list (live shopping, fundraising). */
+  products?: Product[];
   // Conference UI Settings (ui) / Config Settings (config) for every join; account = the customer's saved settings.
   conference?: { ui?: Settings; config?: Settings; account?: { ui?: Settings; config?: Settings }; themeColors?: boolean };
 }
@@ -158,7 +173,30 @@ export const env = {
   get joinEarlyMinutes() { return Number(process.env.KIT_JOIN_EARLY_MINUTES || 10); },
   /** The kit's public address; empty = the address of the request (phones and emulators reach it by their own address). */
   get publicUrl() { return (process.env.KIT_PUBLIC_URL || '').replace(/\/$/, ''); },
+  get stripeSecretKey() { return process.env.STRIPE_SECRET_KEY ?? ''; },
+  get stripeWebhookSecret() { return process.env.STRIPE_WEBHOOK_SECRET ?? ''; },
+  get stripeApiBase() { return (process.env.STRIPE_API_BASE || 'https://api.stripe.com').replace(/\/$/, ''); },
 };
+
+/**
+ * What this use case takes payments for, and how: Stripe Checkout when STRIPE_SECRET_KEY is set, otherwise test payments
+ * (marked paid at once, nothing charged). null when the use case takes no payments.
+ */
+export function payments(): { provider: 'stripe' | 'test'; mode: 'booking' | 'products'; price: number | null; currency: string; label: string | null } | null {
+  const p = useCase().payment;
+  if (!p) return null;
+  const price = p.mode === 'booking' ? (Number(process.env.KIT_PRICE) > 0 ? Math.round(Number(process.env.KIT_PRICE)) : p.price ?? 0) : null;
+  const currency = (process.env.KIT_CURRENCY || p.currency || products()[0]?.currency || 'USD').toUpperCase();
+  return { provider: env.stripeSecretKey ? 'stripe' : 'test', mode: p.mode, price, currency, label: p.label ?? null };
+}
+
+/** The products of a use case that sells (kit.config.json "products" replaces the catalog's list). */
+export function products(): Product[] {
+  const u = useCase();
+  if (u.payment?.mode !== 'products') return [];
+  const own = load().config.products;
+  return (Array.isArray(own) && own.length ? own : u.products ?? []).filter((p) => p && p.id && p.name && Number(p.price) > 0);
+}
 
 export function mode(): 'live' | 'demo' {
   return process.env.MEETHOUR_CLIENT_ID && process.env.MEETHOUR_CLIENT_SECRET && process.env.MEETHOUR_USERNAME && process.env.MEETHOUR_PASSWORD

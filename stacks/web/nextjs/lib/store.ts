@@ -28,9 +28,33 @@ export interface Booking {
   email: string;
   notes: string;
   status: 'booked' | 'waiting' | 'admitted' | 'joined' | 'left' | 'cancelled';
+  paymentStatus?: 'none' | 'unpaid' | 'paid';
+  amount?: number;
+  currency?: string;
+  paidAt?: string | null;
   createdAt: string;
   updatedAt: string;
   tokenHash: string;
+  // Not sent to browsers:
+  checkoutId?: string;
+}
+
+/** One purchase of a product (live shopping) or one gift (fundraising). */
+export interface Order {
+  id: string;
+  productId: string;
+  productName: string;
+  quantity: number;
+  amount: number;
+  currency: string;
+  buyerName: string;
+  buyerEmail: string;
+  status: 'unpaid' | 'paid';
+  createdAt: string;
+  paidAt: string | null;
+  // Not sent to browsers:
+  tokenHash: string;
+  checkoutId?: string;
 }
 
 export interface WebhookEvent {
@@ -42,7 +66,7 @@ export interface WebhookEvent {
   data: unknown;
 }
 
-export interface Db { sessions: Session[]; bookings: Booking[]; events: WebhookEvent[]; seeded: string | null; settings?: { conference?: unknown } }
+export interface Db { sessions: Session[]; bookings: Booking[]; events: WebhookEvent[]; orders?: Order[]; seeded: string | null; settings?: { conference?: unknown } }
 
 export function storePath(): string {
   return process.env.KIT_STORE_PATH || join(process.cwd(), 'data', 'kit-store.json');

@@ -3,19 +3,21 @@
 // add sessions (classes, webinars), and see webhooks, contacts and recordings from Meet Hour.
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { fillWith, formatTime, type Vars } from '@/lib/fill';
+import { fillWith, formatMoney, formatTime, type Vars } from '@/lib/fill';
 import { api } from '@/lib/client';
 import MeetingSettings from './MeetingSettings';
 
-interface Booking { id: string; name: string; email: string; status: string; notes: string }
+interface Booking { id: string; name: string; email: string; status: string; notes: string; paymentStatus?: string }
+interface Order { id: string; productName: string; quantity: number; amount: number; currency: string; buyerName: string; buyerEmail: string; status: string; createdAt: string }
 interface Session { id: string; title: string; startsAt: string; durationMin: number; seatsLeft: number; capacity: number; status: string }
-interface Overview { waiting: { booking: Booking; session: Session }[]; upcoming: { session: Session; bookings: Booking[] }[]; events: { id: string; type: string; meetingId: string; receivedAt: string }[]; mode: string }
+interface Overview { waiting: { booking: Booking; session: Session }[]; upcoming: { session: Session; bookings: Booking[] }[]; events: { id: string; type: string; meetingId: string; receivedAt: string }[]; orders?: Order[]; mode: string }
 
-type Tab = 'today' | 'settings' | 'webhooks' | 'contacts' | 'recordings';
-const TAB_NAMES: Record<Tab, string> = { today: '', settings: 'Meeting settings', webhooks: 'Webhooks', contacts: 'Contacts', recordings: 'Recordings' };
+type Tab = 'today' | 'orders' | 'settings' | 'webhooks' | 'contacts' | 'recordings';
+const TAB_NAMES: Record<Tab, string> = { today: '', orders: 'Orders', settings: 'Meeting settings', webhooks: 'Webhooks', contacts: 'Contacts', recordings: 'Recordings' };
 
 export default function HostDashboard(p: { title: string; flow: string; admit: boolean; copy: Record<string, string>; vars: Vars; timezone: string; hint: string | null;
-  hostLabel: string; guestLabel: string; session: { durationMin: number; capacity: number }; live: boolean; colors: { primary: string; dark: string; accent: string } }) {
+  hostLabel: string; guestLabel: string; session: { durationMin: number; capacity: number }; live: boolean; colors: { primary: string; dark: string; accent: string };
+  sells?: boolean; observer?: boolean; planBadge?: string | null; shopCopy?: Record<string, string>; payCopy?: Record<string, string>; observerCopy?: Record<string, string> }) {
   const router = useRouter();
   const f = (s: string | undefined, extra: Vars = {}) => fillWith(s, { ...p.vars, ...extra });
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
@@ -89,14 +91,14 @@ export default function HostDashboard(p: { title: string; flow: string; admit: b
   return (
     <>
       <div className="page-head">
-        <div><h1>{p.title}</h1><p className="muted" style={{ margin: '6px 0 0' }}>{data.mode === 'demo' ? 'Demo mode: sample data and 10-minute test meetings.' : 'Live: meetings on your Meet Hour account.'}</p></div>
+        <div><h1>{p.title}</h1>{p.planBadge ? <span className="badge plan">{p.planBadge}</span> : null}<p className="muted" style={{ margin: '6px 0 0' }}>{data.mode === 'demo' ? 'Demo mode: sample data and 10-minute test meetings.' : 'Live: meetings on your Meet Hour account.'}</p></div>
         <button className="btn ghost small" onClick={() => act(async () => { await api('/api/kit/host/logout', { method: 'POST' }); setSignedIn(false); })}>Sign out</button>
       </div>
       {error ? <div className="alert error" role="alert">{error}</div> : null}
       {note ? <div className="alert" role="status">{note}</div> : null}
       <div className="tabs" role="tablist">
-        {(['today', 'settings', 'webhooks', 'contacts', 'recordings'] as Tab[]).map((t) => (
-          <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{t === 'today' ? f(p.copy.upcoming) : TAB_NAMES[t]}</button>
+        {(['today', ...(p.sells ? ['orders'] : []), 'settings', 'webhooks', 'contacts', 'recordings'] as Tab[]).map((t) => (
+          <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{t === 'today' ? f(p.copy.upcoming) : t === 'orders' ? f(p.shopCopy?.orders ?? TAB_NAMES.orders) : TAB_NAMES[t]}</button>
         ))}
       </div>
 
@@ -125,10 +127,11 @@ export default function HostDashboard(p: { title: string; flow: string; admit: b
                 <div className="list">{data.upcoming.map(({ session, bookings }) => (
                   <div className="row" key={session.id}>
                     <span className="who"><strong>{session.title}</strong>
-                      <span className="muted">{formatTime(session.startsAt, p.timezone)} · {session.durationMin} min · {bookings.length ? bookings.map((b) => b.name).join(', ') : `No ${p.guestLabel.toLowerCase()}s yet`}</span></span>
+                      <span className="muted">{formatTime(session.startsAt, p.timezone)} · {session.durationMin} min · {bookings.length ? bookings.map((b) => b.name + (b.paymentStatus === 'unpaid' ? ` (${f(p.payCopy?.unpaid ?? 'not paid')})` : '')).join(', ') : `No ${p.guestLabel.toLowerCase()}s yet`}</span></span>
                     <span style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                       {session.status === 'live' ? <span className="badge live">Live</span> : null}
                       <button className="btn small" onClick={() => router.push(`/host/session/${session.id}`)}>{f(p.copy.join)}</button>
+                      {p.observer ? <button className="btn ghost small" onClick={() => router.push(`/host/session/${session.id}?observe=1`)}>{f(p.observerCopy?.button ?? 'Observe silently')}</button> : null}
                     </span>
                   </div>
                 ))}</div>
@@ -148,6 +151,20 @@ export default function HostDashboard(p: { title: string; flow: string; admit: b
             <aside className="card"><h2 style={{ fontSize: 20 }}>Share your booking page</h2><p className="muted">{p.guestLabel}s book on <a href="/book">/book</a>. You see them here as soon as they book{p.admit ? ' or check in' : ''}.</p></aside>
           )}
         </div>
+      ) : null}
+
+      {tab === 'orders' ? (
+        <section className="card">
+          <h2 style={{ fontSize: 20 }}>{f(p.shopCopy?.orders ?? 'Orders')}</h2>
+          {!data.orders?.length ? <p className="muted">{f(p.shopCopy?.empty ?? 'No orders yet.')}</p> : (
+            <div className="list">{data.orders.map((o) => (
+              <div className="row" key={o.id}>
+                <span className="who"><strong>{o.productName}{o.quantity > 1 ? ` × ${o.quantity}` : ''} · {formatMoney(o.amount, o.currency)}</strong><span className="muted">{o.buyerName} · {o.buyerEmail} · {formatTime(o.createdAt, p.timezone)}</span></span>
+                <span className={o.status === 'paid' ? 'badge live' : 'badge wait'}>{o.status === 'paid' ? f(p.payCopy?.paid ?? 'Paid') : f(p.payCopy?.unpaid ?? 'Not paid yet')}</span>
+              </div>
+            ))}</div>
+          )}
+        </section>
       ) : null}
 
       {tab === 'settings' ? <MeetingSettings colors={p.colors} /> : null}

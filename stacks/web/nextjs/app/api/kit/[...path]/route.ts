@@ -1,9 +1,10 @@
-// The kit API (contract/kit-api.md): one router for /api/kit/*. Web pages and the mobile app both call it.
+// The kit API (contract/kit-api.md 1.1): one router for /api/kit/*. Web pages and the mobile app both call it.
 import { NextRequest, NextResponse } from 'next/server';
-import { env, mode, theme, useCase, appName, catalog } from '@/lib/kit';
+import { env, mode, theme, useCase, appName, catalog, payments } from '@/lib/kit';
 import { MeetHourError } from '@/lib/meethour';
 import * as kit from '@/lib/service';
 import * as look from '@/lib/conference';
+import { StripeError } from '@/lib/stripe';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -43,12 +44,17 @@ async function handle(req: NextRequest, ctx: Ctx): Promise<NextResponse> {
     return json({
       mode: mode(), appName: appName(), theme: { ...t, photoUrl: `${origin(req)}/${t.photo}` }, useCase: useCase(),
       conference: { domain: env.domain }, hostCodeHint: mode() === 'demo' ? env.hostCode : null, timezone: env.timezone,
+      payments: payments(),
     });
   }
   if (route === 'GET /slots') return json(kit.slots(req.nextUrl.searchParams.get('date') ?? ''));
   if (route === 'GET /sessions') return json(kit.sessions());
   if (route === 'POST /bookings') return json(await kit.createBooking(await body(req)), 201);
-  if ((match = m(/^GET \/bookings\/([\w-]+)$/))) return json(kit.getBooking(match[1], token));
+  if ((match = m(/^GET \/bookings\/([\w-]+)$/))) return json(await kit.getBooking(match[1], token));
+  if ((match = m(/^POST \/bookings\/([\w-]+)\/pay$/))) return json(await kit.pay(match[1], token, await body(req), origin(req)));
+  if (route === 'GET /products') return json(kit.products());
+  if (route === 'POST /orders') return json(await kit.createOrder(await body(req), origin(req)), 201);
+  if ((match = m(/^GET \/orders\/([\w-]+)$/))) return json(await kit.getOrder(match[1], req.headers.get('x-order-token') ?? req.nextUrl.searchParams.get('order_token')));
   if ((match = m(/^POST \/bookings\/([\w-]+)\/checkin$/))) return json(kit.checkin(match[1], token));
   if ((match = m(/^POST \/bookings\/([\w-]+)\/join$/))) return json(await kit.join(match[1], token));
 
@@ -70,6 +76,7 @@ async function handle(req: NextRequest, ctx: Ctx): Promise<NextResponse> {
     if (route === 'POST /host/sessions') return json(await kit.createSession(await body(req)), 201);
     if ((match = m(/^POST \/host\/bookings\/([\w-]+)\/admit$/))) return json(kit.admit(match[1]));
     if ((match = m(/^POST \/host\/sessions\/([\w-]+)\/join$/))) return json(await kit.hostJoin(match[1], (await body(req)).name));
+    if ((match = m(/^POST \/host\/sessions\/([\w-]+)\/observe$/))) return json(await kit.observe(match[1], (await body(req)).name));
     if (route === 'GET /host/contacts') return json(await kit.hostContacts());
     if (route === 'GET /host/recordings') return json(await kit.hostRecordings());
     if (route === 'POST /host/webhook-test') return json(await kit.webhookTest(req.nextUrl.origin));
@@ -85,6 +92,11 @@ async function safe(req: NextRequest, ctx: Ctx): Promise<NextResponse> {
     return await handle(req, ctx);
   } catch (e) {
     if (e instanceof kit.KitError) return json({ error: e.code, message: e.message, ...e.extra }, e.status);
+    if (e instanceof MeetHourError && e.planMissing && mode() === 'live') {
+      const plan = useCase().plan;
+      return json({ error: 'plan_required', plan, message: `This needs the Meet Hour ${plan.charAt(0).toUpperCase()}${plan.slice(1)} plan.` }, 402);
+    }
+    if (e instanceof StripeError) return json({ error: 'payment_provider', message: e.message }, 502);
     if (e instanceof MeetHourError) {
       const demo = mode() === 'demo';
       return json({ error: demo ? 'demo_unavailable' : 'meethour', message: e.message, code: e.code ?? null }, demo ? 503 : 502);
