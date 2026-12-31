@@ -186,11 +186,13 @@ export function readme({ theme, useCase, web, mobile }) {
     ? `Theme: **${t.name}** (the same look as the Meet Hour dashboard theme). Use case: **${u.name}**: ${u.summary}`
     : 'Theme and use case: `kit.config.json` (any of the 22 themes, or My brand; any use case).';
   const limits = [...(w.limits ?? []), ...((m?.limits) ?? [])];
+  const appDir = m?.kind === 'desktop' ? 'desktop' : 'mobile';
+  const appWord = m?.kind === 'desktop' ? 'desktop app' : 'mobile app';
   return `<!-- kit:title -->
 # ${title}
 <!-- /kit:title -->
 
-A complete video app built on [Meet Hour](https://meethour.io): a **${w.label}** web app and a <!-- kit:mobile -->**${m ? m.label : 'mobile'}**<!-- /kit:mobile --> mobile app
+A complete video app built on [Meet Hour](https://meethour.io): a **${w.label}** web app and a <!-- kit:mobile -->**${m ? m.label : 'mobile'}**<!-- /kit:mobile --> ${appWord}
 sharing one backend. <!-- kit:intro -->${intro}<!-- /kit:intro -->
 
 It runs right away in **demo mode** (sample data and a 10-minute test meeting, no keys needed). Add your Meet Hour
@@ -208,20 +210,22 @@ Open http://localhost:${port}. The host dashboard is at http://localhost:${port}
 Without Docker:
 ${code(w.run)}
 
-### Mobile app
-Start the web app first (the mobile app uses its API), then:
+${m?.kind === 'desktop' ? '### Desktop app' : '### Mobile app'}
+Start the web app first (the ${appWord} uses its API), then:
 ${m ? (m.runBlock ?? `${code(m.run)}\n${m.runNote ?? ''}`) : 'see `mobile/README.md` (install, run on a simulator or a phone, tests).'}
 
-The mobile app finds the backend at ${m?.os === 'android' ? `\`http://10.0.2.2:${port}\` on the Android emulator` : m?.os === 'ios' ? `\`http://localhost:${port}\` on the iOS Simulator` : `\`http://localhost:${port}\` (iOS Simulator) or \`http://10.0.2.2:${port}\` (Android emulator)`}
+${m?.kind === 'desktop'
+    ? `The desktop app finds the backend at \`http://localhost:${port}\` (\`apiPort\` in \`desktop/kit.config.json\`); for a deployed backend, set \`apiUrl\` there. The app name comes from \`desktop/kit.config.json\`; the screens follow the server's theme.`
+    : `The mobile app finds the backend at ${m?.os === 'android' ? `\`http://10.0.2.2:${port}\` on the Android emulator` : m?.os === 'ios' ? `\`http://localhost:${port}\` on the iOS Simulator` : `\`http://localhost:${port}\` (iOS Simulator) or \`http://10.0.2.2:${port}\` (Android emulator)`}
 (\`apiPort\` in \`mobile/kit.config.json\`).
-On a phone, set \`apiUrl\` in \`mobile/kit.config.json\` to your computer's address (for example \`http://192.168.1.20:${port}\`). The app name and icon colour on the phone come from \`mobile/kit.config.json\` when the app is built; the screens follow the server's theme.
+On a phone, set \`apiUrl\` in \`mobile/kit.config.json\` to your computer's address (for example \`http://192.168.1.20:${port}\`). The app name and icon colour on the phone come from \`mobile/kit.config.json\` when the app is built; the screens follow the server's theme.`}
 
 ## What's inside
 | Folder | What |
 |---|---|
 | \`web/\` | ${w.label}: pages (home, ${u ? u.pages.filter((p) => p !== 'home').join(', ') : 'booking, waiting room, video visit, host dashboard'}) and the kit API (\`/api/kit/*\`, \`/api/webhooks/meethour\`, \`/api/webhooks/stripe\`) |
-| \`mobile/\` | ${m ? m.label : 'The mobile app'}: the same screens, with the Meet Hour mobile SDK |
-| \`kit.config.json\` | Theme and use case (also in \`web/\` and \`mobile/\`) |
+| \`${appDir}/\` | ${m ? m.label : 'The mobile app'}: the same screens, ${m?.kind === 'desktop' ? 'with the meeting in the app window (Meet Hour External API)' : 'with the Meet Hour mobile SDK'} |
+| \`kit.config.json\` | Theme and use case (also in \`web/\` and \`${appDir}/\`) |
 | \`web/${w.kitDir}/catalog.json\` | The 22 themes and the use cases with their texts |
 
 Change the theme any time: set \`"theme"\` in the three \`kit.config.json\` files (or \`KIT_THEME\` in \`.env\`) to one of

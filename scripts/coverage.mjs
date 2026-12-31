@@ -118,7 +118,8 @@ export function matrix() {
     out.totals.proven += row.proven;
   }
   const proven = (kind) => Object.entries(out.stacks).filter(([, r]) => r.kind === kind && r.proven === r.cells).map(([id]) => id);
-  out.kits = { web: proven('web'), mobile: proven('mobile'), combinations: proven('web').length * proven('mobile').length * us.length * ts.length };
+  out.kits = { web: proven('web'), mobile: proven('mobile'), desktop: proven('desktop'),
+    combinations: proven('web').length * (proven('mobile').length + proven('desktop').length) * us.length * ts.length };
   return out;
 }
 
@@ -135,7 +136,7 @@ if (isMain) {
         const gap = Object.entries(r.gaps).sort((a, b) => b[1] - a[1])[0];
         console.log(`${r.kind.padEnd(7)} ${id.padEnd(16)} ${String(r.status).padEnd(10)} ${String(r.proven).padStart(4)}/${r.cells}${gap ? `  (${gap[0]})` : ''}`);
       }
-      console.log(`proven cells ${m.totals.proven}/${m.totals.cells}; complete stacks: web ${m.kits.web.join(', ') || '-'}; mobile ${m.kits.mobile.join(', ') || '-'}; theme × use case × web × mobile kits ${m.kits.combinations}`);
+      console.log(`proven cells ${m.totals.proven}/${m.totals.cells}; complete stacks: web ${m.kits.web.join(', ') || '-'}; mobile ${m.kits.mobile.join(', ') || '-'}; desktop ${m.kits.desktop.join(', ') || '-'}; theme × use case × web × app kits ${m.kits.combinations}`);
     }
   } else if (cmd === 'check') {
     const m = matrix();
