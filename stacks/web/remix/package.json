@@ -1,0 +1,39 @@
+{
+  "name": "meethour-starter-kit-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Meet Hour starter kit: Remix (React Router 7 framework mode) web app and kit API (pages, booking, waiting room, embedded meeting, host dashboard, payments, webhooks).",
+  "scripts": {
+    "dev": "react-router dev --host 0.0.0.0 --port ${PORT:-3000}",
+    "build": "react-router build",
+    "start": "react-router-serve ./build/server/index.js",
+    "typecheck": "react-router typegen && tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@react-router/node": "^7.18.8",
+    "@react-router/serve": "^7.18.8",
+    "feather-icons": "^4.29.2",
+    "isbot": "^5.1.31",
+    "meet-hour-react-web-sdk": "^2.0.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.8"
+  },
+  "devDependencies": {
+    "@react-router/dev": "^7.18.8",
+    "@testing-library/react": "^16.3.3",
+    "@types/feather-icons": "^4.29.4",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "happy-dom": "^21.0.4",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^3.2.7"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}
