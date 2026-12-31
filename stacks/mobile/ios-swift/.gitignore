@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Xcode
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.moved-aside
+*.hmap
+*.ipa
+
+# CocoaPods: Pods/ comes from `pod install`; Podfile.lock stays in git so everyone gets the same SDK build.
+Pods/
+
+# kit/ and kit.config.json are written by the kit generator. They belong in a kit's own repository, so they are not
+# ignored here; the starter kits repository ignores them at its root (stacks/*/*/kit/).

@@ -1,0 +1,37 @@
+{
+  "$comment": "Stack descriptor read by scripts/create-kit.mjs, scripts/package-release.mjs and scripts/stack.mjs (CI). See stacks/README.md.",
+  "id": "ios-swift",
+  "kind": "mobile",
+  "os": "ios",
+  "label": "iOS (Swift)",
+  "language": "Swift",
+  "version": "SwiftUI",
+  "status": "building",
+  "kitDir": "kit",
+  "platforms": false,
+  "sdk": "MeetHourSDK (CocoaPods)",
+  "run": [
+    "cd mobile",
+    "pod install",
+    "open MeetHourKit.xcworkspace"
+  ],
+  "runNote": "In Xcode pick an iPhone simulator and press Run (⌘R). The app is SwiftUI (iOS 16 and up) with the Meet Hour iOS SDK (`MeetHourSDK` from CocoaPods): always open the `.xcworkspace`, not the `.xcodeproj`. `mobile/kit.config.json` and `mobile/kit/catalog.json` are bundled into the app when it is built, and the name on the phone comes from kit.config.json. On a phone, also pick your team under Signing & Capabilities. Developer notes: `mobile/README.md`.",
+  "test": [
+    "cd mobile && xcodebuild test -workspace MeetHourKit.xcworkspace -scheme MeetHourKit -destination 'platform=iOS Simulator,name=iPhone 17'"
+  ],
+  "ci": {
+    "runner": "macos",
+    "steps": [
+      "pod install",
+      "xcodebuild -workspace MeetHourKit.xcworkspace -scheme MeetHourKit -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO -quiet build",
+      "SIM=\"${KIT_SIMULATOR:-$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [^(]+' | sed 's/ *$//')}\" && xcodebuild test -workspace MeetHourKit.xcworkspace -scheme MeetHourKit -destination \"platform=iOS Simulator,name=$SIM\" -quiet"
+    ],
+    "tools": [
+      "cocoapods"
+    ]
+  },
+  "limits": [
+    "iOS only (iPhone and iPad, iOS 16 or newer): pair it with the Android (Kotlin) or Flutter / React Native stacks for Android.",
+    "Stripe Checkout opens in an in-app Safari sheet; the app checks the booking or order again when the sheet is closed (Stripe returns to the kit's web page, not to the app)."
+  ]
+}
