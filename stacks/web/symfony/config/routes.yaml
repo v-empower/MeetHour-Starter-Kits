@@ -1,0 +1,6 @@
+# Every route is a #[Route] attribute on a controller (src/Controller): the pages and the kit API's contract paths.
+controllers:
+    resource:
+        path: ../src/Controller/
+        namespace: App\Controller
+    type: attribute

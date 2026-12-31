@@ -1,0 +1,13 @@
+vendor
+var
+tests
+phpunit.dist.xml
+.phpunit.result.cache
+.phpunit.cache
+.env
+.env.*
+data
+.git
+.idea
+.vscode
+*.log
