@@ -24,7 +24,7 @@
     "steps": [
       "pod install",
       "xcodebuild -workspace MeetHourKit.xcworkspace -scheme MeetHourKit -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO -quiet build",
-      "SIM=\"${KIT_SIMULATOR:-$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [^(]+' | sed 's/ *$//')}\" && xcodebuild test -workspace MeetHourKit.xcworkspace -scheme MeetHourKit -destination \"platform=iOS Simulator,name=$SIM\" -quiet"
+      "DEST=\"${KIT_SIMULATOR_ID:+id=$KIT_SIMULATOR_ID}\"; [ -n \"$DEST\" ] || DEST=\"name=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [^(]+' | sed 's/ *$//')\"; xcodebuild test -workspace MeetHourKit.xcworkspace -scheme MeetHourKit -destination \"platform=iOS Simulator,$DEST\" -quiet"
     ],
     "tools": [
       "cocoapods"
