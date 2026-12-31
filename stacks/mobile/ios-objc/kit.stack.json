@@ -1,0 +1,39 @@
+{
+  "$comment": "Stack descriptor read by scripts/create-kit.mjs, scripts/package-release.mjs and scripts/stack.mjs (CI). See stacks/README.md.",
+  "id": "ios-objc",
+  "kind": "mobile",
+  "os": "ios",
+  "label": "iOS (Objective-C)",
+  "language": "Objective-C",
+  "version": "UIKit",
+  "status": "building",
+  "kitDir": "kit",
+  "platforms": false,
+  "sdk": "MeetHourSDK (CocoaPods)",
+  "run": [
+    "cd mobile",
+    "pod install",
+    "open MeetHourKit.xcworkspace"
+  ],
+  "runNote": "In Xcode pick an iPhone simulator and press Run (⌘R). The app is Objective-C with UIKit (iOS 15.1 and up) and the Meet Hour iOS SDK (`MeetHourSDK` from CocoaPods): always open the `.xcworkspace`, not the `.xcodeproj`. `mobile/kit.config.json` and `mobile/kit/catalog.json` are bundled into the app when it is built, and the name on the phone comes from kit.config.json. The app finds the kit's web app at `apiUrl` in kit.config.json, else at localhost on `apiPort` (the simulator shares your Mac's network); on a phone, set your computer's address in the app's Settings (gear icon) and pick your team under Signing & Capabilities. If `pod install` complains about the encoding, run it as `LANG=en_US.UTF-8 pod install`. Developer notes: `mobile/README.md`.",
+  "test": [
+    "cd mobile && xcodebuild test -workspace MeetHourKit.xcworkspace -scheme MeetHourKit -destination 'platform=iOS Simulator,name=iPhone 17'"
+  ],
+  "ci": {
+    "runner": "macos",
+    "steps": [
+      "pod install",
+      "xcodebuild -workspace MeetHourKit.xcworkspace -scheme MeetHourKit -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO -quiet build",
+      "SIM=\"${KIT_SIMULATOR:-$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [^(]+' | sed 's/ *$//')}\" && xcodebuild test -workspace MeetHourKit.xcworkspace -scheme MeetHourKit -destination \"platform=iOS Simulator,name=$SIM\" -quiet"
+    ],
+    "tools": [
+      "cocoapods"
+    ]
+  },
+  "limits": [
+    "iOS only (iPhone and iPad, iOS 15.1 or newer): pair it with the Flutter or React Native stacks for Android.",
+    "Stripe Checkout opens in the system browser (Safari) and returns to the kit's web page (Stripe's return address must be on KIT_PUBLIC_URL), so the person switches back to the app, which then asks for the booking or order again. Test payments need no browser.",
+    "Observe silently opens the meeting with the token's read-only (ghost) buttons, microphone and camera off, and invite, recording and live streaming off; the observer is hidden only with Meet Hour's Ghost mode (live mode, a plan with Ghost mode). In demo mode the observer is visible and the meeting bar says so.",
+    "Meeting settings (toolbar, colours, joining and video) are changed on the kit's web host dashboard (/host); the app's host screen has the waiting list, Admit, Start, Observe silently, orders, new classes and webinars, contacts, recordings and webhooks."
+  ]
+}
