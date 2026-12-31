@@ -1,0 +1,21 @@
+---
+// The guest's meeting: public/js/visit.js asks the kit API for a join token and embeds the Meet Hour meeting with the
+// External API script (or shows the payment step while a paid booking is unpaid). Use cases that sell show the shop
+// under the meeting.
+import Layout from '../../layouts/Layout.astro';
+import NotFound from '../../components/NotFound.astro';
+import Shop from '../../components/Shop.astro';
+import { validId, visit } from '../../lib/server/pages';
+
+const { id } = Astro.params;
+const p = validId(id) ? visit(id) : null;
+if (!p) Astro.response.status = 404;
+---
+{p ? (
+  <Layout frame={p.frame} page={p.page}>
+    <div class="page"><div class="wrap">
+      <div id="visit"><p class="muted">Getting your {p.noun} ready…</p></div>
+      {p.shop && <Shop shop={p.shop} compact={true} />}
+    </div></div>
+  </Layout>
+) : <NotFound />}

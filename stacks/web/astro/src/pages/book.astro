@@ -1,0 +1,37 @@
+---
+// Booking: free times (one-to-one), a timetable (classes), registration (webinars) or the queue (support).
+// public/js/book.js loads the times or sessions and sends the booking.
+import Layout from '../layouts/Layout.astro';
+import { book } from '../lib/server/pages';
+
+const p = book();
+---
+<Layout frame={p.frame} page={p.page}>
+  <div class="page"><div class="wrap">
+    <div class="page-head"><div><h1>{p.heading}</h1><p class="muted" style="margin: 8px 0 0">{p.intro}</p></div></div>
+    <form id="book-form" class={p.picker ? 'layout-2' : undefined} novalidate>
+      {p.flow === 'one_to_one' && (
+        <section class="card" aria-labelledby="slots-title">
+          <h2 id="slots-title" style="font-size: 20px">{p.slotsTitle}</h2>
+          <div class="days" role="group" aria-label="Day" data-days></div>
+          <div data-slots><p class="muted">Loading…</p></div>
+          <p class="muted" style="margin-top: 12px; font-size: 14px">Times in {p.timezone}.</p>
+        </section>
+      )}
+      {(p.flow === 'group' || p.flow === 'webinar') && (
+        <section class="card" aria-labelledby="sessions-title">
+          <h2 id="sessions-title" style="font-size: 20px">{p.sessionsTitle}</h2>
+          <div data-sessions><p class="muted">Loading…</p></div>
+        </section>
+      )}
+      <section class="card" aria-label="Your details" data-details style={p.picker ? undefined : 'max-width: 560px'}>
+        <div class="field"><label for="name">{p.nameLabel}</label><input class="input" id="name" name="name" autocomplete="name" required maxlength="60"></div>
+        <div class="field"><label for="email">{p.emailLabel}</label><input class="input" id="email" name="email" type="email" autocomplete="email" required={p.flow !== 'queue'}></div>
+        {p.notesLabel && (
+          <div class="field"><label for="notes">{p.notesLabel}</label><textarea class="input" id="notes" name="notes" maxlength="500"></textarea></div>
+        )}
+        <button class="btn" type="submit" style="width: 100%">{p.submit}</button>
+      </section>
+    </form>
+  </div></div>
+</Layout>
