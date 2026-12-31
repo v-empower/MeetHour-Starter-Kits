@@ -1,7 +1,7 @@
 // Home: the theme's banner photo and texts (the same as the dashboard theme), the use case's call to action, the
 // theme's two feature sections and "How it works" (the web kit's home page), the shop for use cases that sell, and the
 // bookings saved on this device.
-import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { IonButton, IonIcon, useIonViewWillEnter } from '@ionic/react';
 import { personOutline, settingsOutline } from 'ionicons/icons';
 import { useKit } from '../KitContext';
@@ -13,16 +13,18 @@ import { homeModel, type HomeModel } from '../lib/screens';
 import { icon } from '../lib/icons';
 import type { Mode } from '../lib/api';
 import { listBookings, type SavedBooking } from '../lib/storage';
+import { loadPhoto } from '../lib/photo';
 import { Screen } from '../components/Screen';
 import { ServerUnreachable } from '../components/problems';
 import { Shop } from '../components/Shop';
+import { Img } from '../components/Img';
 import { Alert, Button, Card, H2, H3, Ico, ListRow, Muted } from '../components/ui';
 
 /** The header's brand: the theme's icon (or the brand's logo) and the app name. */
 export function Brand({ theme, appName }: { theme: Pick<Theme, 'logo' | 'icon'>; appName: string }) {
   return (
     <span className="kit-brand" aria-label={appName} role="heading" aria-level={1}>
-      <span className="kit-brand__mark">{theme.logo ? <img src={theme.logo} alt="" /> : <IonIcon icon={icon(theme.icon)} aria-hidden="true" />}</span>
+      <span className="kit-brand__mark">{theme.logo ? <Img src={theme.logo} /> : <IonIcon icon={icon(theme.icon)} aria-hidden="true" />}</span>
       <span className="kit-brand__name">{appName}</span>
     </span>
   );
@@ -123,7 +125,7 @@ export default function Home() {
   const nav = useNav();
   const content = useRef<HTMLIonContentElement>(null);
   const [saved, setSaved] = useState<SavedBooking[]>([]);
-  const [photoFailed, setPhotoFailed] = useState<string | null>(null);
+  const [heroPhoto, setHeroPhoto] = useState<string | null>(null);
   const m = homeModel({ theme, useCase: u, appName }, payments);
 
   useIonViewWillEnter(() => {
@@ -134,8 +136,21 @@ export default function Home() {
   // The shop's order form starts with the name and e-mail of the latest booking on this device.
   const buyer = saved.find((b) => b.name || b.email) ?? null;
   const photo = photoUrl(theme, apiBase);
-  // A photo that cannot load (server down) leaves the theme gradient; it is tried again when the address changes.
-  const heroPhoto = photo && photoFailed !== photo ? photo : null;
+  // The theme photo (native HTTP on phones, see src/lib/photo.ts); until it loads, or when it cannot, the theme gradient.
+  useEffect(() => {
+    let live = true;
+    let made: string | null = null;
+    setHeroPhoto(null);
+    loadPhoto(photo).then((url) => {
+      made = url && url.startsWith('blob:') ? url : null;
+      if (live) setHeroPhoto(url);
+      else if (made) URL.revokeObjectURL(made);
+    });
+    return () => {
+      live = false;
+      if (made) URL.revokeObjectURL(made);
+    };
+  }, [photo, server]);
 
   const how = () => {
     const el = document.getElementById('how');
@@ -159,7 +174,6 @@ export default function Home() {
         </>
       }
     >
-      {heroPhoto ? <img src={heroPhoto} alt="" hidden onError={() => setPhotoFailed(heroPhoto)} /> : null}
       <HomeView
         m={m}
         appName={appName}

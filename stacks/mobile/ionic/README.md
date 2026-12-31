@@ -95,6 +95,7 @@ npm test                    # Vitest
 |---|---|
 | `src/lib/api.ts` | The kit API client (`X-Booking-Token`, `X-Order-Token`, `X-Host-Code`, error codes) |
 | `src/lib/http.ts` | Native HTTP for the client on phones (CapacitorHttp) |
+| `src/lib/photo.ts` | The theme photo through native HTTP on phones (the Android web view does not load plain-http images into the app's page) |
 | `src/lib/join.ts` | The meeting link from the join answer |
 | `src/lib/native.ts` | In-app browser (meetings), system browser (Stripe Checkout), app state, status bar |
 | `src/lib/screens.ts`, `features.ts` | What each screen shows for a theme × use case (the tests go through all of them) |

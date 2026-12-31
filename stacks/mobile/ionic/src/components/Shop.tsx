@@ -15,6 +15,7 @@ import { onAppState, openSystemBrowser } from '../lib/native';
 import { useMounted } from '../hooks';
 import { LoadProblem } from './problems';
 import { Alert, Badge, Button, Card, Field, H2, H3, Ico, ListRow, Loading, Muted, Stepper } from './ui';
+import { Img } from './Img';
 
 export interface ShopViewProps {
   m: ShopModel; products: Product[] | null; themeIcon: string;
@@ -35,11 +36,10 @@ export function ShopView({
       <H2>{m.title}</H2>
       {m.testNotice ? <Muted small>{m.testNotice}</Muted> : null}
       {problem}
-      {note ? <Alert>{note}</Alert> : null}
       {products === null ? (problem ? null : <Loading />) : products.length === 0 ? <Muted>Nothing on offer right now.</Muted> : products.map((p, i) => (
         <Card key={p.id}>
           <div className="kit-product">
-            {p.imageUrl ? <img className="kit-product__img" src={p.imageUrl} alt="" /> : <Ico name={themeIcon} />}
+            {p.imageUrl ? <Img className="kit-product__img" src={p.imageUrl} /> : <Ico name={themeIcon} />}
             <div className="kit-product__text">
               <H3>{m.items[i].name}</H3>
               {m.items[i].description ? <Muted>{m.items[i].description}</Muted> : null}
@@ -60,6 +60,8 @@ export function ShopView({
           )}
         </Card>
       ))}
+      {/* After an order: right above the device's orders, where the person is looking. */}
+      {note ? <Alert>{note}</Alert> : null}
       {orders.length ? (
         <Card testId="device-orders">
           <H3>{m.ordersTitle}</H3>

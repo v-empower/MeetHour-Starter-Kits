@@ -195,7 +195,7 @@ ion-content {
 .kit-amount { color: var(--kit-text); font-size: 30px; font-weight: 800; }
 .kit-price { color: var(--kit-text); font-size: 17px; font-weight: 700; }
 .kit-product { display: flex; gap: 14px; align-items: flex-start; }
-.kit-product__img { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; background: var(--kit-surface); flex: none; }
+.kit-product__img { display: block; width: 56px; height: 56px; border-radius: 12px; object-fit: cover; background: var(--kit-surface); flex: none; }
 .kit-product__text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
 
 /* Meeting, ended */
