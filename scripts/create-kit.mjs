@@ -212,7 +212,7 @@ ${code(w.run)}
 Start the web app first (the mobile app uses its API), then:
 ${m ? (m.runBlock ?? `${code(m.run)}\n${m.runNote ?? ''}`) : 'see `mobile/README.md` (install, run on a simulator or a phone, tests).'}
 
-The mobile app finds the backend at \`http://localhost:${port}\` (iOS Simulator) or \`http://10.0.2.2:${port}\` (Android emulator)
+The mobile app finds the backend at ${m?.os === 'android' ? `\`http://10.0.2.2:${port}\` on the Android emulator` : m?.os === 'ios' ? `\`http://localhost:${port}\` on the iOS Simulator` : `\`http://localhost:${port}\` (iOS Simulator) or \`http://10.0.2.2:${port}\` (Android emulator)`}
 (\`apiPort\` in \`mobile/kit.config.json\`).
 On a phone, set \`apiUrl\` in \`mobile/kit.config.json\` to your computer's address (for example \`http://192.168.1.20:${port}\`). The app name and icon colour on the phone come from \`mobile/kit.config.json\` when the app is built; the screens follow the server's theme.
 
