@@ -45,10 +45,7 @@
         [_stack.leadingAnchor constraintEqualToAnchor:frame.leadingAnchor constant:inset],
         [_stack.trailingAnchor constraintEqualToAnchor:frame.trailingAnchor constant:-inset],
     ]];
-    if (!self.padded) {
-        _scrollView.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentNever;
-        _stack.spacing = 0;
-    }
+    if (!self.padded) _stack.spacing = 0;
     NSNotificationCenter *nc = NSNotificationCenter.defaultCenter;
     [nc addObserver:self selector:@selector(stateChanged:) name:MHKStateDidChangeNotification object:self.state];
     [nc addObserver:self selector:@selector(becameActive) name:UIApplicationDidBecomeActiveNotification object:nil];
@@ -56,6 +53,7 @@
     [nc addObserver:self selector:@selector(editingEnded:) name:UITextFieldTextDidEndEditingNotification object:nil];
     [nc addObserver:self selector:@selector(keyboard:) name:UIKeyboardWillChangeFrameNotification object:nil];
     [nc addObserver:self selector:@selector(keyboard:) name:UIKeyboardWillHideNotification object:nil];
+    [nc addObserver:self selector:@selector(revealField) name:UIKeyboardDidShowNotification object:nil];
     if (@available(iOS 17.0, *)) {
         [self registerForTraitChanges:@[UITraitUserInterfaceStyle.class] withAction:@selector(appearanceChanged)];
     }
@@ -87,7 +85,21 @@
 }
 
 - (void)editingBegan:(NSNotification *)n {
-    if ([self ownsField:n]) _editing = YES;
+    if (![self ownsField:n]) return;
+    _editing = YES;
+    // The keyboard may already be up (moving from one field to the next).
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [self revealField];
+    });
+}
+
+/// Scrolls the field being typed in above the keyboard.
+- (void)revealField {
+    if (!self.isViewLoaded || !self.view.window || self.scrollView.contentInset.bottom <= 0) return;
+    UIView *field = [self firstResponderIn:self.view];
+    if (!field) return;
+    CGRect r = [field convertRect:field.bounds toView:self.scrollView];
+    [self.scrollView scrollRectToVisible:CGRectInset(r, 0, -24) animated:YES];
 }
 
 - (void)editingEnded:(NSNotification *)n {
@@ -108,6 +120,16 @@
     insets.bottom = overlap;
     self.scrollView.contentInset = insets;
     self.scrollView.verticalScrollIndicatorInsets = insets;
+    [self revealField];
+}
+
+- (UIView *)firstResponderIn:(UIView *)view {
+    if (view.isFirstResponder) return view;
+    for (UIView *sub in view.subviews) {
+        UIView *found = [self firstResponderIn:sub];
+        if (found) return found;
+    }
+    return nil;
 }
 
 - (void)setNeedsRender {

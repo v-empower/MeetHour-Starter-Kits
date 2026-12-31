@@ -200,7 +200,7 @@
         NSMutableArray *texts = [NSMutableArray arrayWithObject:[MHKUI h3:item[@"name"] t:t]];
         if ([item[@"description"] length]) [texts addObject:[MHKUI small:item[@"description"] t:t]];
         [texts addObject:[MHKUI label:item[@"price"] size:17 weight:UIFontWeightBold color:[t color:@"text"]]];
-        UIView *art = [MHKUI iconTile:MHKStrOrNil(self->_state.theme[@"icon"]) ?: @"shopping-bag" t:t];
+        UIView *art = [MHKUI tile:MHKStrOrNil(self->_state.theme[@"icon"]) ?: @"shopping-bag" t:t];
         UIStackView *head = [MHKUI hstack:@[art, [MHKUI vstack:texts spacing:2]] spacing:14];
         head.alignment = UIStackViewAlignmentTop;
         NSString *imageUrl = MHKStrOrNil(p[@"imageUrl"]);

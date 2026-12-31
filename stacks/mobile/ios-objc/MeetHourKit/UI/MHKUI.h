@@ -55,8 +55,10 @@ typedef void (^MHKAction)(void);
 /// A tappable row with an icon tile and a chevron (host dashboard "More", saved bookings).
 + (UIView *)navRow:(NSString *)title subtitle:(nullable NSString *)subtitle icon:(nullable NSString *)icon t:(MHKTokens *)t action:(MHKAction)action;
 + (UIView *)loading:(NSString *)text t:(MHKTokens *)t;
-/// A soft-tinted square with an icon (feature tiles).
+/// A soft-tinted square with an icon (feature tiles), at the start of its own row.
 + (UIView *)iconTile:(NSString *)icon t:(MHKTokens *)t;
+/// The 44 × 44 tile alone, for rows that put text next to it.
++ (UIView *)tile:(NSString *)icon t:(MHKTokens *)t;
 /// A round number (How it works).
 + (UIView *)stepNumber:(NSInteger)n t:(MHKTokens *)t;
 /// Three dots that pulse (waiting to be let in).

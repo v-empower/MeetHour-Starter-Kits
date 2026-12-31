@@ -263,7 +263,7 @@ static UIFont *scaled(CGFloat size, UIFontWeight weight, UIFontTextStyle style) 
     UIImageView *chevron = [self iconView:@"chevron-right" size:14 color:[t color:@"muted"]];
     [chevron setContentHuggingPriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
     NSMutableArray *parts = [NSMutableArray array];
-    if (icon.length) [parts addObject:[self iconTile:icon t:t]];
+    if (icon.length) [parts addObject:[self tile:icon t:t]];
     [parts addObjectsFromArray:@[textStack, chevron]];
     UIStackView *row = [self hstack:parts spacing:12];
     UIControl *control = [UIControl new];
@@ -301,6 +301,13 @@ static UIFont *scaled(CGFloat size, UIFontWeight weight, UIFontTextStyle style) 
 }
 
 + (UIView *)iconTile:(NSString *)icon t:(MHKTokens *)t {
+    UIView *tile = [self tile:icon t:t];
+    UIView *wrap = [self hstack:@[tile, [UIView new]] spacing:0];
+    [tile setContentHuggingPriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
+    return wrap;
+}
+
++ (UIView *)tile:(NSString *)icon t:(MHKTokens *)t {
     UIView *tile = [UIView new];
     tile.backgroundColor = [t color:@"primarySoft"];
     tile.layer.cornerRadius = 12;
@@ -314,9 +321,9 @@ static UIFont *scaled(CGFloat size, UIFontWeight weight, UIFontTextStyle style) 
         [iv.centerXAnchor constraintEqualToAnchor:tile.centerXAnchor],
         [iv.centerYAnchor constraintEqualToAnchor:tile.centerYAnchor],
     ]];
-    UIView *wrap = [self hstack:@[tile, [UIView new]] spacing:0];
     [tile setContentHuggingPriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
-    return wrap;
+    [tile setContentCompressionResistancePriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
+    return tile;
 }
 
 + (UIView *)stepNumber:(NSInteger)n t:(MHKTokens *)t {

@@ -72,6 +72,21 @@ static NSString *pathId(NSString *value) {
     return [MHKStr(value) stringByAddingPercentEncodingWithAllowedCharacters:allowed] ?: @"";
 }
 
+/// One session for every kit API call: no cookies, no cache (the kit API is always asked again).
+static NSURLSession *MHKSession(void) {
+    static NSURLSession *session;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        NSURLSessionConfiguration *config = NSURLSessionConfiguration.ephemeralSessionConfiguration;
+        config.requestCachePolicy = NSURLRequestReloadIgnoringLocalCacheData;
+        config.URLCache = nil;
+        config.HTTPCookieStorage = nil;
+        config.HTTPShouldSetCookies = NO;
+        session = [NSURLSession sessionWithConfiguration:config];
+    });
+    return session;
+}
+
 @implementation MHKClient {
     MHKTransport _transport;
 }
@@ -85,13 +100,9 @@ static NSString *pathId(NSString *value) {
         _baseURL = MHKNormaliseBase(baseURL);
         _timeout = 15;
         _transport = transport ? (MHKTransport)[transport copy] : (MHKTransport)^(NSURLRequest *request, MHKTransportDone done) {
-            NSURLSessionConfiguration *config = NSURLSessionConfiguration.ephemeralSessionConfiguration;
-            config.timeoutIntervalForRequest = request.timeoutInterval;
-            NSURLSession *session = [NSURLSession sessionWithConfiguration:config];
-            [[session dataTaskWithRequest:request completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
+            [[MHKSession() dataTaskWithRequest:request completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
                 done(data, [response isKindOfClass:NSHTTPURLResponse.class] ? (NSHTTPURLResponse *)response : nil, error);
             }] resume];
-            [session finishTasksAndInvalidate];
         };
     }
     return self;
