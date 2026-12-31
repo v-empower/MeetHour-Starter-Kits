@@ -527,7 +527,7 @@
         }
       },
       "photo": "themes/yoga.jpg",
-      "defaultUseCase": "classroom",
+      "defaultUseCase": "paid-sessions",
       "texts": {
         "title": "Yoga studio",
         "text1": "Breathe, move and find your balance",
@@ -609,7 +609,7 @@
         }
       },
       "photo": "themes/fitness.jpg",
-      "defaultUseCase": "classroom",
+      "defaultUseCase": "paid-sessions",
       "texts": {
         "title": "Train live",
         "text1": "Stronger every week",
@@ -691,7 +691,7 @@
         }
       },
       "photo": "themes/corporate.jpg",
-      "defaultUseCase": "booking",
+      "defaultUseCase": "team-meetings",
       "texts": {
         "title": "Meet with us",
         "text1": "Meetings that move your business forward",
@@ -937,7 +937,7 @@
         }
       },
       "photo": "themes/nonprofit.jpg",
-      "defaultUseCase": "webinar",
+      "defaultUseCase": "fundraising",
       "texts": {
         "title": "Together we can",
         "text1": "Bringing people together for good",
@@ -1019,7 +1019,7 @@
         }
       },
       "photo": "themes/faith.jpg",
-      "defaultUseCase": "webinar",
+      "defaultUseCase": "town-hall",
       "texts": {
         "title": "Our community",
         "text1": "Gather, pray and grow together",
@@ -1183,7 +1183,7 @@
         }
       },
       "photo": "themes/restaurant.jpg",
-      "defaultUseCase": "classroom",
+      "defaultUseCase": "paid-sessions",
       "texts": {
         "title": "Good food, together",
         "text1": "A table is waiting for you",
@@ -1265,7 +1265,7 @@
         }
       },
       "photo": "themes/realestate.jpg",
-      "defaultUseCase": "booking",
+      "defaultUseCase": "virtual-tours",
       "texts": {
         "title": "Find your place",
         "text1": "Your next home, one call away",
@@ -1429,7 +1429,7 @@
         }
       },
       "photo": "themes/travel.jpg",
-      "defaultUseCase": "booking",
+      "defaultUseCase": "virtual-tours",
       "texts": {
         "title": "Travel with us",
         "text1": "Your next adventure starts here",
@@ -1757,7 +1757,7 @@
         }
       },
       "photo": "themes/tech.jpg",
-      "defaultUseCase": "booking",
+      "defaultUseCase": "team-meetings",
       "texts": {
         "title": "Built for teams",
         "text1": "Software that moves you forward",
@@ -2386,7 +2386,7 @@
       "name": "Website video support",
       "shortName": "Video support",
       "summary": "A \"Talk to us\" button starts an instant call with the next free agent.",
-      "status": "coming_soon",
+      "status": "available",
       "plan": "developer",
       "flow": "queue",
       "hostLabel": "Agent",
@@ -2521,7 +2521,7 @@
       "name": "Interviews and hiring",
       "shortName": "Interviews",
       "summary": "Panel interviews, recording and transcript, a scorecard link for the panel.",
-      "status": "coming_soon",
+      "status": "available",
       "plan": "developer",
       "flow": "one_to_one",
       "hostLabel": "Interviewer",
@@ -2663,8 +2663,8 @@
       "key": "paid-sessions",
       "name": "Paid sessions and classes",
       "shortName": "Paid classes",
-      "summary": "Pay to join (Stripe or PayPal), seat limits and replays.",
-      "status": "coming_soon",
+      "summary": "Pay to join (Stripe Checkout, or test payments), seat limits and replays.",
+      "status": "available",
       "plan": "developer",
       "flow": "group",
       "hostLabel": "Instructor",
@@ -2809,7 +2809,7 @@
       "name": "Sales demos",
       "shortName": "Sales demos",
       "summary": "Booking linked to your CRM, screen share and a follow-up recording.",
-      "status": "coming_soon",
+      "status": "available",
       "plan": "developer",
       "flow": "one_to_one",
       "hostLabel": "Sales rep",
@@ -2952,7 +2952,7 @@
       "name": "Town hall and live stream",
       "shortName": "Town hall",
       "summary": "Host on stage, questions from the audience, stream to YouTube.",
-      "status": "coming_soon",
+      "status": "available",
       "plan": "webinar",
       "flow": "webinar",
       "hostLabel": "Host",
@@ -3090,7 +3090,7 @@
       "name": "Virtual tours and viewings",
       "shortName": "Virtual tours",
       "summary": "An agent shows a place from a phone, guests join from a link.",
-      "status": "coming_soon",
+      "status": "available",
       "plan": "developer",
       "flow": "one_to_one",
       "hostLabel": "Agent",
@@ -3229,7 +3229,7 @@
       "name": "Remote inspection and field help",
       "shortName": "Field help",
       "summary": "Mobile back camera, snapshots and a recording for the record.",
-      "status": "coming_soon",
+      "status": "available",
       "plan": "developer",
       "flow": "queue",
       "hostLabel": "Expert",
@@ -3366,7 +3366,7 @@
       "name": "Live shopping",
       "shortName": "Live shopping",
       "summary": "A host shows products live, viewers chat and buy.",
-      "status": "coming_soon",
+      "status": "available",
       "plan": "webinar",
       "flow": "webinar",
       "hostLabel": "Host",
@@ -3538,7 +3538,7 @@
       "name": "Marketplace consultations",
       "shortName": "Marketplace",
       "summary": "Experts list their availability, clients book and pay per call.",
-      "status": "coming_soon",
+      "status": "available",
       "plan": "developer",
       "flow": "one_to_one",
       "hostLabel": "Expert",
@@ -3683,7 +3683,7 @@
       "name": "Citizen and member services",
       "shortName": "Member services",
       "summary": "Queue tickets, verified join and case notes after the call.",
-      "status": "coming_soon",
+      "status": "available",
       "plan": "developer",
       "flow": "queue",
       "hostLabel": "Officer",
@@ -3818,7 +3818,7 @@
       "name": "Team meetings and standups",
       "shortName": "Team meetings",
       "summary": "Recurring standups for your team, invites to contacts, recordings.",
-      "status": "coming_soon",
+      "status": "available",
       "plan": "developer",
       "flow": "group",
       "hostLabel": "Team lead",
@@ -3959,7 +3959,7 @@
       "name": "Fundraising live event",
       "shortName": "Fundraising",
       "summary": "Live event with donations (DonorBox, Click & Pledge) and live streaming.",
-      "status": "coming_soon",
+      "status": "available",
       "plan": "webinar",
       "flow": "webinar",
       "hostLabel": "Organiser",
@@ -4132,7 +4132,7 @@
       "name": "White-label video app",
       "shortName": "White-label",
       "summary": "Your own domain and branding, users join without a Meet Hour account.",
-      "status": "coming_soon",
+      "status": "available",
       "plan": "developer",
       "flow": "one_to_one",
       "hostLabel": "Host",
@@ -4276,7 +4276,7 @@
       "name": "Quality review (silent observer)",
       "shortName": "Quality review",
       "summary": "A supervisor joins a live call unseen to review quality, with a visible safeguard.",
-      "status": "coming_soon",
+      "status": "available",
       "plan": "developer",
       "flow": "one_to_one",
       "hostLabel": "Supervisor",
