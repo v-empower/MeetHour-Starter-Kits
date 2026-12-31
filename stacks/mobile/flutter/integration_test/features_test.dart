@@ -76,10 +76,16 @@ void main() {
     if (find.byType(InMeetingCard).evaluate().isNotEmpty) {
       debugPrint('KIT-E2E: meeting open $tag-$name');
       await Future<void>.delayed(const Duration(seconds: meetingSeconds));
-      await shot(tester, '$name-in-meeting');
-      await tester.tap(find.text(leave).last);
+      // On Android the SDK's own activity is in front and the app's window has no surface to copy: the picture of the
+      // meeting comes from the device (adb screencap); the app is photographed after leaving.
+      if (!Platform.isAndroid) await shot(tester, '$name-in-meeting');
+      await tester.tap(find.text(leave).last, warnIfMissed: false);
       await tester.pump(const Duration(seconds: 2));
       debugPrint('KIT-E2E: meeting left $tag-$name');
+      if (Platform.isAndroid) {
+        await Future<void>.delayed(const Duration(seconds: 2));
+        await shot(tester, '$name-left');
+      }
     } else {
       debugPrint('KIT-E2E: meeting problem $tag-$name');
       await shot(tester, '$name-problem');
