@@ -48,6 +48,8 @@ public abstract class KitActivity extends Activity {
     private String shownKey = "";
     protected int insetTop;
     protected int insetBottom;
+    /** Screens without a header (home): the bar behind the status bar once the banner has scrolled away. */
+    private View scrim;
 
     private final Runnable pollTick = new Runnable() {
         @Override
@@ -133,6 +135,16 @@ public abstract class KitActivity extends Activity {
         scroll.addView(content, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         setContentView(root);
+        scrim = null;
+        if (!hasHeader()) {
+            scrim = new View(this);
+            scrim.setBackgroundColor(Ui.color(t.bg));
+            scrim.setAlpha(0f);
+            scrim.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            ((ViewGroup) findViewById(android.R.id.content)).addView(scrim,
+                new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, insetTop), Gravity.TOP));
+            scroll.setOnScrollChangeListener((v, x, y, oldX, oldY) -> updateScrim(y));
+        }
         root.setOnApplyWindowInsetsListener((v, insets) -> {
             insetTop = insets.getSystemWindowInsetTop();
             insetBottom = insets.getSystemWindowInsetBottom();
@@ -149,6 +161,18 @@ public abstract class KitActivity extends Activity {
         // The navigation bar, and the keyboard while it is open: the scroll area shrinks, so the field being typed in
         // stays in view.
         root.setPadding(0, 0, 0, insetBottom);
+        if (scrim != null) {
+            scrim.getLayoutParams().height = Math.max(1, insetTop);
+            scrim.requestLayout();
+        }
+    }
+
+    /** Shows the status bar's background once the content under it is no longer the dark banner. */
+    private void updateScrim(int scrollY) {
+        boolean show = scrollY > ui.dp(360);
+        if (scrim == null || (scrim.getAlpha() > 0.5f) == show) return;
+        scrim.setAlpha(show ? 0.97f : 0f);
+        statusBarIcons(show && !t.dark);
     }
 
     /** Builds the whole screen again (a new theme, use case or mode from the kit server). */
