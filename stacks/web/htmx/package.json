@@ -1,0 +1,25 @@
+{
+  "name": "meethour-starter-kit-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Meet Hour starter kit: htmx pages rendered by a Node.js server (Hono) and the kit API (pages, booking, waiting room, embedded meeting, host dashboard, payments, webhooks).",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "check": "for f in server.js src/*.js src/*/*.js public/js/kit.js public/js/meeting.js test/*.js; do node --check \"$f\" || exit 1; done",
+    "test": "node --test --test-concurrency=1 test/*.test.js"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.2.0",
+    "hono": "^5.0.7"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0",
+    "supertest": "^7.3.2"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}
