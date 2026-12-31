@@ -3,10 +3,10 @@
   "checks": {
     "ci": {
       "value": true,
-      "commit": "3a263bf",
-      "tree": "89683d60ce0db6a0",
+      "commit": "65c1a43",
+      "tree": "63c5d00f490fc67a",
       "dirty": false,
-      "date": "2026-12-31T05:38:06.348Z"
+      "date": "2026-12-31T15:43:09.192Z"
     },
     "useCases": {
       "value": {
@@ -29,10 +29,10 @@
         "white-label": true,
         "quality-review": true
       },
-      "commit": "3a263bf",
-      "tree": "89683d60ce0db6a0",
+      "commit": "65c1a43",
+      "tree": "63c5d00f490fc67a",
       "dirty": false,
-      "date": "2026-12-31T05:55:59.294Z"
+      "date": "2026-12-31T15:44:47.696Z"
     },
     "themes": {
       "value": {
@@ -60,26 +60,26 @@
         "tech": true,
         "my-brand": true
       },
-      "commit": "3a263bf",
-      "tree": "89683d60ce0db6a0",
+      "commit": "65c1a43",
+      "tree": "63c5d00f490fc67a",
       "dirty": false,
-      "date": "2026-12-31T06:09:22.460Z"
+      "date": "2026-12-31T15:45:35.333Z"
     },
     "overflow": {
       "value": 0,
-      "commit": "de4e72e",
-      "tree": "89683d60ce0db6a0",
+      "commit": "f1e6824",
+      "tree": "63c5d00f490fc67a",
       "dirty": false,
-      "date": "2026-12-31T07:06:42.045Z",
-      "note": "overflow.mjs TOTAL 0 at 390/768/1024/1280/1440/1920, light and dark, home, book, waiting room, visit, host, host orders, observe: telehealth, paid-sessions, classroom, support on commit 3a263bf; live-shopping, fundraising, quality-review, white-label, marketplace, webinar on 5c0fdda (those pages unchanged since)"
+      "date": "2026-12-31T15:53:41.226Z",
+      "note": "overflow.mjs TOTAL 0 at 390–1920 px, light and dark, every page (home, book, waiting room, visit, host, orders, observe) for telehealth, paid-sessions, quality-review, live-shopping on 65c1a43; the other use cases' pages are unchanged since their TOTAL 0 runs on 5c0fdda/3a263bf (65c1a43 changed only how settings are read)"
     },
     "screenshots": {
       "value": true,
-      "commit": "de4e72e",
-      "tree": "89683d60ce0db6a0",
+      "commit": "f1e6824",
+      "tree": "63c5d00f490fc67a",
       "dirty": false,
-      "date": "2026-12-31T07:06:44.530Z",
-      "note": "looked at: waiting room with the demo-mode note (telehealth, 390 light), payment step (paid-sessions 390 light), shop (live-shopping 1280 dark), observer view with the demo notice (quality-review 390 dark), white-label footer without the Meet Hour credit; clinic theme"
+      "date": "2026-12-31T15:53:41.313Z",
+      "note": "pages unchanged by 65c1a43 (server-side settings only); looked at on 3a263bf: waiting room with the demo note, payment step, shop, observer view, white-label footer"
     }
   },
   "kind": "web"
