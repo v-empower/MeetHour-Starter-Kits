@@ -1,0 +1,73 @@
+{#- Home: the theme's banner photo and texts (the same as the dashboard theme), the use case's call to action, the shop
+    (use cases that sell or take gifts), the theme's two feature sections and "How it works". -#}
+{% extends "layout.html" %}
+{% block content %}
+    <section class="hero" style="background-image: url({{ photo }})">
+        <div class="wrap">
+            {% if demo %}
+                <span class="demo-ribbon">● Demo mode: sample data and a 10-minute test meeting</span>
+            {% endif %}
+            <div class="kicker">{{ kicker }}</div>
+            <h1>{{ text1 }}</h1>
+            <p>{{ text2 }}</p>
+            <div class="actions">
+                <a class="btn" href="{{ cta }}">{{ ctaLabel }} →</a>
+                <a class="btn secondary" href="#how">How it works</a>
+            </div>
+        </div>
+    </section>
+
+    {% if shop %}{% include "shop.html" %}{% endif %}
+
+    <section class="section surface">
+        <div class="wrap">
+            <h2>{{ featuresTitle }}</h2>
+            <p class="lead">{{ featuresText }}</p>
+            <div class="grid3">
+                {% for c in features %}
+                    <article class="card">
+                        <span class="ico">{{ icon(c.icon, 22) }}</span>
+                        <h3>{{ c.title }}</h3>
+                        <p class="muted">{{ c.text }}</p>
+                    </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="how">
+        <div class="wrap">
+            <h2>How it works</h2>
+            <p class="lead">{{ summary }}</p>
+            <div class="grid3">
+                {% for c in steps %}
+                    <article class="card">
+                        <span class="step-no">{{ c.no }}</span>
+                        <h3>{{ c.title }}</h3>
+                        <p class="muted">{{ c.text }}</p>
+                    </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="section band">
+        <div class="wrap">
+            <h2>{{ videoTitle }}</h2>
+            <p class="lead">{{ videoText }}</p>
+            <div class="grid3">
+                {% for c in videoFeatures %}
+                    <article class="card">
+                        <span class="ico">{{ icon(c.icon, 22) }}</span>
+                        <h3>{{ c.title }}</h3>
+                        <p>{{ c.text }}</p>
+                    </article>
+                {% endfor %}
+            </div>
+            <div class="cta-row" style="margin-top: 32px">
+                <p style="margin: 0">{{ themeSummary }}</p>
+                <a class="btn" href="{{ cta }}">{{ ctaLabel }}</a>
+            </div>
+        </div>
+    </section>
+{% endblock %}
