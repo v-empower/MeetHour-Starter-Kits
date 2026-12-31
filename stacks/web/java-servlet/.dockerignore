@@ -1,0 +1,7 @@
+target
+data/*.sqlite*
+.env
+.env.*
+.idea
+.vscode
+*.iml
