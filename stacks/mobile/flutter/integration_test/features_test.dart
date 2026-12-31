@@ -141,7 +141,10 @@ void main() {
     final u = k.useCase;
     tag = '$prefix-${u.key}-${mode.name}';
     debugPrint('KIT-E2E: use case ${u.key} (${k.theme.key}, ${mode.name})');
-    await tester.pumpWidget(KitApp(services: services, themeMode: mode));
+    // A fresh app for each kit server (the last one's tab and pages must not carry over).
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
+    await tester.pumpWidget(KitApp(key: ValueKey(services.api.baseUrl), services: services, themeMode: mode));
     await waitFor(tester, find.text(k.theme.texts.text1));
     final name = 'Jordan Reyes ${DateTime.now().millisecondsSinceEpoch % 10000}';
     await shot(tester, '01-home');
