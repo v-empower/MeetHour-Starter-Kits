@@ -1,0 +1,24 @@
+parameters:
+    # Symfony's secret (signed URLs and the like; the kit signs nothing with it). Set APP_SECRET to use your own.
+    kit.default_secret: 'meethour-starter-kit'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            string $projectDir: '%kernel.project_dir%'
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/Kernel.php'
+            - '../src/Kit/KitError.php'
+            - '../src/Kit/MeetHourError.php'
+
+when@test:
+    services:
+        App\Tests\FakeHttp: ~
+        # The tests check answers, not log lines.
+        logger:
+            class: Psr\Log\NullLogger

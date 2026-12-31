@@ -1,0 +1,22 @@
+# No sessions and no CSRF tokens: the host signs in with the kit's own httpOnly cookie (src/Controller/HostApiController.php).
+framework:
+    secret: '%env(default:kit.default_secret:APP_SECRET)%'
+    http_method_override: false
+    handle_all_throwables: true
+    router:
+        utf8: true
+    php_errors:
+        log: true
+    # Meet Hour and Stripe are called with Symfony's HttpClient (src/Kit/MeetHour.php, src/Kit/Stripe.php).
+    http_client:
+        default_options:
+            timeout: 20
+            headers:
+                Accept: application/json
+
+when@test:
+    framework:
+        test: true
+        # Nothing leaves the machine in the tests: tests/FakeHttp.php answers every request.
+        http_client:
+            mock_response_factory: App\Tests\FakeHttp

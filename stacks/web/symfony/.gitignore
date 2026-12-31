@@ -1,0 +1,15 @@
+/vendor/
+/var/
+.env
+.env.local
+.phpunit.result.cache
+/.phpunit.cache
+/data/*.sqlite*
+.DS_Store
+*.log
+# Written into the stack by scripts/create-kit.mjs --in-place (each kit gets its own copy)
+/kit/
+/kit.config.json
+/public/themes/
+# Written by Symfony in debug mode (config shapes for editors)
+/config/reference.php
