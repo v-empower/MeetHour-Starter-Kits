@@ -1,0 +1,49 @@
+<%# Page frame: theme colours (light and dark), header with the brand and links, footer with credits (no "Video
+    meetings by Meet Hour" line for white-label kits). %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= @title.present? ? "#{@title} · #{app_name}" : app_name %></title>
+    <meta name="description" content="<%= description %>">
+    <%# Light by default, dark with the system setting, and the switch's choice (data-scheme) over both. %>
+    <style><%= theme_css %></style>
+    <script>try{var s=localStorage.getItem('kit-scheme');if(s)document.documentElement.dataset.scheme=s}catch(e){}</script>
+    <link rel="stylesheet" href="<%= kit_asset("css/kit.css") %>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+    <div class="wrap">
+        <a href="/" class="brand" aria-label="<%= app_name %>, home">
+            <span class="brand-mark"><% if kit_theme["logo"].present? %><img src="<%= kit_theme["logo"] %>" alt=""><% else %><%= icon(kit_theme["icon"].presence || "video", 20) %><% end %></span>
+            <span class="brand-name"><%= app_name %></span>
+        </a>
+        <nav class="nav" aria-label="Main">
+            <a href="/#how" class="hide-sm">How it works</a>
+            <% if book_link? %><a href="/book"><%= book_label %></a><% end %>
+            <a href="/host"><%= kit_use_case["hostLabel"] %></a>
+            <button type="button" class="icon-btn" data-theme-toggle aria-label="Use dark mode" title="Use dark mode"><span aria-hidden="true">☾</span></button>
+        </nav>
+    </div>
+</header>
+<main id="main"><%= yield %></main>
+<footer class="footer">
+    <div class="wrap">
+        <span>© <%= Date.current.year %> <%= app_name %><%= demo_mode? ? " · Demo mode" : "" %></span>
+        <%# White-label kits name no video provider on their own pages. %>
+        <% if kit_use_case["whiteLabel"] %>
+            <span>Photo: Unsplash</span>
+        <% else %>
+            <span>Video meetings by <a href="https://meethour.io" rel="noopener">Meet Hour</a> · Photo: Unsplash</span>
+        <% end %>
+    </div>
+</footer>
+<% if @page %>
+<script type="application/json" id="kit-data"><%= script_json(@page) %></script>
+<% end %>
+<script src="<%= kit_asset("js/kit.js") %>"></script>
+<%= yield :scripts %>
+</body>
+</html>

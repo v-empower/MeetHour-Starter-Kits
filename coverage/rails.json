@@ -1,0 +1,86 @@
+{
+  "stack": "rails",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "aab5adc",
+      "tree": "ad7270dd8d95dd3c",
+      "dirty": false,
+      "date": "2026-12-31T16:21:38.066Z"
+    },
+    "useCases": {
+      "value": {
+        "telehealth": true,
+        "booking": true,
+        "classroom": true,
+        "webinar": true,
+        "support": true,
+        "interviews": true,
+        "paid-sessions": true,
+        "sales-demos": true,
+        "town-hall": true,
+        "virtual-tours": true,
+        "field-help": true,
+        "live-shopping": true,
+        "marketplace": true,
+        "citizen-services": true,
+        "team-meetings": true,
+        "fundraising": true,
+        "white-label": true,
+        "quality-review": true
+      },
+      "commit": "aab5adc",
+      "tree": "ad7270dd8d95dd3c",
+      "dirty": false,
+      "date": "2026-12-31T17:42:38.350Z"
+    },
+    "themes": {
+      "value": {
+        "education": true,
+        "elearning": true,
+        "hospital": true,
+        "clinic": true,
+        "dental": true,
+        "therapy": true,
+        "yoga": true,
+        "fitness": true,
+        "corporate": true,
+        "coaching": true,
+        "legal": true,
+        "nonprofit": true,
+        "faith": true,
+        "events": true,
+        "restaurant": true,
+        "realestate": true,
+        "salon": true,
+        "travel": true,
+        "petcare": true,
+        "music": true,
+        "kids": true,
+        "tech": true,
+        "my-brand": true
+      },
+      "commit": "aab5adc",
+      "tree": "ad7270dd8d95dd3c",
+      "dirty": false,
+      "date": "2026-12-31T17:43:50.620Z"
+    },
+    "overflow": {
+      "value": 0,
+      "commit": "aab5adc",
+      "tree": "ad7270dd8d95dd3c",
+      "dirty": false,
+      "date": "2026-12-31T17:44:00.909Z",
+      "note": "TOTAL 0 at 390/768/1024/1280/1440/1920, light and dark: / /book /host /host?tab=orders /visit/<id>/waiting /visit/<id> and /host/session/<id>/observe (quality review); telehealth, classroom, webinar, support, paid-sessions, live-shopping, fundraising, quality-review; generated kit (clinic) in production mode, demo stand-in tokens"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "aab5adc",
+      "tree": "ad7270dd8d95dd3c",
+      "dirty": false,
+      "date": "2026-12-31T17:44:00.990Z",
+      "note": "Looked at paid-sessions, live-shopping and quality-review at 390 and 1280, light and dark (home, book, host, host orders tab, waiting room with the payment step, visit with the shop, observe page): same layout as the Laravel kit, theme colours, dark mode readable, test payment notes shown, plan badge and Orders tab, observer page with the demo visibility note; nothing broken. The meeting area stays empty with stand-in tokens (not valid on meethour.io)"
+    }
+  },
+  "kind": "web"
+}

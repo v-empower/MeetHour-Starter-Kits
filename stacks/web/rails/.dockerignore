@@ -1,0 +1,11 @@
+.bundle
+vendor/bundle
+data/*.sqlite*
+tmp
+log
+test
+.env
+.env.*
+.git
+.idea
+.vscode
