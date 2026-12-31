@@ -1,6 +1,7 @@
 package io.meethour.starterkit
 
 import android.app.Application
+import android.os.Looper
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,6 +42,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 /**
@@ -57,6 +59,21 @@ class ScreenMatrixTest {
 
     private data class Cell(val theme: String, val useCase: String)
 
+    /**
+     * Runs what is queued on the main thread (the screens' kit API answers come back there) until [condition] holds.
+     * Delayed work (polling every few seconds) does not run: the clock does not move.
+     */
+    private fun settle(timeoutMs: Long, condition: () -> Boolean): Boolean {
+        val end = System.currentTimeMillis() + timeoutMs
+        while (System.currentTimeMillis() < end) {
+            shadowOf(Looper.getMainLooper()).idle()
+            compose.waitForIdle()
+            if (condition()) return true
+            Thread.sleep(20)
+        }
+        return condition()
+    }
+
     private fun shows(text: String): Boolean =
         text.isEmpty() || compose.onAllNodesWithText(text, substring = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
@@ -67,7 +84,9 @@ class ScreenMatrixTest {
         val app = ApplicationProvider.getApplicationContext<Application>()
         // Photos fail at once (nothing listens there): the banner falls back to the theme gradient, as with no server.
         val model = KitModel(app, server, "http://127.0.0.1:9")
+        check(settle(30_000) { model.state.hostCodeLoaded }) { "the stored host code was not read" }
         runBlocking { model.signIn("demo") }
+        check(model.state.hostCode == "demo") { "host sign-in did not finish" }
 
         var cell by mutableStateOf<Cell?>(null)
         compose.setContent {
@@ -141,12 +160,8 @@ class ScreenMatrixTest {
                         }
                         if (themeKey == "my-brand") add("Acme Care")
                     }
-                    try {
-                        // Generous: a busy machine can take a while to lay out a dozen screens.
-                        compose.waitUntil(90_000) { expected.all { shows(it) } }
-                    } catch (e: Throwable) {
-                        throw AssertionError("not shown: ${expected.filterNot { shows(it) }}")
-                    }
+                    // Generous: a busy machine can take a while to lay out a dozen screens.
+                    if (!settle(90_000) { expected.all { shows(it) } }) throw AssertionError("not shown: ${expected.filterNot { shows(it) }}")
                     cells++
                 } catch (e: Throwable) {
                     failures += "$themeKey × ${u.key}: ${e.message?.lineSequence()?.firstOrNull()}"

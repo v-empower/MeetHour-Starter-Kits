@@ -78,7 +78,8 @@ class KitModel @JvmOverloads constructor(
         }
         viewModelScope.launch {
             val code = withContext(Dispatchers.IO) { store.getHostCode() }
-            state = state.copy(hostCode = code, hostCodeLoaded = true)
+            // A sign-in that finished meanwhile wins over what was stored.
+            state = state.copy(hostCode = state.hostCode ?: code, hostCodeLoaded = true)
         }
     }
 
@@ -116,7 +117,7 @@ class KitModel @JvmOverloads constructor(
         val clean = code.trim()
         api.host.login(clean)
         withContext(Dispatchers.IO) { store.setHostCode(clean) }
-        state = state.copy(hostCode = clean)
+        state = state.copy(hostCode = clean, hostCodeLoaded = true)
     }
 
     fun signOut() {
