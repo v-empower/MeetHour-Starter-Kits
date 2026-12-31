@@ -49,7 +49,7 @@ if (cmd === 'list') {
     } else {
       createMobilePart({ theme: 'clinic', useCase: 'telehealth', web: 'nextjs', mobile: s.id, out: dir });
       const steps = flag('android') ? (s.ci?.android ?? []) : (s.ci?.steps ?? []);
-      for (const step of steps) sh(step, { cwd: join(dir, s.kind === 'mobile' ? 'mobile' : '.') });
+      for (const step of steps) sh(step, { cwd: join(dir, s.kind) });
     }
     console.log(`✓ ci ${s.id}`);
     if (flag('record')) record(s.id, { [flag('android') ? 'ciAndroid' : 'ci']: true });

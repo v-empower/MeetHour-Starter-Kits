@@ -177,7 +177,7 @@ const code = (lines) => '```bash\n' + lines.join('\n') + '\n```';
  *  portal's download fills the <!-- kit:... --> blocks with the chosen theme, use case and mobile stack. */
 export function readme({ theme, useCase, web, mobile }) {
   const w = STACKS.web[web];
-  const m = mobile ? STACKS.mobile[mobile] : null;
+  const m = mobile ? (STACKS.mobile[mobile] ?? STACKS.desktop[mobile]) : null;
   const t = theme ? (catalog.themes.find((x) => x.key === theme) ?? { name: 'My brand' }) : null;
   const u = useCase ? catalog.useCases[useCase] : null;
   const port = w.port;
@@ -319,15 +319,15 @@ export function createWebPart({ theme, useCase, web, mobile, out }) {
   writeFileSync(join(out, '.gitignore'), '.env\nnode_modules/\n');
 }
 
-/** The mobile half: mobile/. */
+/** The app half: mobile/ for a mobile stack, desktop/ for a desktop stack (Electron, Tauri). */
 export function createMobilePart({ theme, useCase, web, mobile, out }) {
-  const m = STACKS.mobile[mobile];
-  copyStack(m, join(out, 'mobile'));
-  writeKitFiles(join(out, 'mobile'), m, configFor({ theme, useCase, web, mobile }));
+  const m = STACKS.mobile[mobile] ?? STACKS.desktop[mobile];
+  copyStack(m, join(out, m.kind));
+  writeKitFiles(join(out, m.kind), m, configFor({ theme, useCase, web, mobile }));
 }
 
 export function create({ theme, useCase, web, mobile, out }) {
-  if (!STACKS.web[web] || !STACKS.mobile[mobile]) throw new Error(`Unknown stack: web=${web} mobile=${mobile}`);
+  if (!STACKS.web[web] || !(STACKS.mobile[mobile] ?? STACKS.desktop[mobile])) throw new Error(`Unknown stack: web=${web} mobile/desktop=${mobile}`);
   if (!catalog.useCases[useCase]) throw new Error(`Unknown use case ${useCase}`);
   if (theme !== 'my-brand' && !catalog.themes.some((t) => t.key === theme)) throw new Error(`Unknown theme ${theme}`);
   rmSync(out, { recursive: true, force: true });
