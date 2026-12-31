@@ -1,0 +1,27 @@
+{
+  "name": "meethour-starter-kit-desktop",
+  "productName": "Meet Hour Starter Kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Meet Hour starter kit: the desktop app (Electron). Home, booking, waiting room, payment step, shop, host dashboard and the Meet Hour meeting in the app window, on the kit's web backend (kit API 1.1).",
+  "author": "Meet Hour starter kit",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "dist": "electron-builder --config electron-builder.config.cjs --mac --publish never",
+    "dist:dir": "electron-builder --config electron-builder.config.cjs --mac dir --publish never"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}
