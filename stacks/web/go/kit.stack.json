@@ -5,7 +5,7 @@
   "label": "Go",
   "language": "Go",
   "version": "1.25",
-  "status": "building",
+  "status": "available",
   "port": 8080,
   "kitDir": "kit",
   "photos": "static/themes",
