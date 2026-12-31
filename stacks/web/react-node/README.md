@@ -54,6 +54,11 @@ store is `KIT_STORE_PATH` (`/app/data/kit-store.json`, the `kit-data` volume).
   show (the package does not load in Node, so the server never imports it).
 - The server calls the Meet Hour REST API directly: the React SDK's API helpers are browser-only and have no app-user
   fields on Generate JWT, no webinar and no demo-token calls.
+- Tokens by role: the host (host code) gets a moderator token, a guest (booking token) a participant token, the silent
+  observer a hidden moderator token in live mode and a visible guest token in demo mode; no host or observer token
+  without the host code. Host and guests of a session share one meeting.
+- Demo mode uses the conference `domain` of the demo token answer for the join answer, `joinUrl` and the embed (not
+  `MEETHOUR_CONFERENCE_DOMAIN`), and keeps the answer's meeting for the host and guests while it is valid.
 - The webhook test posts to the server's own listening address (`http://127.0.0.1:<port>`), never to the request's Host.
 - What only the browser knows (its date and language) is drawn after hydration (the booking page's days), so the server
   and the browser render the same first HTML.
