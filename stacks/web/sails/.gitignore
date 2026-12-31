@@ -1,0 +1,5 @@
+node_modules/
+.tmp/
+data/*.json
+.env
+.env.local
