@@ -1,0 +1,86 @@
+{
+  "stack": "angular",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "d2ca716",
+      "tree": "2e64d2d4462c2533",
+      "dirty": false,
+      "date": "2026-12-31T05:50:18.198Z"
+    },
+    "themes": {
+      "value": {
+        "education": true,
+        "elearning": true,
+        "hospital": true,
+        "clinic": true,
+        "dental": true,
+        "therapy": true,
+        "yoga": true,
+        "fitness": true,
+        "corporate": true,
+        "coaching": true,
+        "legal": true,
+        "nonprofit": true,
+        "faith": true,
+        "events": true,
+        "restaurant": true,
+        "realestate": true,
+        "salon": true,
+        "travel": true,
+        "petcare": true,
+        "music": true,
+        "kids": true,
+        "tech": true,
+        "my-brand": true
+      },
+      "commit": "071ea9d",
+      "tree": "2e64d2d4462c2533",
+      "dirty": false,
+      "date": "2026-12-31T06:04:12.697Z"
+    },
+    "useCases": {
+      "value": {
+        "telehealth": true,
+        "booking": true,
+        "classroom": true,
+        "webinar": true,
+        "support": true,
+        "interviews": true,
+        "paid-sessions": true,
+        "sales-demos": true,
+        "town-hall": true,
+        "virtual-tours": true,
+        "field-help": true,
+        "live-shopping": true,
+        "marketplace": true,
+        "citizen-services": true,
+        "team-meetings": true,
+        "fundraising": true,
+        "white-label": true,
+        "quality-review": true
+      },
+      "commit": "563c609",
+      "tree": "2e64d2d4462c2533",
+      "dirty": false,
+      "date": "2026-12-31T06:37:51.583Z"
+    },
+    "overflow": {
+      "value": 0,
+      "commit": "577c859",
+      "tree": "2e64d2d4462c2533",
+      "dirty": false,
+      "date": "2026-12-31T11:00:54.089Z",
+      "note": "TOTAL 0 at 390/768/1024/1280/1440/1920 px, light and dark, on telehealth, classroom, webinar, support, paid-sessions, live-shopping, quality-review: home, book, host signed out, waiting before and after payment / admit, visit with the embedded meeting, every host tab (today, orders, Meeting settings, webhooks, contacts, recordings), host session and observe page; demo tokens from the stand-in"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "577c859",
+      "tree": "2e64d2d4462c2533",
+      "dirty": false,
+      "date": "2026-12-31T11:00:54.176Z",
+      "note": "Looked at: home light 1280 side by side with the Next.js kit (same layout), waiting room payment step (paid-sessions, education), shop on the home page (live-shopping, events), host Orders tab with the Webinar plan badge, observe page (quality-review), host dashboard dark 390 (support, tech), visit page light and dark with the meeting embed; Meet Hour Angular SDK embed checked loading the meethour.io page"
+    }
+  },
+  "kind": "web"
+}
