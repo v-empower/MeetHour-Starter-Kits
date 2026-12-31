@@ -88,8 +88,10 @@ public abstract class KitActivity extends Activity {
         return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
     }
 
+    /** What the app shows right now (the kit server's kit, mode and payments): a change means a rebuild. */
     private String kitKey() {
-        return kit == null ? "" : kit.theme.key + "|" + kit.theme.primary + "|" + kit.useCase.key + "|" + kit.appName + "|" + app.mode
+        Kit k = app.kit;
+        return k == null ? "" : k.theme.key + "|" + k.theme.primary + "|" + k.useCase.key + "|" + k.appName + "|" + app.mode
             + "|" + (app.payments() == null ? "-" : app.payments().provider + app.payments().mode);
     }
 
