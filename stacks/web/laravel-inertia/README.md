@@ -76,3 +76,8 @@ booking token, the host and the observer the host code (cookie), and the server 
   marks sessions with a Meet Hour meeting (`copy.demo.scheduled`).
 - **Plans**: in live mode Meet Hour's code 1181 becomes `402 { error: "plan_required", plan, message }`; the host
   dashboard shows the Webinar plan badge for webinar-plan use cases.
+
+## Known limits
+- The pages render in the browser (Inertia without server-side rendering), so they need JavaScript; the kit API works
+  without it. Inertia's SSR is not set up: it needs an SSR entry (`resources/js/ssr.js`), `vite build --ssr`, a Node
+  process next to PHP (`php artisan inertia:start-ssr`) and `INERTIA_SSR_ENABLED=true`.

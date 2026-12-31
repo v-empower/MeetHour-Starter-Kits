@@ -1,0 +1,86 @@
+{
+  "stack": "laravel-inertia",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "e0666fd",
+      "tree": "0b2a3d9f6bfdf5b3",
+      "dirty": false,
+      "date": "2026-12-31T18:16:01.261Z"
+    },
+    "useCases": {
+      "value": {
+        "telehealth": true,
+        "booking": true,
+        "classroom": true,
+        "webinar": true,
+        "support": true,
+        "interviews": true,
+        "paid-sessions": true,
+        "sales-demos": true,
+        "town-hall": true,
+        "virtual-tours": true,
+        "field-help": true,
+        "live-shopping": true,
+        "marketplace": true,
+        "citizen-services": true,
+        "team-meetings": true,
+        "fundraising": true,
+        "white-label": true,
+        "quality-review": true
+      },
+      "commit": "e0666fd",
+      "tree": "0b2a3d9f6bfdf5b3",
+      "dirty": false,
+      "date": "2026-12-31T18:17:32.034Z"
+    },
+    "themes": {
+      "value": {
+        "education": true,
+        "elearning": true,
+        "hospital": true,
+        "clinic": true,
+        "dental": true,
+        "therapy": true,
+        "yoga": true,
+        "fitness": true,
+        "corporate": true,
+        "coaching": true,
+        "legal": true,
+        "nonprofit": true,
+        "faith": true,
+        "events": true,
+        "restaurant": true,
+        "realestate": true,
+        "salon": true,
+        "travel": true,
+        "petcare": true,
+        "music": true,
+        "kids": true,
+        "tech": true,
+        "my-brand": true
+      },
+      "commit": "e0666fd",
+      "tree": "0b2a3d9f6bfdf5b3",
+      "dirty": false,
+      "date": "2026-12-31T18:18:44.598Z"
+    },
+    "overflow": {
+      "value": 0,
+      "commit": "e0666fd",
+      "tree": "0b2a3d9f6bfdf5b3",
+      "dirty": false,
+      "date": "2026-12-31T18:32:05.955Z",
+      "note": "TOTAL 0 at 390/768/1024/1280/1440/1920, light and dark, on a kit made from e0666fd (docker compose, production mode, demo stand-in tokens): / /book /host, waiting room, meeting page (waiting booking and an admitted / paid one), /host?tab=orders (live-shopping, fundraising) and /host/session/<id>/observe (quality-review); telehealth/clinic, classroom/education, webinar/events, support/tech, paid-sessions/yoga, live-shopping/salon, fundraising/nonprofit, quality-review/corporate"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "e0666fd",
+      "tree": "0b2a3d9f6bfdf5b3",
+      "dirty": false,
+      "date": "2026-12-31T18:34:44.883Z",
+      "note": "Looked at paid-sessions, live-shopping and quality-review at 390 and 1280, light and dark, on a kit made from e0666fd: home, book, host dashboard (paid / unpaid badges, plan badge, Orders tab with paid orders), waiting room with the payment step, test-payment note and demo-booking note, meeting page (pay card for the unpaid booking; meeting frame and demo badge for the paid one; the shop panel under the meeting), observer page with the demo visibility notice. Same layout as the Laravel kit, theme colours in both schemes, dark mode readable, nothing cut off. The meeting area stays empty with stand-in tokens (not valid on meethour.io)."
+    }
+  },
+  "kind": "web"
+}

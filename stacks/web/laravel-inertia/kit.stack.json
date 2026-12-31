@@ -4,12 +4,12 @@
   "label": "Laravel + Inertia (Vue)",
   "language": "PHP + JavaScript",
   "version": "12",
-  "status": "building",
+  "status": "available",
   "port": 8000,
   "kitDir": "kit",
   "photos": "public/themes",
   "sdk": "Meet Hour External API script (embed, from Vue pages) + Meet Hour REST API and Stripe Checkout over HTTPS (server)",
-  "embed": "the Meet Hour External API script (`external_api.min.js`) in a Vue component (`resources/js/components/MeetHourMeeting.vue`)",
+  "embed": "the Meet Hour External API script (`external_api.min.js`) in a Vue component (`web/resources/js/components/MeetHourMeeting.vue`)",
   "run": [
     "cd web",
     "composer install",
@@ -46,5 +46,7 @@
       "php artisan test"
     ]
   },
-  "limits": []
+  "limits": [
+    "The pages render in the browser (Inertia without server-side rendering), so they need JavaScript; the kit API works without it. Inertia SSR (an SSR entry, `vite build --ssr` and a Node process next to PHP) is not set up."
+  ]
 }
