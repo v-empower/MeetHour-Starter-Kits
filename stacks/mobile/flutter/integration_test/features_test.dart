@@ -1,16 +1,17 @@
-// End to end for the kit API 1.1 features, on a simulator or phone against a running kit server: what runs depends on
-// the server's use case (KIT_USE_CASE).
+// End to end on a simulator or phone against running kit servers, one or more (one per use case): what runs depends
+// on each server's use case (KIT_USE_CASE).
 // - paid bookings (paid-sessions, marketplace): book, the payment step, pay (test payments), join → the Meet Hour SDK;
 // - shop (live-shopping, fundraising): buy or give, the order paid, the host's orders;
 // - silent observer (quality-review): host → Observe silently → the Meet Hour SDK, the demo notice;
-// - white-label: no Meet Hour credit line.
-// Plain use cases (telehealth, classroom, webinar, support): kit_flow_test.dart.
+// - white-label: no Meet Hour credit line;
+// - every use case where guests book or queue: book (or queue), check in or get let in, join → the Meet Hour SDK.
 //
 //   flutter drive --driver=test_driver/integration_test.dart --target=integration_test/features_test.dart \
-//     --dart-define=KIT_API_URL=http://localhost:3000 [--dart-define=KIT_THEME_MODE=dark] [--dart-define=SHOT_PREFIX=ios-light]
+//     [--dart-define=KIT_RUNS=http://localhost:3260|light,http://localhost:3261|dark] [--dart-define=SHOT_PREFIX=ios]
 //
-// Screenshots go to build/screenshots (KIT_SHOTS_DIR changes it). While the SDK's own screen is up, the test prints
-// "KIT-E2E: meeting open <name>" and waits KIT_MEETING_SECONDS: screenshots of that screen come from the simulator.
+// Without KIT_RUNS: the app's own kit server (kit.config.json, KIT_API_URL) once, in KIT_THEME_MODE (default: the
+// phone's). Screenshots go to build/screenshots (KIT_SHOTS_DIR changes it). While the SDK's own screen is up, the test
+// prints "KIT-E2E: meeting open <name>" and waits KIT_MEETING_SECONDS: screenshots of that screen come from the device.
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -36,10 +37,14 @@ const prefix = String.fromEnvironment('SHOT_PREFIX', defaultValue: 'kit');
 const hostCode = String.fromEnvironment('KIT_HOST_CODE', defaultValue: 'demo');
 const meetingSeconds = int.fromEnvironment('KIT_MEETING_SECONDS', defaultValue: 20);
 const themeMode = String.fromEnvironment('KIT_THEME_MODE', defaultValue: 'system');
+const runs = String.fromEnvironment('KIT_RUNS');
+
+ThemeMode modeOf(String v) => switch (v) { 'dark' => ThemeMode.dark, 'light' => ThemeMode.light, _ => ThemeMode.system };
 
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   var surfaceReady = false;
+  var tag = prefix;
 
   Future<void> shot(WidgetTester tester, String name) async {
     if (Platform.isAndroid && !surfaceReady) {
@@ -47,7 +52,7 @@ void main() {
       surfaceReady = true;
     }
     await tester.pump(const Duration(milliseconds: 400));
-    await binding.takeScreenshot('$prefix-$name');
+    await binding.takeScreenshot('$tag-$name');
   }
 
   Future<void> waitFor(WidgetTester tester, Finder finder, {int seconds = 25}) async {
@@ -69,27 +74,65 @@ void main() {
   Future<void> meeting(WidgetTester tester, String name, String leave) async {
     await waitFor(tester, find.byWidgetPredicate((w) => w is InMeetingCard || w is ProblemPanel), seconds: 40);
     if (find.byType(InMeetingCard).evaluate().isNotEmpty) {
-      debugPrint('KIT-E2E: meeting open $name');
+      debugPrint('KIT-E2E: meeting open $tag-$name');
       await Future<void>.delayed(const Duration(seconds: meetingSeconds));
       await shot(tester, '$name-in-meeting');
       await tester.tap(find.text(leave).last);
       await tester.pump(const Duration(seconds: 2));
-      debugPrint('KIT-E2E: meeting left $name');
+      debugPrint('KIT-E2E: meeting left $tag-$name');
     } else {
-      debugPrint('KIT-E2E: meeting problem $name');
+      debugPrint('KIT-E2E: meeting problem $tag-$name');
       await shot(tester, '$name-problem');
     }
   }
 
-  testWidgets('use case features', (tester) async {
+  /// Book tab: pick the first free time or session (none for the queue), fill in the form and submit.
+  Future<void> book(WidgetTester tester, KitServices services, Kit k, String name) async {
+    final u = k.useCase;
+    await tester.tap(find.byType(NavigationDestination).at(1));
+    await tester.pump(const Duration(milliseconds: 600));
+    if (k.flow == KitFlow.oneToOne) {
+      String? slotKey;
+      for (final day in nextWeekdays(7)) {
+        final free = (await services.api.slots(ymd(day))).slots.where((s) => s.available).toList();
+        if (free.isEmpty) continue;
+        await tester.tap(find.byKey(ValueKey('day-${ymd(day)}')));
+        slotKey = 'slot-${free.first.startsAtRaw}';
+        await waitFor(tester, find.byKey(ValueKey(slotKey)));
+        break;
+      }
+      expect(slotKey, isNotNull, reason: 'a free time this week');
+      await show(tester, find.byKey(ValueKey(slotKey!)));
+      await tester.tap(find.byKey(ValueKey(slotKey)));
+    } else if (k.flow == KitFlow.group || k.flow == KitFlow.webinar) {
+      final open = (await services.api.sessions()).firstWhere((s) => s.seatsLeft > 0);
+      await waitFor(tester, find.byKey(ValueKey('session-${open.id}')));
+      await tester.tap(find.byKey(ValueKey('session-${open.id}')));
+    }
+    await tester.pump();
+    await tester.enterText(find.widgetWithText(TextFormField, k.fill(u.copy.book['name'] ?? 'Your name')), name);
+    await tester.enterText(find.widgetWithText(TextFormField, k.fill(u.copy.book['email'] ?? 'E-mail')), 'jordan@example.com');
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pump(const Duration(milliseconds: 800));
+    if (u.sellsBookings) {
+      await show(tester, find.byKey(const ValueKey('book-price')));
+      await shot(tester, '07-book-price');
+    }
+    final submit = find.widgetWithText(FilledButton, k.fill(u.copy.book['submit']));
+    await show(tester, submit);
+    await tester.tap(submit);
+    await waitFor(tester, find.byType(WaitingScreen));
+  }
+
+  Future<void> runUseCase(WidgetTester tester, String? url, ThemeMode mode) async {
     final kit = await Kit.load(rootBundle);
-    final services = KitServices(kit: kit, api: KitApi(resolveApiBase(kit.config)), store: MemoryKitStore(), meetings: MeetHourLauncher());
+    final services = KitServices(kit: kit, api: KitApi(url ?? resolveApiBase(kit.config)), store: MemoryKitStore(), meetings: MeetHourLauncher());
     await services.connect();
     expect(services.server.value, isA<ServerOnline>(), reason: 'the kit server at ${services.api.baseUrl} answers');
     final k = services.kit.value;
     final u = k.useCase;
-    debugPrint('KIT-E2E: use case ${u.key} (${k.theme.key})');
-    final mode = switch (themeMode) { 'dark' => ThemeMode.dark, 'light' => ThemeMode.light, _ => ThemeMode.system };
+    tag = '$prefix-${u.key}-${mode.name}';
+    debugPrint('KIT-E2E: use case ${u.key} (${k.theme.key}, ${mode.name})');
     await tester.pumpWidget(KitApp(services: services, themeMode: mode));
     await waitFor(tester, find.text(k.theme.texts.text1));
     final name = 'Jordan Reyes ${DateTime.now().millisecondsSinceEpoch % 10000}';
@@ -134,50 +177,35 @@ void main() {
       await tester.pump(const Duration(milliseconds: 600));
     }
 
-    // Paid bookings: book, the payment step, pay, join.
-    if (u.sellsBookings) {
-      await tester.tap(find.byType(NavigationDestination).at(1));
-      await tester.pump(const Duration(milliseconds: 600));
-      if (k.flow == KitFlow.oneToOne) {
-        String? slotKey;
-        for (final day in nextWeekdays(7)) {
-          final free = (await services.api.slots(ymd(day))).slots.where((s) => s.available).toList();
-          if (free.isEmpty) continue;
-          await tester.tap(find.byKey(ValueKey('day-${ymd(day)}')));
-          slotKey = 'slot-${free.first.startsAtRaw}';
-          await waitFor(tester, find.byKey(ValueKey(slotKey)));
-          break;
-        }
-        expect(slotKey, isNotNull, reason: 'a free time this week');
-        await show(tester, find.byKey(ValueKey(slotKey!)));
-        await tester.tap(find.byKey(ValueKey(slotKey)));
+    if (k.hasBooking) {
+      await book(tester, services, k, name);
+      if (u.sellsBookings) {
+        // Paid bookings: the payment step, pay, join.
+        await waitFor(tester, find.byKey(const ValueKey('pay-button')));
+        await shot(tester, '08-pay');
+        await tester.tap(find.byKey(const ValueKey('pay-button')));
+        await waitFor(tester, find.text(k.fill(u.copy.pay['paid'])));
+        await tester.pump(const Duration(milliseconds: 500));
+        await shot(tester, '09-paid');
       } else {
-        final open = (await services.api.sessions()).firstWhere((s) => s.seatsLeft > 0);
-        await waitFor(tester, find.byKey(ValueKey('session-${open.id}')));
-        await tester.tap(find.byKey(ValueKey('session-${open.id}')));
+        await waitFor(tester, find.text(name));
+        await shot(tester, '08-waiting');
       }
-      await tester.pump();
-      await tester.enterText(find.widgetWithText(TextFormField, k.fill(u.copy.book['name'] ?? 'Your name')), name);
-      await tester.enterText(find.widgetWithText(TextFormField, k.fill(u.copy.book['email'] ?? 'E-mail')), 'jordan@example.com');
-      FocusManager.instance.primaryFocus?.unfocus();
-      await tester.pump(const Duration(milliseconds: 800));
-      await show(tester, find.byKey(const ValueKey('book-price')));
-      await shot(tester, '07-book-price');
-      final submit = find.widgetWithText(FilledButton, k.fill(u.copy.book['submit']));
-      await show(tester, submit);
-      await tester.tap(submit);
-      await waitFor(tester, find.byType(WaitingScreen));
-      await waitFor(tester, find.byKey(const ValueKey('pay-button')));
-      await shot(tester, '08-pay');
-      await tester.tap(find.byKey(const ValueKey('pay-button')));
-      await waitFor(tester, find.text(k.fill(u.copy.pay['paid'])));
-      await tester.pump(const Duration(milliseconds: 500));
-      await shot(tester, '09-paid');
-      final joinLabel = k.fill(u.admit ? u.copy.waiting['checkin'] : (u.copy.waiting['checkin'] ?? 'Join'));
-      await show(tester, find.widgetWithText(FilledButton, joinLabel));
-      await tester.tap(find.widgetWithText(FilledButton, joinLabel));
-      await waitFor(tester, find.byType(VisitScreen), seconds: 15);
-      await meeting(tester, '10-paid-visit', k.fill(u.copy.visit['leave'] ?? 'Leave'));
+      final checkin = k.fill(u.copy.waiting['checkin'] ?? 'Join');
+      if (u.admit) {
+        // Check in (not needed in the queue), then the host lets the guest in; the waiting room opens the call.
+        final button = find.widgetWithText(FilledButton, checkin);
+        if (button.evaluate().isNotEmpty) await tester.tap(button);
+        await tester.pump(const Duration(seconds: 1));
+        await services.api.hostLogin(hostCode);
+        final id = (await services.bookings.all()).last.id;
+        await services.api.admit(id);
+      } else {
+        await show(tester, find.widgetWithText(FilledButton, checkin));
+        await tester.tap(find.widgetWithText(FilledButton, checkin));
+      }
+      await waitFor(tester, find.byType(VisitScreen), seconds: 20);
+      await meeting(tester, '10-visit', k.fill(u.copy.visit['leave'] ?? 'Leave'));
       await tester.pageBack();
       await tester.pump(const Duration(seconds: 1));
     }
@@ -211,6 +239,19 @@ void main() {
         await tester.pump(const Duration(seconds: 1));
         await shot(tester, '15-host-after-observe');
       }
+    }
+    debugPrint('KIT-E2E: done ${u.key}');
+  }
+
+  testWidgets('use cases', (tester) async {
+    final entries = runs.isEmpty
+        ? [(null, modeOf(themeMode))]
+        : [
+            for (final r in runs.split(','))
+              if (r.trim().isNotEmpty) (r.split('|').first.trim(), modeOf(r.contains('|') ? r.split('|').last.trim() : themeMode)),
+          ];
+    for (final (url, mode) in entries) {
+      await runUseCase(tester, url, mode);
     }
   });
 }
