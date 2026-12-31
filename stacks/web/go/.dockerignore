@@ -1,0 +1,8 @@
+data/*.sqlite*
+.env
+.env.*
+.git
+.idea
+.vscode
+meethour-kit
+*.test

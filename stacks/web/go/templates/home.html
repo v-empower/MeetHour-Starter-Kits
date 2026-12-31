@@ -1,0 +1,72 @@
+{{- /* Home: the theme's banner photo and texts (the same as the dashboard theme), the use case's call to action, the shop
+     (use cases that sell or take gifts), the theme's two feature sections and "How it works". */ -}}
+{{define "content"}}
+    <section class="hero" style="background-image: url({{.Photo}})">
+        <div class="wrap">
+            {{if .Demo}}
+                <span class="demo-ribbon">● Demo mode: sample data and a 10-minute test meeting</span>
+            {{end}}
+            <div class="kicker">{{.Kicker}}</div>
+            <h1>{{.Text1}}</h1>
+            <p>{{.Text2}}</p>
+            <div class="actions">
+                <a class="btn" href="{{.CTA}}">{{.CTALabel}} →</a>
+                <a class="btn secondary" href="#how">How it works</a>
+            </div>
+        </div>
+    </section>
+
+    {{with .Shop}}{{template "shop" .}}{{end}}
+
+    <section class="section surface">
+        <div class="wrap">
+            <h2>{{.FeaturesTitle}}</h2>
+            <p class="lead">{{.FeaturesText}}</p>
+            <div class="grid3">
+                {{range .Features}}
+                    <article class="card">
+                        <span class="ico">{{icon .Icon 22}}</span>
+                        <h3>{{.Title}}</h3>
+                        <p class="muted">{{.Text}}</p>
+                    </article>
+                {{end}}
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="how">
+        <div class="wrap">
+            <h2>How it works</h2>
+            <p class="lead">{{.Summary}}</p>
+            <div class="grid3">
+                {{range .Steps}}
+                    <article class="card">
+                        <span class="step-no">{{.No}}</span>
+                        <h3>{{.Title}}</h3>
+                        <p class="muted">{{.Text}}</p>
+                    </article>
+                {{end}}
+            </div>
+        </div>
+    </section>
+
+    <section class="section band">
+        <div class="wrap">
+            <h2>{{.VideoTitle}}</h2>
+            <p class="lead">{{.VideoText}}</p>
+            <div class="grid3">
+                {{range .VideoFeatures}}
+                    <article class="card">
+                        <span class="ico">{{icon .Icon 22}}</span>
+                        <h3>{{.Title}}</h3>
+                        <p>{{.Text}}</p>
+                    </article>
+                {{end}}
+            </div>
+            <div class="cta-row" style="margin-top: 32px">
+                <p style="margin: 0">{{.ThemeSummary}}</p>
+                <a class="btn" href="{{.CTA}}">{{.CTALabel}}</a>
+            </div>
+        </div>
+    </section>
+{{end}}

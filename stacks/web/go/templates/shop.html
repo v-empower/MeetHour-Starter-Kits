@@ -1,0 +1,43 @@
+{{- /* Shop panel (payment.mode "products": live shopping, fundraising): the buyer's name and e-mail, the products as cards
+     (an icon tile, or the product's own picture when kit.config.json gives one), Buy, and this device's orders with
+     their status. static/js/shop.js sends the orders. Test payments say so; Stripe opens its payment page. */ -}}
+{{define "shop"}}
+<section class="{{if .Compact}}shop-panel card{{else}}section shop-section{{end}}" id="shop" aria-labelledby="shop-title" data-shop>
+    <div class="{{if not .Compact}}wrap{{end}}">
+        <div class="shop-head">
+            <h2 id="shop-title">{{.Title}}</h2>
+            {{if .Note}}
+                <p class="pay-note">{{icon "info" 16}}<span>{{.Note}}</span></p>
+            {{end}}
+        </div>
+        <div class="shop">
+            <form class="card shop-buyer" data-shop-buyer novalidate aria-label="Your details">
+                <div class="field"><label for="shop-name">Your name</label><input class="input" id="shop-name" name="name" autocomplete="name" maxlength="60" required></div>
+                <div class="field"><label for="shop-email">E-mail</label><input class="input" id="shop-email" name="email" type="email" autocomplete="email" required></div>
+                <div data-shop-status aria-live="polite"></div>
+            </form>
+            <div class="products">
+                {{range .Products}}
+                    <article class="card product" data-product="{{.ID}}">
+                        <div class="product-top">
+                            <span class="product-tile">{{if .ImageURL}}<img src="{{.ImageURL}}" alt="">{{else}}{{icon "gift" 22}}{{end}}</span>
+                            <div class="product-body">
+                                <h3>{{.Name}}</h3>
+                                {{if .Description}}<p class="muted">{{.Description}}</p>{{end}}
+                            </div>
+                        </div>
+                        <div class="product-buy">
+                            <strong class="price">{{.Price}}</strong>
+                            <select class="input qty" id="qty-{{.ID}}" data-qty title="{{$.Quantity}}" aria-label="{{$.Quantity}}: {{.Name}}">
+                                {{range .Quantities}}<option value="{{.}}">{{.}}</option>{{end}}
+                            </select>
+                            <button class="btn" type="button" data-buy="{{.ID}}">{{$.Buy}}</button>
+                        </div>
+                    </article>
+                {{end}}
+            </div>
+        </div>
+    </div>
+</section>
+<script type="application/json" id="kit-shop">{{json .Data}}</script>
+{{end}}

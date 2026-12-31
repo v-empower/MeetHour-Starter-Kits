@@ -1,0 +1,30 @@
+{{- /* Booking: free times (one-to-one), a timetable (classes), registration (webinars) or the queue (support).
+     static/js/book.js loads the times or sessions and sends the booking. */ -}}
+{{define "content"}}
+    <div class="page"><div class="wrap">
+        <div class="page-head"><div><h1>{{.Heading}}</h1><p class="muted" style="margin: 8px 0 0">{{.Intro}}</p></div></div>
+        <form id="book-form" class="{{if .Picker}}layout-2{{end}}" novalidate>
+            {{if eq .Flow "one_to_one"}}
+                <section class="card" aria-labelledby="slots-title">
+                    <h2 id="slots-title" style="font-size: 20px">{{.SlotsTitle}}</h2>
+                    <div class="days" role="group" aria-label="Day" data-days></div>
+                    <div data-slots><p class="muted">Loading…</p></div>
+                    <p class="muted" style="margin-top: 12px; font-size: 14px">Times in {{.Timezone}}.</p>
+                </section>
+            {{else if or (eq .Flow "group") (eq .Flow "webinar")}}
+                <section class="card" aria-labelledby="sessions-title">
+                    <h2 id="sessions-title" style="font-size: 20px">{{.SessionsTitle}}</h2>
+                    <div data-sessions><p class="muted">Loading…</p></div>
+                </section>
+            {{end}}
+            <section class="card" aria-label="Your details" data-details{{if not .Picker}} style="max-width: 560px"{{end}}>
+                <div class="field"><label for="name">{{.NameLabel}}</label><input class="input" id="name" name="name" autocomplete="name" required maxlength="60"></div>
+                <div class="field"><label for="email">{{.EmailLabel}}</label><input class="input" id="email" name="email" type="email" autocomplete="email"{{if .EmailRequired}} required{{end}}></div>
+                {{if .NotesLabel}}
+                    <div class="field"><label for="notes">{{.NotesLabel}}</label><textarea class="input" id="notes" name="notes" maxlength="500"></textarea></div>
+                {{end}}
+                <button class="btn" type="submit" style="width: 100%">{{.SubmitLabel}}</button>
+            </section>
+        </form>
+    </div></div>
+{{end}}
