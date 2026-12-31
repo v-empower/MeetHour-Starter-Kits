@@ -122,14 +122,17 @@ void main() {
     await tester.enterText(find.widgetWithText(TextFormField, k.fill(u.copy.book['email'] ?? 'E-mail')), 'jordan@example.com');
     FocusManager.instance.primaryFocus?.unfocus();
     await tester.pump(const Duration(milliseconds: 800));
-    if (u.sellsBookings) {
-      await show(tester, find.byKey(const ValueKey('book-price')));
-      await shot(tester, '07-book-price');
-    }
+    if (u.sellsBookings) await show(tester, find.byKey(const ValueKey('book-price')));
     final submit = find.widgetWithText(FilledButton, k.fill(u.copy.book['submit']));
     await show(tester, submit);
+    await shot(tester, '07-book');
     await tester.tap(submit);
-    await waitFor(tester, find.byType(WaitingScreen));
+    try {
+      await waitFor(tester, find.byType(WaitingScreen));
+    } catch (_) {
+      await shot(tester, '07-book-not-sent');
+      rethrow;
+    }
   }
 
   Future<void> runUseCase(WidgetTester tester, String? url, ThemeMode mode) async {
@@ -180,6 +183,9 @@ void main() {
       await waitFor(tester, find.text(k.fill(u.copy.shop['ordered'])));
       await shot(tester, '05-ordered');
       await tester.tap(find.text('Done'));
+      for (var i = 0; i < 50 && find.byType(BuyForm).evaluate().isNotEmpty; i++) {
+        await tester.pump(const Duration(milliseconds: 200));
+      }
       await tester.pump(const Duration(seconds: 1));
       await waitFor(tester, find.byType(OrderRow));
       await show(tester, find.byType(OrderRow));
