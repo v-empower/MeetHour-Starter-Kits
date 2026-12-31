@@ -5,7 +5,7 @@
   "label": "NestJS",
   "language": "TypeScript",
   "version": "11",
-  "status": "building",
+  "status": "available",
   "port": 3000,
   "kitDir": "kit",
   "photos": "public/themes",
