@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- xUnit tests of the shared logic (MeetHourKit.Core): the kit API client, theme tokens, texts, payments, the shop,
+       the observer, the join options and the screen models for every theme × use case. Plain .NET: no device needed.
+       They read the kit's own catalog (kit/catalog.json, written by scripts/create-kit.mjs). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>MeetHourKit.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MeetHourKit.Core\MeetHourKit.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\kit\catalog.json" Link="kit\catalog.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
