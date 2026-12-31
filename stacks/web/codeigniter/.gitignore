@@ -1,0 +1,20 @@
+/vendor/
+.env
+.phpunit.result.cache
+/build/
+.DS_Store
+# CodeIgniter's runtime files (the folders stay, with their index.html)
+/writable/cache/*
+!/writable/cache/index.html
+/writable/logs/*
+!/writable/logs/index.html
+/writable/session/*
+!/writable/session/index.html
+/writable/uploads/*
+!/writable/uploads/index.html
+/writable/debugbar/*
+!/writable/debugbar/index.html
+# Written into the stack by scripts/create-kit.mjs --in-place (each kit gets its own copy)
+/kit/
+/kit.config.json
+/public/themes/
