@@ -18,7 +18,7 @@ Laravel stacks. In a kit this folder is `web/`.
 | `api.py`, `urls.py` | The kit API views (`/api/kit/*`) and the webhook receivers (`/api/webhooks/meethour`, `/api/webhooks/stripe`). |
 | `views.py`, `context.py`, `templates/kit/`, `templatetags/kit_tags.py` | The pages (ported from the Laravel Blade views): the theme CSS variables inline, Feather icons, the `#kit-data` JSON for the page scripts. |
 | `models.py`, `migrations/` | Sessions, bookings, orders, webhook events, settings. SQLite in `data/kit.sqlite` (`/app/data` in Docker; `KIT_DB_PATH` moves it). |
-| `public/` | Served at the site root by WhiteNoise: `css/kit.css` and `js/{kit,book,waiting,visit,host}.js` (the Laravel stack's files), `themes/` (the 22 photos, written by the generator). |
+| `public/` | Served at the site root by WhiteNoise: `css/kit.css` and `js/{kit,book,waiting,visit,host}.js` (the Laravel stack's files, plus the 1.1 pieces in the same style: the payment step, the shop with `js/home.js`, the host Orders tab, Observe silently and the plan badge, ported from the Next.js components; the 1.1 CSS rules are the Next.js `globals.css` ones), `themes/` (the 22 photos, written by the generator). |
 | `tests/` | Django tests; Meet Hour and Stripe are faked where `requests` sends (`tests/base.py`). |
 
 `kit/catalog.json`, `kit.config.json` and `public/themes/` are written by `scripts/create-kit.mjs` (git-ignored here).
