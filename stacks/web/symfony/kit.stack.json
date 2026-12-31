@@ -5,7 +5,7 @@
   "label": "Symfony",
   "language": "PHP",
   "version": "7.4",
-  "status": "building",
+  "status": "available",
   "port": 8000,
   "kitDir": "kit",
   "photos": "public/themes",
