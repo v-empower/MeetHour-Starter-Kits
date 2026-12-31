@@ -14,16 +14,38 @@ public partial class App : Application
         this.kit = kit;
         ApplyTheme();
         kit.Changed += ApplyTheme;
-        RequestedThemeChanged += (_, _) =>
-        {
-            ApplyTheme();
-            kit.NotifySchemeChanged();
-        };
+        RequestedThemeChanged += (_, _) => CheckScheme();
     }
 
-    void ApplyTheme() => ThemeResources.Apply(Resources, kit.Theme, kit.Scheme);
+    Kit.Scheme applied;
 
-    protected override Window CreateWindow(IActivationState? activationState) => new(new AppShell(kit)) { Title = kit.AppName };
+    void ApplyTheme()
+    {
+        applied = kit.Scheme;
+        ThemeResources.Apply(Resources, kit.Theme, applied);
+    }
+
+    /// <summary>The phone switched between light and dark: the theme tokens of the other scheme.</summary>
+    public void CheckScheme()
+    {
+        if (kit.Scheme == applied) return;
+        ApplyTheme();
+        kit.NotifySchemeChanged();
+    }
+
+    protected override Window CreateWindow(IActivationState? activationState)
+    {
+        var window = new Window(new AppShell(kit)) { Title = kit.AppName };
+#if IOS
+        // Follow light / dark as it changes (UIKit's trait change registration, iOS 17 and up).
+        window.HandlerChanged += (_, _) =>
+        {
+            if (window.Handler?.PlatformView is UIKit.UIWindow platform && OperatingSystem.IsIOSVersionAtLeast(17))
+                platform.RegisterForTraitChanges([typeof(UIKit.UITraitUserInterfaceStyle)], (_, _) => MainThread.BeginInvokeOnMainThread(CheckScheme));
+        };
+#endif
+        return window;
+    }
 
     protected override void OnStart() => _ = kit.RefreshServerAsync();
 
@@ -31,6 +53,7 @@ public partial class App : Application
     {
         // Back in the app: ask again (the server may have started, or its .env theme may have changed), and let the
         // payment step and the shop ask about anything paid in the browser meanwhile.
+        CheckScheme();
         _ = kit.RefreshServerAsync();
         kit.NotifyResumed();
     }

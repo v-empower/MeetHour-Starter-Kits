@@ -71,7 +71,8 @@ public sealed class KitState
     /// <summary>The app came back to the front (Stripe Checkout in the browser, the meeting closed).</summary>
     public event Action? Resumed;
 
-    public Scheme Scheme => Application.Current?.RequestedTheme == AppTheme.Dark ? Scheme.Dark : Scheme.Light;
+    /// <summary>Light or dark, as the phone is set right now.</summary>
+    public Scheme Scheme => AppInfo.Current.RequestedTheme == AppTheme.Dark ? Scheme.Dark : Scheme.Light;
     public ThemeTokenSet TokenSet => ThemeTokens.For(Theme);
     public Tokens T => TokenSet.For(Scheme);
 
