@@ -1,0 +1,9 @@
+data/*.sqlite*
+.env
+.env.local
+/meethour-kit
+*.test
+# Written into the stack by scripts/create-kit.mjs --in-place (each kit gets its own copy)
+/kit/
+/kit.config.json
+/static/themes/

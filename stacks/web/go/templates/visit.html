@@ -1,0 +1,9 @@
+{{- /* The guest's meeting: static/js/visit.js asks the kit API for a join token and embeds the Meet Hour meeting (the
+     External API script with configOverwrite.toolbarButtons), or shows the payment step while a paid booking is unpaid.
+     Use cases that sell show the shop under the meeting. */ -}}
+{{define "content"}}
+    <div class="page"><div class="wrap">
+        <div id="visit"><p class="muted">Getting your {{.Noun}} ready…</p></div>
+        {{with .Shop}}{{template "shop" .}}{{end}}
+    </div></div>
+{{end}}
