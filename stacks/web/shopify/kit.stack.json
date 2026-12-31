@@ -1,0 +1,14 @@
+{
+  "id": "shopify",
+  "kind": "web",
+  "label": "Shopify app",
+  "language": "TypeScript",
+  "status": "parked",
+  "port": 3000,
+  "sdk": "Meet Hour REST API + External API script",
+  "run": [],
+  "test": [],
+  "limits": [
+    "A Shopify app runs only inside a Shopify store: it needs a Shopify Partner account, a development store, the app's API key and secret, and the Shopify CLI tunnel. None of that exists in this repository's CI, so the kit cannot be verified the way every other kit is (docker compose up, the smoke test for all 18 use cases, every theme), and none is offered yet. Use a web kit (Next.js, Remix-style Nuxt or SvelteKit, or any other available stack) on its own domain and link to it from your store, or embed its pages in a Shopify app you scaffold with `shopify app init`."
+  ]
+}
