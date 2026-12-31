@@ -199,6 +199,11 @@ class UseCaseCopy {
     required this.tips,
     required this.visit,
     required this.host,
+    this.pay = defaultPay,
+    this.shop = defaultShop,
+    this.observer = defaultObserver,
+    this.plan = defaultPlan,
+    this.demo = defaultDemo,
   });
 
   final String cta;
@@ -208,6 +213,57 @@ class UseCaseCopy {
   final List<String> tips;
   final Map<String, String> visit;
   final Map<String, String> host;
+
+  /// The payment step (paid bookings): title, button ("Pay {amount}"), test, paid, unpaid, required, redirect, back.
+  final Map<String, String> pay;
+
+  /// The shop (live shopping, fundraising): title, buy, quantity, ordered, orders, empty.
+  final Map<String, String> shop;
+
+  /// The silent observer: button, title, hint, visible.
+  final Map<String, String> observer;
+
+  /// The Meet Hour plan live mode needs, by plan key (webinar, developer).
+  final Map<String, String> plan;
+
+  /// Scheduling notes: booked (demo mode: the room is made at the first join), scheduled (live mode, host list).
+  final Map<String, String> demo;
+
+  // The texts of catalog 1.1, for kits whose catalog has none yet.
+  static const defaultPay = {
+    'title': 'Payment',
+    'button': 'Pay {amount}',
+    'test': 'Test payment: no money is taken.',
+    'paid': 'Paid',
+    'unpaid': 'Not paid yet',
+    'required': 'Please pay to join.',
+    'redirect': 'Opening the secure payment page…',
+    'back': 'Back from payment? Refresh to see it.',
+  };
+  static const defaultShop = {
+    'title': 'Shop',
+    'buy': 'Buy',
+    'quantity': 'Quantity',
+    'ordered': 'Thank you! Your order is paid.',
+    'orders': 'Orders',
+    'empty': 'No orders yet.',
+  };
+  static const defaultObserver = {
+    'button': 'Observe silently',
+    'title': 'Observing',
+    'hint': 'You watch without being shown.',
+    'visible': 'Demo: the observer is visible to others.',
+  };
+  static const defaultDemo = {
+    'booked': 'Demo mode: no Meet Hour account is connected, so nothing is scheduled ahead. The video room is created '
+        'when the first person joins, and lasts 10 minutes. With your Meet Hour account, booking schedules the meeting on '
+        'Meet Hour right away.',
+    'scheduled': 'Scheduled on Meet Hour',
+  };
+  static const defaultPlan = {
+    'webinar': 'Needs the Meet Hour Webinar plan in live mode',
+    'developer': 'Needs the Meet Hour Developer plan in live mode',
+  };
 
   static Map<String, String> _texts(Object? v) {
     final out = <String, String>{};
@@ -225,7 +281,41 @@ class UseCaseCopy {
         tips: _strings(_map(j['waiting'])['tips']),
         visit: _texts(j['visit']),
         host: _texts(j['host']),
+        pay: {...defaultPay, ..._texts(j['pay'])},
+        shop: {...defaultShop, ..._texts(j['shop'])},
+        observer: {...defaultObserver, ..._texts(j['observer'])},
+        plan: {...defaultPlan, ..._texts(j['plan'])},
+        demo: {...defaultDemo, ..._texts(j['demo'])},
       );
+}
+
+/// What a use case takes payments for (`payment` in the catalog): a seat (paid bookings) or products (orders).
+class UseCasePayment {
+  const UseCasePayment({required this.mode, this.price = 0, this.currency = 'USD', this.label = ''});
+
+  /// booking | products
+  final String mode;
+
+  /// The booking price in minor units.
+  final int price;
+  final String currency;
+  final String label;
+
+  bool get booking => mode == 'booking';
+  bool get products => mode == 'products';
+
+  static UseCasePayment? fromJson(Object? v) {
+    if (v is! Map) return null;
+    final j = _map(v);
+    final mode = _s(j['mode']);
+    if (mode != 'booking' && mode != 'products') return null;
+    return UseCasePayment(
+      mode: mode,
+      price: (j['price'] as num?)?.toInt() ?? 0,
+      currency: _s(j['currency'], 'USD'),
+      label: _s(j['label']),
+    );
+  }
 }
 
 /// What one meeting is called and its default size.
@@ -261,6 +351,9 @@ class UseCase {
     required this.admit,
     required this.copy,
     required this.session,
+    this.payment,
+    this.observer = false,
+    this.whiteLabel = false,
   });
 
   final String key;
@@ -279,6 +372,21 @@ class UseCase {
   final UseCaseCopy copy;
   final SessionInfo session;
 
+  /// Null when the use case takes no payments.
+  final UseCasePayment? payment;
+
+  /// A supervisor can watch sessions without being shown (quality review).
+  final bool observer;
+
+  /// No Meet Hour branding in the app or the meeting.
+  final bool whiteLabel;
+
+  /// Paid bookings (paid sessions, marketplace).
+  bool get sellsBookings => payment?.booking ?? false;
+
+  /// A shop of products or gifts (live shopping, fundraising).
+  bool get sellsProducts => payment?.products ?? false;
+
   factory UseCase.fromJson(Map<String, dynamic> j) => UseCase(
         key: _s(j['key']),
         name: _s(j['name']),
@@ -293,6 +401,9 @@ class UseCase {
         admit: j['admit'] == true,
         copy: UseCaseCopy.fromJson(_map(j['copy'])),
         session: SessionInfo.fromJson(_map(j['session'])),
+        payment: UseCasePayment.fromJson(j['payment']),
+        observer: j['observer'] == true,
+        whiteLabel: j['whiteLabel'] == true,
       );
 }
 

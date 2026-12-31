@@ -1,5 +1,5 @@
-// The kit API client (contract/kit-api.md). Guest calls send the booking's secret in X-Booking-Token; host calls send
-// the host code in X-Host-Code. Errors come back as KitApiException (the server's { error, message }) or
+// The kit API client (contract/kit-api.md 1.1). Guest calls send the booking's secret in X-Booking-Token, order calls
+// the order's secret in X-Order-Token; host calls send the host code in X-Host-Code. Errors come back as KitApiException (the server's { error, message }) or
 // KitUnreachable (no answer at all: the server is not running, or the address is wrong).
 import 'dart:async';
 import 'dart:convert';
@@ -24,6 +24,15 @@ class KitApiException implements Exception {
   bool get isHostAuth => status == 401 || code == 'host_auth';
   bool get isNotAdmitted => code == 'not_admitted';
   bool get isTooEarly => code == 'too_early';
+
+  /// 402: the booking is not paid yet (paid bookings).
+  bool get isPaymentRequired => code == 'payment_required';
+
+  /// 402: live mode needs a Meet Hour plan the account does not have (`plan`: webinar, developer).
+  bool get isPlanRequired => code == 'plan_required';
+
+  /// The plan [isPlanRequired] names.
+  String? get plan => body['plan']?.toString();
 
   @override
   String toString() => 'KitApiException($status $code: $message)';
@@ -81,10 +90,11 @@ class KitApi {
     return '$baseUrl/${path.replaceFirst(RegExp(r'^/+'), '')}';
   }
 
-  Map<String, String> headers({String? bookingToken, bool host = false, bool json = false}) => {
+  Map<String, String> headers({String? bookingToken, String? orderToken, bool host = false, bool json = false}) => {
         'Accept': 'application/json',
         if (json) 'Content-Type': 'application/json',
         'X-Booking-Token': ?bookingToken,
+        'X-Order-Token': ?orderToken,
         if (host && hostCode != null) 'X-Host-Code': hostCode!,
       };
 
@@ -94,10 +104,12 @@ class KitApi {
     Map<String, dynamic>? body,
     Map<String, String>? query,
     String? bookingToken,
+    String? orderToken,
     bool host = false,
   }) async {
     final url = uri(path, query);
-    final req = http.Request(method, url)..headers.addAll(headers(bookingToken: bookingToken, host: host, json: body != null || method == 'POST'));
+    final req = http.Request(method, url)
+      ..headers.addAll(headers(bookingToken: bookingToken, orderToken: orderToken, host: host, json: body != null || method == 'POST'));
     if (body != null) {
       req.body = jsonEncode(body);
     } else if (method == 'POST') {
@@ -175,8 +187,35 @@ class KitApi {
   Future<Booking> checkin(String id, String token) async =>
       Booking.fromJson(asMap((await request('POST', '/api/kit/bookings/${Uri.encodeComponent(id)}/checkin', bookingToken: token))['booking']));
 
+  /// Joining a paid booking that is not paid yet throws KitApiException.isPaymentRequired (402).
   Future<JoinInfo> join(String id, String token) async =>
       JoinInfo.fromJson(asMap((await request('POST', '/api/kit/bookings/${Uri.encodeComponent(id)}/join', bookingToken: token))['join']));
+
+  // ---- Payments and orders (paid bookings, live shopping, fundraising) -----------------------------------------
+
+  /// Pays a booking: test payments answer it paid at once; Stripe answers a checkoutUrl to open in the browser.
+  Future<PayResult> pay(String id, String token, {String? returnUrl}) async => PayResult.fromJson(await request(
+        'POST',
+        '/api/kit/bookings/${Uri.encodeComponent(id)}/pay',
+        bookingToken: token,
+        body: {'returnUrl': ?returnUrl},
+      ));
+
+  Future<List<Product>> products() async =>
+      [for (final p in asMaps((await request('GET', '/api/kit/products'))['products'])) Product.fromJson(p)];
+
+  /// Buys a product: test payments answer the order paid at once; Stripe answers a checkoutUrl.
+  Future<OrderResult> createOrder({required String productId, int quantity = 1, required String name, required String email, String? returnUrl}) async =>
+      OrderResult.fromJson(await request('POST', '/api/kit/orders', body: {
+        'productId': productId,
+        'quantity': quantity,
+        'name': name,
+        'email': email,
+        'returnUrl': ?returnUrl,
+      }));
+
+  Future<Order> order(String id, String orderToken) async =>
+      Order.fromJson(asMap((await request('GET', '/api/kit/orders/${Uri.encodeComponent(id)}', orderToken: orderToken))['order']));
 
   // ---- Host ----------------------------------------------------------------------------------------------------
 
@@ -202,6 +241,14 @@ class KitApi {
   Future<JoinInfo> hostJoin(String sessionId, {String? name}) async => JoinInfo.fromJson(asMap((await request(
         'POST',
         '/api/kit/host/sessions/${Uri.encodeComponent(sessionId)}/join',
+        host: true,
+        body: {'name': ?name},
+      ))['join']));
+
+  /// Silent observer (use cases with observer): a join with role observer.
+  Future<JoinInfo> observe(String sessionId, {String? name}) async => JoinInfo.fromJson(asMap((await request(
+        'POST',
+        '/api/kit/host/sessions/${Uri.encodeComponent(sessionId)}/observe',
         host: true,
         body: {'name': ?name},
       ))['join']));

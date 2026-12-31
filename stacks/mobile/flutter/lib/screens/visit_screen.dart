@@ -1,5 +1,7 @@
 // The guest's video call: asks the kit API for the join details, opens the meeting with the Meet Hour SDK (a native
-// screen over the app) and shows the use case's goodbye when it ends. The host's side is HostSessionScreen.
+// screen over the app) and shows the use case's goodbye when it ends. Not let in yet, or not paid yet (402
+// payment_required): back to the booking's page, which shows the waiting room or the payment step. Use cases that sell
+// show the shop under the call. The host's side is HostSessionScreen.
 import 'package:material_ui/material_ui.dart';
 
 import '../api/kit_api.dart';
@@ -11,6 +13,7 @@ import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/feather.dart';
 import '../widgets/problem_panel.dart';
+import 'shop.dart';
 import 'waiting_screen.dart';
 
 enum MeetingStage { loading, opening, inMeeting, ended, problem }
@@ -73,7 +76,7 @@ class _VisitScreenState extends State<VisitScreen> {
       }
     } on KitApiException catch (e) {
       if (!mounted) return;
-      if (e.isNotAdmitted) {
+      if (e.isNotAdmitted || e.isPaymentRequired) {
         Navigator.of(context).pushReplacement(MaterialPageRoute<void>(
           builder: (_) => WaitingScreen(bookingId: widget.bookingId, token: widget.token),
         ));
@@ -98,6 +101,7 @@ class _VisitScreenState extends State<VisitScreen> {
   Widget build(BuildContext context) {
     final kit = context.kit;
     final copy = kit.copy.visit;
+    final shop = kit.useCase.sellsProducts ? [gap, ShopSection(bookingId: widget.bookingId)] : const <Widget>[];
     return Scaffold(
       appBar: AppBar(title: Text(kit.fill(copy['title'] ?? 'Video call'))),
       body: switch (_stage) {
@@ -109,6 +113,7 @@ class _VisitScreenState extends State<VisitScreen> {
               primary: FilledButton(onPressed: _home, child: const Text('Back to home')),
               secondary: OutlinedButton(onPressed: _start, child: const Text('Join again')),
             ),
+            ...shop,
           ]),
         MeetingStage.opening || MeetingStage.inMeeting => PageBody(children: [
             InMeetingCard(
@@ -121,6 +126,7 @@ class _VisitScreenState extends State<VisitScreen> {
                 setState(() => _stage = MeetingStage.ended);
               },
             ),
+            ...shop,
           ]),
       },
     );
@@ -129,13 +135,16 @@ class _VisitScreenState extends State<VisitScreen> {
 
 /// While the meeting's own screen is up (or opening).
 class InMeetingCard extends StatelessWidget {
-  const InMeetingCard({super.key, required this.join, required this.title, required this.text, required this.leaveLabel, required this.onLeave});
+  const InMeetingCard({super.key, required this.join, required this.title, required this.text, required this.leaveLabel, required this.onLeave, this.notice});
 
   final JoinInfo join;
   final String title;
   final String text;
   final String leaveLabel;
   final VoidCallback onLeave;
+
+  /// A note above the buttons (the demo observer is visible to others).
+  final String? notice;
 
   @override
   Widget build(BuildContext context) {
@@ -158,6 +167,7 @@ class InMeetingCard extends StatelessWidget {
           ]),
           const SizedBox(height: 12),
           Text(text, style: TextStyle(color: p.muted, fontSize: 16, height: 1.4)),
+          if (notice != null && notice!.isNotEmpty) ...[const SizedBox(height: 12), KitAlert(notice!)],
           if (join.demo) ...[
             const SizedBox(height: 12),
             StatusBadge(expires != null ? 'Demo meeting · ends ${formatClock(expires)}' : 'Demo meeting', kind: BadgeKind.wait),

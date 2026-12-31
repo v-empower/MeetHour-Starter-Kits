@@ -7,6 +7,7 @@ import 'api/kit_api.dart';
 import 'api/models.dart';
 import 'kit/kit.dart';
 import 'meeting/meeting_launcher.dart';
+import 'payments/checkout.dart';
 import 'storage/kit_store.dart';
 
 sealed class ServerStatus {
@@ -30,9 +31,10 @@ class ServerOffline extends ServerStatus {
 }
 
 class KitServices {
-  KitServices({required Kit kit, required this.api, required KitStore store, required this.meetings})
+  KitServices({required Kit kit, required this.api, required KitStore store, required this.meetings, this.checkout = const SystemBrowser()})
       : kit = ValueNotifier(kit),
         bookings = SavedBookings(store),
+        orders = SavedOrders(store),
         host = HostSession(store);
 
   /// The kit server is the source of truth: its theme, use case and app name (GET /api/kit/config, which follows
@@ -42,8 +44,12 @@ class KitServices {
   final ValueNotifier<ServerStatus> server = ValueNotifier(const ServerChecking());
   final KitApi api;
   final SavedBookings bookings;
+  final SavedOrders orders;
   final HostSession host;
   final MeetingLauncher meetings;
+
+  /// Opens Stripe Checkout pages in the system browser.
+  final CheckoutOpener checkout;
   Kit? _local;
   Future<void>? _connecting;
 
@@ -69,10 +75,20 @@ class KitServices {
 
   ServerConfig? get serverConfig => switch (server.value) { ServerOnline(:final config) => config, _ => null };
 
+  /// Who takes payments (GET /api/kit/config `payments`); while the server has not answered, the use case's own
+  /// price with test payments. Null when the use case takes no payments.
+  PaymentsConfig? get payments {
+    final server = serverConfig;
+    if (server != null) return server.payments;
+    final p = kit.value.useCase.payment;
+    return p == null ? null : PaymentsConfig(provider: 'test', mode: p.mode, price: p.price, currency: p.currency, label: p.label);
+  }
+
   void dispose() {
     kit.dispose();
     server.dispose();
     bookings.dispose();
+    orders.dispose();
     api.close();
   }
 }

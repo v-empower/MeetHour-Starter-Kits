@@ -498,6 +498,664 @@
      "ALLOW_GUEST"
     ]
    }
+  },
+  "paid-calls": {
+   "key": "paid-calls",
+   "name": "Paid-Calls use case",
+   "shortName": "Paid-Calls",
+   "summary": "Summary of classroom.",
+   "status": "available",
+   "plan": "developer",
+   "flow": "group",
+   "hostLabel": "Captain",
+   "guestLabel": "Sailor",
+   "pages": [
+    "home",
+    "book",
+    "payments",
+    "visit",
+    "host"
+   ],
+   "admit": false,
+   "copy": {
+    "cta": "Book a harbor call",
+    "steps": [
+     [
+      "Pick a time",
+      "Choose when to meet your {host}."
+     ],
+     [
+      "Wait in the lobby",
+      "Your {host} lets you in."
+     ],
+     [
+      "Meet",
+      "Talk on video."
+     ]
+    ],
+    "book": {
+     "title": "Book a harbor call",
+     "intro": "Pick a time with your {host}.",
+     "slots": "Choose a time",
+     "noSlots": "No free times today.",
+     "name": "Your name",
+     "email": "E-mail",
+     "notes": "What is it about? (optional)",
+     "submit": "Book call",
+     "done": "Your call is booked",
+     "doneText": "We saved your {noun} for {time}.",
+     "seats": "{count} seats left",
+     "full": "Full"
+    },
+    "waiting": {
+     "title": "Sailor lobby",
+     "text": "Your {host} will let you in shortly.",
+     "admitted": "You're in. Joining now…",
+     "checkin": "I'm here",
+     "tips": [
+      "Use headphones.",
+      "Find a quiet spot."
+     ]
+    },
+    "visit": {
+     "title": "Harbor call",
+     "leave": "Leave",
+     "ended": "Your {noun} has ended. Fair winds."
+    },
+    "host": {
+     "title": "Captain dashboard",
+     "waiting": "Sailors waiting",
+     "upcoming": "Today's calls",
+     "admit": "Let in",
+     "join": "Start call",
+     "empty": "Nothing booked yet."
+    },
+    "pay": {
+     "title": "Payment",
+     "button": "Pay {amount}",
+     "test": "Test payment: no money is taken.",
+     "paid": "Paid",
+     "unpaid": "Not paid yet",
+     "required": "Please pay to join.",
+     "redirect": "Opening the secure payment page…",
+     "back": "Back from payment? Refresh to see it."
+    },
+    "shop": {
+     "title": "Shop",
+     "buy": "Buy",
+     "quantity": "Quantity",
+     "ordered": "Thank you! Your order is paid.",
+     "orders": "Orders",
+     "empty": "No orders yet."
+    },
+    "observer": {
+     "button": "Observe silently",
+     "title": "Observing",
+     "hint": "You watch without being shown.",
+     "visible": "Demo: the observer is visible to others."
+    },
+    "plan": {
+     "webinar": "Needs the Meet Hour Webinar plan in live mode",
+     "developer": "Needs the Meet Hour Developer plan in live mode"
+    }
+   },
+   "session": {
+    "noun": "class",
+    "nounPlural": "classes",
+    "durationMin": 30,
+    "capacity": 12
+   },
+   "conference": {
+    "toolbar": [
+     "microphone",
+     "camera",
+     "chat",
+     "hangup"
+    ],
+    "ui": {},
+    "config": {
+     "prejoinPageEnabled": true
+    },
+    "meeting_options": [
+     "ALLOW_GUEST"
+    ]
+   },
+   "payment": {
+    "mode": "booking",
+    "price": 2500,
+    "currency": "USD",
+    "label": "Seat"
+   },
+   "products": [],
+   "observer": false,
+   "whiteLabel": false
+  },
+  "harbor-shop": {
+   "key": "harbor-shop",
+   "name": "Harbor-Shop use case",
+   "shortName": "Harbor-Shop",
+   "summary": "Summary of classroom.",
+   "status": "available",
+   "plan": "webinar",
+   "flow": "webinar",
+   "hostLabel": "Captain",
+   "guestLabel": "Sailor",
+   "pages": [
+    "home",
+    "visit",
+    "payments",
+    "host"
+   ],
+   "admit": false,
+   "copy": {
+    "cta": "Book a harbor call",
+    "steps": [
+     [
+      "Pick a time",
+      "Choose when to meet your {host}."
+     ],
+     [
+      "Wait in the lobby",
+      "Your {host} lets you in."
+     ],
+     [
+      "Meet",
+      "Talk on video."
+     ]
+    ],
+    "book": {
+     "title": "Book a harbor call",
+     "intro": "Pick a time with your {host}.",
+     "slots": "Choose a time",
+     "noSlots": "No free times today.",
+     "name": "Your name",
+     "email": "E-mail",
+     "notes": "What is it about? (optional)",
+     "submit": "Book call",
+     "done": "Your call is booked",
+     "doneText": "We saved your {noun} for {time}.",
+     "seats": "{count} seats left",
+     "full": "Full"
+    },
+    "waiting": {
+     "title": "Sailor lobby",
+     "text": "Your {host} will let you in shortly.",
+     "admitted": "You're in. Joining now…",
+     "checkin": "I'm here",
+     "tips": [
+      "Use headphones.",
+      "Find a quiet spot."
+     ]
+    },
+    "visit": {
+     "title": "Harbor call",
+     "leave": "Leave",
+     "ended": "Your {noun} has ended. Fair winds."
+    },
+    "host": {
+     "title": "Captain dashboard",
+     "waiting": "Sailors waiting",
+     "upcoming": "Today's calls",
+     "admit": "Let in",
+     "join": "Start call",
+     "empty": "Nothing booked yet."
+    },
+    "pay": {
+     "title": "Payment",
+     "button": "Pay {amount}",
+     "test": "Test payment: no money is taken.",
+     "paid": "Paid",
+     "unpaid": "Not paid yet",
+     "required": "Please pay to join.",
+     "redirect": "Opening the secure payment page…",
+     "back": "Back from payment? Refresh to see it."
+    },
+    "shop": {
+     "title": "Shop",
+     "buy": "Buy",
+     "quantity": "Quantity",
+     "ordered": "Thank you! Your order is paid.",
+     "orders": "Orders",
+     "empty": "No orders yet."
+    },
+    "observer": {
+     "button": "Observe silently",
+     "title": "Observing",
+     "hint": "You watch without being shown.",
+     "visible": "Demo: the observer is visible to others."
+    },
+    "plan": {
+     "webinar": "Needs the Meet Hour Webinar plan in live mode",
+     "developer": "Needs the Meet Hour Developer plan in live mode"
+    }
+   },
+   "session": {
+    "noun": "class",
+    "nounPlural": "classes",
+    "durationMin": 30,
+    "capacity": 12
+   },
+   "conference": {
+    "toolbar": [
+     "microphone",
+     "camera",
+     "chat",
+     "hangup"
+    ],
+    "ui": {},
+    "config": {
+     "prejoinPageEnabled": true
+    },
+    "meeting_options": [
+     "ALLOW_GUEST"
+    ]
+   },
+   "payment": {
+    "mode": "products"
+   },
+   "products": [
+    {
+     "id": "p_1",
+     "name": "Linen apron",
+     "description": "Stonewashed linen.",
+     "price": 3200,
+     "currency": "USD",
+     "image": ""
+    },
+    {
+     "id": "p_2",
+     "name": "Ceramic mug",
+     "description": "Hand-glazed, 350 ml.",
+     "price": 1800,
+     "currency": "USD",
+     "image": ""
+    }
+   ],
+   "observer": false,
+   "whiteLabel": false
+  },
+  "harbor-give": {
+   "key": "harbor-give",
+   "name": "Harbor-Give use case",
+   "shortName": "Harbor-Give",
+   "summary": "Summary of classroom.",
+   "status": "available",
+   "plan": "webinar",
+   "flow": "webinar",
+   "hostLabel": "Captain",
+   "guestLabel": "Sailor",
+   "pages": [
+    "home",
+    "book",
+    "visit",
+    "payments",
+    "host"
+   ],
+   "admit": false,
+   "copy": {
+    "cta": "Book a harbor call",
+    "steps": [
+     [
+      "Pick a time",
+      "Choose when to meet your {host}."
+     ],
+     [
+      "Wait in the lobby",
+      "Your {host} lets you in."
+     ],
+     [
+      "Meet",
+      "Talk on video."
+     ]
+    ],
+    "book": {
+     "title": "Book a harbor call",
+     "intro": "Pick a time with your {host}.",
+     "slots": "Choose a time",
+     "noSlots": "No free times today.",
+     "name": "Your name",
+     "email": "E-mail",
+     "notes": "What is it about? (optional)",
+     "submit": "Book call",
+     "done": "Your call is booked",
+     "doneText": "We saved your {noun} for {time}.",
+     "seats": "{count} seats left",
+     "full": "Full"
+    },
+    "waiting": {
+     "title": "Sailor lobby",
+     "text": "Your {host} will let you in shortly.",
+     "admitted": "You're in. Joining now…",
+     "checkin": "I'm here",
+     "tips": [
+      "Use headphones.",
+      "Find a quiet spot."
+     ]
+    },
+    "visit": {
+     "title": "Harbor call",
+     "leave": "Leave",
+     "ended": "Your {noun} has ended. Fair winds."
+    },
+    "host": {
+     "title": "Captain dashboard",
+     "waiting": "Sailors waiting",
+     "upcoming": "Today's calls",
+     "admit": "Let in",
+     "join": "Start call",
+     "empty": "Nothing booked yet."
+    },
+    "pay": {
+     "title": "Payment",
+     "button": "Pay {amount}",
+     "test": "Test payment: no money is taken.",
+     "paid": "Paid",
+     "unpaid": "Not paid yet",
+     "required": "Please pay to join.",
+     "redirect": "Opening the secure payment page…",
+     "back": "Back from payment? Refresh to see it."
+    },
+    "shop": {
+     "title": "Give",
+     "buy": "Give",
+     "quantity": "Quantity",
+     "ordered": "Thank you for your gift!",
+     "orders": "Gifts",
+     "empty": "No gifts yet."
+    },
+    "observer": {
+     "button": "Observe silently",
+     "title": "Observing",
+     "hint": "You watch without being shown.",
+     "visible": "Demo: the observer is visible to others."
+    },
+    "plan": {
+     "webinar": "Needs the Meet Hour Webinar plan in live mode",
+     "developer": "Needs the Meet Hour Developer plan in live mode"
+    }
+   },
+   "session": {
+    "noun": "class",
+    "nounPlural": "classes",
+    "durationMin": 30,
+    "capacity": 12
+   },
+   "conference": {
+    "toolbar": [
+     "microphone",
+     "camera",
+     "chat",
+     "hangup"
+    ],
+    "ui": {},
+    "config": {
+     "prejoinPageEnabled": true
+    },
+    "meeting_options": [
+     "ALLOW_GUEST"
+    ]
+   },
+   "payment": {
+    "mode": "products"
+   },
+   "products": [
+    {
+     "id": "d_10",
+     "name": "Give $10",
+     "description": "Every gift helps.",
+     "price": 1000,
+     "currency": "USD",
+     "image": ""
+    }
+   ],
+   "observer": false,
+   "whiteLabel": false
+  },
+  "harbor-review": {
+   "key": "harbor-review",
+   "name": "Harbor-Review use case",
+   "shortName": "Harbor-Review",
+   "summary": "Summary of harbor-visits.",
+   "status": "available",
+   "plan": "developer",
+   "flow": "one_to_one",
+   "hostLabel": "Captain",
+   "guestLabel": "Sailor",
+   "pages": [
+    "home",
+    "book",
+    "visit",
+    "host"
+   ],
+   "admit": false,
+   "copy": {
+    "cta": "Book a harbor call",
+    "steps": [
+     [
+      "Pick a time",
+      "Choose when to meet your {host}."
+     ],
+     [
+      "Wait in the lobby",
+      "Your {host} lets you in."
+     ],
+     [
+      "Meet",
+      "Talk on video."
+     ]
+    ],
+    "book": {
+     "title": "Book a harbor call",
+     "intro": "Pick a time with your {host}.",
+     "slots": "Choose a time",
+     "noSlots": "No free times today.",
+     "name": "Your name",
+     "email": "E-mail",
+     "notes": "What is it about? (optional)",
+     "submit": "Book call",
+     "done": "Your call is booked",
+     "doneText": "We saved your {noun} for {time}."
+    },
+    "waiting": {
+     "title": "Sailor lobby",
+     "text": "Your {host} will let you in shortly.",
+     "admitted": "You're in. Joining now…",
+     "checkin": "I'm here",
+     "tips": [
+      "Use headphones.",
+      "Find a quiet spot."
+     ]
+    },
+    "visit": {
+     "title": "Harbor call",
+     "leave": "Leave",
+     "ended": "Your {noun} has ended. Fair winds."
+    },
+    "host": {
+     "title": "Captain dashboard",
+     "waiting": "Sailors waiting",
+     "upcoming": "Today's calls",
+     "admit": "Let in",
+     "join": "Start call",
+     "empty": "Nothing booked yet."
+    },
+    "pay": {
+     "title": "Payment",
+     "button": "Pay {amount}",
+     "test": "Test payment: no money is taken.",
+     "paid": "Paid",
+     "unpaid": "Not paid yet",
+     "required": "Please pay to join.",
+     "redirect": "Opening the secure payment page…",
+     "back": "Back from payment? Refresh to see it."
+    },
+    "shop": {
+     "title": "Shop",
+     "buy": "Buy",
+     "quantity": "Quantity",
+     "ordered": "Thank you! Your order is paid.",
+     "orders": "Orders",
+     "empty": "No orders yet."
+    },
+    "observer": {
+     "button": "Observe silently",
+     "title": "Observing",
+     "hint": "You watch without being shown.",
+     "visible": "Demo: the observer is visible to others."
+    },
+    "plan": {
+     "webinar": "Needs the Meet Hour Webinar plan in live mode",
+     "developer": "Needs the Meet Hour Developer plan in live mode"
+    }
+   },
+   "session": {
+    "noun": "call",
+    "nounPlural": "calls",
+    "durationMin": 30,
+    "capacity": 1
+   },
+   "conference": {
+    "toolbar": [
+     "microphone",
+     "camera",
+     "chat",
+     "hangup"
+    ],
+    "ui": {},
+    "config": {
+     "prejoinPageEnabled": true
+    },
+    "meeting_options": [
+     "ALLOW_GUEST"
+    ]
+   },
+   "payment": null,
+   "products": [],
+   "observer": true,
+   "whiteLabel": false
+  },
+  "harbor-brand": {
+   "key": "harbor-brand",
+   "name": "Harbor-Brand use case",
+   "shortName": "Harbor-Brand",
+   "summary": "Summary of harbor-visits.",
+   "status": "available",
+   "plan": "developer",
+   "flow": "one_to_one",
+   "hostLabel": "Captain",
+   "guestLabel": "Sailor",
+   "pages": [
+    "home",
+    "book",
+    "visit",
+    "host"
+   ],
+   "admit": false,
+   "copy": {
+    "cta": "Book a harbor call",
+    "steps": [
+     [
+      "Pick a time",
+      "Choose when to meet your {host}."
+     ],
+     [
+      "Wait in the lobby",
+      "Your {host} lets you in."
+     ],
+     [
+      "Meet",
+      "Talk on video."
+     ]
+    ],
+    "book": {
+     "title": "Book a harbor call",
+     "intro": "Pick a time with your {host}.",
+     "slots": "Choose a time",
+     "noSlots": "No free times today.",
+     "name": "Your name",
+     "email": "E-mail",
+     "notes": "What is it about? (optional)",
+     "submit": "Book call",
+     "done": "Your call is booked",
+     "doneText": "We saved your {noun} for {time}."
+    },
+    "waiting": {
+     "title": "Sailor lobby",
+     "text": "Your {host} will let you in shortly.",
+     "admitted": "You're in. Joining now…",
+     "checkin": "I'm here",
+     "tips": [
+      "Use headphones.",
+      "Find a quiet spot."
+     ]
+    },
+    "visit": {
+     "title": "Harbor call",
+     "leave": "Leave",
+     "ended": "Your {noun} has ended. Fair winds."
+    },
+    "host": {
+     "title": "Captain dashboard",
+     "waiting": "Sailors waiting",
+     "upcoming": "Today's calls",
+     "admit": "Let in",
+     "join": "Start call",
+     "empty": "Nothing booked yet."
+    },
+    "pay": {
+     "title": "Payment",
+     "button": "Pay {amount}",
+     "test": "Test payment: no money is taken.",
+     "paid": "Paid",
+     "unpaid": "Not paid yet",
+     "required": "Please pay to join.",
+     "redirect": "Opening the secure payment page…",
+     "back": "Back from payment? Refresh to see it."
+    },
+    "shop": {
+     "title": "Shop",
+     "buy": "Buy",
+     "quantity": "Quantity",
+     "ordered": "Thank you! Your order is paid.",
+     "orders": "Orders",
+     "empty": "No orders yet."
+    },
+    "observer": {
+     "button": "Observe silently",
+     "title": "Observing",
+     "hint": "You watch without being shown.",
+     "visible": "Demo: the observer is visible to others."
+    },
+    "plan": {
+     "webinar": "Needs the Meet Hour Webinar plan in live mode",
+     "developer": "Needs the Meet Hour Developer plan in live mode"
+    }
+   },
+   "session": {
+    "noun": "call",
+    "nounPlural": "calls",
+    "durationMin": 30,
+    "capacity": 1
+   },
+   "conference": {
+    "toolbar": [
+     "microphone",
+     "camera",
+     "chat",
+     "hangup"
+    ],
+    "ui": {},
+    "config": {
+     "prejoinPageEnabled": true
+    },
+    "meeting_options": [
+     "ALLOW_GUEST"
+    ]
+   },
+   "payment": null,
+   "products": [],
+   "observer": false,
+   "whiteLabel": true
   }
  },
  "conference": {

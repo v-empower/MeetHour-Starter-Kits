@@ -1,0 +1,29 @@
+{
+  "stack": "flutter",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "a938af5",
+      "tree": "c2d0ec809c5bbc3d",
+      "dirty": false,
+      "date": "2026-12-31T12:34:10.945Z"
+    },
+    "matrixTests": {
+      "value": true,
+      "commit": "a938af5",
+      "tree": "c2d0ec809c5bbc3d",
+      "dirty": false,
+      "date": "2026-12-31T12:35:45.714Z",
+      "note": "stacks/mobile/flutter/test/matrix/matrix.dart (part_0..part_5_test.dart): Home, Book, waiting room with payment step and demo note, call screen, host dashboard (orders, Observe silently, plan badge, Scheduled badge), buy sheet and observer screen for the 22 themes + My brand x 18 use cases, light and dark, 360 pt wide; run by flutter test in stack ci (all tests passed)"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "a938af5",
+      "tree": "c2d0ec809c5bbc3d",
+      "dirty": false,
+      "date": "2026-12-31T12:35:45.810Z",
+      "note": "Looked at integration_test/features_test.dart screenshots (KIT_JOIN=false, demo-token stand-in; the SDK was not opened) on Android Kit_Flutter and iOS Kit-Flutter: home, booking form per flow (one_to_one telehealth/quality-review/white-label, group classroom/paid-sessions, webinar webinar/fundraising, queue support), waiting rooms with the demo note, payment step unpaid/paid, shop, buy sheet, order paid, give, host orders, Observe silently with the demo notice, white-label footer without the Meet Hour line; each use case in light on one platform and dark on the other"
+    }
+  },
+  "kind": "mobile"
+}

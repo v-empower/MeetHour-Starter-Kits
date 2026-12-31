@@ -1,5 +1,7 @@
 // Waiting room: shows the booking, checks the guest in, and opens the meeting when the host admits them (use cases
-// with admit) or when the guest taps Join (the rest). Polls the kit API every 4 seconds, as the web page does.
+// with admit) or when the guest taps Join (the rest). Polls the kit API every 4 seconds, as the web page does. A paid
+// booking that is not paid yet shows the payment step first (test payments: paid at once; Stripe: Checkout in the
+// browser, then the booking is read again when the guest comes back to the app).
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -10,6 +12,7 @@ import '../app_state.dart';
 import '../kit/fill.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/payment_card.dart';
 import '../widgets/problem_panel.dart';
 import 'visit_screen.dart';
 
@@ -30,6 +33,9 @@ class _WaitingScreenState extends State<WaitingScreen> with WidgetsBindingObserv
   Timer? _timer;
   bool _leaving = false;
   bool _busy = false;
+  bool _paying = false;
+  bool _redirected = false;
+  String _payError = '';
 
   @override
   void initState() {
@@ -68,7 +74,7 @@ class _WaitingScreenState extends State<WaitingScreen> with WidgetsBindingObserv
         _data = d;
         _error = null;
       });
-      if (kit.useCase.admit && d.booking.isLetIn) _go();
+      if (kit.useCase.admit && d.booking.isLetIn && !d.booking.needsPayment) _go();
     } catch (e) {
       if (mounted) setState(() => _error = e);
     }
@@ -83,6 +89,38 @@ class _WaitingScreenState extends State<WaitingScreen> with WidgetsBindingObserv
     }
     if (mounted) setState(() => _busy = false);
     await _refresh();
+  }
+
+  Future<void> _pay() async {
+    final services = context.services;
+    final kit = context.kit;
+    setState(() {
+      _paying = true;
+      _payError = '';
+    });
+    try {
+      final r = await services.api.pay(widget.bookingId, widget.token);
+      if (!mounted) return;
+      final session = _data?.session;
+      if (session != null) setState(() => _data = BookingView(booking: r.booking, session: session));
+      final url = r.checkoutUrl;
+      if (url != null && !r.booking.isPaid) {
+        // Stripe Checkout in the browser; back in the app, the lifecycle refresh (and the poll) reads the booking again.
+        final opened = await services.checkout.open(Uri.parse(url));
+        if (!mounted) return;
+        setState(() {
+          _redirected = true;
+          if (!opened) _payError = 'The payment page could not open: $url';
+        });
+      }
+    } on KitApiException catch (e) {
+      if (mounted) setState(() => _payError = e.message);
+    } on KitUnreachable catch (e) {
+      if (mounted) setState(() => _payError = "Can't reach the kit server at ${e.origin}.");
+    } finally {
+      if (mounted) setState(() => _paying = false);
+    }
+    if (mounted && kit.useCase.admit) await _refresh();
   }
 
   void _go() {
@@ -109,6 +147,19 @@ class _WaitingScreenState extends State<WaitingScreen> with WidgetsBindingObserv
           : PageBody(
               onRefresh: _refresh,
               children: [
+                if (data.booking.paymentStatus != 'none') ...[
+                  PaymentCard(
+                    booking: data.booking,
+                    busy: _paying,
+                    redirected: _redirected,
+                    test: context.services.payments?.isTest ?? true,
+                    label: context.services.payments?.label ?? kit.useCase.payment?.label ?? '',
+                    onPay: _pay,
+                    onRefresh: _refresh,
+                  ),
+                  if (_payError.isNotEmpty) ...[gapSmall, KitAlert(_payError, kind: AlertKind.error)],
+                  gap,
+                ],
                 _statusCard(context, data),
                 gap,
                 _detailsCard(context, data),
@@ -125,6 +176,8 @@ class _WaitingScreenState extends State<WaitingScreen> with WidgetsBindingObserv
     final vars = {'time': formatTime(data.session.startsAt), 'title': data.session.title};
     final waiting = data.booking.isWaiting;
     final letIn = data.booking.isLetIn;
+    final unpaid = data.booking.needsPayment;
+    final payFirst = Text(kit.fill(copy.pay['required']), style: TextStyle(color: p.muted, fontSize: 14));
     final error = _error;
     final errorText = error is KitApiException
         ? error.message
@@ -143,7 +196,9 @@ class _WaitingScreenState extends State<WaitingScreen> with WidgetsBindingObserv
           style: TextStyle(color: p.muted, fontSize: 16, height: 1.45),
         ),
         const SizedBox(height: 16),
-        if (letIn)
+        if (unpaid)
+          payFirst
+        else if (letIn)
           FilledButton(onPressed: _go, child: Text(kit.fill(copy.visit['title'] ?? 'Join')))
         else if (!waiting)
           FilledButton(onPressed: _busy ? null : _checkin, child: Text(kit.fill(copy.waiting['checkin'] ?? "I'm here")))
@@ -156,8 +211,12 @@ class _WaitingScreenState extends State<WaitingScreen> with WidgetsBindingObserv
         const SizedBox(height: 10),
         Text(kit.fill(copy.book['doneText'], vars), style: TextStyle(color: p.muted, fontSize: 16, height: 1.45)),
         const SizedBox(height: 16),
-        FilledButton(onPressed: _go, child: Text(kit.fill(copy.waiting['checkin'] ?? 'Join'))),
+        if (unpaid) payFirst else FilledButton(onPressed: _go, child: Text(kit.fill(copy.waiting['checkin'] ?? 'Join'))),
       ]);
+    }
+    // Demo mode schedules nothing ahead: the room is made at the first join (contract "Scheduling").
+    if (context.services.serverConfig?.isDemo ?? false) {
+      children.addAll([const SizedBox(height: 14), KitAlert(kit.fill(copy.demo['booked']), key: const ValueKey('demo-booked'))]);
     }
     if (errorText != null) children.addAll([const SizedBox(height: 14), KitAlert(errorText, kind: AlertKind.error)]);
     return Semantics(

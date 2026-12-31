@@ -3,14 +3,14 @@ import 'package:meet_hour/meet_hour.dart';
 import 'package:meethour_starter_kit/api/models.dart';
 import 'package:meethour_starter_kit/meeting/join_options.dart';
 
-JoinInfo join({Map<String, dynamic> config = const {}, Map<String, bool> flags = const {}, String jwt = 'eyJ.jwt', String passcode = 'pc123', String domain = 'meethour.io'}) =>
+JoinInfo join({Map<String, dynamic> config = const {}, Map<String, bool> flags = const {}, String jwt = 'eyJ.jwt', String passcode = 'pc123', String domain = 'meethour.io', String role = 'guest'}) =>
     JoinInfo.fromJson({
       'domain': domain,
       'meetingId': 'MHR261230981',
       'jwt': jwt,
       'passcode': passcode,
       'displayName': 'Jordan Reyes',
-      'role': 'guest',
+      'role': role,
       'demo': true,
       'conference': {'toolbar': <String>[], 'config': config, 'featureFlags': flags},
     });
@@ -47,36 +47,40 @@ void main() {
   });
 
   test('kit feature flags become SDK feature flags', () {
+    // The flags a 1.1 server sends (contract "Mobile rules").
     final plan = buildMeetingPlan(join(flags: {
-      'chat.enabled': true,
       'invite.enabled': false,
-      'raise-hand.enabled': true,
       'recording.enabled': false,
       'live-streaming.enabled': false,
       'tile-view.enabled': true,
       'video-share.enabled': false,
-      'close-captions.enabled': true,
       'toolbox.enabled': true,
       'prejoinpage.enabled': false,
       'welcomepage.enabled': false,
     }));
     final f = plan.options.featureFlags;
-    expect(f[FeatureFlagEnum.CHAT_ENABLED], isTrue);
     expect(f[FeatureFlagEnum.INVITE_ENABLED], isFalse);
     expect(f[FeatureFlagEnum.ADD_PEOPLE_ENABLED], isFalse);
-    expect(f[FeatureFlagEnum.RAISE_HAND_ENABLED], isTrue);
     expect(f[FeatureFlagEnum.RECORDING_ENABLED], isFalse);
     expect(f[FeatureFlagEnum.IOS_RECORDING_ENABLED], isFalse);
     expect(f[FeatureFlagEnum.LIVE_STREAMING_ENABLED], isFalse);
     expect(f[FeatureFlagEnum.TILE_VIEW_ENABLED], isTrue);
     expect(f[FeatureFlagEnum.VIDEO_SHARE_BUTTON_ENABLED], isFalse);
-    expect(f[FeatureFlagEnum.CLOSE_CAPTIONS_ENABLED], isTrue);
     expect(f[FeatureFlagEnum.WELCOME_PAGE_ENABLED], isFalse);
     // toolbox.enabled has no switch in this SDK version; prejoinpage.enabled is the prejoinPageEnabled option.
     expect(plan.unsupportedFlags, ['toolbox.enabled']);
-    expect(plan.sdkFeatureFlags['chat.enabled'], isTrue);
     expect(plan.sdkFeatureFlags['add-people.enabled'], isFalse);
     expect(plan.options.disableInviteFunctions, isTrue);
+  });
+
+  test('chat, raise-hand and close-captions are never set: the mobile meeting ignores them (the token toolbar decides)', () {
+    final plan = buildMeetingPlan(join(flags: {'chat.enabled': false, 'raise-hand.enabled': true, 'close-captions.enabled': false}));
+    final f = plan.options.featureFlags;
+    expect(f.containsKey(FeatureFlagEnum.CHAT_ENABLED), isFalse);
+    expect(f.containsKey(FeatureFlagEnum.RAISE_HAND_ENABLED), isFalse);
+    expect(f.containsKey(FeatureFlagEnum.CLOSE_CAPTIONS_ENABLED), isFalse);
+    expect(plan.unsupportedFlags, ['chat.enabled', 'raise-hand.enabled', 'close-captions.enabled']);
+    expect(kitFeatureFlags.keys, isNot(anyOf(contains('chat.enabled'), contains('raise-hand.enabled'), contains('close-captions.enabled'))));
   });
 
   test('invite on: invite functions stay', () {
@@ -90,5 +94,25 @@ void main() {
     expect(plan.options.featureFlags, {FeatureFlagEnum.WELCOME_PAGE_ENABLED: false});
     expect(plan.unsupportedFlags, isEmpty);
     expect(plan.options.getFeatureFlags(), {'welcomepage.enabled': false});
+  });
+
+  test('a silent observer: invite, recording and live streaming off, whatever the flags say', () {
+    final plan = buildMeetingPlan(join(role: 'observer', flags: {
+      'invite.enabled': true,
+      'recording.enabled': true,
+      'live-streaming.enabled': true,
+      'tile-view.enabled': true,
+    }));
+    final f = plan.options.featureFlags;
+    expect(f[FeatureFlagEnum.INVITE_ENABLED], isFalse);
+    expect(f[FeatureFlagEnum.ADD_PEOPLE_ENABLED], isFalse);
+    expect(f[FeatureFlagEnum.RECORDING_ENABLED], isFalse);
+    expect(f[FeatureFlagEnum.IOS_RECORDING_ENABLED], isFalse);
+    expect(f[FeatureFlagEnum.LIVE_STREAMING_ENABLED], isFalse);
+    expect(f[FeatureFlagEnum.TILE_VIEW_ENABLED], isTrue); // the rest of the join's flags stay
+    expect(f.containsKey(FeatureFlagEnum.CHAT_ENABLED), isFalse); // the token's ghost toolbar has no chat
+    expect(plan.options.disableInviteFunctions, isTrue);
+    // Guests are not touched.
+    expect(buildMeetingPlan(join(flags: {'recording.enabled': true})).options.featureFlags[FeatureFlagEnum.RECORDING_ENABLED], isTrue);
   });
 }

@@ -35,6 +35,6 @@
     ]
   },
   "limits": [
-    "Android: the Meet Hour Android SDK is pinned to 5.0.25 (5.0.27 crashes when the meeting opens)."
+    "Android: the Meet Hour Android SDK is pinned to 5.0.25 (the published 5.0.27 crashes when the meeting opens); the pin goes with the next SDK release."
   ]
 }

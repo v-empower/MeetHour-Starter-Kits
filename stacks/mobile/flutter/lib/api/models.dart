@@ -61,6 +61,9 @@ class Booking {
     required this.email,
     required this.notes,
     required this.status,
+    this.paymentStatus = 'none',
+    this.amount = 0,
+    this.currency = 'USD',
   });
 
   final String id;
@@ -72,8 +75,19 @@ class Booking {
   /// booked | waiting | admitted | joined | left | cancelled
   final String status;
 
+  /// none (the use case takes no payments) | unpaid | paid
+  final String paymentStatus;
+
+  /// In minor units (cents), with [currency] (USD).
+  final int amount;
+  final String currency;
+
   bool get isWaiting => status == 'waiting';
   bool get isLetIn => status == 'admitted' || status == 'joined';
+
+  /// A paid booking that is not paid yet: joining answers 402 payment_required until it is.
+  bool get needsPayment => paymentStatus == 'unpaid';
+  bool get isPaid => paymentStatus == 'paid';
 
   factory Booking.fromJson(Map<String, dynamic> j) => Booking(
         id: _s(j['id']),
@@ -82,6 +96,9 @@ class Booking {
         email: _s(j['email']),
         notes: _s(j['notes']),
         status: _s(j['status'], 'booked'),
+        paymentStatus: _s(j['paymentStatus'], 'none'),
+        amount: _i(j['amount']),
+        currency: _s(j['currency'], 'USD'),
       );
 }
 
@@ -169,6 +186,7 @@ class JoinInfo {
     required this.conference,
     this.apiKey = '',
     this.expiresAt,
+    this.observerVisible = false,
   });
 
   final String domain;
@@ -178,13 +196,17 @@ class JoinInfo {
   final String apiKey;
   final String displayName;
 
-  /// host | guest
+  /// host | guest | observer
   final String role;
   final bool demo;
   final DateTime? expiresAt;
   final JoinConference conference;
 
+  /// A silent observer whom the others can see anyway (demo mode: the demo token has no ghost mode).
+  final bool observerVisible;
+
   bool get isHost => role == 'host';
+  bool get isObserver => role == 'observer';
 
   factory JoinInfo.fromJson(Map<String, dynamic> j) => JoinInfo(
         domain: _s(j['domain'], 'meethour.io'),
@@ -197,7 +219,143 @@ class JoinInfo {
         demo: j['demo'] == true,
         expiresAt: j['expiresAt'] == null ? null : DateTime.tryParse(_s(j['expiresAt']))?.toLocal(),
         conference: JoinConference.fromJson(asMap(j['conference'])),
+        observerVisible: j['observerVisible'] == true,
       );
+}
+
+/// Something the kit sells (live shopping) or a gift (fundraising): GET /api/kit/products.
+class Product {
+  const Product({required this.id, required this.name, required this.description, required this.price, required this.currency, this.imageUrl = ''});
+
+  final String id;
+  final String name;
+  final String description;
+
+  /// In minor units (cents).
+  final int price;
+  final String currency;
+  final String imageUrl;
+
+  factory Product.fromJson(Map<String, dynamic> j) => Product(
+        id: _s(j['id']),
+        name: _s(j['name']),
+        description: _s(j['description']),
+        price: _i(j['price']),
+        currency: _s(j['currency'], 'USD'),
+        imageUrl: _s(j['imageUrl'], _s(j['image'])),
+      );
+}
+
+/// One purchase of a product.
+class Order {
+  const Order({
+    required this.id,
+    required this.productId,
+    required this.productName,
+    required this.quantity,
+    required this.amount,
+    required this.currency,
+    required this.buyerName,
+    required this.buyerEmail,
+    required this.status,
+    required this.createdAt,
+    this.paidAt,
+  });
+
+  final String id;
+  final String productId;
+  final String productName;
+  final int quantity;
+
+  /// Price × quantity, in minor units.
+  final int amount;
+  final String currency;
+  final String buyerName;
+  final String buyerEmail;
+
+  /// unpaid | paid
+  final String status;
+  final DateTime createdAt;
+  final DateTime? paidAt;
+
+  bool get isPaid => status == 'paid';
+
+  factory Order.fromJson(Map<String, dynamic> j) => Order(
+        id: _s(j['id']),
+        productId: _s(j['productId']),
+        productName: _s(j['productName']),
+        quantity: _i(j['quantity'], 1),
+        amount: _i(j['amount']),
+        currency: _s(j['currency'], 'USD'),
+        buyerName: _s(j['buyerName']),
+        buyerEmail: _s(j['buyerEmail']),
+        status: _s(j['status'], 'unpaid'),
+        createdAt: _time(j['createdAt']),
+        paidAt: j['paidAt'] == null ? null : DateTime.tryParse(_s(j['paidAt']))?.toLocal(),
+      );
+}
+
+/// POST /api/kit/orders: the order, its secret (for GET /api/kit/orders/{id}), and Stripe's page when Stripe takes the
+/// payment (none with test payments: the order is paid at once).
+class OrderResult {
+  const OrderResult({required this.order, required this.orderToken, this.checkoutUrl});
+
+  final Order order;
+  final String orderToken;
+  final String? checkoutUrl;
+
+  factory OrderResult.fromJson(Map<String, dynamic> j) => OrderResult(
+        order: Order.fromJson(asMap(j['order'])),
+        orderToken: _s(j['orderToken']),
+        checkoutUrl: _url(j['checkoutUrl']),
+      );
+}
+
+/// POST /api/kit/bookings/{id}/pay: the booking, and Stripe's page when Stripe takes the payment (none with test
+/// payments: the booking is paid at once).
+class PayResult {
+  const PayResult({required this.booking, this.checkoutUrl});
+
+  final Booking booking;
+  final String? checkoutUrl;
+
+  factory PayResult.fromJson(Map<String, dynamic> j) =>
+      PayResult(booking: Booking.fromJson(asMap(j['booking'])), checkoutUrl: _url(j['checkoutUrl']));
+}
+
+String? _url(Object? v) => v is String && v.trim().isNotEmpty ? v.trim() : null;
+
+/// GET /api/kit/config `payments`: who takes the money and what the use case sells (null when it takes no payments).
+class PaymentsConfig {
+  const PaymentsConfig({required this.provider, this.mode, this.price = 0, this.currency = 'USD', this.label = ''});
+
+  /// stripe | test (test payments: nothing is charged)
+  final String provider;
+
+  /// booking | products | null
+  final String? mode;
+
+  /// The booking price in minor units (0 for products).
+  final int price;
+  final String currency;
+  final String label;
+
+  bool get isTest => provider != 'stripe';
+  bool get sellsBookings => mode == 'booking';
+  bool get sellsProducts => mode == 'products';
+
+  static PaymentsConfig? fromJson(Object? v) {
+    if (v is! Map) return null;
+    final j = asMap(v);
+    final mode = j['mode'];
+    return PaymentsConfig(
+      provider: _s(j['provider'], 'test'),
+      mode: mode is String && mode.isNotEmpty ? mode : null,
+      price: _i(j['price']),
+      currency: _s(j['currency'], 'USD'),
+      label: _s(j['label']),
+    );
+  }
 }
 
 class WebhookEvent {
@@ -234,11 +392,14 @@ class UpcomingSession {
 
 /// GET /api/kit/host/overview
 class HostOverview {
-  const HostOverview({required this.waiting, required this.upcoming, required this.events, required this.mode});
+  const HostOverview({required this.waiting, required this.upcoming, required this.events, required this.mode, this.orders = const []});
 
   final List<WaitingGuest> waiting;
   final List<UpcomingSession> upcoming;
   final List<WebhookEvent> events;
+
+  /// The latest orders (use cases that sell).
+  final List<Order> orders;
   final String mode;
 
   factory HostOverview.fromJson(Map<String, dynamic> j) => HostOverview(
@@ -250,18 +411,22 @@ class HostOverview {
             UpcomingSession(Session.fromJson(asMap(u['session'])), [for (final b in asMaps(u['bookings'])) Booking.fromJson(b)]),
         ],
         events: [for (final e in asMaps(j['events'])) WebhookEvent.fromJson(e)],
+        orders: [for (final o in asMaps(j['orders'])) Order.fromJson(o)],
         mode: _s(j['mode'], 'demo'),
       );
 }
 
 /// GET /api/kit/config: the server's mode, theme and use case.
 class ServerConfig {
-  const ServerConfig({required this.mode, required this.hostCodeHint, required this.domain, required this.raw});
+  const ServerConfig({required this.mode, required this.hostCodeHint, required this.domain, required this.raw, this.payments});
 
   final String mode;
   final String? hostCodeHint;
   final String domain;
   final Map<String, dynamic> raw;
+
+  /// Null when the use case takes no payments.
+  final PaymentsConfig? payments;
 
   bool get isDemo => mode != 'live';
 
@@ -270,6 +435,7 @@ class ServerConfig {
         hostCodeHint: j['hostCodeHint']?.toString(),
         domain: _s(asMap(j['conference'])['domain'], 'meethour.io'),
         raw: j,
+        payments: PaymentsConfig.fromJson(j['payments']),
       );
 }
 
