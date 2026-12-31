@@ -1,6 +1,6 @@
 // Kit configuration: which theme and use case this app is (kit.config.json, overridable with KIT_THEME / KIT_USE_CASE),
 // read from kit/catalog.json (the 22 Meet Hour dashboard themes and the use cases with their texts).
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fillWith, type Vars } from '../../src/lib/fill';
 
@@ -80,12 +80,16 @@ export interface KitConfig {
   conference?: { ui?: Settings; config?: Settings; account?: { ui?: Settings; config?: Settings }; themeColors?: boolean };
 }
 
-let cache: { catalog: Catalog; config: KitConfig } | null = null;
+let cache: { key: string; catalog: Catalog; config: KitConfig } | null = null;
 
 function load() {
-  if (!cache || process.env.NODE_ENV === 'test') {
-    const root = process.cwd();
+  // Read once; tests (which switch folders and kit.config.json) read again when the files change.
+  const root = process.cwd();
+  const key = process.env.NODE_ENV === 'test'
+    ? `${root}:${statSync(join(root, 'kit/catalog.json')).mtimeMs}:${statSync(join(root, 'kit.config.json')).mtimeMs}` : 'once';
+  if (!cache || cache.key !== key) {
     cache = {
+      key,
       catalog: JSON.parse(readFileSync(join(root, 'kit/catalog.json'), 'utf8')),
       config: JSON.parse(readFileSync(join(root, 'kit.config.json'), 'utf8')),
     };
