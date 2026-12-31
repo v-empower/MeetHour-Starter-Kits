@@ -1,0 +1,48 @@
+{
+  "$comment": "Stack descriptor read by scripts/create-kit.mjs, scripts/package-release.mjs and scripts/stack.mjs (CI). See stacks/README.md.",
+  "id": "fastapi",
+  "kind": "web",
+  "label": "FastAPI",
+  "language": "Python",
+  "version": "0.170",
+  "status": "building",
+  "port": 8000,
+  "kitDir": "kit",
+  "photos": "public/themes",
+  "sdk": "Meet Hour External API script (embed) + Meet Hour REST API and Stripe Checkout over HTTPS with httpx (server)",
+  "embed": "the Meet Hour External API script (`external_api.min.js`)",
+  "run": [
+    "cd web",
+    "python3 -m venv .venv && . .venv/bin/activate",
+    "pip install -r requirements.txt",
+    "uvicorn app.main:app --host 0.0.0.0 --port 8000"
+  ],
+  "test": [
+    "cd web && pip install -r requirements-dev.txt && python -m pytest"
+  ],
+  "client": "web/app/meethour.py",
+  "store": "SQLite (`web/data/kit.sqlite`)",
+  "compose": {
+    "volumes": [
+      "kit-data:/app/data"
+    ]
+  },
+  "dev": {
+    "start": "uvicorn app.main:app --port {port}",
+    "env": {
+      "KIT_DB_PATH": "{tmp}/kit.sqlite"
+    }
+  },
+  "ci": {
+    "image": "python:3.13-slim",
+    "setup": [
+      "pip install --no-cache-dir --root-user-action=ignore -q -r requirements-dev.txt"
+    ],
+    "steps": [
+      "python -m pyflakes app tests",
+      "python -m compileall -q app tests",
+      "python -m pytest -q -p no:cacheprovider"
+    ]
+  },
+  "limits": []
+}
