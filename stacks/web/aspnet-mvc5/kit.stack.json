@@ -1,0 +1,14 @@
+{
+  "id": "aspnet-mvc5",
+  "kind": "web",
+  "label": "ASP.NET MVC 5",
+  "language": "C#",
+  "status": "parked",
+  "port": 5000,
+  "sdk": "meethour (NuGet) + Meet Hour REST API",
+  "run": [],
+  "test": [],
+  "limits": [
+    "ASP.NET MVC 5 runs only on Windows (.NET Framework 4.x with IIS / IIS Express). It cannot be built, run in Docker on Linux or verified in this repository's CI, so no kit is offered. Use the ASP.NET Core kit (stacks/web/aspnet-core): the same C# code style, cross-platform, with docker compose up."
+  ]
+}
