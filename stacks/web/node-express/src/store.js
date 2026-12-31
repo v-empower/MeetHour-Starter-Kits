@@ -1,0 +1,62 @@
+// A small JSON file store (data/kit-store.json, or KIT_STORE_PATH) so the kit runs with no database. Swap it for your
+// own database: every read and write goes through load() / save() here.
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { randomBytes } from 'node:crypto';
+import { root } from './kit.js';
+
+/**
+ * @typedef {'slot' | 'group' | 'webinar' | 'queue'} SessionKind
+ * @typedef {{ id: string, title: string, kind: SessionKind, startsAt: string, durationMin: number, capacity: number,
+ *   status: 'scheduled' | 'live' | 'ended', createdAt: string, meetingId?: string, passcode?: string,
+ *   demoExpiresAt?: string }} Session  meetingId, passcode and demoExpiresAt are never sent to browsers.
+ * @typedef {{ id: string, sessionId: string, name: string, email: string, notes: string,
+ *   status: 'booked' | 'waiting' | 'admitted' | 'joined' | 'left' | 'cancelled', paymentStatus?: 'none' | 'unpaid' | 'paid',
+ *   amount?: number, currency?: string | null, createdAt: string, updatedAt: string, tokenHash: string,
+ *   checkoutId?: string }} Booking  tokenHash and checkoutId (the Stripe Checkout Session) are never sent to clients.
+ * @typedef {{ id: string, productId: string, productName: string, quantity: number, amount: number, currency: string,
+ *   buyerName: string, buyerEmail: string, status: 'unpaid' | 'paid', createdAt: string, paidAt: string | null,
+ *   tokenHash: string, checkoutId?: string }} Order
+ * @typedef {{ id: string, type: string, meetingId: string, receivedAt: string, verified: boolean, data: unknown }} WebhookEvent
+ * @typedef {{ sessions: Session[], bookings: Booking[], orders: Order[], events: WebhookEvent[], seeded: string | null,
+ *   settings?: { conference?: unknown } }} Db
+ */
+
+export function storePath() {
+  return process.env.KIT_STORE_PATH || join(root, 'data', 'kit-store.json');
+}
+
+/** @returns {Db} */
+export function load() {
+  const path = storePath();
+  if (!existsSync(path)) return { sessions: [], bookings: [], orders: [], events: [], seeded: null };
+  const db = JSON.parse(readFileSync(path, 'utf8'));
+  db.orders ??= [];
+  return db;
+}
+
+/** @param {Db} db */
+export function save(db) {
+  const path = storePath();
+  mkdirSync(dirname(path), { recursive: true });
+  const tmp = `${path}.${process.pid}.tmp`;
+  writeFileSync(tmp, JSON.stringify(db, null, 2));
+  renameSync(tmp, path);
+}
+
+/**
+ * Run a change against the store and save it.
+ * @template T
+ * @param {(db: Db) => T} fn
+ * @returns {T}
+ */
+export function update(fn) {
+  const db = load();
+  const out = fn(db);
+  save(db);
+  return out;
+}
+
+export function id(/** @type {string} */ prefix) {
+  return `${prefix}_${randomBytes(6).toString('base64url')}`;
+}
