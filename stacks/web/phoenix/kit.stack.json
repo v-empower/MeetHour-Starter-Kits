@@ -5,7 +5,7 @@
   "label": "Phoenix",
   "language": "Elixir",
   "version": "1.8",
-  "status": "building",
+  "status": "available",
   "port": 4000,
   "kitDir": "kit",
   "photos": "priv/static/themes",
