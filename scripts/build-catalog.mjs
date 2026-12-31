@@ -51,7 +51,7 @@ for (const u of manifest.use_cases) {
     // admit: the guest waits until the host lets them in (waiting room); otherwise people join at the start time.
     admit: copy.waitingRoom ?? u.flow === 'queue',
     copy: { cta: copy.cta, steps: copy.steps, book: copy.book, waiting: copy.waiting, visit: copy.visit, host: copy.host,
-      pay: copy.pay, shop: copy.shop, observer: copy.observer, plan: copy.plan },
+      pay: copy.pay, shop: copy.shop, observer: copy.observer, plan: copy.plan, demo: copy.demo },
     session: copy.session,
     // Features (contract/kit-api.md "Use case features"): payments, products, silent observer, white-label.
     payment: copy.payment ?? null,

@@ -9,6 +9,10 @@ const hostCode = process.argv[3] || 'demo';
 let failures = 0;
 let cookie = '';
 
+/** A JWT's payload (no signature check: the kit's server got it from Meet Hour). null when it is not a JWT. */
+const claims = (jwt) => { try { return JSON.parse(Buffer.from(String(jwt).split('.')[1], 'base64url').toString('utf8')); } catch { return null; } };
+const isModerator = (jwt) => claims(jwt)?.context?.user?.moderator;
+
 const ok = (cond, what) => {
   console.log(`${cond ? '✓' : '✗'} ${what}`);
   if (!cond) failures++;
@@ -102,6 +106,7 @@ for (const page of [`/visit/${bid}/waiting?t=${booking.json?.guestToken}`, `/vis
 
 // Host.
 ok((await call('GET', '/api/kit/host/overview')).status === 401, 'host overview needs the host code');
+ok((await call('POST', `/api/kit/host/sessions/${booking.json?.session?.id}/join`, {})).status === 401, 'no host token without the host code');
 ok((await call('POST', '/api/kit/host/login', { code: 'wrong-code' })).status === 401, 'a wrong host code is refused');
 ok((await call('POST', '/api/kit/host/login', { code: hostCode })).status === 200 && cookie, 'host signs in');
 const overview = await call('GET', '/api/kit/host/overview');
@@ -137,6 +142,12 @@ ok((await call('POST', '/api/webhooks/meethour', { event_type: 'join_meeting' },
 const join = await call('POST', `/api/kit/bookings/${bid}/join`, null, tokenHeader);
 if (join.status === 200) {
   ok(typeof join.json.join.jwt === 'string' && join.json.join.meetingId && join.json.join.conference?.toolbar?.length && join.json.join.role === 'guest', `guest joined ${join.json.join.meetingId}`);
+  // Tokens by role: a guest (booking token) is a participant, the host (host code) a moderator, in the same meeting.
+  ok(isModerator(join.json.join.jwt) === false, 'the guest token is a participant (context.user.moderator false)');
+  const host = await call('POST', `/api/kit/host/sessions/${booking.json?.session?.id}/join`, {});
+  ok(host.status === 200 && host.json?.join?.role === 'host' && isModerator(host.json.join.jwt) === true, 'the host token is a moderator (context.user.moderator true)');
+  ok(host.json?.join?.meetingId === join.json.join.meetingId, 'host and guest join the same meeting');
+  if (u.observer && observe.status === 200) ok(isModerator(observe.json.join.jwt) === (observe.json.join.observerVisible ? false : true), 'the observer token: a visible guest in demo, a hidden moderator in live mode');
 } else {
   ok(join.status === 503 && join.json?.error === 'demo_unavailable', `join answered ${join.status} ${join.json?.error} (demo endpoint not reachable)`);
 }
