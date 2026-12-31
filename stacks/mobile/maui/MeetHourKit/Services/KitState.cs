@@ -85,10 +85,15 @@ public sealed class KitState
 
     int refreshing;
 
+    /// <summary>What the screens show from the kit server's answer: a refresh that changes none of it changes nothing.</summary>
+    string Signature() => string.Join("|", Theme.Key, Theme.Name, Theme.Colors.Primary, Theme.Texts.Text1, UseCase.Key, UseCase.Copy.Cta,
+        AppName, Mode, HostCodeHint, Server, ServerError?.Code, Payments?.Provider, Payments?.Mode, Payments?.Price, FromServer);
+
     /// <summary>Asks the kit server for its mode, theme, use case and app name. One request at a time.</summary>
     public async Task RefreshServerAsync()
     {
         if (Interlocked.Exchange(ref refreshing, 1) == 1) return;
+        var before = Signature();
         try
         {
             var config = await Api.ConfigAsync();
@@ -113,7 +118,7 @@ public sealed class KitState
         finally
         {
             Interlocked.Exchange(ref refreshing, 0);
-            Raise();
+            if (Signature() != before) Raise();
         }
     }
 

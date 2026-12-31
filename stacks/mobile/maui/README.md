@@ -21,6 +21,13 @@ Start the kit's web app first (`cd web`, then the run commands in the kit's READ
 `MeetHourKit/MeetHourKit.csproj` in Visual Studio Code (C# Dev Kit + .NET MAUI extension), Rider or Visual Studio and
 press Run.
 
+- **Xcode:** .NET for iOS checks for the exact Xcode it was built with; the project sets `ValidateXcodeVersion` to `false`
+  so it also builds with a newer Xcode. Keep the MAUI workload current (`dotnet workload update`) so its iOS SDK matches
+  your Xcode.
+- **A slow emulator:** a Debug build starts the .NET runtime without ahead-of-time compilation and can take long enough
+  for Android to stop it on a busy machine; `-c Release` starts quickly. A fresh emulator shows Chrome's welcome screen
+  the first time a meeting opens.
+
 - **Where the app finds the kit server:** `apiUrl` in `mobile/kit.config.json`, else `http://localhost:<apiPort>` on the
   iOS Simulator (it shares your Mac's network) and `http://10.0.2.2:<apiPort>` on the Android emulator (the kit generator
   writes the web stack's port as `apiPort`). The app's Settings screen (gear icon on the home screen) changes it while

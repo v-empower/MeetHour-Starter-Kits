@@ -25,9 +25,12 @@ public sealed class HomeViewModel : ViewModel
     }
 
     public ShopViewModel Shop { get; }
-    public HomeModel M => ScreenModels.Home(Kit.Kit, Kit.Payments);
+    HomeModel? model;
+    IReadOnlyList<StepRow>? steps;
+    /// <summary>Built once per kit (the lists keep their identity, so the page does not redraw them on every change).</summary>
+    public HomeModel M => model ??= ScreenModels.Home(Kit.Kit, Kit.Payments);
     public string AppName => Kit.AppName;
-    public IReadOnlyList<StepRow> Steps => M.Steps.Select((s, i) => new StepRow($"{i + 1}", s.Title, s.Text)).ToList();
+    public IReadOnlyList<StepRow> Steps => steps ??= M.Steps.Select((s, i) => new StepRow($"{i + 1}", s.Title, s.Text)).ToList();
     public string? PhotoUrl => KitResolver.PhotoUrl(Kit.Theme, Kit.ApiBase);
     public bool DemoRibbon => Kit.Mode == Modes.Demo;
     public Problem? ServerProblem => Kit.Server is ServerState.Unreachable or ServerState.Error && Kit.ServerError != null ? Problem.From(Kit.ServerError, Kit) : null;
@@ -69,6 +72,8 @@ public sealed class HomeViewModel : ViewModel
 
     protected override void OnKitChanged()
     {
+        model = null;
+        steps = null;
         // The server may say "products" only now (or a new use case): start the shop when it appears.
         StartShop();
         RaiseAll();
