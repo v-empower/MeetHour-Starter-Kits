@@ -1,0 +1,86 @@
+{
+  "stack": "php",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "e91710a",
+      "tree": "05ef0b9b6faef0fe",
+      "dirty": false,
+      "date": "2026-12-31T11:10:24.435Z"
+    },
+    "useCases": {
+      "value": {
+        "telehealth": true,
+        "booking": true,
+        "classroom": true,
+        "webinar": true,
+        "support": true,
+        "interviews": true,
+        "paid-sessions": true,
+        "sales-demos": true,
+        "town-hall": true,
+        "virtual-tours": true,
+        "field-help": true,
+        "live-shopping": true,
+        "marketplace": true,
+        "citizen-services": true,
+        "team-meetings": true,
+        "fundraising": true,
+        "white-label": true,
+        "quality-review": true
+      },
+      "commit": "e91710a",
+      "tree": "05ef0b9b6faef0fe",
+      "dirty": false,
+      "date": "2026-12-31T11:11:48.919Z"
+    },
+    "themes": {
+      "value": {
+        "education": true,
+        "elearning": true,
+        "hospital": true,
+        "clinic": true,
+        "dental": true,
+        "therapy": true,
+        "yoga": true,
+        "fitness": true,
+        "corporate": true,
+        "coaching": true,
+        "legal": true,
+        "nonprofit": true,
+        "faith": true,
+        "events": true,
+        "restaurant": true,
+        "realestate": true,
+        "salon": true,
+        "travel": true,
+        "petcare": true,
+        "music": true,
+        "kids": true,
+        "tech": true,
+        "my-brand": true
+      },
+      "commit": "e91710a",
+      "tree": "05ef0b9b6faef0fe",
+      "dirty": false,
+      "date": "2026-12-31T11:17:28.580Z"
+    },
+    "overflow": {
+      "value": 0,
+      "commit": "e91710a",
+      "tree": "05ef0b9b6faef0fe",
+      "dirty": false,
+      "date": "2026-12-31T11:35:45.779Z",
+      "note": "Kits made by scripts/create-kit.mjs from e91710a (docker compose, demo stand-in): telehealth/clinic, classroom/education, webinar/events, support/tech, paid-sessions/yoga, live-shopping/salon, quality-review/corporate, fundraising/nonprofit. Pages: /, /book, /host (signed in), waiting room (checked in, unpaid), meeting page (paid, admitted); plus /host?tab=orders (live-shopping, fundraising) and /host/session/<id>/observe (quality-review). 390, 768, 1024, 1280, 1440, 1920 px, light and dark: TOTAL 0 everywhere."
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "e91710a",
+      "tree": "05ef0b9b6faef0fe",
+      "dirty": false,
+      "date": "2026-12-31T11:38:28.367Z",
+      "note": "Looked at kits from e91710a (demo stand-in): paid-sessions/yoga, live-shopping/salon, quality-review/corporate at 390 and 1280 px, light and dark: home (hero photo and theme texts, shop with test-payment note), booking, host dashboard (plan badge, Orders tab with paid sample orders, Observe silently buttons), waiting room with the payment step and the demo note, meeting page (paid, admitted; the embed frame stays empty because stand-in tokens are not valid on meethour.io), observer page with the visible-observer note. Theme colours match the dashboard themes, nothing broken, dark mode readable."
+    }
+  },
+  "kind": "web"
+}

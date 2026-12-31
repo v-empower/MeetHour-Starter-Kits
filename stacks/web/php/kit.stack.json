@@ -5,7 +5,7 @@
   "label": "Core PHP",
   "language": "PHP",
   "version": "8.3",
-  "status": "building",
+  "status": "available",
   "port": 8000,
   "kitDir": "kit",
   "photos": "public/themes",
