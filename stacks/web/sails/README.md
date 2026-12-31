@@ -27,7 +27,7 @@ In the starter kits repository, `node scripts/create-kit.mjs --in-place --stack 
 | `.sailsrc` | Hooks this kit does not use are off (ORM, sockets, pub/sub, Grunt, sessions, blueprints, i18n); files are served from `assets/` |
 | `config/routes.js` | The pages, every `/api/kit/*` route of the contract, `/api/webhooks/meethour`, `/api/webhooks/stripe` |
 | `config/policies.js`, `api/policies/is-host.js` | The host API needs the host code (`kit_host` cookie or `X-Host-Code`) |
-| `config/http.js` | Middleware: bodies kept raw (`req.rawBody`) for the webhook signatures, read as JSON for the API |
+| `config/http.js` | Middleware: cookies, bodies kept raw (`req.rawBody`) for the webhook signatures and read as JSON for the API, routes, then `assets/` |
 | `config/views.js` | EJS with layouts; `<%= %>` escapes like the other web stacks |
 | `api/controllers/KitController.js` | Public kit API: health, config, slots, sessions, bookings, waiting room, join, pay, products, orders |
 | `api/controllers/HostController.js` | Host kit API: sign in, overview, sessions, admit, join, Observe silently, contacts, recordings, webhook test, Meeting settings |
@@ -57,6 +57,10 @@ In the starter kits repository, `node scripts/create-kit.mjs --in-place --stack 
   `.sailsrc`, and move `api/lib/store.js` to models.
 - Every kit API action is wrapped by `answer()` (`api/lib/respond.js`): it sends the action's result as JSON with
   `Cache-Control: no-store`, and any error as the contract's `{ error, message }`.
+- `npm audit` reports advisories in packages Sails 1.5.18 (the latest release) pins: Express 4.22.2 (`qs`), skipper's
+  `body-parser`, `compression`, and `semver` in Sails' logger. The kit reads request bodies itself (skipper's body
+  parser is not mounted) and does not mount the compression middleware: compress responses in your reverse proxy.
+  Update `sails` when a release moves those pins.
 
 ## Docker
 `docker compose up` in the kit folder builds the `Dockerfile` here (non-root user, health check on `/api/kit/health`,

@@ -32,8 +32,9 @@ function readBody(req, res, next) {
 
 module.exports.http = {
   middleware: {
-    // No session, no favicon of Sails's own, no X-Powered-By header.
-    order: ['cookieParser', 'bodyParser', 'compress', 'router', 'www'],
+    // No session, no favicon of Sails's own, no X-Powered-By header, and no compression (compress behind your
+    // reverse proxy: the compression package Sails pins is one npm audit flags).
+    order: ['cookieParser', 'bodyParser', 'router', 'www'],
     bodyParser: readBody,
   },
 };
