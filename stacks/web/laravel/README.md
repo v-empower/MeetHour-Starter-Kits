@@ -51,5 +51,9 @@ portal: `node scripts/verify/mock-demo-token.mjs 3399` and `MEETHOUR_DEMO_TOKEN_
   the page says the observer is visible. Other use cases answer `404`.
 - **White-label** (`whiteLabel: true`): the catalog preset goes into every token (no watermark, no "Powered by", no
   app-download logo, straight in, the brand's name and logo); the kit's pages drop the "Video meetings by Meet Hour" line.
+- **Tokens by role**: host (host code) moderator, guest (booking token) participant, observer hidden moderator in live
+  mode and a visible guest in demo mode; no host or observer token without the host code; host and guests share the
+  session's meeting. Demo bookings say nothing is scheduled ahead (`copy.demo.booked`); in live mode the host dashboard
+  marks sessions with a Meet Hour meeting (`copy.demo.scheduled`).
 - **Plans**: in live mode Meet Hour's code 1181 becomes `402 { error: "plan_required", plan, message }`; the host
   dashboard shows the Webinar plan badge for webinar-plan use cases.

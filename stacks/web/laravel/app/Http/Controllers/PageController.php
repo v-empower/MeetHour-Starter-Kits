@@ -42,8 +42,11 @@ class PageController
         $u = Kit::useCase();
         $copy = array_merge($u['copy']['waiting'], ['done' => $u['copy']['book']['done'] ?? '', 'doneText' => $u['copy']['book']['doneText'] ?? '']);
 
+        // Demo mode schedules nothing ahead (the demo meeting is made at the first join): the confirmation says so.
+        $demoNote = Kit::mode() === 'demo' ? ($u['copy']['demo']['booked'] ?? null) : null;
+
         return view('waiting', ['page' => ['id' => $id, 'admit' => (bool) $u['admit'], 'flow' => $u['flow'], 'copy' => $copy, 'vars' => Kit::vars(), 'timezone' => Kit::timezone(),
-            ...self::payPage()]]);
+            'demoNote' => $demoNote, ...self::payPage()]]);
     }
 
     public function visit(string $id): View
@@ -70,6 +73,8 @@ class PageController
             'paidBookings' => Kit::paidBookings(), 'pay' => $u['copy']['pay'] ?? null, 'payProvider' => Kit::payment() ? Kit::paymentProvider() : null,
             'shop' => Kit::products() ? ($u['copy']['shop'] ?? null) : null,
             'observer' => ! empty($u['observer']) ? ($u['copy']['observer'] ?? null) : null,
+            // Live mode: sessions whose Meet Hour meeting is scheduled say so.
+            'scheduledLabel' => $u['copy']['demo']['scheduled'] ?? 'Scheduled on Meet Hour',
         ]]);
     }
 

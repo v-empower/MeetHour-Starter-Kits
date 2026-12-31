@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const { api, bookingToken, fill, formatTime, h, param, payStep, paidLine } = window.Kit;
-  const page = window.Kit.data(); // { id, admit, flow, copy, vars, timezone, pay, payments, icons }
+  const page = window.Kit.data(); // { id, admit, flow, copy, vars, timezone, demoNote, pay, payments, icons }
   const { id, admit, copy, vars, timezone } = page;
   const root = document.getElementById('waiting');
   const token = bookingToken(id, param('t'));
@@ -62,6 +62,7 @@
         ];
     root.replaceChildren(h('div', { class: 'layout-2' },
       h('section', { class: 'card', 'aria-live': 'polite' }, status,
+        page.demoNote ? h('p', { class: 'pay-note', style: { marginTop: '16px' } }, page.demoNote) : null,
         error ? h('div', { class: 'alert error', role: 'alert', style: { marginTop: '14px' } }, error) : null),
       h('aside', { class: 'card' },
         h('h2', { style: { fontSize: '20px' } }, data.session.title),

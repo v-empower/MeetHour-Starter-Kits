@@ -182,6 +182,7 @@
           h('span', { class: 'muted' }, `${formatTime(session.startsAt, p.timezone)} · ${session.durationMin} min · ${bookings.length ? bookings.map((b) => b.name).join(', ') : `No ${p.guestLabel.toLowerCase()}s yet`}`)),
         h('span', { style: { display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' } },
           session.status === 'live' ? h('span', { class: 'badge live' }, 'Live') : null,
+          data.mode === 'live' && session.hasMeeting ? h('span', { class: 'badge' }, f(p.scheduledLabel)) : null,
           paymentBadges(bookings),
           h('button', { class: 'btn small', type: 'button', onclick: () => goToSession(session.id) }, f(p.copy.join)),
           p.observer ? h('button', { class: 'btn ghost small', type: 'button', 'data-observe': session.id, onclick: () => observeSession(session.id) }, p.observer.button) : null))))));
