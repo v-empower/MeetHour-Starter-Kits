@@ -10,7 +10,8 @@
 //     [--dart-define=KIT_RUNS=http://localhost:3260|light,http://localhost:3261|dark] [--dart-define=SHOT_PREFIX=ios]
 //
 // Without KIT_RUNS: the app's own kit server (kit.config.json, KIT_API_URL) once, in KIT_THEME_MODE (default: the
-// phone's). Screenshots go to build/screenshots (KIT_SHOTS_DIR changes it). While the SDK's own screen is up, the test
+// phone's). --dart-define=KIT_JOIN=false checks the screens only: it stops at the Join and Observe buttons and does not
+// open the Meet Hour SDK (for demo-token stand-ins, whose rooms do not exist on meethour.io). Screenshots go to build/screenshots (KIT_SHOTS_DIR changes it). While the SDK's own screen is up, the test
 // prints "KIT-E2E: meeting open <name>" and waits KIT_MEETING_SECONDS: screenshots of that screen come from the device.
 import 'dart:io';
 
@@ -38,6 +39,7 @@ const hostCode = String.fromEnvironment('KIT_HOST_CODE', defaultValue: 'demo');
 const meetingSeconds = int.fromEnvironment('KIT_MEETING_SECONDS', defaultValue: 20);
 const themeMode = String.fromEnvironment('KIT_THEME_MODE', defaultValue: 'system');
 const runs = String.fromEnvironment('KIT_RUNS');
+const joinMeetings = bool.fromEnvironment('KIT_JOIN', defaultValue: true);
 
 ThemeMode modeOf(String v) => switch (v) { 'dark' => ThemeMode.dark, 'light' => ThemeMode.light, _ => ThemeMode.system };
 
@@ -198,7 +200,11 @@ void main() {
         await shot(tester, '08-waiting');
       }
       final checkin = k.fill(u.copy.waiting['checkin'] ?? 'Join');
-      if (u.admit) {
+      if (!joinMeetings) {
+        debugPrint('KIT-E2E: screens only, no join ${u.key}');
+        await tester.pageBack();
+        await tester.pump(const Duration(seconds: 1));
+      } else if (u.admit) {
         // Check in (not needed in the queue), then the host lets the guest in; the waiting room opens the call.
         final button = find.widgetWithText(FilledButton, checkin);
         if (button.evaluate().isNotEmpty) await tester.tap(button);
@@ -210,10 +216,12 @@ void main() {
         await show(tester, find.widgetWithText(FilledButton, checkin));
         await tester.tap(find.widgetWithText(FilledButton, checkin));
       }
-      await waitFor(tester, find.byType(VisitScreen), seconds: 20);
-      await meeting(tester, '10-visit', k.fill(u.copy.visit['leave'] ?? 'Leave'));
-      await tester.pageBack();
-      await tester.pump(const Duration(seconds: 1));
+      if (joinMeetings) {
+        await waitFor(tester, find.byType(VisitScreen), seconds: 20);
+        await meeting(tester, '10-visit', k.fill(u.copy.visit['leave'] ?? 'Leave'));
+        await tester.pageBack();
+        await tester.pump(const Duration(seconds: 1));
+      }
     }
 
     // Host: sign in, plan badge, orders, Observe silently.
@@ -238,6 +246,7 @@ void main() {
         await waitFor(tester, observe);
         await show(tester, find.text(k.fill(u.copy.observer['visible'])));
         await shot(tester, '13-host-observe');
+        if (!joinMeetings) return debugPrint('KIT-E2E: done ${u.key} (screens only)');
         await show(tester, observe);
         await tester.tap(observe.first);
         await waitFor(tester, find.byType(HostSessionScreen));
