@@ -1,0 +1,14 @@
+__pycache__
+*.pyc
+.venv
+venv
+.pytest_cache
+data/*.sqlite*
+.env
+.env.*
+.git
+.idea
+.vscode
+tests
+requirements-dev.txt
+pytest.ini

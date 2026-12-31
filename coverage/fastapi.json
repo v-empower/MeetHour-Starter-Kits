@@ -1,0 +1,86 @@
+{
+  "stack": "fastapi",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "fc15a23",
+      "tree": "e9dad9cc738faca4",
+      "dirty": false,
+      "date": "2026-12-31T13:11:46.956Z"
+    },
+    "useCases": {
+      "value": {
+        "telehealth": true,
+        "booking": true,
+        "classroom": true,
+        "webinar": true,
+        "support": true,
+        "interviews": true,
+        "paid-sessions": true,
+        "sales-demos": true,
+        "town-hall": true,
+        "virtual-tours": true,
+        "field-help": true,
+        "live-shopping": true,
+        "marketplace": true,
+        "citizen-services": true,
+        "team-meetings": true,
+        "fundraising": true,
+        "white-label": true,
+        "quality-review": true
+      },
+      "commit": "fc15a23",
+      "tree": "e9dad9cc738faca4",
+      "dirty": false,
+      "date": "2026-12-31T13:13:04.919Z"
+    },
+    "themes": {
+      "value": {
+        "education": true,
+        "elearning": true,
+        "hospital": true,
+        "clinic": true,
+        "dental": true,
+        "therapy": true,
+        "yoga": true,
+        "fitness": true,
+        "corporate": true,
+        "coaching": true,
+        "legal": true,
+        "nonprofit": true,
+        "faith": true,
+        "events": true,
+        "restaurant": true,
+        "realestate": true,
+        "salon": true,
+        "travel": true,
+        "petcare": true,
+        "music": true,
+        "kids": true,
+        "tech": true,
+        "my-brand": true
+      },
+      "commit": "fc15a23",
+      "tree": "e9dad9cc738faca4",
+      "dirty": false,
+      "date": "2026-12-31T13:23:20.562Z"
+    },
+    "overflow": {
+      "value": 0,
+      "commit": "fc15a23",
+      "tree": "e9dad9cc738faca4",
+      "dirty": false,
+      "date": "2026-12-31T14:08:45.816Z",
+      "note": "Kits made by scripts/create-kit.mjs from fc15a23 (docker compose, Uvicorn, demo stand-in): telehealth/clinic, classroom/education, webinar/events, support/tech, paid-sessions/yoga, live-shopping/salon, fundraising/nonprofit, quality-review/corporate. Pages: /, /book, /host signed out, waiting room (checked in, before admit and before paying), meeting page unpaid with the payment step (paid-sessions), meeting page after admit and paying, host signed in (/host, /host?tab=settings, host session page), /host?tab=orders (live-shopping, fundraising), /host/session/<id>/observe (quality-review). 390/768/1024/1280/1440/1920 px, light and dark: TOTAL 0 everywhere."
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "fc15a23",
+      "tree": "e9dad9cc738faca4",
+      "dirty": false,
+      "date": "2026-12-31T14:08:45.906Z",
+      "note": "Looked at, 390 and 1280 px light and dark, on kits made by scripts/create-kit.mjs from fc15a23 (demo stand-in): paid-sessions/yoga home (hero photo, theme texts), waiting room with the payment step (Pay $25.00, Not paid yet, test-payment note) and the demo-booking note, meeting page after paying, instructor dashboard with the Paid badge; live-shopping/salon home with the shop (icon tiles, prices, quantity, Buy, test-payment note), meeting page with the compact shop under it, Orders tab with the paid sample orders and the Webinar plan badge; quality-review/corporate supervisor dashboard with Observe silently and the observer page (ghost view, demo-visible notice). Theme colours as the dashboard themes, nothing cut off, dark mode readable; the meeting frame stays dark because stand-in tokens open no real meeting."
+    }
+  },
+  "kind": "web"
+}
