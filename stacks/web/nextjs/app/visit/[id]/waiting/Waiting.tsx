@@ -9,8 +9,8 @@ import Payment, { type PaymentsInfo } from '@/components/Payment';
 
 interface Data { booking: { id: string; name: string; status: string; paymentStatus?: string; amount?: number; currency?: string }; session: { title: string; startsAt: string; durationMin: number; status: string } }
 
-export default function Waiting({ id, admit, flow, copy, vars, timezone, payments, payCopy }: { id: string; admit: boolean; flow: string; copy: Record<string, any>; vars: Vars; timezone: string;
-  payments: PaymentsInfo | null; payCopy: Record<string, string> }) {
+export default function Waiting({ id, admit, flow, copy, vars, timezone, payments, payCopy, demoNote }: { id: string; admit: boolean; flow: string; copy: Record<string, any>; vars: Vars; timezone: string;
+  payments: PaymentsInfo | null; payCopy: Record<string, string>; demoNote?: string | null }) {
   const router = useRouter();
   const token = bookingToken(id, useSearchParams().get('t'));
   const [data, setData] = useState<Data | null>(null);
@@ -68,6 +68,7 @@ export default function Waiting({ id, admit, flow, copy, vars, timezone, payment
             <button className="btn" onClick={go}>{f(copy.checkin)}</button>
           </>
         )}
+        {demoNote ? <p className="pay-test" style={{ marginTop: 16 }}>{demoNote}</p> : null}
         {error ? <div className="alert error" role="alert" style={{ marginTop: 14 }}>{error}</div> : null}
       </section>
       <aside className="card">
