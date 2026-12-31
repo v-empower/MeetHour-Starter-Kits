@@ -1,0 +1,61 @@
+@* Shop panel (payment.mode "products": live shopping, fundraising): the buyer's name and e-mail, the products as cards
+   (an icon tile, or the product's own picture when kit.config.json gives one), Buy, and this device's orders with
+   their status. wwwroot/js/shop.js sends the orders (the page adds the script). Test payments say so; Stripe opens its
+   payment page. *@
+<section class="@(Compact ? "shop-panel card" : "section shop-section")" id="shop" aria-labelledby="shop-title" data-shop>
+    <div class="@(Compact ? "" : "wrap")">
+        <div class="shop-head">
+            <h2 id="shop-title">@Kit.Fill(ShopCopy.StrOrNull("title") ?? "Shop")</h2>
+            @if (Provider == "test")
+            {
+                <p class="pay-note">@Icons.Svg("info", 16)<span>@(PayCopy.StrOrNull("test") ?? "Test payment: no money is taken.")</span></p>
+            }
+        </div>
+        <div class="shop">
+            <form class="card shop-buyer" data-shop-buyer novalidate aria-label="Your details">
+                <div class="field"><label for="shop-name">Your name</label><input class="input" id="shop-name" name="name" autocomplete="name" maxlength="60" required /></div>
+                <div class="field"><label for="shop-email">E-mail</label><input class="input" id="shop-email" name="email" type="email" autocomplete="email" required /></div>
+                <div data-shop-status aria-live="polite"></div>
+            </form>
+            <div class="products">
+                @foreach (var p in Kit.Products())
+                {
+                    <article class="card product" data-product="@p.Id">
+                        <div class="product-top">
+                            <span class="product-tile">@if (p.ImageUrl != ""){<img src="@p.ImageUrl" alt="" />}else{@Icons.Svg("gift", 22)}</span>
+                            <div class="product-body">
+                                <h3>@p.Name</h3>
+                                @if (p.Description != "")
+                                {
+                                    <p class="muted">@p.Description</p>
+                                }
+                            </div>
+                        </div>
+                        <div class="product-buy">
+                            <strong class="price">@Money.Format(p.Price, p.Currency)</strong>
+                            <select class="input qty" id="qty-@p.Id" data-qty title="@Quantity" aria-label="@($"{Quantity}: {p.Name}")">
+                                @for (var q = 1; q <= 10; q++)
+                                {
+                                    <option value="@q">@q</option>
+                                }
+                            </select>
+                            <button class="btn" type="button" data-buy="@p.Id">@Kit.Fill(ShopCopy.StrOrNull("buy") ?? "Buy")</button>
+                        </div>
+                    </article>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+<KitData Id="kit-shop" Value="@(new { copy = ShopCopy, pay = PayCopy, provider = Provider, vars = Kit.Vars() })" />
+
+@code {
+    /** Inside the meeting page (a card under the meeting) instead of a home page section. */
+    [Parameter] public bool Compact { get; set; }
+
+    private JsonObject Copy => Kit.UseCase().Obj("copy") ?? new JsonObject();
+    private JsonObject ShopCopy => Copy.Obj("shop") ?? new JsonObject();
+    private JsonObject PayCopy => Copy.Obj("pay") ?? new JsonObject();
+    private string Provider => Kit.Payments()?.Provider ?? "test";
+    private string Quantity => Kit.Fill(ShopCopy.StrOrNull("quantity") ?? "Quantity");
+}

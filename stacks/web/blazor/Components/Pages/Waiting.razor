@@ -1,0 +1,22 @@
+@* Waiting room: Interactive/WaitingRoom.razor, an interactive server component (it checks the booking every 4 seconds
+   and opens the meeting when the host admits the guest or when it is time). ?t= is the guest's private booking token. *@
+@page "/visit/{Id}/waiting"
+
+<PageTitle>Waiting room · @Kit.AppName()</PageTitle>
+
+<div class="page"><div class="wrap">
+    <WaitingRoom @rendermode="InteractiveServer" Id="@Id" Token="@T" BackFromCheckout="@(Checkout is not null)" />
+</div></div>
+
+<SectionContent SectionName="scripts">
+    <script src="_framework/blazor.web.js"></script>
+</SectionContent>
+
+@code {
+    [Parameter] public string Id { get; set; } = "";
+
+    [SupplyParameterFromQuery] public string? T { get; set; }
+
+    /** Set when Stripe Checkout sends the guest back (?checkout=1). */
+    [SupplyParameterFromQuery] public string? Checkout { get; set; }
+}

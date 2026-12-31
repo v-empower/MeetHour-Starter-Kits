@@ -1,0 +1,22 @@
+@* "Paid" / "Not paid yet" for one booking, "Paid 2" / "Not paid yet 1" for a session's bookings (paid use cases). *@
+@if (Kit.PaidBookings() && Bookings.Count > 0)
+{
+    var paid = Bookings.Count(b => b.PaymentStatus == "paid");
+    var unpaid = Bookings.Count(b => b.PaymentStatus == "unpaid");
+    if (paid > 0)
+    {
+        <span class="badge live">@(PayCopy.Str("paid") + Count(paid))</span>
+    }
+    if (unpaid > 0)
+    {
+        <span class="badge wait">@(PayCopy.Str("unpaid") + Count(unpaid))</span>
+    }
+}
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<PublicBooking> Bookings { get; set; } = [];
+
+    private JsonObject PayCopy => Kit.UseCase().Obj("copy").Obj("pay") ?? new JsonObject();
+
+    private string Count(int n) => Bookings.Count > 1 ? $" {n}" : "";
+}

@@ -1,0 +1,47 @@
+{
+  "$comment": "Stack descriptor read by scripts/create-kit.mjs, scripts/package-release.mjs and scripts/stack.mjs (CI). See stacks/README.md.",
+  "id": "blazor",
+  "kind": "web",
+  "label": "Blazor (.NET)",
+  "language": "C#",
+  "version": "10",
+  "status": "available",
+  "port": 5090,
+  "kitDir": "kit",
+  "photos": "wwwroot/themes",
+  "skip": ["TestResults", ".vs"],
+  "sdk": "meethour, the Meet Hour .NET SDK on NuGet (access token request, API defaults) + Meet Hour REST API and Stripe Checkout over HTTPS (server); Meet Hour External API script (embed)",
+  "embed": "the Meet Hour External API script (`external_api.min.js`)",
+  "run": [
+    "cd web",
+    "dotnet run"
+  ],
+  "test": [
+    "cd web && dotnet test tests/MeetHourKit.Tests"
+  ],
+  "client": "web/Core/MeetHourClient.cs",
+  "store": "SQLite (`web/data/kit.sqlite`, Microsoft.Data.Sqlite)",
+  "compose": {
+    "volumes": [
+      "kit-data:/app/data"
+    ]
+  },
+  "dev": {
+    "start": "ASPNETCORE_URLS=http://0.0.0.0:{port} dotnet run",
+    "env": {
+      "KIT_DB_PATH": "{tmp}/kit.sqlite"
+    }
+  },
+  "ci": {
+    "image": "mcr.microsoft.com/dotnet/sdk:10.0",
+    "setup": [],
+    "steps": [
+      "dotnet build MeetHourKit.csproj -c Release -warnaserror",
+      "dotnet test tests/MeetHourKit.Tests",
+      "dotnet publish MeetHourKit.csproj -c Release -o /tmp/publish"
+    ]
+  },
+  "limits": [
+    "The waiting room and the host dashboard are interactive server components: they keep a Blazor circuit (a WebSocket, with long polling as the fallback) open to the server. Behind a reverse proxy, forward WebSocket upgrades; with more than one server, use sticky sessions for those two pages."
+  ]
+}

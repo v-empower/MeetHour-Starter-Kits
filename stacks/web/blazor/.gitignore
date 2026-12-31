@@ -1,0 +1,9 @@
+bin/
+obj/
+data/*
+!data/.gitkeep
+.env
+.env.local
+.vs/
+TestResults/
+*.user

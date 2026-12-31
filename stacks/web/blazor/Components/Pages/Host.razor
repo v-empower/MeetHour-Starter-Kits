@@ -1,0 +1,68 @@
+@* Host dashboard. Signed out: a sign-in form with the host code (a plain form post: it sets the httpOnly kit_host
+   cookie). Signed in: Interactive/HostDashboard.razor, an interactive server component (who is waiting, Admit and
+   Start, new sessions, Meeting settings, orders, webhooks, contacts and recordings, updated every 5 seconds).
+   ?tab=settings|orders|webhooks|contacts|recordings opens a tab directly. *@
+@page "/host"
+@inject KitService Service
+@inject NavigationManager Nav
+
+<PageTitle>Host dashboard · @Kit.AppName()</PageTitle>
+
+<div class="page"><div class="wrap">
+    <div id="host">
+        @if (signedIn)
+        {
+            <HostDashboard @rendermode="InteractiveServer" Tab="@Tab" />
+        }
+        else
+        {
+            <form method="post" @formname="host-login" @onsubmit="SignIn" class="card" style="max-width: 440px">
+                <AntiforgeryToken />
+                <h1 style="font-size: 28px">@Kit.Fill(Kit.UseCase().Obj("copy").Obj("host").Str("title"))</h1>
+                <p class="muted">Enter the host code (<code>HOST_ACCESS_CODE</code> in <code>.env</code>).@if (Env.Demo){<text> In demo mode it is </text><code>@Env.HostCode</code><text>.</text>}</p>
+                @if (error.Length > 0)
+                {
+                    <div class="alert error" role="alert">@error</div>
+                }
+                <div class="field">
+                    <label for="code">Host code</label>
+                    <input class="input" id="code" name="Code" type="password" autocomplete="current-password" value="@(Env.Demo ? Env.HostCode : null)" required />
+                </div>
+                <button class="btn" type="submit">Sign in</button>
+            </form>
+        }
+    </div>
+</div></div>
+
+@if (signedIn)
+{
+    <SectionContent SectionName="scripts">
+        <script src="_framework/blazor.web.js"></script>
+    </SectionContent>
+}
+
+@code {
+    [CascadingParameter] public HttpContext? HttpContext { get; set; }
+
+    [SupplyParameterFromQuery] public string? Tab { get; set; }
+
+    [SupplyParameterFromForm(FormName = "host-login")] public string? Code { get; set; }
+
+    private bool signedIn;
+    private string error = "";
+
+    protected override void OnInitialized() =>
+        signedIn = HttpContext is not null && Service.HostAllowed(null, HttpContext.Request.Cookies[KitApi.HostCookie]);
+
+    /** The host code is right: the kit_host cookie, then the dashboard (a redirect, so a reload does not post again). */
+    private void SignIn()
+    {
+        if (HttpContext is null || !Service.HostAllowed(Code ?? "", null))
+        {
+            error = "That host code is not right.";
+            return;
+        }
+        KitApi.SignInHost(HttpContext, Service, Env);
+        Nav.NavigateTo(Nav.Uri);
+    }
+}

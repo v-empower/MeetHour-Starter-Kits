@@ -1,0 +1,48 @@
+@* The host's side of a session: joins as moderator (admits from the lobby, ends the meeting for everyone), or, at
+   /host/session/{id}/observe, watches silently with the read-only ghost toolbar (quality review). wwwroot/js/visit.js
+   asks the kit API for the token (the host cookie is needed: without it the page goes to the sign-in). *@
+@page "/host/session/{Id}"
+@page "/host/session/{Id}/{Mode}"
+
+@if (Missing)
+{
+    <PageTitle>Not found · @Kit.AppName()</PageTitle>
+    <NotFoundCard />
+}
+else
+{
+    <PageTitle>@(Observer ? ObserverCopy.StrOrNull("title") ?? "Observing" : "Host") · @Kit.AppName()</PageTitle>
+    <div class="page"><div class="wrap">
+        <div id="visit"><p class="muted">Starting…</p></div>
+    </div></div>
+    <SectionContent SectionName="scripts">
+        <KitData Value="@Data" />
+        <script src="@Assets["js/visit.js"]"></script>
+    </SectionContent>
+}
+
+@code {
+    [Parameter] public string Id { get; set; } = "";
+
+    /** "observe" for the silent observer (use cases with observer: true). */
+    [Parameter] public string? Mode { get; set; }
+
+    [CascadingParameter] public HttpContext? HttpContext { get; set; }
+
+    private bool Observer => Mode == "observe";
+    private bool Missing => (Mode is not null && !Observer) || (Observer && !Kit.UseCase().True("observer"));
+    private JsonObject ObserverCopy => Kit.UseCase().Obj("copy").Obj("observer") ?? new JsonObject();
+
+    protected override void OnInitialized()
+    {
+        if (Missing && HttpContext is not null) HttpContext.Response.StatusCode = StatusCodes.Status404NotFound;
+    }
+
+    private object Data => Observer
+        ? new
+        {
+            id = Id, role = "observer", hostLabel = Kit.UseCase().Str("hostLabel"), vars = Kit.Vars(), copy = new { },
+            observer = ObserverCopy, icons = new { observer = Icons.Markup("eye-off", 20) },
+        }
+        : new { id = Id, role = "host", hostLabel = Kit.UseCase().Str("hostLabel"), vars = Kit.Vars(), copy = new { } };
+}

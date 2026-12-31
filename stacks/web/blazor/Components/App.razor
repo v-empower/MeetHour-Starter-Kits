@@ -1,0 +1,31 @@
+@* The page document: theme colours (light by default, dark with the system setting, and the switch's choice in
+   data-scheme over both), kit.css, then the routed page inside Layout/MainLayout.razor. Enhanced navigation is off
+   (data-enhance-nav="false"): every link loads its page, so each page's scripts start as written. *@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/" />
+    <meta name="description" content="@Description" />
+    <style>@((MarkupString)ThemeTokens.Css(Kit.Theme()))</style>
+    <script>try{var s=localStorage.getItem('kit-scheme');if(s)document.documentElement.dataset.scheme=s}catch(e){}</script>
+    <link rel="stylesheet" href="@Assets["css/kit.css"]" />
+    <link rel="icon" href="favicon.ico" />
+    <HeadOutlet />
+</head>
+<body data-enhance-nav="false">
+    <Routes />
+</body>
+</html>
+
+@code {
+    private string Description
+    {
+        get
+        {
+            var theme = Kit.Theme();
+            return theme.Obj("texts").Str("text2") is { Length: > 0 } text ? text : theme.Str("summary");
+        }
+    }
+}

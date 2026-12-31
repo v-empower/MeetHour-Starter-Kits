@@ -1,0 +1,106 @@
+@* Home: the theme's banner photo and texts (the same as the dashboard theme), the use case's call to action, the shop
+   (use cases that sell or take gifts), the theme's two feature sections and "How it works". *@
+@page "/"
+
+<PageTitle>@Kit.AppName()</PageTitle>
+
+<section class="hero" style="background-image: url(@Photo)">
+    <div class="wrap">
+        @if (Env.Demo)
+        {
+            <span class="demo-ribbon">● Demo mode: sample data and a 10-minute test meeting</span>
+        }
+        <div class="kicker">@Texts.Str("title")</div>
+        <h1>@Texts.Str("text1")</h1>
+        <p>@Texts.Str("text2")</p>
+        <div class="actions">
+            <a class="btn" href="@Cta">@Kit.Fill(Copy.Str("cta")) →</a>
+            <a class="btn secondary" href="#how">How it works</a>
+        </div>
+    </div>
+</section>
+
+@if (Sells)
+{
+    <ShopPanel />
+}
+
+<section class="section surface">
+    <div class="wrap">
+        <h2>@Texts.Str("features_title")</h2>
+        <p class="lead">@Texts.Str("features_text")</p>
+        <div class="grid3">
+            @foreach (var (item, i) in Pairs(Texts.Arr("features")))
+            {
+                <article class="card">
+                    <span class="ico">@Icons.Svg(JsonX.AsString(JsonX.At(Theme.Arr("featureIcons"), i)) is { Length: > 0 } icon ? icon : "check")</span>
+                    <h3>@item.Title</h3>
+                    <p class="muted">@item.Text</p>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section" id="how">
+    <div class="wrap">
+        <h2>How it works</h2>
+        <p class="lead">@UseCase.Str("summary")</p>
+        <div class="grid3">
+            @foreach (var (item, i) in Pairs(Copy.Arr("steps")))
+            {
+                <article class="card">
+                    <span class="step-no">@(i + 1)</span>
+                    <h3>@Kit.Fill(item.Title)</h3>
+                    <p class="muted">@Kit.Fill(item.Text)</p>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section band">
+    <div class="wrap">
+        <h2>@Texts.Str("video_title")</h2>
+        <p class="lead">@Texts.Str("video_text")</p>
+        <div class="grid3">
+            @foreach (var (item, i) in Pairs(Texts.Arr("videofeatures")))
+            {
+                <article class="card">
+                    <span class="ico">@Icons.Svg(JsonX.AsString(JsonX.At(Theme.Arr("videoFeatureIcons"), i)) is { Length: > 0 } icon ? icon : "video")</span>
+                    <h3>@item.Title</h3>
+                    <p>@item.Text</p>
+                </article>
+            }
+        </div>
+        <div class="cta-row" style="margin-top: 32px">
+            <p style="margin: 0">@Theme.Str("summary")</p>
+            <a class="btn" href="@Cta">@Kit.Fill(Copy.Str("cta"))</a>
+        </div>
+    </div>
+</section>
+
+@if (Sells)
+{
+    <SectionContent SectionName="scripts">
+        <script src="@Assets["js/shop.js"]"></script>
+    </SectionContent>
+}
+
+@code {
+    private JsonObject Theme => Kit.Theme();
+    private JsonObject Texts => Theme.Obj("texts") ?? new JsonObject();
+    private JsonObject UseCase => Kit.UseCase();
+    private JsonObject Copy => UseCase.Obj("copy") ?? new JsonObject();
+    private bool Sells => Kit.Products().Count > 0;
+
+    /** The theme photo: an absolute URL as it is, else a path on the kit (wwwroot/themes). */
+    private string Photo => Theme.Str("photo") is var p && (p.StartsWith("https://") || p.StartsWith("http://")) ? p : "/" + p.TrimStart('/');
+
+    /** Booking page for use cases that book (or queue), else the host dashboard. */
+    private string Cta => UseCase.Str("flow") == "queue" || UseCase.Strings("pages").Contains("book") ? "/book" : "/host";
+
+    /** [[title, text], ...] from the catalog, with their index. */
+    private static IEnumerable<((string Title, string Text) Item, int Index)> Pairs(JsonArray? list) =>
+        (list ?? []).Select((x, i) => ((JsonX.AsString(JsonX.At(x, 0)), JsonX.AsString(JsonX.At(x, 1))), i));
+}

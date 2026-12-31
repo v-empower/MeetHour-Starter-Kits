@@ -1,0 +1,230 @@
+@* Waiting room (interactive server component): shows the booking, checks the guest in, and opens the meeting when the
+   host admits them (use cases with admit) or when it is time to join (the rest). Paid bookings show the payment step
+   first. Checks the booking again every 4 seconds (which also picks up a Stripe payment when the guest comes back from
+   Stripe Checkout). The private booking token comes from the link (?t=) or, without one, from this device. *@
+@implements IAsyncDisposable
+@inject KitService Service
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+
+@if (data is null)
+{
+    if (error.Length > 0)
+    {
+        <div class="alert error" role="alert">@error</div>
+    }
+    else
+    {
+        <p class="muted">Loading…</p>
+    }
+}
+else
+{
+    var waiting = data.Booking.Status == "waiting";
+    var unpaid = data.Booking.PaymentStatus == "unpaid" && Kit.PaidBookings();
+    <div class="layout-2">
+        <section class="card" aria-live="polite">
+            @if (Admit)
+            {
+                <h1 style="font-size: 30px">@F(Copy.Str("title"))</h1>
+                @if (waiting && !unpaid)
+                {
+                    <div class="pulse" aria-hidden="true"></div>
+                }
+                <p class="muted">@(waiting ? F(Copy.Str("text")) : F(BookCopy.Str("doneText")))</p>
+                @if (unpaid)
+                {
+                    <PayStep Booking="data.Booking" Payments="Kit.Payments()" BackFromCheckout="BackFromCheckout" Busy="paying" Redirecting="redirecting" Message="@payError" OnPay="Pay" />
+                }
+                @if (!waiting)
+                {
+                    <button class="@(unpaid ? "btn ghost" : "btn")" type="button" @onclick="Checkin">@F(Copy.Str("checkin"))</button>
+                }
+                else
+                {
+                    <span class="badge wait">@F(Copy.Str("title"))</span>
+                }
+            }
+            else
+            {
+                <h1 style="font-size: 30px">@F(BookCopy.Str("done"))</h1>
+                <p class="muted">@F(BookCopy.Str("doneText"))</p>
+                @if (unpaid)
+                {
+                    <PayStep Booking="data.Booking" Payments="Kit.Payments()" BackFromCheckout="BackFromCheckout" Busy="paying" Redirecting="redirecting" Message="@payError" OnPay="Pay" />
+                }
+                else
+                {
+                    <button class="btn" type="button" @onclick="Go">@F(Copy.Str("checkin"))</button>
+                }
+            }
+            @if (Env.Demo && Kit.UseCase().Obj("copy").Obj("demo").StrOrNull("booked") is { Length: > 0 } demoNote)
+            {
+                @* Demo mode schedules nothing ahead (the demo meeting is made at the first join): the confirmation says so. *@
+                <p class="pay-note" style="margin-top: 16px">@demoNote</p>
+            }
+            @if (error.Length > 0)
+            {
+                <div class="alert error" role="alert" style="margin-top: 14px">@error</div>
+            }
+        </section>
+        <aside class="card">
+            <h2 style="font-size: 20px">@data.Session.Title</h2>
+            <div class="kv">
+                <span class="muted">When</span><span>@Time(data.Session.StartsAt)</span>
+                <span class="muted">Length</span><span>@data.Session.DurationMin min</span>
+                <span class="muted">Name</span><span>@data.Booking.Name</span>
+                @if (Kit.PaidBookings() && data.Booking.PaymentStatus == "paid")
+                {
+                    <span class="muted">@PayCopy.Str("title")</span>
+                    <span><span class="badge live">@PayCopy.Str("paid") · @Money.Format(data.Booking.Amount ?? 0, data.Booking.Currency)</span></span>
+                }
+            </div>
+            @if (Copy.Strings("tips") is { Count: > 0 } tips)
+            {
+                <ul class="tips" style="margin-top: 16px">
+                    @foreach (var tip in tips)
+                    {
+                        <li>@tip</li>
+                    }
+                </ul>
+            }
+            <p class="muted" style="font-size: 14px">Keep this link to come back: it is your private @Kit.Vars()["noun"] link.</p>
+        </aside>
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public string Id { get; set; } = "";
+
+    /** The private booking token from the link (?t=). */
+    [Parameter] public string? Token { get; set; }
+
+    /** Stripe Checkout sent the guest back (?checkout=1). */
+    [Parameter] public bool BackFromCheckout { get; set; }
+
+    private BookingAnswer? data;
+    private string token = "";
+    private string error = "";
+    private bool paying;
+    private bool redirecting;
+    private string payError = "";
+    private bool leaving;
+    private readonly CancellationTokenSource stop = new();
+
+    private JsonObject Copy => Kit.UseCase().Obj("copy").Obj("waiting") ?? new JsonObject();
+    private JsonObject BookCopy => Kit.UseCase().Obj("copy").Obj("book") ?? new JsonObject();
+    private JsonObject PayCopy => Kit.UseCase().Obj("copy").Obj("pay") ?? new JsonObject();
+    private bool Admit => Kit.UseCase().True("admit");
+
+    private string Time(string iso) => KitTime.Display(iso, Env.Zone);
+
+    /** A waiting-room text with {noun}, {host} ... and {time}, {title} of this booking's session. */
+    private string F(string text) => Kit.Fill(text, data is null ? null : new Dictionary<string, string>
+    {
+        ["time"] = Time(data.Session.StartsAt), ["title"] = data.Session.Title,
+    });
+
+    protected override async Task OnInitializedAsync()
+    {
+        token = Token ?? "";
+        if (token.Length > 0) await Refresh();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender || !RendererInfo.IsInteractive) return;
+        // This device keeps the token (Kit.bookingToken in wwwroot/js/kit.js reads the same key on the meeting page).
+        var key = $"kit-booking-{Id}";
+        if (token.Length > 0) await JS.InvokeVoidAsync("localStorage.setItem", key, token);
+        else token = await JS.InvokeAsync<string?>("localStorage.getItem", key) ?? "";
+        await Refresh();
+        StateHasChanged();
+        _ = Poll();
+    }
+
+    private async Task Poll()
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(4));
+        try
+        {
+            while (await timer.WaitForNextTickAsync(stop.Token) && !leaving)
+            {
+                await InvokeAsync(async () => { await Refresh(); StateHasChanged(); });
+            }
+        }
+        catch (OperationCanceledException) { }
+    }
+
+    private async Task Refresh()
+    {
+        if (leaving) return;
+        if (token.Length == 0)
+        {
+            if (RendererInfo.IsInteractive) error = "This booking was not found.";
+            return;
+        }
+        try
+        {
+            data = await Service.GetBooking(Id, token);
+            error = "";
+            if (Admit && data.Booking.Status is "admitted" or "joined" && data.Booking.PaymentStatus != "unpaid" && RendererInfo.IsInteractive) Go();
+        }
+        catch (Exception e) when (e is KitError or MeetHourError or StripeError)
+        {
+            error = e.Message;
+        }
+    }
+
+    private async Task Checkin()
+    {
+        try
+        {
+            Service.Checkin(Id, token);
+        }
+        catch (KitError e)
+        {
+            error = e.Message;
+        }
+        await Refresh();
+    }
+
+    /** Pay: test payments mark the booking paid at once; with Stripe the page moves to Stripe Checkout. */
+    private async Task Pay()
+    {
+        paying = true;
+        payError = "";
+        try
+        {
+            var origin = Nav.BaseUri.TrimEnd('/');
+            var back = $"{origin}/visit/{Id}/waiting?t={Uri.EscapeDataString(token)}&checkout=1";
+            var r = await Service.Pay(Id, token, new JsonObject { ["returnUrl"] = back }, origin);
+            if (r.CheckoutUrl is not null)
+            {
+                redirecting = true;
+                leaving = true;
+                Nav.NavigateTo(r.CheckoutUrl, forceLoad: true);
+                return;
+            }
+            data = data! with { Booking = r.Booking };
+        }
+        catch (Exception e) when (e is KitError or StripeError)
+        {
+            payError = e.Message;
+        }
+        paying = false;
+    }
+
+    /** Open the meeting page (a full page load: it embeds the meeting with wwwroot/js/visit.js). */
+    private void Go()
+    {
+        leaving = true;
+        Nav.NavigateTo($"/visit/{Id}?t={Uri.EscapeDataString(token)}", forceLoad: true);
+    }
+
+    public ValueTask DisposeAsync()
+    {
+        stop.Cancel();
+        return ValueTask.CompletedTask;
+    }
+}

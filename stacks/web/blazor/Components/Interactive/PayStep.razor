@@ -1,0 +1,34 @@
+@* The payment step of an unpaid booking (paid sessions, marketplace): what it costs, "Pay {amount}", the test-payment
+   notice (no Stripe key: nothing is charged and the booking is paid at once), and errors. With Stripe the waiting room
+   sends the guest to Stripe Checkout, which sends them back with ?checkout=1. *@
+<section class="pay-step" aria-label="@PayCopy.Str("title")" data-pay-step>
+    <div class="pay-head">
+        <span class="pay-tile" aria-hidden="true">@Icons.Svg("credit-card", 22)</span>
+        <div class="pay-what"><strong>@PayCopy.Str("title")</strong><span class="muted">@string.Join(" · ", new[] { Payments?.Label, Amount }.Where(s => !string.IsNullOrEmpty(s)))</span></div>
+        <span class="badge wait">@PayCopy.Str("unpaid")</span>
+    </div>
+    <p class="muted" style="margin: 0">@PayCopy.Str("required")</p>
+    <div><button class="btn" type="button" data-pay disabled="@Busy" @onclick="OnPay">@Kit.Fill(PayCopy.Str("button"), new Dictionary<string, string> { ["amount"] = Amount })</button></div>
+    @if (Payments?.Provider == "test")
+    {
+        <p class="pay-note">@PayCopy.Str("test")</p>
+    }
+    @if (BackFromCheckout)
+    {
+        <p class="muted" style="margin: 0; font-size: 14px">@PayCopy.Str("back")</p>
+    }
+    <div aria-live="polite">@if (Redirecting){<p class="muted" style="margin: 0">@PayCopy.Str("redirect")</p>}@if (Message.Length > 0){<div class="alert error" role="alert" style="margin: 0">@Message</div>}</div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public PublicBooking Booking { get; set; } = null!;
+    [Parameter] public Payments? Payments { get; set; }
+    [Parameter] public bool BackFromCheckout { get; set; }
+    [Parameter] public bool Busy { get; set; }
+    [Parameter] public bool Redirecting { get; set; }
+    [Parameter] public string Message { get; set; } = "";
+    [Parameter] public EventCallback OnPay { get; set; }
+
+    private JsonObject PayCopy => Kit.UseCase().Obj("copy").Obj("pay") ?? new JsonObject();
+    private string Amount => Money.Format(Booking.Amount ?? Payments?.Price ?? 0, Booking.Currency ?? Payments?.Currency);
+}
