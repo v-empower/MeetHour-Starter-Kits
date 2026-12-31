@@ -1,0 +1,45 @@
+@* The guest's meeting: wwwroot/js/visit.js asks the kit API for a join token and embeds the Meet Hour meeting (or shows
+   the payment step while a paid booking is unpaid). Use cases that sell show the shop under the meeting. *@
+@page "/visit/{Id}"
+
+<PageTitle>Video call · @Kit.AppName()</PageTitle>
+
+<div class="page"><div class="wrap">
+    <div id="visit"><p class="muted">Getting your @Kit.Vars()["noun"] ready…</p></div>
+    @if (Sells)
+    {
+        <ShopPanel Compact="true" />
+    }
+</div></div>
+
+<SectionContent SectionName="scripts">
+    <KitData Value="@Data" />
+    <script src="@Assets["js/visit.js"]"></script>
+    @if (Sells)
+    {
+        <script src="@Assets["js/shop.js"]"></script>
+    }
+</SectionContent>
+
+@code {
+    [Parameter] public string Id { get; set; } = "";
+
+    private bool Sells => Kit.Products().Count > 0;
+
+    private object Data
+    {
+        get
+        {
+            var u = Kit.UseCase();
+            var paid = Kit.PaidBookings();
+            return new
+            {
+                id = Id, role = "guest", copy = u.Obj("copy").Obj("visit"), vars = Kit.Vars(), timezone = Env.Timezone,
+                // The payment step (paid bookings) for wwwroot/js/kit.js payStep().
+                pay = paid ? u.Obj("copy").Obj("pay") ?? new JsonObject() : null,
+                payments = paid ? Kit.Payments() : null,
+                icons = paid ? new { pay = Icons.Markup("credit-card", 22) } : null,
+            };
+        }
+    }
+}

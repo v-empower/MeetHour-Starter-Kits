@@ -1,0 +1,49 @@
+@* Page frame: header with the brand and links, footer with credits (no "Video meetings by Meet Hour" line for
+   white-label kits), then wwwroot/js/kit.js and the page's own scripts (the "scripts" section). *@
+@inherits LayoutComponentBase
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+    <div class="wrap">
+        <a href="/" class="brand" aria-label="@($"{AppName}, home")">
+            <span class="brand-mark">@if (Theme.StrOrNull("logo") is { Length: > 0 } logo){<img src="@logo" alt="" />}else{@Icons.Svg(Theme.Str("icon") is { Length: > 0 } icon ? icon : "video", 20)}</span>
+            <span class="brand-name">@AppName</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+            <a href="/#how" class="hide-sm">How it works</a>
+            @if (BookLink)
+            {
+                <a href="/book">@BookLabel</a>
+            }
+            <a href="/host">@UseCase.Str("hostLabel")</a>
+            <button type="button" class="icon-btn" data-theme-toggle aria-label="Use dark mode" title="Use dark mode"><span aria-hidden="true">☾</span></button>
+        </nav>
+    </div>
+</header>
+<main id="main">@Body</main>
+<footer class="footer">
+    <div class="wrap">
+        <span>© @DateTime.UtcNow.Year @AppName@(Env.Demo ? " · Demo mode" : "")</span>
+        @if (!UseCase.True("whiteLabel"))
+        {
+            <span>Video meetings by <a href="https://meethour.io" rel="noopener">Meet Hour</a> · Photo: Unsplash</span>
+        }
+        else
+        {
+            <span>Photo: Unsplash</span>
+        }
+    </div>
+</footer>
+<div id="blazor-error-ui" class="alert error" role="alert" style="display: none; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 50">
+    Something went wrong on this page. <a href="" class="reload">Reload</a>
+</div>
+<script src="@Assets["js/kit.js"]"></script>
+<SectionOutlet SectionName="scripts" />
+
+@code {
+    private JsonObject Theme => Kit.Theme();
+    private JsonObject UseCase => Kit.UseCase();
+    private string AppName => Kit.AppName();
+    private bool BookLink => UseCase.Strings("pages").Contains("book") || UseCase.Str("flow") == "queue";
+    private string BookLabel => Kit.Fill(UseCase.Str("flow") == "queue" ? UseCase.Obj("copy").Str("cta") : UseCase.Obj("copy").Obj("book").Str("title"));
+}

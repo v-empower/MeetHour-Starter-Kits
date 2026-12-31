@@ -1,0 +1,197 @@
+@* The host dashboard's Meeting settings tab: this kit's meeting look and behaviour, in Meet Hour's own terms.
+    - Toolbar buttons and colours = Conference UI Settings (sent as ui_config, merged on top of your account's settings).
+    - Pre-join page, e-mail field, video quality ... = Config Settings (sent as config when "This kit's settings" is on;
+      otherwise your account's saved Config Settings apply).
+   Saved in the kit's store (Core/Conference.cs); used from the next join on, web and mobile. *@
+@inject Conference Look
+
+<div class="layout-2">
+    <div class="list">
+        <section class="card" aria-labelledby="tb-title">
+            <h2 id="tb-title" style="font-size: 20px">Toolbar buttons</h2>
+            <p class="muted">The same buttons as Dashboard › Conference UI Settings. Sent as <code>ui_config.TOOLBAR_BUTTONS</code> with every join, on top of your account's saved settings.</p>
+            @foreach (var (name, values) in Grouped)
+            {
+                <fieldset class="chips-group">
+                    <legend>@name</legend>
+                    <div class="chips">
+                        @foreach (var v in values)
+                        {
+                            <label class="chip"><input type="checkbox" checked="@toolbar.Contains(v)" @onchange="() => Toggle(v)" /><span>@Label(v)</span></label>
+                        }
+                    </div>
+                </fieldset>
+            }
+        </section>
+        <section class="card" aria-labelledby="cfg-title">
+            <h2 id="cfg-title" style="font-size: 20px">Joining and video</h2>
+            <p class="muted">Dashboard › Config Settings.</p>
+            <div class="field" role="radiogroup" aria-label="Which Config Settings meetings use">
+                <label class="radio"><input type="radio" name="src" checked="@(configSource == "kit")" @onchange="@(() => configSource = "kit")" /> This kit's settings (below)</label>
+                <label class="radio"><input type="radio" name="src" checked="@(configSource == "account")" disabled="@(!Live)" @onchange="@(() => configSource = "account")" /> My account's Config Settings@(Live ? "" : " (with your own keys)")</label>
+            </div>
+            <fieldset style="border: 0; padding: 0; margin: 0" disabled="@(configSource != "kit")">
+                @foreach (var o in ConfigOptions)
+                {
+                    var key = o.Str("key");
+                    var id = $"c-{key}";
+                    var value = config.Get(key);
+                    switch (o.Str("kind"))
+                    {
+                        case "bool":
+                            <div class="field setting"><label class="switch"><input type="checkbox" checked="@(value?.GetValueKind() == JsonValueKind.True)" @onchange="e => SetConfig(key, JsonValue.Create(e.Value is true))" /> <span>@o.Str("label")</span></label></div>
+                            break;
+                        case "enum":
+                            <div class="field setting">
+                                <label for="@id">@o.Str("label")</label>
+                                <select id="@id" class="input" value="@JsonX.AsString(value)" @onchange="e => SetConfig(key, JsonValue.Create(e.Value as string ?? string.Empty))">
+                                    <option value="">Not set</option>
+                                    @foreach (var v in o.Strings("values"))
+                                    {
+                                        <option value="@v">@(v == "2160" ? "Ultra HD (2160p)" : v == "1080" ? "Full HD (1080p)" : $"{v}p")</option>
+                                    }
+                                </select>
+                            </div>
+                            break;
+                        default:
+                            <div class="field setting">
+                                <label for="@id">@o.Str("label")</label>
+                                <input id="@id" class="input" type="number" min="@o.Int("min", 0)" max="@o.Int("max", 100)" value="@(double.IsNaN(JsonX.Number(value)) ? 0 : JsonX.Number(value))"
+                                       @oninput="e => SetNumber(key, e.Value)" />
+                            </div>
+                            break;
+                    }
+                }
+            </fieldset>
+            <p class="muted" style="font-size: 14px" hidden="@(!(JsonX.AsString(config.Get("customResolution")) is "1080" or "2160"))">Full HD and Ultra HD need the Developer, Webinar or Enterprise plan.</p>
+        </section>
+    </div>
+    <aside class="list">
+        <section class="card" aria-labelledby="look-title">
+            <h2 id="look-title" style="font-size: 20px">Colours</h2>
+            <label class="switch"><input type="checkbox" checked="@themeColors" @onchange="e => themeColors = e.Value is true" /> <span>Use this kit's theme colours in the meeting</span></label>
+            <div class="swatches" aria-hidden="true">
+                <span style="background: @Color("primary")"></span><span style="background: @Color("dark")"></span><span style="background: @Color("accent")"></span>
+            </div>
+            <p class="muted" style="font-size: 14px">Sets <code>ACCENT1_COLOR</code>, <code>SECONDARY_COLOR</code>, <code>ACCENT2_COLOR</code> and <code>BRAND_WATERMARK_BACKGROUND</code>. Off: your account's Conference UI colours.</p>
+        </section>
+        <section class="card" aria-labelledby="pv-title">
+            <h2 id="pv-title" style="font-size: 20px">Preview</h2>
+            <div class="mini-meeting" style="--mm: @(themeColors ? Color("dark") : "#111827"); --mm-accent: @(themeColors ? Color("primary") : "#4b6790")">
+                <div class="mm-stage"><span></span><span></span></div>
+                <div class="mm-bar">
+                    @foreach (var v in toolbar.Take(14))
+                    {
+                        <span title="@Label(v)" class="@(v == "hangup" ? "end" : null)">@(Label(v)[..1])</span>
+                    }
+                    @if (toolbar.Count > 14)
+                    {
+                        <span>+@(toolbar.Count - 14)</span>
+                    }
+                </div>
+            </div>
+            <p class="muted" style="font-size: 14px; margin-top: 10px">@toolbar.Count buttons · meeting options: @(meetingOptions.Count > 0 ? string.Join(", ", meetingOptions) : "none")</p>
+        </section>
+        <div data-messages>
+            @if (problem.Length > 0)
+            {
+                <div class="alert error" role="alert">@problem</div>
+            }
+            @if (status.Length > 0)
+            {
+                <div class="alert" role="status">@status</div>
+            }
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap">
+            <button class="btn" type="button" data-action="save" @onclick="Save">Save meeting settings</button>
+            <button class="btn ghost" type="button" data-action="reset" @onclick="Reset">Use the use case's settings</button>
+        </div>
+    </aside>
+</div>
+
+@code {
+    // Groups as on the Conference UI Settings page; buttons in none of them go under "Other".
+    private static readonly (string Name, string[] Values)[] Groups =
+    [
+        ("Audio and video", ["microphone", "camera", "fodeviceselection", "noise-suppression", "select-background", "videoquality", "volume-control", "closeaudio", "hideselfview"]),
+        ("Sharing", ["desktop", "shareaudio", "sharedvideo", "office_share", "whiteboard", "livepad"]),
+        ("Taking part", ["chat", "raisehand", "reactions", "polls", "closedcaptions", "voicecommand", "feedback"]),
+        ("Hosting", ["participants-pane", "mute-everyone", "breakout-rooms", "recording", "localrecording", "livestreaming", "invite", "stats", "adddonorbox", "addclickNpledge"]),
+        ("Layout", ["tileview", "filmstrip", "horizontalstrip", "stageview", "layouts", "fullscreen", "zoomin", "zoomout", "fit-video", "pin-user", "moderator-pin", "fixed-floating", "participant-count"]),
+        ("More", ["settings", "profile", "shortcuts", "help", "embedmeeting", "download", "hangup"]),
+    ];
+
+    // The draft: what the host is choosing, saved with "Save meeting settings".
+    private List<string> toolbar = [];
+    private JsonObject config = new();
+    private bool themeColors;
+    private string configSource = "kit";
+    private List<string> meetingOptions = [];
+    private string status = "";
+    private string problem = "";
+
+    private JsonObject Catalog => Kit.Catalog.Obj("conference") ?? new JsonObject();
+    private Dictionary<string, string> Labels => (Catalog.Arr("toolbar") ?? []).OfType<JsonObject>().ToDictionary(t => t.Str("value"), t => t.Str("label"));
+    private IEnumerable<JsonObject> ConfigOptions => (Catalog.Arr("configOptions") ?? []).OfType<JsonObject>();
+    private bool Live => !Env.Demo;
+    private string Label(string value) => Labels.TryGetValue(value, out var l) && l.Length > 0 ? l : value;
+    private string Color(string key) => ThemeTokens.Safe(Kit.Theme().Obj("colors").Str(key));
+
+    private IEnumerable<(string Name, List<string> Values)> Grouped
+    {
+        get
+        {
+            var known = Labels.Keys.ToList();
+            var placed = Groups.SelectMany(g => g.Values).ToHashSet();
+            return Groups.Select(g => (g.Name, g.Values.Where(known.Contains).ToList()))
+                .Append(("Other", known.Where(v => !placed.Contains(v)).ToList()))
+                .Where(g => g.Item2.Count > 0);
+        }
+    }
+
+    protected override void OnInitialized() => Use(Look.Settings());
+
+    private void Use(ConferenceSettings s)
+    {
+        toolbar = [.. s.Toolbar];
+        config = s.Config.Clone();
+        themeColors = s.ThemeColors;
+        configSource = s.ConfigSource;
+        meetingOptions = [.. s.MeetingOptions];
+    }
+
+    private void Toggle(string value)
+    {
+        if (!toolbar.Remove(value)) toolbar.Add(value);
+    }
+
+    private void SetConfig(string key, JsonNode value) => config[key] = value;
+
+    private void SetNumber(string key, object? value) =>
+        config[key] = double.TryParse(value as string, System.Globalization.CultureInfo.InvariantCulture, out var n) ? n : 0;
+
+    private void Save()
+    {
+        problem = "";
+        try
+        {
+            Use(Look.SaveHostChoice(new JsonObject
+            {
+                ["toolbar"] = new JsonArray(toolbar.Select(t => (JsonNode)t).ToArray()), ["config"] = config.Clone(),
+                ["themeColors"] = themeColors, ["configSource"] = configSource,
+            }));
+            status = "Saved. Meetings joined from now on use these settings.";
+        }
+        catch (Exception e)
+        {
+            problem = e.Message;
+        }
+    }
+
+    private void Reset()
+    {
+        problem = "";
+        Use(Look.ResetHostChoice());
+        status = "Back to the use case's settings.";
+    }
+}

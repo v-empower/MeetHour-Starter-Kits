@@ -1,0 +1,399 @@
+@* Host dashboard (interactive server component; Pages/Host.razor shows it to a signed-in host only): who is waiting
+   and Admit, Start a session as host (moderator), new sessions (classes, webinars), Meeting settings, and webhooks,
+   contacts and recordings from Meet Hour. Use case features: paid / unpaid bookings, the Orders tab (use cases that
+   sell), Observe silently (quality review), the plan badge (use cases that need the Meet Hour Webinar plan in live
+   mode) and "Scheduled on Meet Hour" (live mode). The overview is read again every 5 seconds. *@
+@implements IAsyncDisposable
+@inject KitService Service
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+@inject SelfAddress Self
+
+<div class="page-head">
+    <div>
+        <h1>@Title</h1>
+        <p class="muted" style="margin: 6px 0 0">@(overview.Mode == "demo" ? "Demo mode: sample data and 10-minute test meetings." : "Live: meetings on your Meet Hour account.")</p>
+        @if (PlanBadge is { Length: > 0 } badge)
+        {
+            <p style="margin: 8px 0 0"><span class="badge plan" data-plan="@Plan">@badge</span></p>
+        }
+    </div>
+    <form method="post" action="/host/logout" style="margin: 0"><button class="btn ghost small" type="submit">Sign out</button></form>
+</div>
+<div data-alerts>
+    @if (error.Length > 0)
+    {
+        <div class="alert error" role="alert">@error</div>
+    }
+    @if (note.Length > 0)
+    {
+        <div class="alert" role="status">@note</div>
+    }
+</div>
+<div class="tabs" role="tablist">
+    @foreach (var (key, label) in Tabs)
+    {
+        <button type="button" role="tab" aria-selected="@(tab == key ? "true" : "false")" data-tab="@key" @onclick="() => SelectTab(key)">@label</button>
+    }
+</div>
+<div data-panel>
+    @switch (tab)
+    {
+        case "settings":
+            <HostSettings />
+            break;
+        case "orders":
+            <section class="card">
+                <h2 style="font-size: 20px">@F(ShopCopy.StrOrNull("orders") ?? "Orders")</h2>
+                <p class="muted">The latest 20. Buyers pay on the home and meeting pages@if (Kit.Payments()?.Provider == "stripe"){<text> with Stripe Checkout.</text>}else{<text>: test payments, nothing is charged (set </text><code>STRIPE_SECRET_KEY</code><text> for real ones).</text>}</p>
+                @if (overview.Orders.Count == 0)
+                {
+                    <p class="muted">@F(ShopCopy.StrOrNull("empty") ?? "No orders yet.")</p>
+                }
+                else
+                {
+                    <div class="list">
+                        @foreach (var o in overview.Orders)
+                        {
+                            <div class="row">
+                                <span class="who"><strong>@o.BuyerName</strong><span class="muted">@($"{o.ProductName} × {o.Quantity} · {o.BuyerEmail}")</span></span>
+                                <span style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+                                    <strong>@Money.Format(o.Amount, o.Currency)</strong>
+                                    <span class="@(o.Status == "paid" ? "badge live" : "badge wait")">@(o.Status == "paid" ? PayCopy.StrOrNull("paid") ?? "Paid" : PayCopy.StrOrNull("unpaid") ?? "Not paid yet")</span>
+                                    <span class="muted" style="font-size: 14px">@Time(o.CreatedAt)</span>
+                                </span>
+                            </div>
+                        }
+                    </div>
+                }
+            </section>
+            break;
+        case "webhooks":
+            <section class="card">
+                <div class="cta-row">
+                    <h2 style="font-size: 20px; margin: 0">Webhook events</h2>
+                    <button class="btn small" type="button" @onclick="TestWebhook">Send a test webhook</button>
+                </div>
+                <p class="muted" style="margin-top: 10px">Point Meet Hour (Developers › Webhooks) at <code>/api/webhooks/meethour</code> on your public URL. Each event's signature is checked with <code>MEETHOUR_WEBHOOK_SECRET</code>.</p>
+                @if (overview.Events.Count == 0)
+                {
+                    <p class="muted">No events yet.</p>
+                }
+                else
+                {
+                    <div class="list">
+                        @foreach (var ev in overview.Events)
+                        {
+                            <div class="row">
+                                <span class="who"><strong class="mono">@ev.Type</strong><span class="muted">@(ev.MeetingId.Length > 0 ? ev.MeetingId : "—")</span></span>
+                                <span class="muted">@Time(ev.ReceivedAt)</span>
+                            </div>
+                        }
+                    </div>
+                }
+            </section>
+            break;
+        case "contacts":
+        case "recordings":
+            <section class="card">
+                <h2 style="font-size: 20px">@(tab == "contacts" ? "Contacts" : "Recordings")</h2>
+                @if (rows is null)
+                {
+                    <p class="muted">Loading…</p>
+                }
+                else if (rows.Count == 0)
+                {
+                    <p class="muted">@(tab == "contacts" ? "No contacts yet." : Env.Demo ? "Recordings of your meetings show here when you use your own account (recording is on Pro plans and up)." : "No recordings yet.")</p>
+                }
+                else
+                {
+                    <div class="list">
+                        @foreach (var row in rows)
+                        {
+                            <div class="row">
+                                <span class="who"><strong>@row.Name</strong><span class="muted">@row.Detail</span></span>
+                                @if (row.Duration.Length > 0)
+                                {
+                                    <span class="muted">@row.Duration</span>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+            </section>
+            break;
+        default:
+            <div class="layout-2">
+                <div class="list">
+                    @if (Admit || overview.Waiting.Count > 0)
+                    {
+                        <section class="card" aria-labelledby="waiting-title">
+                            <h2 id="waiting-title" style="font-size: 20px">@F(HostCopy.Str("waiting")) <span class="badge wait">@overview.Waiting.Count</span></h2>
+                            @if (overview.Waiting.Count == 0)
+                            {
+                                <p class="muted">Nobody is waiting.</p>
+                            }
+                            else
+                            {
+                                <div class="list">
+                                    @foreach (var w in overview.Waiting)
+                                    {
+                                        <div class="row">
+                                            <span class="who"><strong>@w.Booking.Name</strong><span class="muted">@($"{w.Session.Title} · {Time(w.Session.StartsAt)}")</span></span>
+                                            <span style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+                                                <PaymentBadges Bookings="new[] { w.Booking }" />
+                                                <button class="btn small" type="button" data-admit="@w.Booking.Id" @onclick="() => AdmitGuest(w.Booking.Id)">@F(HostCopy.Str("admit"))</button>
+                                                <button class="btn ghost small" type="button" @onclick="() => Start(w.Session.Id)">@F(HostCopy.Str("join"))</button>
+                                                @if (ObserverCopy is { } o)
+                                                {
+                                                    <button class="btn ghost small" type="button" data-observe="@w.Session.Id" @onclick="() => ObserveSession(w.Session.Id)">@o.Str("button")</button>
+                                                }
+                                            </span>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        </section>
+                    }
+                    <section class="card" aria-labelledby="upcoming-title">
+                        <h2 id="upcoming-title" style="font-size: 20px">@F(HostCopy.Str("upcoming"))</h2>
+                        @if (ObserverCopy is { } observer)
+                        {
+                            <p class="muted" style="margin-top: -4px; font-size: 14px">@($"{observer.Str("button")}: {observer.Str("hint")}")</p>
+                        }
+                        @if (overview.Upcoming.Count == 0)
+                        {
+                            <p class="muted">@F(HostCopy.Str("empty"))</p>
+                        }
+                        else
+                        {
+                            <div class="list">
+                                @foreach (var u in overview.Upcoming)
+                                {
+                                    <div class="row">
+                                        <span class="who"><strong>@u.Session.Title</strong><span class="muted">@($"{Time(u.Session.StartsAt)} · {u.Session.DurationMin} min · {(u.Bookings.Count > 0 ? string.Join(", ", u.Bookings.Select(b => b.Name)) : $"No {GuestLabel.ToLowerInvariant()}s yet")}")</span></span>
+                                        <span style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+                                            @if (u.Session.Status == "live")
+                                            {
+                                                <span class="badge live">Live</span>
+                                            }
+                                            @if (overview.Mode == "live" && u.Session.HasMeeting)
+                                            {
+                                                <span class="badge" data-scheduled>@F(ScheduledLabel)</span>
+                                            }
+                                            <PaymentBadges Bookings="u.Bookings" />
+                                            <button class="btn small" type="button" @onclick="() => Start(u.Session.Id)">@F(HostCopy.Str("join"))</button>
+                                            @if (ObserverCopy is { } o)
+                                            {
+                                                <button class="btn ghost small" type="button" data-observe="@u.Session.Id" @onclick="() => ObserveSession(u.Session.Id)">@o.Str("button")</button>
+                                            }
+                                        </span>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </section>
+                </div>
+                @if (Kit.SessionKind() is "group" or "webinar")
+                {
+                    <form class="card" aria-labelledby="add-title" @onsubmit="AddSession">
+                        <h2 id="add-title" style="font-size: 20px">New @Noun</h2>
+                        <div class="field"><label for="title">Title</label><input class="input" id="title" name="title" required maxlength="120" @bind="newTitle" /></div>
+                        <div class="field"><label for="startsAt">Starts (@Env.Timezone)</label><input class="input" id="startsAt" name="startsAt" type="datetime-local" required value="@newStartsAt" @onchange="e => newStartsAt = e.Value as string ?? string.Empty" /></div>
+                        <div class="field"><label for="durationMin">Length (minutes)</label><input class="input" id="durationMin" name="durationMin" type="number" min="5" max="480" @bind="newDuration" /></div>
+                        <div class="field"><label for="capacity">Seats</label><input class="input" id="capacity" name="capacity" type="number" min="1" @bind="newCapacity" /></div>
+                        <button class="btn" type="submit">Add @Noun</button>
+                    </form>
+                }
+                else
+                {
+                    <aside class="card">
+                        <h2 style="font-size: 20px">Share your booking page</h2>
+                        <p class="muted">@($"{GuestLabel}s book on ")<a href="/book">/book</a>@($". You see them here as soon as they book{(Admit ? " or check in" : "")}.")</p>
+                    </aside>
+                }
+            </div>
+            break;
+    }
+</div>
+
+@code {
+    /** The tab to open (?tab=), else "today". */
+    [Parameter] public string? Tab { get; set; }
+
+    private Overview overview = null!;
+    private string tab = "today";
+    private string error = "";
+    private string note = "";
+    private List<ListRow>? rows;
+    private string newTitle = "";
+    private string newStartsAt = "";
+    private string newDuration = "";
+    private string newCapacity = "";
+    private readonly CancellationTokenSource stop = new();
+
+    private sealed record ListRow(string Name, string Detail, string Duration);
+
+    private JsonObject UseCase => Kit.UseCase();
+    private JsonObject Copy => UseCase.Obj("copy") ?? new JsonObject();
+    private JsonObject HostCopy => Copy.Obj("host") ?? new JsonObject();
+    private JsonObject PayCopy => Copy.Obj("pay") ?? new JsonObject();
+    private JsonObject ShopCopy => Copy.Obj("shop") ?? new JsonObject();
+    /** Observe silently (use cases with observer: true). */
+    private JsonObject? ObserverCopy => UseCase.True("observer") ? Copy.Obj("observer") ?? new JsonObject() : null;
+    private bool Admit => UseCase.True("admit");
+    private string GuestLabel => UseCase.Str("guestLabel");
+    private string Noun => Kit.Vars()["noun"];
+    private string Title => Kit.Fill(HostCopy.Str("title"));
+    private string Plan => UseCase.Str("plan") is { Length: > 0 } p ? p : "developer";
+    private string? PlanBadge => Plan == "webinar" ? Copy.Obj("plan").StrOrNull("webinar") : null;
+    private string ScheduledLabel => Copy.Obj("demo").StrOrNull("scheduled") ?? "Scheduled on Meet Hour";
+
+    private IEnumerable<(string Key, string Label)> Tabs
+    {
+        get
+        {
+            yield return ("today", F(HostCopy.Str("upcoming")));
+            yield return ("settings", "Meeting settings");
+            if (Kit.Products().Count > 0) yield return ("orders", F(ShopCopy.StrOrNull("orders") ?? "Orders"));
+            yield return ("webhooks", "Webhooks");
+            yield return ("contacts", "Contacts");
+            yield return ("recordings", "Recordings");
+        }
+    }
+
+    private string F(string text) => Kit.Fill(text);
+
+    private string Time(string iso) => KitTime.Display(iso, Env.Zone);
+
+    protected override async Task OnInitializedAsync()
+    {
+        overview = Service.Overview();
+        tab = Tabs.Any(t => t.Key == Tab) ? Tab! : "today";
+        if (tab is "contacts" or "recordings") await LoadRows();
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender && RendererInfo.IsInteractive) _ = Poll();
+    }
+
+    private async Task Poll()
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(5));
+        try
+        {
+            while (await timer.WaitForNextTickAsync(stop.Token))
+            {
+                await InvokeAsync(() =>
+                {
+                    Load();
+                    StateHasChanged();
+                });
+            }
+        }
+        catch (OperationCanceledException) { }
+    }
+
+    private void Load()
+    {
+        try
+        {
+            overview = Service.Overview();
+        }
+        catch (Exception e)
+        {
+            error = Message(e);
+        }
+    }
+
+    /** Run a host action, then read the overview again; a failure shows its message. */
+    private async Task Act(Func<Task> action)
+    {
+        error = "";
+        try
+        {
+            await action();
+            Load();
+        }
+        catch (Exception e) when (e is KitError or MeetHourError or StripeError)
+        {
+            error = Message(e);
+        }
+    }
+
+    private string Message(Exception e) => e switch
+    {
+        MeetHourError m when m.PlanMissing && !Env.Demo => $"This needs the Meet Hour {char.ToUpperInvariant(Plan[0])}{Plan[1..]} plan.",
+        KitError or MeetHourError or StripeError => e.Message,
+        _ => "Something went wrong. Please try again.",
+    };
+
+    private async Task SelectTab(string key)
+    {
+        tab = key;
+        // The address follows the tab (?tab=orders ...), so a reload opens the same tab.
+        await JS.InvokeVoidAsync("history.replaceState", null, "", key == "today" ? "/host" : $"/host?tab={key}");
+        if (key is "contacts" or "recordings") await LoadRows();
+    }
+
+    private async Task LoadRows()
+    {
+        rows = null;
+        try
+        {
+            rows = tab == "contacts"
+                ? (await Service.HostContacts()).Contacts.Select(c => new ListRow(c.Name, c.Email, "")).ToList()
+                : (await Service.HostRecordings()).Recordings.Select(r => new ListRow(r.Name, r.Date, r.Duration)).ToList();
+        }
+        catch (Exception e) when (e is KitError or MeetHourError)
+        {
+            rows = [];
+            error = Message(e);
+        }
+    }
+
+    private Task AdmitGuest(string bookingId) => Act(() => { Service.Admit(bookingId); return Task.CompletedTask; });
+
+    /** The host's meeting page (a full page load: it embeds the meeting with wwwroot/js/visit.js). */
+    private void Start(string sessionId) => Nav.NavigateTo($"/host/session/{sessionId}", forceLoad: true);
+
+    private void ObserveSession(string sessionId) => Nav.NavigateTo($"/host/session/{sessionId}/observe", forceLoad: true);
+
+    private Task TestWebhook() => Act(async () =>
+    {
+        note = "";
+        await Service.WebhookTest(Self.Url("/api/webhooks/meethour"));
+        note = "Test webhook received and its signature checked.";
+    });
+
+    /** A class or webinar at a time in the kit's time zone (KIT_TIMEZONE). */
+    private Task AddSession() => Act(async () =>
+    {
+        var startsAt = DateTime.TryParse(newStartsAt, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var local)
+            ? KitTime.Iso(KitTime.Zoned(DateOnly.FromDateTime(local), local.Hour, local.Minute, Env.Zone)) : "";
+        var session = UseCase.Obj("session");
+        await Service.CreateSession(new JsonObject
+        {
+            ["title"] = newTitle, ["startsAt"] = startsAt,
+            ["durationMin"] = int.TryParse(newDuration, out var d) ? d : session.Int("durationMin"),
+            ["capacity"] = int.TryParse(newCapacity, out var c) ? c : session.Int("capacity"),
+        });
+        newTitle = newStartsAt = "";
+        newDuration = session.Int("durationMin").ToString(System.Globalization.CultureInfo.InvariantCulture);
+        newCapacity = session.Int("capacity").ToString(System.Globalization.CultureInfo.InvariantCulture);
+    });
+
+    protected override void OnParametersSet()
+    {
+        var session = UseCase.Obj("session");
+        if (newDuration.Length == 0) newDuration = session.Int("durationMin").ToString(System.Globalization.CultureInfo.InvariantCulture);
+        if (newCapacity.Length == 0) newCapacity = session.Int("capacity").ToString(System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    public ValueTask DisposeAsync()
+    {
+        stop.Cancel();
+        return ValueTask.CompletedTask;
+    }
+}

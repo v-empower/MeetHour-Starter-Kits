@@ -1,0 +1,11 @@
+@* A page's data for its script, as <script type="application/json" id="kit-data"> (wwwroot/js/kit.js reads it with
+   Kit.data()). The JSON escapes <, >, & and quotes, so it is safe inside the script element. *@
+<script type="application/json" id="@Id">@((MarkupString)JsonSerializer.Serialize(Value, Options))</script>
+
+@code {
+    private static readonly JsonSerializerOptions Options = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
+
+    [Parameter, EditorRequired] public object? Value { get; set; }
+
+    [Parameter] public string Id { get; set; } = "kit-data";
+}
