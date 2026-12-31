@@ -1,0 +1,22 @@
+/vendor/
+/node_modules/
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+/.phpunit.cache
+/database/data/*.sqlite*
+/storage/*.key
+/storage/pail
+/public/hot
+/public/build
+/public/storage
+/.idea
+/.vscode
+.DS_Store
+Thumbs.db
+*.log
+# Written into the stack by scripts/create-kit.mjs --in-place (each kit gets its own copy)
+/kit/
+/kit.config.json
+/public/themes/

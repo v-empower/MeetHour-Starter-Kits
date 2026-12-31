@@ -1,0 +1,21 @@
+{
+  "name": "meethour-starter-kit-laravel-inertia",
+  "private": true,
+  "type": "module",
+  "description": "The kit's Vue 3 pages (Inertia), built by Vite into public/build.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@inertiajs/vue3": "^3.12.0",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vue/test-utils": "^2.6.0",
+    "happy-dom": "^21.0.4",
+    "laravel-vite-plugin": "^3.2.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.48"
+  }
+}
