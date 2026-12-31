@@ -5,7 +5,7 @@
   "label": "Remix",
   "language": "TypeScript",
   "version": "React Router 7",
-  "status": "building",
+  "status": "available",
   "port": 3000,
   "kitDir": "kit",
   "photos": "public/themes",
