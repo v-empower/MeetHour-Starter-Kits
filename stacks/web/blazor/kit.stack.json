@@ -5,7 +5,7 @@
   "label": "Blazor (.NET)",
   "language": "C#",
   "version": "10",
-  "status": "building",
+  "status": "available",
   "port": 5090,
   "kitDir": "kit",
   "photos": "wwwroot/themes",

@@ -1,0 +1,86 @@
+{
+  "stack": "blazor",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "4ce995b",
+      "tree": "ecedb9af17c4a753",
+      "dirty": false,
+      "date": "2026-12-31T15:27:21.259Z"
+    },
+    "useCases": {
+      "value": {
+        "telehealth": true,
+        "booking": true,
+        "classroom": true,
+        "webinar": true,
+        "support": true,
+        "interviews": true,
+        "paid-sessions": true,
+        "sales-demos": true,
+        "town-hall": true,
+        "virtual-tours": true,
+        "field-help": true,
+        "live-shopping": true,
+        "marketplace": true,
+        "citizen-services": true,
+        "team-meetings": true,
+        "fundraising": true,
+        "white-label": true,
+        "quality-review": true
+      },
+      "commit": "4ce995b",
+      "tree": "ecedb9af17c4a753",
+      "dirty": false,
+      "date": "2026-12-31T15:29:16.308Z"
+    },
+    "themes": {
+      "value": {
+        "education": true,
+        "elearning": true,
+        "hospital": true,
+        "clinic": true,
+        "dental": true,
+        "therapy": true,
+        "yoga": true,
+        "fitness": true,
+        "corporate": true,
+        "coaching": true,
+        "legal": true,
+        "nonprofit": true,
+        "faith": true,
+        "events": true,
+        "restaurant": true,
+        "realestate": true,
+        "salon": true,
+        "travel": true,
+        "petcare": true,
+        "music": true,
+        "kids": true,
+        "tech": true,
+        "my-brand": true
+      },
+      "commit": "4ce995b",
+      "tree": "ecedb9af17c4a753",
+      "dirty": false,
+      "date": "2026-12-31T15:32:22.550Z"
+    },
+    "overflow": {
+      "value": 0,
+      "commit": "4ce995b",
+      "tree": "ecedb9af17c4a753",
+      "dirty": false,
+      "date": "2026-12-31T15:48:49.716Z",
+      "note": "TOTAL 0 at 390/768/1024/1280/1440/1920, light and dark, on a kit made by create-kit (docker compose up, demo token stand-in): /, /book, waiting room, visit (meeting embed), /host and /host?tab=orders signed in, and /host/session/{id}/observe for quality-review; use cases telehealth, classroom, webinar, support, paid-sessions, live-shopping, fundraising, quality-review"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "4ce995b",
+      "tree": "ecedb9af17c4a753",
+      "dirty": false,
+      "date": "2026-12-31T15:48:49.861Z",
+      "note": "Looked at paid-sessions, live-shopping and quality-review at 390 and 1280, light and dark: home with hero and shop, booking timetable, waiting room with the payment step and demo note, meeting page with the embed and the compact shop, host dashboard with paid badges, plan badge, Orders tab and Meeting settings, Observe silently page; clinic theme colours match, nothing cut off, dark mode readable"
+    }
+  },
+  "kind": "web"
+}
