@@ -1,0 +1,29 @@
+{
+  "stack": "tauri",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "a1a82f8",
+      "tree": "76250eb51ee41293",
+      "dirty": false,
+      "date": "2026-12-31T21:36:03.030Z"
+    },
+    "matrixTests": {
+      "value": true,
+      "commit": "a1a82f8",
+      "tree": "76250eb51ee41293",
+      "dirty": false,
+      "date": "2026-12-31T21:39:21.992Z",
+      "note": "stacks/desktop/tauri/test/matrix.test.ts: 22 themes + My brand x 18 use cases (414 cells), light and dark: screen models and theme contrast, and every screen drawn in a DOM against a kit server built from the catalog (booking by flow, pay, buy, meeting External API arguments, host dashboard, Observe silently, credit line); 554 Vitest tests passed in ci on a1a82f8"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "492c4ff",
+      "tree": "76250eb51ee41293",
+      "dirty": false,
+      "date": "2026-12-31T22:02:02.793Z",
+      "note": "Looked at the real app window (WKWebView snapshots) of a generated kit (clinic, telehealth; nextjs web part on :4030, demo stand-in tokens) with KIT_USE_CASE/KIT_THEME switched, light and dark: telehealth (clinic) book a slot, waiting room, host admits, meeting opens; support (tech) queue, admit, meeting; classroom (education) and webinar (events) timetable, join, meeting, Webinar plan badge; paid-sessions (yoga) unpaid, test payment, paid, join, meeting; live-shopping (salon) buy, order paid, host orders; quality-review (corporate) Observe silently with the demo notice; white-label (realestate) no credit line. Theme photos, colours and dark mode readable; meeting frame from https://meethour.io, nothing blocked by the CSP. Prejoin not recorded (stand-in tokens)."
+    }
+  },
+  "kind": "desktop"
+}

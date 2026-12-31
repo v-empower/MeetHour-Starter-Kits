@@ -1,0 +1,37 @@
+{
+  "name": "meethour-starter-kit-tauri",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Meet Hour starter kit: the desktop app (Tauri 2). Home, booking, waiting room, payment step, shop, host dashboard and the Meet Hour meeting in the app window, on the kit's web backend (kit API 1.1).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 1420 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "kit-conf": "node scripts/kit-conf.mjs",
+    "tauri": "tauri",
+    "app": "node scripts/kit-conf.mjs && tauri dev --config src-tauri/tauri.kit.conf.json",
+    "dist": "node scripts/kit-conf.mjs && tauri build --bundles app --config src-tauri/tauri.kit.conf.json",
+    "test": "vitest run",
+    "test:rust": "cargo test --manifest-path src-tauri/Cargo.toml",
+    "e2e:build": "tauri build --debug --no-bundle --features e2e",
+    "e2e": "playwright test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "~2.13.0",
+    "feather-icons": "^4.29.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tauri-apps/cli": "~2.13.1",
+    "@types/node": "^24.10.1",
+    "happy-dom": "^21.0.4",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}
