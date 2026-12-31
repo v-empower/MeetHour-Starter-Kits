@@ -1,0 +1,10 @@
+{% extends 'kit/layout.html' %}{% load kit_tags %}
+{# The guest's meeting: public/js/visit.js asks the kit API for a join token and embeds the Meet Hour meeting. #}
+{% block content %}
+    <div class="page"><div class="wrap">
+        <div id="visit"><p class="muted">Getting your {{ noun }} ready…</p></div>
+    </div></div>
+{% endblock %}
+{% block scripts %}
+    <script src="{% asset 'js/visit.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,12 @@
+# Meet Hour starter kit: Django web app + kit API (Python 3.10-3.13).
+Django>=5.2,<5.3
+# Serves public/ (kit.css, the page scripts, the theme photos) from the app itself.
+whitenoise>=6.9,<7
+# The production server in the Docker image.
+gunicorn>=23,<28
+# HTTPS calls to the Meet Hour REST API and Stripe Checkout.
+requests>=2.32,<3
+# The Meet Hour Python SDK (access token, webhook signature check): https://github.com/v-empower/MeetHour-Python-SDK
+pymeethour==1.0.2
+# Time zone data where the system has none (Windows, slim images).
+tzdata>=2024.1
