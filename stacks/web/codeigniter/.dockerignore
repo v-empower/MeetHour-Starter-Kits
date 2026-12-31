@@ -1,0 +1,16 @@
+vendor
+tests
+phpunit.dist.xml
+.phpunit.result.cache
+build
+.env
+.env.*
+writable/data/*.sqlite*
+writable/logs/*.log
+writable/cache/*
+!writable/cache/index.html
+writable/session/ci_session*
+writable/debugbar/*.json
+.git
+.idea
+.vscode

@@ -1,0 +1,50 @@
+{
+  "$comment": "Stack descriptor read by scripts/create-kit.mjs, scripts/package-release.mjs and scripts/stack.mjs (CI). See stacks/README.md.",
+  "id": "codeigniter",
+  "kind": "web",
+  "label": "CodeIgniter",
+  "language": "PHP",
+  "version": "4.7",
+  "status": "building",
+  "port": 8080,
+  "kitDir": "kit",
+  "photos": "public/themes",
+  "sdk": "Meet Hour External API script (embed) + Meet Hour REST API and Stripe Checkout over HTTPS with CodeIgniter's CURLRequest (server)",
+  "embed": "the Meet Hour External API script (`external_api.min.js`)",
+  "run": [
+    "cd web",
+    "composer install",
+    "php spark migrate",
+    "php spark serve --port 8080"
+  ],
+  "test": [
+    "cd web && composer install && vendor/bin/phpunit"
+  ],
+  "client": "web/app/Libraries/MeetHour.php",
+  "store": "SQLite (`web/writable/data/kit.sqlite`) through CodeIgniter's database layer (SQLite3 driver, tables from `app/Database/Migrations`)",
+  "compose": {
+    "volumes": [
+      "kit-data:/app/writable/data"
+    ]
+  },
+  "dev": {
+    "start": "php spark migrate --no-header >/dev/null && php spark serve --port {port}"
+  },
+  "ci": {
+    "image": "php:8.3-cli-alpine",
+    "setup": [
+      "apk add --no-cache git unzip icu-dev",
+      "docker-php-ext-install intl >/dev/null",
+      "curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer"
+    ],
+    "steps": [
+      "find app public tests -name '*.php' -exec php -l {} + >/dev/null",
+      "composer install --no-interaction --prefer-dist --no-progress",
+      "vendor/bin/phpunit"
+    ]
+  },
+  "limits": [
+    "CodeIgniter needs PHP's intl extension, which the official PHP Docker images do not include: the Dockerfile builds it (the first docker compose build takes a few minutes), and running without Docker needs a PHP with intl, sqlite3, curl and mbstring.",
+    "PHP's built-in server runs the app (the router script `php spark serve` uses, 4 workers in Docker). It is fine for a kit and small sites; for heavy traffic serve the same `public/` folder with nginx + PHP-FPM or Apache (`public/.htaccess` is included)."
+  ]
+}
