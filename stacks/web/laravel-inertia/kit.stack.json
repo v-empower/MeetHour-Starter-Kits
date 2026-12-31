@@ -1,0 +1,50 @@
+{
+  "id": "laravel-inertia",
+  "kind": "web",
+  "label": "Laravel + Inertia (Vue)",
+  "language": "PHP + JavaScript",
+  "version": "12",
+  "status": "building",
+  "port": 8000,
+  "kitDir": "kit",
+  "photos": "public/themes",
+  "sdk": "Meet Hour External API script (embed, from Vue pages) + Meet Hour REST API and Stripe Checkout over HTTPS (server)",
+  "embed": "the Meet Hour External API script (`external_api.min.js`) in a Vue component (`resources/js/components/MeetHourMeeting.vue`)",
+  "run": [
+    "cd web",
+    "composer install",
+    "npm install",
+    "npm run build",
+    "php artisan kit:setup",
+    "php artisan serve"
+  ],
+  "test": [
+    "cd web && php artisan test && npm test"
+  ],
+  "client": "web/app/Support/MeetHour.php",
+  "store": "SQLite (`web/database/data/kit.sqlite`)",
+  "compose": {
+    "volumes": [
+      "kit-data:/app/database/data"
+    ]
+  },
+  "dev": {
+    "start": "npm run build >/dev/null && php artisan kit:setup >/dev/null && php artisan serve --port={port}"
+  },
+  "ci": {
+    "image": "php:8.3-cli-alpine",
+    "setup": [
+      "apk add --no-cache git unzip sqlite nodejs npm",
+      "curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer"
+    ],
+    "steps": [
+      "composer install --no-interaction --prefer-dist",
+      "npm ci --no-audit --no-fund",
+      "npm test",
+      "npm run build",
+      "php artisan kit:setup",
+      "php artisan test"
+    ]
+  },
+  "limits": []
+}
