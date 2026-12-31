@@ -1,0 +1,86 @@
+{
+  "stack": "laravel",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "654e257",
+      "tree": "12660fb43ac1ec75",
+      "dirty": false,
+      "date": "2026-12-31T06:29:18.213Z"
+    },
+    "useCases": {
+      "value": {
+        "telehealth": true,
+        "booking": true,
+        "classroom": true,
+        "webinar": true,
+        "support": true,
+        "interviews": true,
+        "paid-sessions": true,
+        "sales-demos": true,
+        "town-hall": true,
+        "virtual-tours": true,
+        "field-help": true,
+        "live-shopping": true,
+        "marketplace": true,
+        "citizen-services": true,
+        "team-meetings": true,
+        "fundraising": true,
+        "white-label": true,
+        "quality-review": true
+      },
+      "commit": "654e257",
+      "tree": "12660fb43ac1ec75",
+      "dirty": false,
+      "date": "2026-12-31T06:51:22.191Z"
+    },
+    "themes": {
+      "value": {
+        "education": true,
+        "elearning": true,
+        "hospital": true,
+        "clinic": true,
+        "dental": true,
+        "therapy": true,
+        "yoga": true,
+        "fitness": true,
+        "corporate": true,
+        "coaching": true,
+        "legal": true,
+        "nonprofit": true,
+        "faith": true,
+        "events": true,
+        "restaurant": true,
+        "realestate": true,
+        "salon": true,
+        "travel": true,
+        "petcare": true,
+        "music": true,
+        "kids": true,
+        "tech": true,
+        "my-brand": true
+      },
+      "commit": "654e257",
+      "tree": "12660fb43ac1ec75",
+      "dirty": false,
+      "date": "2026-12-31T07:02:13.696Z"
+    },
+    "overflow": {
+      "value": 0,
+      "commit": "654e257",
+      "tree": "12660fb43ac1ec75",
+      "dirty": false,
+      "date": "2026-12-31T10:23:46.293Z",
+      "note": "Kits generated from 654e257 (docker compose, demo stand-in): telehealth/clinic, classroom/education, webinar/events, support/tech, paid-sessions/yoga, live-shopping/salon, quality-review/corporate, fundraising/nonprofit. Pages: /, /book, /host, waiting room, meeting page (after admit); plus /host?tab=orders (live-shopping, fundraising) and /host/session/<id>/observe (quality-review). 390-1920 px, light and dark: TOTAL 0 everywhere."
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "654e257",
+      "tree": "12660fb43ac1ec75",
+      "dirty": false,
+      "date": "2026-12-31T10:23:46.371Z",
+      "note": "Looked at, 390 and 1280 px light/dark: paid-sessions waiting room and meeting page (payment step, test-payment note, demo-booking note, paid/unpaid badges on the host dashboard); live-shopping home and meeting page (shop panel, icon tiles, order status, Orders tab); quality-review host dashboard (Observe silently) and observer page (ghost view, demo-visible notice). Theme colours hold in both schemes; nothing cut off."
+    }
+  },
+  "kind": "web"
+}
