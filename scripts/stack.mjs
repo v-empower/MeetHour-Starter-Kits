@@ -44,7 +44,8 @@ if (cmd === 'list') {
       createWebPart({ theme: 'clinic', useCase: 'telehealth', web: s.id, mobile: null, out: dir });
       if (!s.ci?.image) throw new Error(`${s.id}: kit.stack.json has no ci.image`);
       const script = [...(s.ci.setup ?? []), ...s.ci.steps].join(' && ');
-      sh(`docker run --rm -v "${join(dir, 'web')}:/app" -w /app ${s.ci.image} sh -c ${JSON.stringify(script)}`);
+      // No host shell: the steps run as written inside the container ($VARS expand there, not here).
+      execFileSync('docker', ['run', '--rm', '-v', `${join(dir, 'web')}:/app`, '-w', '/app', s.ci.image, 'sh', '-c', script], { stdio: 'inherit' });
     } else {
       createMobilePart({ theme: 'clinic', useCase: 'telehealth', web: 'nextjs', mobile: s.id, out: dir });
       const steps = flag('android') ? (s.ci?.android ?? []) : (s.ci?.steps ?? []);
