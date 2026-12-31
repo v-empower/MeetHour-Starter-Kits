@@ -1,0 +1,183 @@
+import groovy.json.JsonSlurper
+
+plugins {
+    id "com.android.application"
+}
+
+// The kit's own files, written into this folder by scripts/create-kit.mjs: kit.config.json (theme,
+// use case, apiUrl / apiPort) and kit/catalog.json (the 22 themes and the use cases). The build packs both into the app
+// as assets, so mobile/kit.config.json stays the one file to edit.
+def kitConfigFile = rootProject.file("kit.config.json")
+def kitCatalogFile = rootProject.file("kit/catalog.json")
+
+def readJson = { File file -> file.isFile() ? (new JsonSlurper().parse(file) as Map) : [:] }
+def kitConfig = readJson(kitConfigFile)
+def kitTheme = {
+    def key = kitConfig.theme ?: "clinic"
+    def themes = (readJson(kitCatalogFile).themes ?: []) as List
+    def base = themes.find { it.key == key } ?: themes.find { it.key == "clinic" } ?: [:]
+    (key == "my-brand" && kitConfig.brand instanceof Map) ? base + (kitConfig.brand as Map) : base
+}()
+
+// The name on the phone: kit.config.json appName, else the "My brand" name, else the theme's name ("Clinic").
+def kitAppName = ((kitConfig.appName ?: kitTheme.name ?: "Meet Hour Kit") as String).take(30)
+// The launcher icon's background: the theme's primary colour.
+def kitIconColor = {
+    def c = kitTheme.colors instanceof Map ? kitTheme.colors.primary : null
+    (c instanceof String && c ==~ /^#[0-9a-fA-F]{6}$/) ? c : "#0f766e"
+}()
+// Release builds allow plain http:// only to the emulator host, this device and the kit.config.json apiUrl when it is an
+// http:// address (your computer on the local network). Debug builds allow any http:// server (the Settings screen can
+// point the app at another computer while you develop).
+def cleartextHosts = {
+    def apiUrl = (kitConfig.apiUrl ?: "") as String
+    def m = apiUrl.trim() =~ /(?i)^http:\/\/([^\/:?#\[\]]+)/
+    def hosts = ["10.0.2.2", "localhost", "127.0.0.1"]
+    if (m.find()) hosts << m.group(1).toLowerCase()
+    hosts.unique()
+}()
+
+/** Copies kit.config.json and kit/catalog.json into an assets folder of the build. */
+abstract class KitAssetsTask extends DefaultTask {
+    @InputFiles
+    @PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract ConfigurableFileCollection getKitFiles()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDir()
+
+    @TaskAction
+    void copyKitFiles() {
+        File out = outputDir.get().asFile
+        out.deleteDir()
+        new File(out, "kit").mkdirs()
+        List<File> files = kitFiles.files.toList()
+        File config = files.find { it.name == "kit.config.json" }
+        File catalog = files.find { it.name == "catalog.json" }
+        if (config == null || catalog == null || !config.isFile() || !catalog.isFile()) {
+            throw new GradleException("kit.config.json and kit/catalog.json are missing. In the starter kits repository run: " +
+                "node scripts/create-kit.mjs --in-place --stack android-java")
+        }
+        new File(out, "kit.config.json").bytes = config.bytes
+        new File(out, "kit/catalog.json").bytes = catalog.bytes
+    }
+}
+
+/** Writes res/xml/network_security_config.xml (release builds) with the hosts that may use plain http. */
+abstract class KitNetworkConfigTask extends DefaultTask {
+    @Input
+    abstract ListProperty<String> getHosts()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDir()
+
+    @TaskAction
+    void writeConfig() {
+        File dir = new File(outputDir.get().asFile, "xml")
+        dir.mkdirs()
+        String domains = hosts.get().collect { "        <domain includeSubdomains=\"false\">${it}</domain>" }.join("\n")
+        new File(dir, "network_security_config.xml").text = """<?xml version="1.0" encoding="utf-8"?>
+<!-- Written from kit.config.json by app/build.gradle: plain http only for local development hosts. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+${domains}
+    </domain-config>
+</network-security-config>
+"""
+    }
+}
+
+def kitAssets = tasks.register("kitAssets", KitAssetsTask) {
+    kitFiles.from(kitConfigFile, kitCatalogFile)
+    outputDir.set(layout.buildDirectory.dir("kit/assets"))
+}
+def kitNetworkConfig = tasks.register("kitNetworkConfig", KitNetworkConfigTask) {
+    hosts.set(cleartextHosts)
+    outputDir.set(layout.buildDirectory.dir("kit/res"))
+}
+
+android {
+    namespace "io.meethour.starterkit"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "io.meethour.starterkit"
+        // The Meet Hour SDK needs Android 7.0 (API 24) or newer.
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+        resValue "string", "app_name", kitAppName.replace("\\", "\\\\").replace("'", "\\'").replace("\"", "\\\"")
+        resValue "color", "ic_launcher_background", kitIconColor
+    }
+
+    buildFeatures {
+        // app_name and the icon colour above are resources made at build time.
+        resValues true
+    }
+
+    buildTypes {
+        debug {
+            manifestPlaceholders = [networkSecurityConfig: "@xml/network_security_debug"]
+        }
+        release {
+            // Sign release builds with your own key (Android Studio › Build menu: signed App Bundle / APK).
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+            manifestPlaceholders = [networkSecurityConfig: "@xml/network_security_config"]
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packaging {
+        jniLibs {
+            // React Native (inside the Meet Hour SDK) and its modules ship some native libraries more than once.
+            pickFirsts += ["**/libc++_shared.so", "**/libfbjni.so", "**/libjsc.so"]
+        }
+    }
+
+    testOptions {
+        // The screen tests (Robolectric) read the app's assets: kit.config.json and kit/catalog.json.
+        unitTests.includeAndroidResources = true
+    }
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        variant.sources.assets?.addGeneratedSourceDirectory(kitAssets, { it.outputDir })
+        variant.sources.res?.addGeneratedSourceDirectory(kitNetworkConfig, { it.outputDir })
+    }
+}
+
+dependencies {
+    // The Meet Hour Android SDK (the meeting screen), pinned to 5.0.25: the published 5.0.27 sets
+    // WebRTCModuleOptions.cameraEnumerator, which the react-native-webrtc build it depends on
+    // (124.0.7-meethour-24344445, the only one published) does not have, so opening a meeting stops with
+    // NoSuchFieldError. 5.0.25 is built for the same React Native and WebRTC and does not use that field.
+    // The pin moves up with the next SDK release.
+    implementation "go.meethour.io.react:meet-hour-sdk:5.0.25"
+
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "org.robolectric:robolectric:4.18.1"
+    testImplementation "androidx.test:core:1.7.0"
+    // org.json for the plain JVM tests (Android has its own; the JVM test runtime does not).
+    testImplementation "org.json:json:20250517"
+}
+
+// The unit tests run once, on the debug build: ./gradlew test.
+tasks.matching { it.name == "testReleaseUnitTest" }.configureEach { enabled = false }
+
+tasks.withType(Test).configureEach {
+    // Tests read the kit's catalog (kit/catalog.json) like the app does.
+    systemProperty "kit.root", rootProject.projectDir.absolutePath
+    maxHeapSize = "2g"
+    testLogging {
+        events "failed"
+        exceptionFormat = "full"
+    }
+}

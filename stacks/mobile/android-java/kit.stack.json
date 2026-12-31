@@ -1,0 +1,40 @@
+{
+  "id": "android-java",
+  "kind": "mobile",
+  "label": "Android (Java)",
+  "language": "Java",
+  "version": "17",
+  "os": "android",
+  "status": "building",
+  "kitDir": "kit",
+  "sdk": "Meet Hour Android SDK (go.meethour.io.react:meet-hour-sdk 5.0.25 from repo.meethour.io)",
+  "run": [
+    "cd mobile",
+    "./gradlew installDebug      # with an emulator running; or open mobile/ in Android Studio and press Run"
+  ],
+  "runNote": "A native Android app in Java (Android views, no extra UI library); meetings open with the Meet Hour Android SDK. It needs JDK 17 or newer (Android Studio's own is fine) and the Android SDK (Android Studio writes `mobile/local.properties`; otherwise set `ANDROID_HOME`). Start an emulator from Android Studio's Device Manager or with `emulator -avd <name>`. `mobile/kit.config.json` is packed into the app when it is built: after changing it, build again. On a phone, set the kit server's address in the app's Settings (or `apiUrl` in `mobile/kit.config.json`) to your computer's address, for example `http://192.168.1.20:3000`.",
+  "test": [
+    "cd mobile && ./gradlew test"
+  ],
+  "client": "mobile/app/src/main/java/io/meethour/starterkit/api/KitApi.java",
+  "ci": {
+    "runner": "macos",
+    "steps": [
+      "./gradlew --no-daemon test assembleDebug"
+    ],
+    "android": [
+      "./gradlew --no-daemon assembleDebug"
+    ],
+    "tools": [
+      "java"
+    ]
+  },
+  "limits": [
+    "Android only; there is no iOS app in this stack (pair the kit with an iOS stack for iPhone).",
+    "The Meet Hour Android SDK is pinned to 5.0.25: the published 5.0.27 crashes when the meeting opens (NoSuchFieldError cameraEnumerator, its WebRTC build lacks the field). The pin moves up with the next SDK release.",
+    "The meeting opens in the Meet Hour SDK's own full-screen screen (MeetHourActivity) under the kit's bar (title, Shop, Leave); the app shows its ended screen when the meeting closes.",
+    "Stripe Checkout opens in the system browser and returns to the kit's web page (Stripe's return address must be on KIT_PUBLIC_URL), so the person switches back to the app, which then asks for the booking or order again. Test payments need no browser.",
+    "Observe silently opens the meeting with the token's read-only (ghost) buttons, microphone and camera off, and invite, recording and live streaming off; the observer is hidden only with Meet Hour's Ghost mode (live mode, a plan with Ghost mode). In demo mode the observer is visible and the meeting bar says so.",
+    "Meeting settings (toolbar, colours, joining, video) and the webhook log are on the web host dashboard; the app's host screen has the sessions, admitting, starting, observing, orders, contacts, recordings and a test webhook."
+  ]
+}

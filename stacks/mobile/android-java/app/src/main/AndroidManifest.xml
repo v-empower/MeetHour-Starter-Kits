@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Video meetings (the Meet Hour SDK asks for the camera and microphone when a meeting opens). -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+    <!-- The Meet Hour SDK's own manifest sets a label and allowBackup: this app's win (tools:replace). No backup, so the
+         booking tokens and the host code kept on the device never move to another phone. Plain http only for local
+         development (app/build.gradle: debug builds any http server, release builds the hosts in kit.config.json). -->
+    <application
+        android:name=".KitApp"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:networkSecurityConfig="${networkSecurityConfig}"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Kit"
+        tools:replace="android:label,android:allowBackup">
+
+        <activity
+            android:name=".ui.HomeActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".ui.BookActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.WaitingActivity" />
+        <activity android:name=".ui.PayActivity" />
+        <activity android:name=".ui.VisitActivity" />
+        <activity android:name=".ui.EndedActivity" />
+        <activity android:name=".ui.ShopActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.HostActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.HostSessionActivity" />
+        <activity android:name=".ui.HostListActivity" />
+        <activity android:name=".ui.SettingsActivity" android:windowSoftInputMode="adjustResize" />
+
+        <!-- The meeting: the Meet Hour SDK's MeetHourActivity with the kit's bar on top (title, notice, shop, leave).
+             Same attributes as the SDK's own declaration of MeetHourActivity; its theme without the title bar. -->
+        <activity
+            android:name=".meeting.KitMeetingActivity"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize"
+            android:launchMode="singleTask"
+            android:resizeableActivity="true"
+            android:supportsPictureInPicture="true"
+            android:theme="@style/Theme.Kit.Meeting"
+            android:windowSoftInputMode="adjustResize" />
+    </application>
+</manifest>

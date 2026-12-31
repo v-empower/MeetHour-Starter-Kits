@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds: plain http to any host, so the app can reach the kit's web app on your computer while you develop
+     (the emulator host 10.0.2.2, or your computer's address set in Settings). Release builds use
+     network_security_config.xml, written from kit.config.json by app/build.gradle. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
