@@ -2427,7 +2427,7 @@
         },
         "waiting": {
           "title": "You're in the queue",
-          "text": "A {host} will pick up soon.",
+          "text": "The next free {host} will pick up soon.",
           "admitted": "Connecting you now…",
           "checkin": "I'm here",
           "tips": [
@@ -3271,7 +3271,7 @@
         },
         "waiting": {
           "title": "You're in the queue",
-          "text": "A {host} will pick up soon.",
+          "text": "The next free {host} will pick up soon.",
           "admitted": "Connecting you now…",
           "checkin": "I'm here",
           "tips": [
@@ -3724,7 +3724,7 @@
         },
         "waiting": {
           "title": "You're in the queue",
-          "text": "A {host} will pick up soon.",
+          "text": "The next free {host} will pick up soon.",
           "admitted": "Connecting you now…",
           "checkin": "I'm here",
           "tips": [
