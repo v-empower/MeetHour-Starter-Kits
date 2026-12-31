@@ -1,0 +1,119 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests;
+
+use MeetHour\StarterKit\Http\Response;
+use PHPUnit\Framework\Assert;
+
+/** An answer of the app in a test, with a few assertions. */
+final class TestResponse
+{
+    public function __construct(public readonly Response $response) {}
+
+    public function status(): int
+    {
+        return $this->response->status;
+    }
+
+    public function body(): string
+    {
+        return $this->response->body;
+    }
+
+    /** The JSON answer, or a value in it by dot path ("waiting.0.booking.id"). */
+    public function json(?string $path = null): mixed
+    {
+        $value = json_decode($this->response->body, true);
+        foreach ($path === null ? [] : explode('.', $path) as $key) {
+            if (! is_array($value) || ! array_key_exists($key, $value)) {
+                return null;
+            }
+            $value = $value[$key];
+        }
+
+        return $value;
+    }
+
+    public function has(string $path): bool
+    {
+        $value = json_decode($this->response->body, true);
+        foreach (explode('.', $path) as $key) {
+            if (! is_array($value) || ! array_key_exists($key, $value)) {
+                return false;
+            }
+            $value = $value[$key];
+        }
+
+        return true;
+    }
+
+    public function assertStatus(int $status): self
+    {
+        Assert::assertSame($status, $this->response->status, 'Body: '.mb_substr($this->response->body, 0, 600));
+
+        return $this;
+    }
+
+    public function assertOk(): self
+    {
+        return $this->assertStatus(200);
+    }
+
+    /** The JSON answer has these values (a subset). */
+    public function assertJson(array $subset): self
+    {
+        $json = $this->json();
+        foreach ($subset as $key => $value) {
+            Assert::assertSame($value, $json[$key] ?? null, "JSON $key; body: ".mb_substr($this->response->body, 0, 400));
+        }
+
+        return $this;
+    }
+
+    public function assertExactJson(array $expected): self
+    {
+        Assert::assertSame($expected, $this->json());
+
+        return $this;
+    }
+
+    public function assertPath(string $path, mixed $value): self
+    {
+        Assert::assertSame($value, $this->json($path), "JSON $path");
+
+        return $this;
+    }
+
+    public function assertSee(string $text): self
+    {
+        Assert::assertStringContainsString($text, $this->response->body);
+
+        return $this;
+    }
+
+    public function assertDontSee(string $text): self
+    {
+        Assert::assertStringNotContainsString($text, $this->response->body);
+
+        return $this;
+    }
+
+    public function header(string $name): ?string
+    {
+        return $this->response->headers[$name] ?? null;
+    }
+
+    /** A Set-Cookie line for this cookie, or null. */
+    public function cookie(string $name): ?string
+    {
+        foreach ($this->response->cookies as $line) {
+            if (str_starts_with($line, $name.'=')) {
+                return $line;
+            }
+        }
+
+        return null;
+    }
+}

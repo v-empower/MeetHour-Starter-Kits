@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<!-- WordPress Coding Standards for the plugin: vendor/bin/phpcs (vendor/bin/phpcbf fixes the layout). -->
+<ruleset name="Meet Hour starter kit (WordPress)">
+	<file>meethour-starter-kit</file>
+	<exclude-pattern>meethour-starter-kit/kit/*</exclude-pattern>
+	<exclude-pattern>meethour-starter-kit/assets/*</exclude-pattern>
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+	<arg name="colors"/>
+
+	<config name="minimum_wp_version" value="6.5"/>
+	<config name="testVersion" value="8.2-"/>
+
+	<rule ref="WordPress-Extra">
+		<!-- Classes are PSR-4 files (includes/KitService.php), loaded by includes/autoload.php. -->
+		<exclude name="WordPress.Files.FileName"/>
+		<!-- The kit's classes keep the method and property names every kit stack uses (camelCase, as in the contract). -->
+		<exclude name="WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid"/>
+		<exclude name="WordPress.NamingConventions.ValidVariableName"/>
+		<!-- Short array syntax. -->
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+		<!-- Kit errors become JSON answers ({ "error", "message" }) of the kit API, never HTML. -->
+		<exclude name="WordPress.Security.EscapeOutput.ExceptionNotEscaped"/>
+	</rule>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="meethour-starter-kit"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<!-- Templates run inside View::render(), so their variables are local to it. -->
+		<exclude-pattern>meethour-starter-kit/templates/*</exclude-pattern>
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="MeetHour\StarterKit"/>
+				<element value="meethour_starter_kit"/>
+				<element value="meethour_kit"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

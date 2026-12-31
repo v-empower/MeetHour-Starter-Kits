@@ -1,0 +1,36 @@
+# docker compose up: WordPress with the Meet Hour starter kit plugin on http://localhost:8080 (the kit's pages and
+# /api/kit/*), and MariaDB for WordPress itself. The first start installs WordPress and activates the plugin.
+services:
+  web:
+    build: ./web
+    ports: ["8080:8080"]
+    env_file: [.env]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      # Only reachable inside this compose network (the database publishes no port).
+      WORDPRESS_DB_PASSWORD: wordpress
+    volumes: [kit-data:/var/lib/meethour-kit]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: wordpress
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes: [db-data:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 120s
+      interval: 3s
+      timeout: 5s
+      retries: 60
+    restart: unless-stopped
+volumes:
+  kit-data:
+  db-data:

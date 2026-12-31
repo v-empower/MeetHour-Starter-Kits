@@ -1,0 +1,10 @@
+/vendor/
+.phpunit.result.cache
+/.phpunit.cache
+.DS_Store
+*.log
+# Written into the stack by scripts/create-kit.mjs --in-place (each kit gets its own copy)
+/meethour-starter-kit/kit/
+/meethour-starter-kit/themes/
+/meethour-starter-kit/kit.config.json
+/kit.config.json
