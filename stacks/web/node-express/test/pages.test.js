@@ -55,7 +55,7 @@ describe('pages', () => {
       waiting.has('/js/waiting.js?v=');
       waiting.has('<title>Waiting room · Clinic</title>');
       assert.deepEqual(waiting.data, { id: 'b_abc', admit: Boolean(u.admit), flow: u.flow, copy: { ...u.copy.waiting, done: u.copy.book.done ?? '', doneText: u.copy.book.doneText ?? '' }, vars: vars(), timezone: 'UTC',
-        payments: payments(), payCopy: u.copy.pay });
+        payments: payments(), payCopy: u.copy.pay, demoNote: u.copy.demo.booked });
 
       const visit = await page('/visit/b_abc?t=x');
       visit.has(`Getting your ${u.session.noun} ready…`);
@@ -71,6 +71,7 @@ describe('pages', () => {
         title: fill(u.copy.host.title), flow: u.flow, admit: Boolean(u.admit), copy: u.copy.host, vars: vars(), timezone: 'UTC', hint: 'demo',
         hostLabel: u.hostLabel, guestLabel: u.guestLabel, session: u.session, live: false, colors: { primary: t.colors.primary, dark: t.colors.dark, accent: t.colors.accent },
         sells, observer: Boolean(u.observer), planBadge: u.plan === 'webinar' ? u.copy.plan.webinar : null, shopCopy: u.copy.shop, payCopy: u.copy.pay, observerCopy: u.copy.observer,
+        scheduledLabel: 'Scheduled on Meet Hour',
       });
 
       const session = await page('/host/session/s_abc');
@@ -122,6 +123,7 @@ describe('pages', () => {
     const host = await page('/host');
     assert.equal(host.data.hint, null);
     assert.equal(host.data.live, true);
+    assert.equal((await page('/visit/b_1/waiting')).data.demoNote, null); // live mode schedules at booking
     assert.ok(!(await page('/')).text.includes('Demo mode: sample data'));
     assert.ok(!(await page('/')).text.includes('· Demo mode'));
   });

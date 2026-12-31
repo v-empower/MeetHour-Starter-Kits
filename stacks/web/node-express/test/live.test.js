@@ -72,6 +72,15 @@ describe('live mode', () => {
     assert.equal((await kit.join(r.booking.id, r.guestToken)).join.role, 'guest');
   });
 
+  it('schedules at once when someone joins the queue, and tells the host it is on Meet Hour', async () => {
+    process.env.KIT_USE_CASE = 'support';
+    fakeLive();
+    const r = await kit.createBooking({ name: 'Sam Okafor' });
+    assert.equal(r.session.hasMeeting, true);
+    assert.equal(sent('schedulemeeting').meeting_name, useCase().shortName);
+    assert.equal(kit.overview().upcoming.find((x) => x.session.id === r.session.id)?.session.hasMeeting, true);
+  });
+
   it('keeps the access token until it expires and sends the password grant', async () => {
     fakeLive();
     await mh.accessToken();

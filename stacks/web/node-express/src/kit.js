@@ -16,7 +16,7 @@ import { fillWith } from './fill.js';
  *   featureIcons: string[], videoFeatureIcons: string[] }} Theme
  * @typedef {{ cta: string, steps: Pair[], book: Record<string, string>, waiting: Record<string, any>,
  *   visit: Record<string, string>, host: Record<string, string>, pay?: Record<string, string>, shop?: Record<string, string>,
- *   observer?: Record<string, string>, plan?: Record<string, string> }} Copy
+ *   observer?: Record<string, string>, plan?: Record<string, string>, demo?: Record<string, string> }} Copy
  * @typedef {{ key: string, name: string, shortName: string, summary: string, status: string, plan: string,
  *   flow: 'one_to_one' | 'queue' | 'group' | 'webinar', hostLabel: string, guestLabel: string, pages: string[],
  *   admit: boolean, copy: Copy, session: { noun: string, nounPlural: string, durationMin: number, capacity: number },

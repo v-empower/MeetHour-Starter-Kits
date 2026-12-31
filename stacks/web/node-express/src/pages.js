@@ -98,7 +98,9 @@ export function pageRouter() {
     const copy = { ...u.copy.waiting, done: u.copy.book.done ?? '', doneText: u.copy.book.doneText ?? '' };
     return render(res, 'waiting', {
       title: 'Waiting room', scripts: ['js/waiting.js'],
-      page: { id: req.params.id, admit: Boolean(u.admit), flow: u.flow, copy, vars: vars(), timezone: env.timezone, payments: payments(), payCopy: u.copy.pay ?? {} },
+      page: { id: req.params.id, admit: Boolean(u.admit), flow: u.flow, copy, vars: vars(), timezone: env.timezone, payments: payments(), payCopy: u.copy.pay ?? {},
+        // Demo mode schedules nothing ahead: the room is made at the first join.
+        demoNote: mode() === 'demo' ? u.copy.demo?.booked ?? null : null },
     });
   });
 
@@ -121,7 +123,7 @@ export function pageRouter() {
         hint: mode() === 'demo' ? env.hostCode : null, hostLabel: u.hostLabel, guestLabel: u.guestLabel, session: u.session, live: mode() === 'live',
         colors: { primary: c.primary, dark: c.dark, accent: c.accent },
         sells: payments()?.mode === 'products', observer: Boolean(u.observer), planBadge: u.plan === 'webinar' ? u.copy.plan?.webinar ?? null : null,
-        shopCopy: u.copy.shop ?? {}, payCopy: u.copy.pay ?? {}, observerCopy: u.copy.observer ?? {},
+        shopCopy: u.copy.shop ?? {}, payCopy: u.copy.pay ?? {}, observerCopy: u.copy.observer ?? {}, scheduledLabel: u.copy.demo?.scheduled ?? null,
       },
     });
   });

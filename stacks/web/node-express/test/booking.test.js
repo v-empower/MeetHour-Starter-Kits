@@ -5,7 +5,7 @@ import { useCase } from '../src/kit.js';
 import * as mh from '../src/meethour.js';
 import * as kit from '../src/service.js';
 import { load, update } from '../src/store.js';
-import { calls, cleanup, fakeDemo, fakeFetch, firstFreeSlot, liveMode, nextWeekday, respond, sent, setup } from './helpers.js';
+import { calls, cleanup, demoAnswer, fakeDemo, fakeFetch, firstFreeSlot, liveMode, nextWeekday, respond, sent, setup } from './helpers.js';
 
 beforeEach(setup);
 afterEach(() => {
@@ -93,6 +93,19 @@ describe('booking and joining (demo mode)', () => {
     assert.equal(join.meetingId, 'MHNEW');
     assert.equal(join.domain, 'meethour.io');
     assert.equal(join.apiKey, '');
+  });
+
+  it('uses the demo answer domain for the join, the link and the embed, and one meeting for host and guests', async () => {
+    process.env.MEETHOUR_CONFERENCE_DOMAIN = 'video.example.com';
+    fakeFetch({ 'starter-kits/demo/token': (/** @type {any} */ body) => ({ ...demoAnswer(body), domain: 'demo.meethour.io' }) });
+    const waiting = kit.overview().waiting[0];
+    kit.admit(waiting.booking.id);
+    const host = (await kit.hostJoin(waiting.session.id)).join;
+    assert.equal(host.domain, 'demo.meethour.io');
+    assert.ok(host.joinUrl.startsWith('https://demo.meethour.io/MH26123099?'));
+    const second = (await kit.hostJoin(waiting.session.id)).join;
+    assert.equal(second.meetingId, host.meetingId);
+    assert.equal(sent('demo/token').meeting_id, host.meetingId);
   });
 
   it('asks for a new demo meeting when the kept one is about to expire', async () => {
