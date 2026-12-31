@@ -164,11 +164,12 @@ Amounts are in minor units (cents). `KIT_PRICE` / `KIT_CURRENCY` in `.env` overr
   page) is a different path the README mentions.
 - **Paid bookings** (`mode: "booking"`): a new booking gets `paymentStatus: "unpaid"`, `amount`, `currency`; it holds
   its seat. Join answers `402 { error: "payment_required" }` until it is `paid`. Bookings of use cases without payments
-  have `paymentStatus: "none"`.
+  have `paymentStatus: "none"` and no `amount` / `currency` (left out or `null`).
 - **Checkout.** `POST /api/kit/bookings/{id}/pay` / `POST /api/kit/orders`: with Stripe, `POST
   https://api.stripe.com/v1/checkout/sessions` (form-encoded, `Authorization: Bearer STRIPE_SECRET_KEY`):
   `mode=payment`, `line_items[0][price_data][currency]`, `line_items[0][price_data][unit_amount]`,
-  `line_items[0][price_data][product_data][name]`, `line_items[0][quantity]`, `customer_email`,
+  `line_items[0][price_data][product_data][name]`, `line_items[0][quantity]`, `customer_email` (only when the person
+  gave one: Stripe refuses an empty one),
   `client_reference_id` (booking or order id), `metadata[booking_id]` or `metadata[order_id]`, `success_url` and
   `cancel_url` (`returnUrl` when it starts with `KIT_PUBLIC_URL`, else the kit's own page for that booking or order).
   Keep the Checkout Session id with the booking or order (never sent to clients) and answer its `url` as

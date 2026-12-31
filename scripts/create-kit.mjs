@@ -8,7 +8,7 @@
 //   node scripts/create-kit.mjs --in-place [--theme clinic --use-case telehealth] [--stack <id>]   catalog, photos, kit.config.json into stacks/*
 //   node scripts/create-kit.mjs --part web --web nextjs --out out/web-nextjs           one half of a kit (release archives)
 //   node scripts/create-kit.mjs --part mobile --mobile flutter --out out/mobile-flutter
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -67,7 +67,8 @@ function copyStack(stack, to) {
       if (top === stack.kitDir && parts[1] === 'catalog.json') return false;
       if (rel === (stack.configPath ?? 'kit.config.json')) return false;
       if (stack.photos && rel.startsWith(`${stack.photos}/`) && rel.endsWith('.jpg')) return false;
-      if (top === 'storage' && parts.length > 2 && !rel.endsWith('.gitignore')) return false;
+      // Laravel's storage/ keeps its folders (with their .gitignore), not their runtime files.
+      if (top === 'storage' && parts.length > 2 && !rel.endsWith('.gitignore') && !statSync(src).isDirectory()) return false;
       if (rel.startsWith('bootstrap/cache/') && !rel.endsWith('.gitignore')) return false;
       return true;
     },
