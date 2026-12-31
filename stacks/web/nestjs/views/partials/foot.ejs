@@ -1,0 +1,21 @@
+<%# Page frame, bottom: footer with credits (no "Video meetings by Meet Hour" line for white-label kits), the page's data
+    for public/js/*.js, and the scripts. -%>
+</main>
+<footer class="footer">
+    <div class="wrap">
+        <span>© <%= year %> <%= appName %><%= mode === 'demo' ? ' · Demo mode' : '' %></span>
+        <% if (!kitUseCase.whiteLabel) { %>
+            <span>Video meetings by <a href="https://meethour.io" rel="noopener">Meet Hour</a> · Photo: Unsplash</span>
+        <% } else { %>
+            <span>Photo: Unsplash</span>
+        <% } %>
+    </div>
+</footer>
+<% if (typeof page !== 'undefined') { %>
+<script type="application/json" id="kit-data"><%- json(page) %></script>
+<% } -%>
+<% for (const src of scripts) { %>
+<script src="<%= asset(src) %>"></script>
+<% } -%>
+</body>
+</html>
