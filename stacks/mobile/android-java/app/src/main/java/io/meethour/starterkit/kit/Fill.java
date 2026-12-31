@@ -77,16 +77,27 @@ public final class Fill {
         "yyyy-MM-dd'T'HH:mm:ss.SSS", "yyyy-MM-dd'T'HH:mm:ss",
     };
 
+    // SimpleDateFormat is slow to make and not thread-safe: one set per thread, made once.
+    private static final ThreadLocal<SimpleDateFormat[]> PARSERS = new ThreadLocal<SimpleDateFormat[]>() {
+        @Override
+        protected SimpleDateFormat[] initialValue() {
+            SimpleDateFormat[] out = new SimpleDateFormat[ISO.length];
+            for (int i = 0; i < ISO.length; i++) {
+                out[i] = new SimpleDateFormat(ISO[i], Locale.ROOT);
+                out[i].setLenient(false);
+                if (!ISO[i].endsWith("X")) out[i].setTimeZone(TimeZone.getTimeZone("UTC"));
+            }
+            return out;
+        }
+    };
+
     /** An ISO-8601 time ("2026-12-30T10:00:00Z", with or without milliseconds or an offset), or null. */
     public static Date parseIso(String iso) {
         if (iso == null || iso.trim().isEmpty()) return null;
         String s = iso.trim();
         // Java's XXX takes "Z" as well as "+01:00"; more than three fraction digits are cut to milliseconds.
         s = s.replaceAll("(\\.\\d{3})\\d+", "$1");
-        for (String pattern : ISO) {
-            SimpleDateFormat f = new SimpleDateFormat(pattern, Locale.ROOT);
-            f.setLenient(false);
-            if (!pattern.endsWith("X")) f.setTimeZone(TimeZone.getTimeZone("UTC"));
+        for (SimpleDateFormat f : PARSERS.get()) {
             try {
                 return f.parse(s);
             } catch (ParseException ignored) {
