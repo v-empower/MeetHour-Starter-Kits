@@ -419,6 +419,47 @@ void main() {
     });
   });
 
+  group('scheduling notes', () {
+    testWidgets('demo mode: the booking says the room is made at the first join; live mode does not', (tester) async {
+      final server = FakeServer({'GET /api/kit/bookings/b_1': (_) => {'booking': booking('none'), 'session': session('s_1')}});
+      final services = online(fakeServices(fakeKit(useCase: 'classroom'), server));
+      await pumpScreen(tester, services, const WaitingScreen(bookingId: 'b_1', token: 'tok_1', pollEvery: Duration(minutes: 5)));
+      await settle(tester);
+      expect(find.byKey(const ValueKey('demo-booked')), findsOneWidget);
+      expect(find.textContaining('The video room is created when the first person joins'), findsOneWidget);
+
+      services.server.value = ServerOnline(ServerConfig.fromJson(configAnswer(mode: 'live', hostCodeHint: null)));
+      await pumpScreen(tester, services, const WaitingScreen(bookingId: 'b_1', token: 'tok_1', pollEvery: Duration(minutes: 5)));
+      await settle(tester);
+      expect(find.byKey(const ValueKey('demo-booked')), findsNothing);
+    });
+
+    testWidgets('live mode: sessions with a meeting say "Scheduled on Meet Hour" on the host dashboard', (tester) async {
+      var mode = 'live';
+      final server = FakeServer({
+        'GET /api/kit/host/overview': (_) => {
+              ...overview(upcoming: [
+                {'session': {...session('s_1'), 'hasMeeting': true}, 'bookings': <Object>[]},
+                {'session': {...session('s_2', title: 'Later class'), 'hasMeeting': false}, 'bookings': <Object>[]},
+              ]),
+              'mode': mode,
+            },
+      });
+      final services = online(fakeServices(fakeKit(useCase: 'classroom'), server, store: MemoryKitStore({'kit-host-code': 'code'})));
+      await pumpScreen(tester, services, const HostScreen());
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('scheduled-s_1')), findsOneWidget);
+      expect(find.byKey(const ValueKey('scheduled-s_2')), findsNothing);
+      expect(find.text('Scheduled on Meet Hour'), findsOneWidget);
+
+      mode = 'demo';
+      await pumpScreen(tester, services, const SizedBox());
+      await pumpScreen(tester, services, const HostScreen());
+      await tester.pumpAndSettle();
+      expect(find.text('Scheduled on Meet Hour'), findsNothing);
+    });
+  });
+
   group('white-label', () {
     testWidgets('no Meet Hour credit line', (tester) async {
       final server = FakeServer({'GET /api/kit/config': (_) => configAnswer()});

@@ -214,6 +214,10 @@ class _WaitingScreenState extends State<WaitingScreen> with WidgetsBindingObserv
         if (unpaid) payFirst else FilledButton(onPressed: _go, child: Text(kit.fill(copy.waiting['checkin'] ?? 'Join'))),
       ]);
     }
+    // Demo mode schedules nothing ahead: the room is made at the first join (contract "Scheduling").
+    if (context.services.serverConfig?.isDemo ?? false) {
+      children.addAll([const SizedBox(height: 14), KitAlert(kit.fill(copy.demo['booked']), key: const ValueKey('demo-booked'))]);
+    }
     if (errorText != null) children.addAll([const SizedBox(height: 14), KitAlert(errorText, kind: AlertKind.error)]);
     return Semantics(
       liveRegion: true,

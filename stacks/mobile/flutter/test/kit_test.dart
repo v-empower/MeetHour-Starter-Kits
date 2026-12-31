@@ -119,6 +119,8 @@ void main() {
       expect(old.shop['buy'], 'Buy');
       expect(old.observer['button'], 'Observe silently');
       expect(old.plan['webinar'], 'Needs the Meet Hour Webinar plan in live mode');
+      expect(old.demo['scheduled'], 'Scheduled on Meet Hour');
+      expect(old.demo['booked'], startsWith('Demo mode: no Meet Hour account is connected'));
     });
     test('the real catalog: every use case reads, and the 1.1 features are where the contract puts them', () {
       final json = realCatalogJson();

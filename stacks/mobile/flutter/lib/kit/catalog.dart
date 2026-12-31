@@ -203,6 +203,7 @@ class UseCaseCopy {
     this.shop = defaultShop,
     this.observer = defaultObserver,
     this.plan = defaultPlan,
+    this.demo = defaultDemo,
   });
 
   final String cta;
@@ -224,6 +225,9 @@ class UseCaseCopy {
 
   /// The Meet Hour plan live mode needs, by plan key (webinar, developer).
   final Map<String, String> plan;
+
+  /// Scheduling notes: booked (demo mode: the room is made at the first join), scheduled (live mode, host list).
+  final Map<String, String> demo;
 
   // The texts of catalog 1.1, for kits whose catalog has none yet.
   static const defaultPay = {
@@ -250,6 +254,12 @@ class UseCaseCopy {
     'hint': 'You watch without being shown.',
     'visible': 'Demo: the observer is visible to others.',
   };
+  static const defaultDemo = {
+    'booked': 'Demo mode: no Meet Hour account is connected, so nothing is scheduled ahead. The video room is created '
+        'when the first person joins, and lasts 10 minutes. With your Meet Hour account, booking schedules the meeting on '
+        'Meet Hour right away.',
+    'scheduled': 'Scheduled on Meet Hour',
+  };
   static const defaultPlan = {
     'webinar': 'Needs the Meet Hour Webinar plan in live mode',
     'developer': 'Needs the Meet Hour Developer plan in live mode',
@@ -275,6 +285,7 @@ class UseCaseCopy {
         shop: {...defaultShop, ..._texts(j['shop'])},
         observer: {...defaultObserver, ..._texts(j['observer'])},
         plan: {...defaultPlan, ..._texts(j['plan'])},
+        demo: {...defaultDemo, ..._texts(j['demo'])},
       );
 }
 

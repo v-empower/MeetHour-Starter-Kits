@@ -232,6 +232,7 @@ void runMatrix(int part) {
             // The waiting room, with the payment step for paid bookings.
             await _screen(tester, services, const WaitingScreen(bookingId: 'b_1', token: 'tok_1', pollEvery: Duration(minutes: 5)), brightness);
             expect(find.text('Jordan Reyes'), findsOneWidget);
+            expect(find.text(kit.fill(u.copy.demo['booked'])), findsOneWidget); // demo mode: the room is made at the first join
             if (u.sellsBookings) {
               expect(find.text(kit.fill(u.copy.pay['button'], {'amount': formatMoney(u.payment!.price, u.payment!.currency)})), findsOneWidget);
               expect(find.text(kit.fill(u.copy.pay['test'])), findsOneWidget);

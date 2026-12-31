@@ -427,6 +427,8 @@ class _HostDashboardState extends State<HostDashboard> with TickerProviderStateM
                         '${u.bookings.isEmpty ? 'No ${kit.useCase.guestLabel.toLowerCase()}s yet' : u.bookings.map((b) => _guest(kit, b)).join(', ')}',
                     trailing: Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
                       if (u.session.isLive) const StatusBadge('Live', kind: BadgeKind.live),
+                      // Live mode schedules the Meet Hour meeting at booking (demo mode makes it at the first join).
+                      if (data.mode == 'live' && u.session.hasMeeting) StatusBadge(kit.fill(kit.copy.demo['scheduled']), key: ValueKey('scheduled-${u.session.id}')),
                       FilledButton(
                         onPressed: () => _start(u.session),
                         style: FilledButton.styleFrom(minimumSize: const Size(44, 40)),
