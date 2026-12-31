@@ -98,7 +98,7 @@ if (cmd === 'list') {
       console.log(`${passed ? '✓' : '✗'} ${s.id} × ${uc}${up ? '' : ' (did not start)'}`);
     }
   } finally {
-    try { sh(`docker compose -p ${project} down -v --remove-orphans`, { cwd: dir, stdio: 'ignore' }); } catch { /* gone */ }
+    try { sh(`docker compose -p ${project} down -v --remove-orphans --rmi local`, { cwd: dir, stdio: 'ignore' }); } catch { /* gone */ }
     mock?.kill();
     rmSync(dir, { recursive: true, force: true });
   }
@@ -145,7 +145,7 @@ if (cmd === 'list') {
       console.log(`${ok ? '✓' : '✗'} ${s.id} × ${theme}${why ? ` (${why})` : ''}`);
     }
   } finally {
-    try { sh(`docker compose -p ${project} down -v --remove-orphans`, { cwd: dir, stdio: 'ignore' }); } catch { /* gone */ }
+    try { sh(`docker compose -p ${project} down -v --remove-orphans --rmi local`, { cwd: dir, stdio: 'ignore' }); } catch { /* gone */ }
     rmSync(dir, { recursive: true, force: true });
   }
   const failed = results.filter(([, p]) => !p);
