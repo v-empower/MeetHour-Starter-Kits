@@ -1,0 +1,74 @@
+<%# Home: the theme's banner photo and texts (the same as the dashboard theme), the use case's call to action, the shop
+    (use cases that sell or take gifts), the theme's two feature sections and "How it works". %>
+<% t = kit_theme %>
+<% u = kit_use_case %>
+<section class="hero" style="background-image: url(<%= @photo %>)">
+    <div class="wrap">
+        <% if demo_mode? %>
+            <span class="demo-ribbon">● Demo mode: sample data and a 10-minute test meeting</span>
+        <% end %>
+        <div class="kicker"><%= t["texts"]["title"] %></div>
+        <h1><%= t["texts"]["text1"] %></h1>
+        <p><%= t["texts"]["text2"] %></p>
+        <div class="actions">
+            <a class="btn" href="<%= @cta %>"><%= fill(u["copy"]["cta"]) %> →</a>
+            <a class="btn secondary" href="#how">How it works</a>
+        </div>
+    </div>
+</section>
+
+<% if @shop %>
+    <%= render "shared/shop", shop: @shop, compact: false %>
+<% end %>
+
+<section class="section surface">
+    <div class="wrap">
+        <h2><%= t["texts"]["features_title"] %></h2>
+        <p class="lead"><%= t["texts"]["features_text"] %></p>
+        <div class="grid3">
+            <% t["texts"]["features"].each_with_index do |(item_title, item_text), i| %>
+                <article class="card">
+                    <span class="ico"><%= icon(Array(t["featureIcons"])[i].presence || "check") %></span>
+                    <h3><%= item_title %></h3>
+                    <p class="muted"><%= item_text %></p>
+                </article>
+            <% end %>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="how">
+    <div class="wrap">
+        <h2>How it works</h2>
+        <p class="lead"><%= u["summary"] %></p>
+        <div class="grid3">
+            <% u["copy"]["steps"].each_with_index do |(item_title, item_text), i| %>
+                <article class="card">
+                    <span class="step-no"><%= i + 1 %></span>
+                    <h3><%= fill(item_title) %></h3>
+                    <p class="muted"><%= fill(item_text) %></p>
+                </article>
+            <% end %>
+        </div>
+    </div>
+</section>
+
+<section class="section band">
+    <div class="wrap">
+        <h2><%= t["texts"]["video_title"] %></h2>
+        <p class="lead"><%= t["texts"]["video_text"] %></p>
+        <div class="grid3">
+            <% t["texts"]["videofeatures"].each_with_index do |(item_title, item_text), i| %>
+                <article class="card">
+                    <span class="ico"><%= icon(Array(t["videoFeatureIcons"])[i].presence || "video") %></span>
+                    <h3><%= item_title %></h3>
+                    <p><%= item_text %></p>
+                </article>
+            <% end %>
+        </div>
+        <div class="cta-row" style="margin-top: 32px">
+            <p style="margin: 0"><%= t["summary"] %></p>
+            <a class="btn" href="<%= @cta %>"><%= fill(u["copy"]["cta"]) %></a>
+        </div>
+    </div>
+</section>

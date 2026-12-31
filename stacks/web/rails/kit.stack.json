@@ -1,0 +1,54 @@
+{
+  "$comment": "Stack descriptor read by scripts/create-kit.mjs, scripts/package-release.mjs and scripts/stack.mjs (CI). See stacks/README.md.",
+  "id": "rails",
+  "kind": "web",
+  "label": "Ruby on Rails",
+  "language": "Ruby",
+  "version": "8.1",
+  "status": "building",
+  "port": 3000,
+  "kitDir": "kit",
+  "photos": "public/themes",
+  "skip": [
+    ".bundle"
+  ],
+  "keep": [
+    "bin"
+  ],
+  "sdk": "Meet Hour External API script (embed) + Meet Hour REST API and Stripe Checkout over HTTPS with Net::HTTP (server)",
+  "embed": "the Meet Hour External API script (`external_api.min.js`)",
+  "run": [
+    "cd web",
+    "bundle install",
+    "bin/rails db:prepare",
+    "bin/rails server -b 0.0.0.0"
+  ],
+  "test": [
+    "cd web && bin/rails test"
+  ],
+  "client": "web/app/services/meet_hour.rb",
+  "store": "SQLite (`web/data/kit.sqlite`, Active Record)",
+  "compose": {
+    "volumes": [
+      "kit-data:/app/data"
+    ]
+  },
+  "dev": {
+    "start": "bin/rails db:prepare >/dev/null && bin/rails server -p {port}",
+    "env": {
+      "KIT_DB_PATH": "{tmp}/kit.sqlite"
+    }
+  },
+  "ci": {
+    "image": "ruby:3.4-slim",
+    "setup": [
+      "apt-get update -qq && apt-get install -y -qq --no-install-recommends build-essential libyaml-dev >/dev/null",
+      "bundle install --quiet"
+    ],
+    "steps": [
+      "bin/rails zeitwerk:check",
+      "bin/rails test"
+    ]
+  },
+  "limits": []
+}

@@ -1,0 +1,19 @@
+# SQLite: one file, no database server. KIT_DB_PATH moves it (Docker: /app/data is the kit-data volume).
+default: &default
+  adapter: sqlite3
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+  timeout: 15000
+  # A write transaction takes SQLite's write lock first, so the check for a free slot or seat sees every booking.
+  default_transaction_mode: immediate
+
+development:
+  <<: *default
+  database: <%= ENV["KIT_DB_PATH"].presence || "data/kit.sqlite" %>
+
+test:
+  <<: *default
+  database: tmp/kit-test.sqlite
+
+production:
+  <<: *default
+  database: <%= ENV["KIT_DB_PATH"].presence || "data/kit.sqlite" %>
