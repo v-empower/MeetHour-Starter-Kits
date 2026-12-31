@@ -1,0 +1,72 @@
+<%# Home: the theme's banner photo and texts (the same as the dashboard theme), the use case's call to action, the shop
+    (use cases that sell or take gifts), the theme's two feature sections and "How it works". -%>
+<%- include('partials/head') %>
+    <section class="hero" style="background-image: url(<%= photo %>)">
+        <div class="wrap">
+            <% if (mode === 'demo') { %>
+                <span class="demo-ribbon">● Demo mode: sample data and a 10-minute test meeting</span>
+            <% } %>
+            <div class="kicker"><%= theme.texts.title %></div>
+            <h1><%= theme.texts.text1 %></h1>
+            <p><%= theme.texts.text2 %></p>
+            <div class="actions">
+                <a class="btn" href="<%= cta %>"><%= fill(useCase.copy.cta) %> →</a>
+                <a class="btn secondary" href="#how">How it works</a>
+            </div>
+        </div>
+    </section>
+
+    <% if (shop) { %><%- include('partials/shop', { shop, compact: false }) %><% } %>
+
+    <section class="section surface">
+        <div class="wrap">
+            <h2><%= theme.texts.features_title %></h2>
+            <p class="lead"><%= theme.texts.features_text %></p>
+            <div class="grid3">
+                <% theme.texts.features.forEach(([itemTitle, itemText], i) => { %>
+                    <article class="card">
+                        <span class="ico"><%- icon(theme.featureIcons[i] || 'check') %></span>
+                        <h3><%= itemTitle %></h3>
+                        <p class="muted"><%= itemText %></p>
+                    </article>
+                <% }) %>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="how">
+        <div class="wrap">
+            <h2>How it works</h2>
+            <p class="lead"><%= useCase.summary %></p>
+            <div class="grid3">
+                <% useCase.copy.steps.forEach(([itemTitle, itemText], i) => { %>
+                    <article class="card">
+                        <span class="step-no"><%= i + 1 %></span>
+                        <h3><%= fill(itemTitle) %></h3>
+                        <p class="muted"><%= fill(itemText) %></p>
+                    </article>
+                <% }) %>
+            </div>
+        </div>
+    </section>
+
+    <section class="section band">
+        <div class="wrap">
+            <h2><%= theme.texts.video_title %></h2>
+            <p class="lead"><%= theme.texts.video_text %></p>
+            <div class="grid3">
+                <% theme.texts.videofeatures.forEach(([itemTitle, itemText], i) => { %>
+                    <article class="card">
+                        <span class="ico"><%- icon(theme.videoFeatureIcons[i] || 'video') %></span>
+                        <h3><%= itemTitle %></h3>
+                        <p><%= itemText %></p>
+                    </article>
+                <% }) %>
+            </div>
+            <div class="cta-row" style="margin-top: 32px">
+                <p style="margin: 0"><%= theme.summary %></p>
+                <a class="btn" href="<%= cta %>"><%= fill(useCase.copy.cta) %></a>
+            </div>
+        </div>
+    </section>
+<%- include('partials/foot') %>

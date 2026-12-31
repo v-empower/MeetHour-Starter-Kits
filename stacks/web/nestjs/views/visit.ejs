@@ -1,0 +1,8 @@
+<%# The guest's meeting: public/js/visit.js asks the kit API for a join token and embeds the Meet Hour meeting (or shows
+    the payment step while a paid booking is unpaid). Use cases that sell show the shop under the meeting. -%>
+<%- include('partials/head') %>
+    <div class="page"><div class="wrap">
+        <div id="visit"><p class="muted">Getting your <%= page.vars.noun %> ready…</p></div>
+        <% if (shop) { %><%- include('partials/shop', { shop, compact: true }) %><% } %>
+    </div></div>
+<%- include('partials/foot') %>
