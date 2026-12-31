@@ -1,0 +1,29 @@
+{
+  "stack": "ios-swift",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "8461723",
+      "tree": "beb2dcbbcda43454",
+      "dirty": false,
+      "date": "2026-12-31T14:23:32.745Z"
+    },
+    "matrixTests": {
+      "value": true,
+      "commit": "8461723",
+      "tree": "beb2dcbbcda43454",
+      "dirty": false,
+      "date": "2026-12-31T14:25:02.568Z",
+      "note": "MeetHourKitTests/ScreenMatrixTests.swift lays out every screen (home, booking, waiting with the payment step, visit, ended, host sign-in, dashboard demo and live, Meeting settings, webhooks, contacts, recordings, shop, orders) for all 23 themes x 18 use cases in light and dark and checks each kit's texts and theme background; 47 XCTest tests passed in the ci run on Kit-Swift (iOS 26.5)"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "a9d0e0c",
+      "tree": "beb2dcbbcda43454",
+      "dirty": false,
+      "date": "2026-12-31T15:34:26.841Z",
+      "note": "Kit-Swift (iPhone 17 Pro, iOS 26.5) against a generated Next.js kit run natively on 13102, light and dark, looked at: clinic x telehealth (home, booking, waiting with check-in and the demo note, host sign-in and dashboard, Meeting settings, webhooks with a signed test event, contacts, ended), education x classroom (home, timetable, waiting, host new class, ended), events x webinar (home, register, waiting), tech x support (home, queue form, queue waiting room), coaching x paid-sessions (payment step, test payment, paid), restaurant x live-shopping (shop, order paid, host orders, Webinar plan badge), corporate x quality-review (dashboard with Observe silently, observer meeting bar); every screen in the theme colours, readable in dark mode"
+    }
+  },
+  "kind": "mobile"
+}
