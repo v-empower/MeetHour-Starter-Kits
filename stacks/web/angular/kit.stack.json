@@ -1,0 +1,50 @@
+{
+  "$comment": "Stack descriptor read by scripts/create-kit.mjs, scripts/package-release.mjs and scripts/stack.mjs (CI). See stacks/README.md.",
+  "id": "angular",
+  "kind": "web",
+  "label": "Angular",
+  "language": "TypeScript",
+  "version": "22",
+  "status": "building",
+  "port": 4200,
+  "kitDir": "kit",
+  "photos": "public/themes",
+  "sdk": "angular-meethour (embed) + Meet Hour REST API (server)",
+  "embed": "the Meet Hour Angular SDK (`angular-meethour`)",
+  "run": [
+    "cd web",
+    "npm install",
+    "npm start"
+  ],
+  "test": [
+    "cd web && npm test"
+  ],
+  "client": "web/src/server/meethour.ts",
+  "store": "a JSON file (`web/data/kit-store.json`)",
+  "compose": {
+    "environment": {
+      "KIT_STORE_PATH": "/app/data/kit-store.json"
+    },
+    "volumes": [
+      "kit-data:/app/data"
+    ]
+  },
+  "dev": {
+    "start": "npm run build >/dev/null && PORT={port} npm run serve",
+    "env": {
+      "KIT_STORE_PATH": "{tmp}/kit-store.json"
+    }
+  },
+  "ci": {
+    "image": "node:22-alpine",
+    "setup": [
+      "mkdir -p /tmp/kit && cp -a . /tmp/kit && cd /tmp/kit"
+    ],
+    "steps": [
+      "npm ci",
+      "npm run typecheck",
+      "npm test"
+    ]
+  },
+  "limits": []
+}
