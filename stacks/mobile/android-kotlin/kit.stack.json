@@ -32,6 +32,6 @@
   "limits": [
     "Android only; the iOS app of this technology family is the ios-swift stack.",
     "The Meet Hour Android SDK is pinned to 5.0.25 (5.0.27 crashes when the meeting opens).",
-    "The meeting opens in the SDK's own full-screen screen (MeetHourActivity); the app shows its ended screen when the meeting closes."
+    "The meeting opens in the SDK's own full-screen screen (MeetHourActivity, with the SDK's title bar and an Up arrow back to the app); the app shows its ended screen when that screen closes."
   ]
 }

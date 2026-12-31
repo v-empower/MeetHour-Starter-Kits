@@ -61,7 +61,9 @@ minutes; the first run downloads Robolectric's Android runtime). The tests read 
 ## Meetings
 `MeetingLauncher` opens the Meet Hour SDK's own full-screen meeting (`MeetHourActivity`) with the join answer of the
 kit API: server `https://<domain>`, room = `meetingId`, token = `jwt`, the passcode, the display name, the answer's
-`conference.featureFlags` and its pre-join choice. The meeting's toolbar comes with the token (`ui_config.TOOLBAR_BUTTONS`
+`conference.featureFlags` and its pre-join choice. The meeting screen's title bar has an Up arrow back to the app (the
+SDK's own screens after a failed join have no other way out), and the app closes the meeting screen when the SDK says
+the meeting ended. The meeting's toolbar comes with the token (`ui_config.TOOLBAR_BUTTONS`
 with `applyMeetingSettings`, set by the kit server); the app sends only the feature flags the SDK acts on (recording,
 live streaming, tile view, invite, video sharing, toolbox, pre-join and welcome page), not `chat.enabled`,
 `raise-hand.enabled` or `close-captions.enabled`. When the meeting closes (its hang-up button, the app's Leave

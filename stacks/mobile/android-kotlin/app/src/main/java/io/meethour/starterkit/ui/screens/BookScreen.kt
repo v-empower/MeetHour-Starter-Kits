@@ -109,7 +109,8 @@ fun BookScreen() {
     var busy by remember { mutableStateOf(false) }
     var reload by remember { mutableIntStateOf(0) }
 
-    LaunchedEffect(day, reload) {
+    // The flow can change under an open screen when the kit server's use case changes (KIT_USE_CASE): load again.
+    LaunchedEffect(day, reload, flow) {
         loadError = null
         try {
             if (flow == "one_to_one") {

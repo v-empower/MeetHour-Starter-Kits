@@ -116,7 +116,7 @@ fun ColumnScope.ShopPanel(showTitle: Boolean = true, prefillName: String? = null
         orders = saved.mapNotNull { o -> runCatching { kit.api.getOrder(o.id, o.token) }.getOrNull() }.reversed()
     }
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(u.key) {
         error = ""
         try {
             products = kit.api.products()

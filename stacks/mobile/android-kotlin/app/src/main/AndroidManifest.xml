@@ -43,5 +43,10 @@
                 <data android:scheme="meethourkit" />
             </intent-filter>
         </activity>
+        <!-- The Meet Hour SDK's meeting screen: its title bar's Up arrow leads back to the app. -->
+        <activity
+            android:name="go.meethour.io.MeetHourSDK.android.MeetHourActivity"
+            android:parentActivityName=".MainActivity"
+            tools:node="merge" />
     </application>
 </manifest>
