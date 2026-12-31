@@ -81,6 +81,7 @@ public sealed class PagesTests : IDisposable
         Assert.Contains("id=\"host\"", host);
         Assert.Contains("name=\"Code\"", host);
         Assert.Contains("name=\"__RequestVerificationToken\"", host);
+        Assert.Contains("In demo mode it is <code>demo</code>.", host);
         Assert.DoesNotContain("blazor.web.js", host);
         var dashboard = await Page("/host", client: HostBrowser());
         Assert.Contains("role=\"tablist\"", dashboard);

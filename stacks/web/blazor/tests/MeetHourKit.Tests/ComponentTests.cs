@@ -31,6 +31,15 @@ public sealed class ComponentTests : IDisposable
             b.CloseComponent();
         })));
 
+    /** Razor code that ended up as text (for example "pages@if (...)", which Razor reads as an e-mail address). */
+    private static void NoRazorText(string markup, string where)
+    {
+        foreach (var leftover in new[] { "@if", "@foreach", "@(", "@switch", "}else{", "<text>" })
+        {
+            Assert.False(markup.Contains(leftover, StringComparison.Ordinal), $"{where}: \"{leftover}\" in the page");
+        }
+    }
+
     private Task<NewBookingAnswer> Book(string name = "Jordan Reyes") => Book(t, name);
 
     /** A booking made the use case's way (a free slot, the first class or webinar, or the queue). */
@@ -72,6 +81,7 @@ public sealed class ComponentTests : IDisposable
                 var products = t.Kit.Products();
                 Assert.True(products.Count == cut.FindAll("[data-buy]").Count, cell);
                 Assert.True((products.Count > 0) == (cut.FindAll("#kit-shop").Count == 1), cell);
+                NoRazorText(cut.Markup, cell);
                 await ctx.DisposeComponentsAsync(); // one layout (and its "scripts" section) at a time
                 cells++;
             }
@@ -114,6 +124,7 @@ public sealed class ComponentTests : IDisposable
             Assert.Contains("Jordan Reyes", cut.Find(".kv").TextContent);
             Assert.Equal(k.Kit.PaidBookings() ? 1 : 0, cut.FindAll("[data-pay-step]").Count);
             Assert.Contains(cut.FindAll(".pay-note"), p => p.TextContent == k.Kit.UseCase().Obj("copy").Obj("demo").Str("booked"));
+            NoRazorText(cut.Markup, useCase);
         }
     }
 
@@ -220,6 +231,13 @@ public sealed class ComponentTests : IDisposable
             Assert.Equal(u.True("observer"), cut.FindAll("[data-observe]").Count > 0);
             Assert.Equal(u.Str("flow") is "group" or "webinar" ? 1 : 0, cut.FindAll("#add-title").Count);
             Assert.True(cut.FindAll("[aria-labelledby=upcoming-title] .row").Count > 0, useCase);
+            // Every tab renders as markup (no Razor code shown as text).
+            foreach (var tab in tabs)
+            {
+                cut.Find($"[data-tab={tab}]").Click();
+                cut.WaitForAssertion(() => Assert.DoesNotContain("Loading…", cut.Find("[data-panel]").TextContent));
+                NoRazorText(cut.Markup, $"{useCase} {tab}");
+            }
         }
     }
 
@@ -261,7 +279,10 @@ public sealed class ComponentTests : IDisposable
         Assert.Contains("Jordan Reyes", cut.Find("[data-panel] .row").TextContent);
         Assert.Contains("Ceramic mug × 2 · jordan@example.com", cut.Find("[data-panel] .row").TextContent);
         Assert.Contains("$36.00", cut.Find("[data-panel] .row").TextContent);
-        Assert.Contains("test payments, nothing is charged", cut.Find("[data-panel]").TextContent);
+        Assert.Equal("The latest 20. Buyers pay on the home and meeting pages: test payments, nothing is charged (set STRIPE_SECRET_KEY for real ones).", cut.Find("[data-panel] p.muted").TextContent);
+        t.Set("STRIPE_SECRET_KEY", "sk_test_kit");
+        using var stripe = t.Components();
+        Assert.Equal("The latest 20. Buyers pay on the home and meeting pages with Stripe Checkout.", stripe.Render<HostDashboard>(p => p.Add(x => x.Tab, "orders")).Find("[data-panel] p.muted").TextContent);
         Assert.Equal("Needs the Meet Hour Webinar plan in live mode", cut.Find(".badge.plan").TextContent);
     }
 

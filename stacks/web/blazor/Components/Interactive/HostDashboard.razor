@@ -45,7 +45,14 @@
         case "orders":
             <section class="card">
                 <h2 style="font-size: 20px">@F(ShopCopy.StrOrNull("orders") ?? "Orders")</h2>
-                <p class="muted">The latest 20. Buyers pay on the home and meeting pages@if (Kit.Payments()?.Provider == "stripe"){<text> with Stripe Checkout.</text>}else{<text>: test payments, nothing is charged (set </text><code>STRIPE_SECRET_KEY</code><text> for real ones).</text>}</p>
+                @if (Kit.Payments()?.Provider == "stripe")
+                {
+                    <p class="muted">The latest 20. Buyers pay on the home and meeting pages with Stripe Checkout.</p>
+                }
+                else
+                {
+                    <p class="muted">The latest 20. Buyers pay on the home and meeting pages: test payments, nothing is charged (set <code>STRIPE_SECRET_KEY</code> for real ones).</p>
+                }
                 @if (overview.Orders.Count == 0)
                 {
                     <p class="muted">@F(ShopCopy.StrOrNull("empty") ?? "No orders yet.")</p>
