@@ -5,7 +5,7 @@
   "label": "Vue.js",
   "language": "TypeScript",
   "version": "3.5",
-  "status": "building",
+  "status": "available",
   "port": 5173,
   "kitDir": "kit",
   "photos": "public/themes",
