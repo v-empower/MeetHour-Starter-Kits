@@ -3,25 +3,25 @@
   "checks": {
     "ci": {
       "value": true,
-      "commit": "a9d0e0c",
-      "tree": "b9d20db8bbf076a1",
+      "commit": "e59fdb5",
+      "tree": "27ea156271a4ec72",
       "dirty": false,
-      "date": "2026-12-31T15:33:07.251Z"
+      "date": "2027-01-01T13:16:58.090Z"
     },
     "matrixTests": {
       "value": true,
-      "commit": "c5c955c",
-      "tree": "b9d20db8bbf076a1",
+      "commit": "7edd08f",
+      "tree": "27ea156271a4ec72",
       "dirty": false,
-      "date": "2026-12-31T15:37:20.871Z",
-      "note": "app/src/test/java/io/meethour/starterkit/ScreenMatrixTest.kt (Robolectric + Compose UI test, run by ci and ciAndroid): for every theme (22 + my-brand) x every use case (18) renders home (shop for products), booking, waiting room (payment step for paid bookings, demo note), ended, host dashboard (observer button, webinar plan badge, orders), meeting settings, webhooks, contacts, recordings, orders and shop against an in-memory demo kit server and checks each shows that theme's and use case's texts: 414/414 cells"
+      "date": "2027-01-01T14:01:55.134Z",
+      "note": "the theme × use case matrix test (all 414 cells) passed inside the recorded ci run on e59fdb5, with the 1.1.0 catalog"
     },
     "ciAndroid": {
       "value": true,
-      "commit": "c5c955c",
-      "tree": "b9d20db8bbf076a1",
+      "commit": "e59fdb5",
+      "tree": "27ea156271a4ec72",
       "dirty": false,
-      "date": "2026-12-31T15:37:08.704Z"
+      "date": "2027-01-01T13:18:31.453Z"
     },
     "screenshots": {
       "value": true,

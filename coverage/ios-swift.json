@@ -3,18 +3,18 @@
   "checks": {
     "ci": {
       "value": true,
-      "commit": "8461723",
-      "tree": "beb2dcbbcda43454",
+      "commit": "e59fdb5",
+      "tree": "42983ec75796ef1b",
       "dirty": false,
-      "date": "2026-12-31T14:23:32.745Z"
+      "date": "2027-01-01T13:45:42.741Z"
     },
     "matrixTests": {
       "value": true,
-      "commit": "8461723",
-      "tree": "beb2dcbbcda43454",
+      "commit": "7edd08f",
+      "tree": "42983ec75796ef1b",
       "dirty": false,
-      "date": "2026-12-31T14:25:02.568Z",
-      "note": "MeetHourKitTests/ScreenMatrixTests.swift lays out every screen (home, booking, waiting with the payment step, visit, ended, host sign-in, dashboard demo and live, Meeting settings, webhooks, contacts, recordings, shop, orders) for all 23 themes x 18 use cases in light and dark and checks each kit's texts and theme background; 47 XCTest tests passed in the ci run on Kit-Swift (iOS 26.5)"
+      "date": "2027-01-01T14:01:55.556Z",
+      "note": "the theme × use case matrix test (all 414 cells) passed inside the recorded ci run on e59fdb5, with the 1.1.0 catalog"
     },
     "screenshots": {
       "value": true,

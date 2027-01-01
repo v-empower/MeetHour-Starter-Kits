@@ -3,18 +3,18 @@
   "checks": {
     "matrixTests": {
       "value": true,
-      "commit": "8e96fb7",
-      "tree": "c7e6c0b2928cc870",
+      "commit": "7edd08f",
+      "tree": "523b2f33b3ac4959",
       "dirty": false,
-      "date": "2026-12-31T22:04:54.270Z",
-      "note": "stacks/mobile/react-native/__tests__/matrix.test.ts: 414 cells; whole jest suite 524/524 on 8e96fb7 with the 1.1.0 catalog"
+      "date": "2027-01-01T14:01:55.637Z",
+      "note": "the theme × use case matrix test (all 414 cells) passed inside the recorded ci run on e59fdb5, with the 1.1.0 catalog"
     },
     "ci": {
       "value": true,
-      "commit": "a5a63e7",
-      "tree": "54a8532f7139b6f5",
+      "commit": "7edd08f",
+      "tree": "523b2f33b3ac4959",
       "dirty": false,
-      "date": "2026-12-31T08:34:54.620Z"
+      "date": "2027-01-01T13:53:45.145Z"
     },
     "screenshots": {
       "value": true,
@@ -23,6 +23,13 @@
       "dirty": false,
       "date": "2026-12-31T09:27:52.218Z",
       "note": "Looked at, stand-in demo tokens (live demo service answered 404): Android Kit_RN light - paid-sessions home, booking, payment step unpaid/paid, waiting room with demo note, join opens the Meet Hour SDK (stand-in room: Invalid Meeting ID); live-shopping shop, order form prefilled from the booking, order paid, device orders list, host orders card and Webinar plan badge; quality-review host Observe silently with the demo notice in the meeting bar. Android dark - white-label home and footer (no Meet Hour credit), booking screens for telehealth, support, classroom, webinar. iOS Kit-RN light - paid-sessions booking, payment step unpaid/paid, waiting room, join opens the SDK; live-shopping order paid; quality-review observe with notice. iOS dark - white-label home and footer, webinar and support booking screens."
+    },
+    "ciAndroid": {
+      "value": true,
+      "commit": "7edd08f",
+      "tree": "523b2f33b3ac4959",
+      "dirty": false,
+      "date": "2027-01-01T14:00:19.958Z"
     }
   },
   "kind": "mobile"

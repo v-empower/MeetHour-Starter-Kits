@@ -3,25 +3,25 @@
   "checks": {
     "ci": {
       "value": true,
-      "commit": "a02ac1a",
-      "tree": "343d828a869b1f8d",
+      "commit": "e59fdb5",
+      "tree": "3a8380113ac48d56",
       "dirty": false,
-      "date": "2026-12-31T15:53:34.943Z"
+      "date": "2027-01-01T13:19:01.689Z"
     },
     "matrixTests": {
       "value": true,
-      "commit": "a02ac1a",
-      "tree": "343d828a869b1f8d",
+      "commit": "7edd08f",
+      "tree": "3a8380113ac48d56",
       "dirty": false,
-      "date": "2026-12-31T15:56:17.608Z",
-      "note": "stacks/mobile/android-java/app/src/test/java/io/meethour/starterkit/ScreenMatrixTest.java: 414 tests, every theme (22 + my-brand) x every use case (18): light/dark tokens readable, home, booking, waiting room, payment step, shop, meeting options (only flags the SDK acts on), host dashboard, silent observer (models in kit/Screens.java). Robolectric: ScreensTest renders the real screens for all 18 use cases light+dark (36), ThemeScreensTest every theme light+dark (46), ServerChangeTest (2). Full suite 538/538."
+      "date": "2027-01-01T14:01:55.217Z",
+      "note": "the theme × use case matrix test (all 414 cells) passed inside the recorded ci run on e59fdb5, with the 1.1.0 catalog"
     },
     "ciAndroid": {
       "value": true,
-      "commit": "a02ac1a",
-      "tree": "343d828a869b1f8d",
+      "commit": "e59fdb5",
+      "tree": "3a8380113ac48d56",
       "dirty": false,
-      "date": "2026-12-31T15:56:06.454Z"
+      "date": "2027-01-01T13:19:14.488Z"
     },
     "screenshots": {
       "value": true,

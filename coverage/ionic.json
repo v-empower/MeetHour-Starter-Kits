@@ -3,18 +3,18 @@
   "checks": {
     "ci": {
       "value": true,
-      "commit": "b1fdfa5",
-      "tree": "19e997aeeb695cd6",
+      "commit": "e59fdb5",
+      "tree": "40a14f3a7f0bb4a2",
       "dirty": false,
-      "date": "2026-12-31T20:54:04.966Z"
+      "date": "2027-01-01T13:24:55.354Z"
     },
     "matrixTests": {
       "value": true,
-      "commit": "b1fdfa5",
-      "tree": "19e997aeeb695cd6",
+      "commit": "7edd08f",
+      "tree": "40a14f3a7f0bb4a2",
       "dirty": false,
-      "date": "2026-12-31T20:56:11.854Z",
-      "note": "stacks/mobile/ionic/tests/matrix.test.tsx (Vitest + Testing Library, jsdom): 414 tests, one per theme (22 + my-brand) x use case (18): light/dark theme tokens and the Ionic CSS variables, the screen models (src/lib/screens.ts), and the home, booking, waiting room, payment step, shop, meeting, host dashboard (live and demo) and silent observer screens rendered with Ionic React in light and dark under the theme's CSS variables (texts filled in, buttons and sections per use case, no Meet Hour credit for white-label, Scheduled on Meet Hour in live mode, demo note, test payment notice, plan badge, Observe silently with the demo notice, the meeting link with config.disableDeepLinking). Full suite 550/550: api 45 (every endpoint, 401/402/409, pay/orders/observe, native HTTP), join 7, photo 3, features 18, fill 12, theme 50."
+      "date": "2027-01-01T14:01:55.473Z",
+      "note": "the theme × use case matrix test (all 414 cells) passed inside the recorded ci run on e59fdb5, with the 1.1.0 catalog"
     },
     "ciAndroid": {
       "value": true,
