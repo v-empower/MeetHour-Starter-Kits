@@ -1,0 +1,14 @@
+@page "/host"
+@model HostModel
+@* Host dashboard: sign in with the host code, see who is waiting and admit them, start a session as host, add sessions,
+   Meeting settings, webhooks, contacts and recordings. wwwroot/js/host.js runs it. *@
+@{
+    ViewData["Title"] = "Host dashboard";
+}
+<div class="page"><div class="wrap">
+    <div id="host"><p class="muted">Loading…</p></div>
+</div></div>
+
+@section Scripts {
+    <script src="~/js/host.js" asp-append-version="true"></script>
+}

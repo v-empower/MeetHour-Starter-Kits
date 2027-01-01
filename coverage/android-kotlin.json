@@ -1,0 +1,36 @@
+{
+  "stack": "android-kotlin",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "a9d0e0c",
+      "tree": "b9d20db8bbf076a1",
+      "dirty": false,
+      "date": "2026-12-31T15:33:07.251Z"
+    },
+    "matrixTests": {
+      "value": true,
+      "commit": "c5c955c",
+      "tree": "b9d20db8bbf076a1",
+      "dirty": false,
+      "date": "2026-12-31T15:37:20.871Z",
+      "note": "app/src/test/java/io/meethour/starterkit/ScreenMatrixTest.kt (Robolectric + Compose UI test, run by ci and ciAndroid): for every theme (22 + my-brand) x every use case (18) renders home (shop for products), booking, waiting room (payment step for paid bookings, demo note), ended, host dashboard (observer button, webinar plan badge, orders), meeting settings, webhooks, contacts, recordings, orders and shop against an in-memory demo kit server and checks each shows that theme's and use case's texts: 414/414 cells"
+    },
+    "ciAndroid": {
+      "value": true,
+      "commit": "c5c955c",
+      "tree": "b9d20db8bbf076a1",
+      "dirty": false,
+      "date": "2026-12-31T15:37:08.704Z"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "c5c955c",
+      "tree": "b9d20db8bbf076a1",
+      "dirty": false,
+      "date": "2026-12-31T15:37:20.955Z",
+      "note": "Kit_Kotlin emulator (Android 15, 1440x3120) against a generated clinic kit with the Next.js web part on host port 13101 (run natively: the Docker VM disk is full), light and dark: home (hero photo, how it works, band, footer), booking with slots and the form, waiting room (check-in, pulse, demo note), host sign-in, dashboard with admit, meeting settings, webhooks with a verified test event, contacts, recordings, ended (guest and host); support queue; classroom timetable, enrol, teacher dashboard with a class added; webinar registration and the webinar plan badge; paid sessions payment step and test payment (Paid); live shopping shop on home, order paid, host orders; quality review Observe silently; the Meet Hour SDK meeting screen and its Up arrow back to the app. Joins ran against the demo token stand-in (scripts/verify/mock-demo-token.mjs): the SDK pre-join screen opened for one_to_one, queue, group, webinar, host and observer; prejoin is not recorded until the live demo service answers."
+    }
+  },
+  "kind": "mobile"
+}

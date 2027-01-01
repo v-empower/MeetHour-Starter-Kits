@@ -1,0 +1,86 @@
+{
+  "stack": "aspnet-core",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "d2ca716",
+      "tree": "861a01dad95a4185",
+      "dirty": false,
+      "date": "2026-12-31T05:53:01.632Z"
+    },
+    "useCases": {
+      "value": {
+        "telehealth": true,
+        "booking": true,
+        "classroom": true,
+        "webinar": true,
+        "support": true,
+        "interviews": true,
+        "paid-sessions": true,
+        "sales-demos": true,
+        "town-hall": true,
+        "virtual-tours": true,
+        "field-help": true,
+        "live-shopping": true,
+        "marketplace": true,
+        "citizen-services": true,
+        "team-meetings": true,
+        "fundraising": true,
+        "white-label": true,
+        "quality-review": true
+      },
+      "commit": "d2ca716",
+      "tree": "861a01dad95a4185",
+      "dirty": false,
+      "date": "2026-12-31T06:04:05.024Z"
+    },
+    "themes": {
+      "value": {
+        "education": true,
+        "elearning": true,
+        "hospital": true,
+        "clinic": true,
+        "dental": true,
+        "therapy": true,
+        "yoga": true,
+        "fitness": true,
+        "corporate": true,
+        "coaching": true,
+        "legal": true,
+        "nonprofit": true,
+        "faith": true,
+        "events": true,
+        "restaurant": true,
+        "realestate": true,
+        "salon": true,
+        "travel": true,
+        "petcare": true,
+        "music": true,
+        "kids": true,
+        "tech": true,
+        "my-brand": true
+      },
+      "commit": "563c609",
+      "tree": "861a01dad95a4185",
+      "dirty": false,
+      "date": "2026-12-31T06:40:09.504Z"
+    },
+    "overflow": {
+      "value": 0,
+      "commit": "3eb03ff",
+      "tree": "861a01dad95a4185",
+      "dirty": false,
+      "date": "2026-12-31T12:39:25.746Z",
+      "note": "scripts/verify/overflow.mjs, 390/768/1024/1280/1440/1920 px, light and dark, TOTAL 0 for telehealth, classroom, webinar, support, paid-sessions, live-shopping, quality-review: /, /book, /host signed out, the waiting room and the meeting page of a booking, every host tab signed in (orders for live-shopping), Observe silently for quality-review; plus the shop order form, the orders list and the host Orders tab with an order (390/1280, light and dark)"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "3eb03ff",
+      "tree": "861a01dad95a4185",
+      "dirty": false,
+      "date": "2026-12-31T12:39:25.836Z",
+      "note": "looked at: clinic theme home, booking, waiting room (payment step, demo note), meeting page with the embed, shop (products, order form, paid orders), host today / Meeting settings / Orders tabs, light and dark, 390 to 1920 px; matches the Next.js pages"
+    }
+  },
+  "kind": "web"
+}

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<!--/* The guest's meeting: static/js/visit.js asks the kit API for a join token and embeds the Meet Hour meeting. */-->
+<html th:replace="~{layout :: page(~{::content})}">
+<body>
+<th:block th:fragment="content">
+    <div class="page"><div class="wrap">
+        <div id="visit"><p class="muted" th:text="${'Getting your ' + noun + ' ready…'}"></p></div>
+    </div></div>
+</th:block>
+</body>
+</html>

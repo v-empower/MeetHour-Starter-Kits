@@ -1,0 +1,86 @@
+{
+  "stack": "vue",
+  "checks": {
+    "themes": {
+      "value": {
+        "education": true,
+        "elearning": true,
+        "hospital": true,
+        "clinic": true,
+        "dental": true,
+        "therapy": true,
+        "yoga": true,
+        "fitness": true,
+        "corporate": true,
+        "coaching": true,
+        "legal": true,
+        "nonprofit": true,
+        "faith": true,
+        "events": true,
+        "restaurant": true,
+        "realestate": true,
+        "salon": true,
+        "travel": true,
+        "petcare": true,
+        "music": true,
+        "kids": true,
+        "tech": true,
+        "my-brand": true
+      },
+      "commit": "3aa8ed1",
+      "tree": "2080af9f2771ac36",
+      "dirty": false,
+      "date": "2026-12-31T09:38:00.480Z"
+    },
+    "ci": {
+      "value": true,
+      "commit": "146269e",
+      "tree": "2080af9f2771ac36",
+      "dirty": false,
+      "date": "2026-12-31T09:25:54.636Z"
+    },
+    "useCases": {
+      "value": {
+        "telehealth": true,
+        "booking": true,
+        "classroom": true,
+        "webinar": true,
+        "support": true,
+        "interviews": true,
+        "paid-sessions": true,
+        "sales-demos": true,
+        "town-hall": true,
+        "virtual-tours": true,
+        "field-help": true,
+        "live-shopping": true,
+        "marketplace": true,
+        "citizen-services": true,
+        "team-meetings": true,
+        "fundraising": true,
+        "white-label": true,
+        "quality-review": true
+      },
+      "commit": "146269e",
+      "tree": "2080af9f2771ac36",
+      "dirty": false,
+      "date": "2026-12-31T09:30:25.055Z"
+    },
+    "overflow": {
+      "value": 0,
+      "commit": "1472986",
+      "tree": "2080af9f2771ac36",
+      "dirty": false,
+      "date": "2026-12-31T11:07:25.202Z",
+      "note": "overflow TOTAL 0 at 390/768/1024/1280/1440/1920, light and dark (scripts/verify/overflow.mjs on a generated Docker kit): home (with the shop for live-shopping and fundraising), book, host signed out, waiting room (unpaid payment step and demo note for paid-sessions; a second booking not admitted / unpaid), visit with the meeting, every host tab signed in (today, orders, meeting settings, webhooks, contacts, recordings), host session, observe silently; use cases telehealth, classroom, webinar, support, paid-sessions, live-shopping, quality-review, fundraising, white-label (stack code 146269e, demo joins on the stand-in)"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "1472986",
+      "tree": "2080af9f2771ac36",
+      "dirty": false,
+      "date": "2026-12-31T11:07:25.368Z",
+      "note": "looked at: clinic theme home, book, waiting room and host dashboard / meeting settings at 1280 and 390, light and dark, side by side with the Next.js kit (same layout); 1.1 pieces in light and dark at 1280 and 390: paid-sessions payment step with test payment and demo notes, live-shopping shop on home and compact under the meeting, host orders tab with the Webinar plan badge, quality-review Observe silently and the observer page"
+    }
+  },
+  "kind": "web"
+}

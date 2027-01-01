@@ -1,0 +1,8 @@
+bin/
+obj/
+data/*.json
+.env
+.env.local
+.vs/
+TestResults/
+*.user

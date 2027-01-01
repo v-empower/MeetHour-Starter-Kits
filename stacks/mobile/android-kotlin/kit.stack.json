@@ -1,0 +1,37 @@
+{
+  "id": "android-kotlin",
+  "kind": "mobile",
+  "label": "Android (Kotlin)",
+  "language": "Kotlin",
+  "version": "2.4",
+  "os": "android",
+  "status": "building",
+  "kitDir": "kit",
+  "sdk": "Meet Hour Android SDK (go.meethour.io.react:meet-hour-sdk 5.0.25 from repo.meethour.io)",
+  "run": [
+    "cd mobile",
+    "./gradlew installDebug      # with an emulator running; or open mobile/ in Android Studio and press Run"
+  ],
+  "runNote": "A native Android app in Kotlin with Jetpack Compose; meetings open with the Meet Hour Android SDK. It needs JDK 17 or newer (Android Studio's own is fine) and the Android SDK (Android Studio writes `mobile/local.properties`; otherwise set `ANDROID_HOME`). Start an emulator from Android Studio's Device Manager or with `emulator -avd <name>`. `mobile/kit.config.json` is packaged into the app when it is built: after changing `apiUrl` (a phone: your computer's address, for example `http://192.168.1.20:3000`), build again. Plain `http://` is allowed only to the emulator host, `localhost` and that address.",
+  "test": [
+    "cd mobile && ./gradlew test"
+  ],
+  "client": "mobile/app/src/main/java/io/meethour/starterkit/api/KitApi.kt",
+  "ci": {
+    "runner": "macos",
+    "steps": [
+      "./gradlew --no-daemon test assembleDebug"
+    ],
+    "android": [
+      "./gradlew --no-daemon test assembleDebug"
+    ],
+    "tools": [
+      "java"
+    ]
+  },
+  "limits": [
+    "Android only; the iOS app of this technology family is the ios-swift stack.",
+    "The Meet Hour Android SDK is pinned to 5.0.25 (5.0.27 crashes when the meeting opens).",
+    "The meeting opens in the SDK's own full-screen screen (MeetHourActivity, with the SDK's title bar and an Up arrow back to the app); the app shows its ended screen when that screen closes."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$comment": "Stack descriptor read by scripts/create-kit.mjs, scripts/package-release.mjs and scripts/stack.mjs (CI). See stacks/README.md.",
+  "id": "node-express",
+  "kind": "web",
+  "label": "Node.js (Express)",
+  "language": "JavaScript",
+  "version": "5",
+  "status": "available",
+  "port": 3000,
+  "kitDir": "kit",
+  "photos": "public/themes",
+  "sdk": "Meet Hour External API script (embed) + Meet Hour REST API (server)",
+  "embed": "the Meet Hour External API script (`external_api.min.js`)",
+  "run": [
+    "cd web",
+    "npm install",
+    "npm run dev"
+  ],
+  "test": [
+    "cd web && npm test"
+  ],
+  "client": "web/src/meethour.js",
+  "store": "a JSON file (`web/data/kit-store.json`)",
+  "compose": {
+    "environment": {
+      "KIT_STORE_PATH": "/app/data/kit-store.json"
+    },
+    "volumes": [
+      "kit-data:/app/data"
+    ]
+  },
+  "dev": {
+    "start": "PORT={port} npm start",
+    "env": {
+      "KIT_STORE_PATH": "{tmp}/kit-store.json"
+    }
+  },
+  "ci": {
+    "image": "node:22-alpine",
+    "steps": [
+      "npm ci",
+      "npm run check",
+      "npm test"
+    ]
+  },
+  "limits": []
+}

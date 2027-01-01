@@ -1,0 +1,86 @@
+{
+  "stack": "spring-boot",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "d2ca716",
+      "tree": "2b2352635b86d13a",
+      "dirty": false,
+      "date": "2026-12-31T05:59:17.557Z"
+    },
+    "useCases": {
+      "value": {
+        "telehealth": true,
+        "booking": true,
+        "classroom": true,
+        "webinar": true,
+        "support": true,
+        "interviews": true,
+        "paid-sessions": true,
+        "sales-demos": true,
+        "town-hall": true,
+        "virtual-tours": true,
+        "field-help": true,
+        "live-shopping": true,
+        "marketplace": true,
+        "citizen-services": true,
+        "team-meetings": true,
+        "fundraising": true,
+        "white-label": true,
+        "quality-review": true
+      },
+      "commit": "563c609",
+      "tree": "2b2352635b86d13a",
+      "dirty": false,
+      "date": "2026-12-31T06:59:07.399Z"
+    },
+    "themes": {
+      "value": {
+        "education": true,
+        "elearning": true,
+        "hospital": true,
+        "clinic": true,
+        "dental": true,
+        "therapy": true,
+        "yoga": true,
+        "fitness": true,
+        "corporate": true,
+        "coaching": true,
+        "legal": true,
+        "nonprofit": true,
+        "faith": true,
+        "events": true,
+        "restaurant": true,
+        "realestate": true,
+        "salon": true,
+        "travel": true,
+        "petcare": true,
+        "music": true,
+        "kids": true,
+        "tech": true,
+        "my-brand": true
+      },
+      "commit": "21e6db7",
+      "tree": "2b2352635b86d13a",
+      "dirty": false,
+      "date": "2026-12-31T08:41:17.995Z"
+    },
+    "overflow": {
+      "value": 0,
+      "commit": "146269e",
+      "tree": "2b2352635b86d13a",
+      "dirty": false,
+      "date": "2026-12-31T09:36:19.489Z",
+      "note": "TOTAL 0 at 390/768/1024/1280/1440/1920 px, light and dark: /, /book, /host signed out, waiting and visit pages of a booking, every host tab signed in (today, orders, settings, webhooks, contacts, recordings), host session and observe pages; use cases telehealth, classroom, webinar, support, paid-sessions, live-shopping, quality-review (demo stand-in)"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "146269e",
+      "tree": "2b2352635b86d13a",
+      "dirty": false,
+      "date": "2026-12-31T09:36:19.584Z",
+      "note": "looked at, light and dark, 390 and 1280 px: home (clinic, events, restaurant shop), booking, waiting room with the payment step and demo note, host dashboard with plan badge, Orders tab and Observe silently, host session and observe pages; side by side with the Next.js kit for home, booking and host"
+    }
+  },
+  "kind": "web"
+}

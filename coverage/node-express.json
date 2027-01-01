@@ -1,0 +1,86 @@
+{
+  "stack": "node-express",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "82a8dd8",
+      "tree": "8fbcc79c84aa288d",
+      "dirty": false,
+      "date": "2026-12-31T05:37:56.050Z"
+    },
+    "themes": {
+      "value": {
+        "education": true,
+        "elearning": true,
+        "hospital": true,
+        "clinic": true,
+        "dental": true,
+        "therapy": true,
+        "yoga": true,
+        "fitness": true,
+        "corporate": true,
+        "coaching": true,
+        "legal": true,
+        "nonprofit": true,
+        "faith": true,
+        "events": true,
+        "restaurant": true,
+        "realestate": true,
+        "salon": true,
+        "travel": true,
+        "petcare": true,
+        "music": true,
+        "kids": true,
+        "tech": true,
+        "my-brand": true
+      },
+      "commit": "d2ca716",
+      "tree": "8fbcc79c84aa288d",
+      "dirty": false,
+      "date": "2026-12-31T05:45:03.189Z"
+    },
+    "useCases": {
+      "value": {
+        "telehealth": true,
+        "booking": true,
+        "classroom": true,
+        "webinar": true,
+        "support": true,
+        "interviews": true,
+        "paid-sessions": true,
+        "sales-demos": true,
+        "town-hall": true,
+        "virtual-tours": true,
+        "field-help": true,
+        "live-shopping": true,
+        "marketplace": true,
+        "citizen-services": true,
+        "team-meetings": true,
+        "fundraising": true,
+        "white-label": true,
+        "quality-review": true
+      },
+      "commit": "d2ca716",
+      "tree": "8fbcc79c84aa288d",
+      "dirty": false,
+      "date": "2026-12-31T05:46:14.865Z"
+    },
+    "overflow": {
+      "value": 0,
+      "commit": "21e6db7",
+      "tree": "8fbcc79c84aa288d",
+      "dirty": false,
+      "date": "2026-12-31T08:46:21.880Z",
+      "note": "overflow TOTAL 0 at 390/768/1024/1280/1440/1920, light and dark: home (with the shop for live-shopping and fundraising), book, host signed out, waiting room (unpaid payment step for paid-sessions), visit, every host tab signed in, host orders, observe silently; use cases telehealth, classroom, webinar, support, paid-sessions, live-shopping, quality-review, fundraising, white-label (commit 82a8dd8 code, demo joins on the stand-in)"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "21e6db7",
+      "tree": "8fbcc79c84aa288d",
+      "dirty": false,
+      "date": "2026-12-31T08:46:22.097Z",
+      "note": "looked at: clinic theme home, book, host settings and booking at 1280 and 390, light and dark, side by side with the Next.js kit (same layout); 1.1 pieces in light and dark: paid-sessions payment step and demo note, live-shopping and fundraising shop (home and visit) with order form and order list, host orders tab with plan badge, quality-review Observe silently and the observer page"
+    }
+  },
+  "kind": "web"
+}

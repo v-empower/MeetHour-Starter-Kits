@@ -1,0 +1,50 @@
+{
+  "name": "meethour-starter-kit-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Meet Hour starter kit: Angular web app with server-side rendering and the kit API (pages, booking, waiting room, embedded meeting, host dashboard, webhooks).",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "serve": "node dist/server/server.mjs",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.spec.json --noEmit",
+    "test": "ng test --watch=false && ng build && vitest run -c vitest.server.config.mts",
+    "test:components": "ng test --watch=false",
+    "test:server": "vitest run -c vitest.server.config.mts"
+  },
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/platform-server": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@angular/ssr": "^22.3.2",
+    "angular-meethour": "^1.0.2",
+    "express": "^5.1.0",
+    "feather-icons": "^4.29.2",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.0",
+    "@types/express": "^5.0.1",
+    "@types/feather-icons": "^4.29.4",
+    "@types/node": "^22.12.0",
+    "jsdom": "^31.0.0",
+    "typescript": "~6.0.2",
+    "vitest": "^5.0.0"
+  },
+  "overrides": {
+    "angular-meethour": {
+      "@angular/common": "$@angular/common",
+      "@angular/core": "$@angular/core"
+    }
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

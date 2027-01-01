@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<!--/* Unknown page (404) and other page errors. */-->
+<html th:replace="~{layout :: page(~{::content})}">
+<body>
+<th:block th:fragment="content">
+    <div class="page"><div class="wrap">
+        <div class="card" style="max-width: 560px">
+            <h1 style="font-size: 28px" th:text="${heading}"></h1>
+            <p class="muted" th:text="${text}"></p>
+            <a class="btn" href="/">Back to home</a>
+        </div>
+    </div></div>
+</th:block>
+</body>
+</html>

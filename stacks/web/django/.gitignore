@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+data/*.sqlite*
+staticfiles/
+.env
+.env.local
+# Written into the stack by scripts/create-kit.mjs --in-place (each kit gets its own copy)
+/kit/
+/kit.config.json
+/public/themes/

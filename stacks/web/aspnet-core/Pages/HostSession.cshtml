@@ -1,0 +1,13 @@
+@page "/host/session/{id}"
+@model HostSessionModel
+@* The host's side of a session: joins as moderator (admits from the lobby, ends the meeting for everyone). *@
+@{
+    ViewData["Title"] = "Host";
+}
+<div class="page"><div class="wrap">
+    <div id="visit"><p class="muted">Starting…</p></div>
+</div></div>
+
+@section Scripts {
+    <script src="~/js/visit.js" asp-append-version="true"></script>
+}

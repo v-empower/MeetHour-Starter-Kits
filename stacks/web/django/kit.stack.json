@@ -1,0 +1,51 @@
+{
+  "$comment": "Stack descriptor read by scripts/create-kit.mjs, scripts/package-release.mjs and scripts/stack.mjs (CI). See stacks/README.md.",
+  "id": "django",
+  "kind": "web",
+  "label": "Django",
+  "language": "Python",
+  "version": "5.2",
+  "status": "available",
+  "port": 8000,
+  "kitDir": "kit",
+  "photos": "public/themes",
+  "sdk": "pymeethour, the Meet Hour Python SDK (access token, webhook signature) + Meet Hour REST API (server); Meet Hour External API script (embed)",
+  "embed": "the Meet Hour External API script (`external_api.min.js`)",
+  "run": [
+    "cd web",
+    "python3 -m venv .venv && . .venv/bin/activate",
+    "pip install -r requirements.txt",
+    "python manage.py migrate",
+    "python manage.py runserver 0.0.0.0:8000"
+  ],
+  "test": [
+    "cd web && python manage.py test"
+  ],
+  "client": "web/starterkit/kit/meethour.py",
+  "store": "SQLite (`web/data/kit.sqlite`)",
+  "env": [
+    "# A long random value for production (empty: a new one at every start, fine for the demo)",
+    "DJANGO_SECRET_KEY="
+  ],
+  "compose": {
+    "volumes": [
+      "kit-data:/app/data"
+    ]
+  },
+  "dev": {
+    "start": "python manage.py migrate >/dev/null && python manage.py runserver {port} --noreload",
+    "env": {
+      "KIT_DB_PATH": "{tmp}/kit.sqlite"
+    }
+  },
+  "ci": {
+    "image": "python:3.12-slim",
+    "steps": [
+      "pip install --no-cache-dir --root-user-action=ignore -r requirements.txt",
+      "python manage.py check",
+      "python manage.py makemigrations --check --dry-run",
+      "python manage.py test"
+    ]
+  },
+  "limits": []
+}

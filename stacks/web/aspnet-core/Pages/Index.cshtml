@@ -1,0 +1,101 @@
+@page "/"
+@model IndexModel
+@* Home: the theme's banner photo and texts (the same as the dashboard theme), the use case's call to action, the shop
+   (use cases that sell or take gifts), the theme's two feature sections and "How it works". *@
+@{
+    var t = Model.Theme;
+    var texts = t.Obj("texts");
+    var u = Model.UseCase;
+    var photoPath = t.Str("photo");
+    var photo = photoPath.StartsWith("http://") || photoPath.StartsWith("https://") ? photoPath : "/" + photoPath.TrimStart('/');
+    var features = texts.Arr("features") ?? new JsonArray();
+    var featureIcons = t.Strings("featureIcons");
+    var steps = Model.Copy.Arr("steps") ?? new JsonArray();
+    var videoFeatures = texts.Arr("videofeatures") ?? new JsonArray();
+    var videoIcons = t.Strings("videoFeatureIcons");
+}
+<section class="hero" style="background-image: url(@photo)">
+    <div class="wrap">
+        @if (Model.Demo)
+        {
+            <span class="demo-ribbon">● Demo mode: sample data and a 10-minute test meeting</span>
+        }
+        <div class="kicker">@texts.Str("title")</div>
+        <h1>@texts.Str("text1")</h1>
+        <p>@texts.Str("text2")</p>
+        <div class="actions">
+            <a class="btn" href="@Model.Cta">@Model.Fill(Model.Copy.Str("cta")) →</a>
+            <a class="btn secondary" href="#how">How it works</a>
+        </div>
+    </div>
+</section>
+
+@if (Model.Shop is not null)
+{
+    <section class="section" id="shop">
+        <div class="wrap" data-shop-root></div>
+    </section>
+    <script type="application/json" id="kit-shop">@Html.Raw(KitPage.DataJson(Model.Shop))</script>
+}
+
+<section class="section surface">
+    <div class="wrap">
+        <h2>@texts.Str("features_title")</h2>
+        <p class="lead">@texts.Str("features_text")</p>
+        <div class="grid3">
+            @for (var i = 0; i < features.Count; i++)
+            {
+                <article class="card">
+                    <span class="ico">@Icons.Svg(i < featureIcons.Count ? featureIcons[i] : "check")</span>
+                    <h3>@JsonX.AsString(JsonX.At(features[i], 0))</h3>
+                    <p class="muted">@JsonX.AsString(JsonX.At(features[i], 1))</p>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section" id="how">
+    <div class="wrap">
+        <h2>How it works</h2>
+        <p class="lead">@u.Str("summary")</p>
+        <div class="grid3">
+            @for (var i = 0; i < steps.Count; i++)
+            {
+                <article class="card">
+                    <span class="step-no">@(i + 1)</span>
+                    <h3>@Model.Fill(JsonX.AsString(JsonX.At(steps[i], 0)))</h3>
+                    <p class="muted">@Model.Fill(JsonX.AsString(JsonX.At(steps[i], 1)))</p>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section band">
+    <div class="wrap">
+        <h2>@texts.Str("video_title")</h2>
+        <p class="lead">@texts.Str("video_text")</p>
+        <div class="grid3">
+            @for (var i = 0; i < videoFeatures.Count; i++)
+            {
+                <article class="card">
+                    <span class="ico">@Icons.Svg(i < videoIcons.Count ? videoIcons[i] : "video")</span>
+                    <h3>@JsonX.AsString(JsonX.At(videoFeatures[i], 0))</h3>
+                    <p>@JsonX.AsString(JsonX.At(videoFeatures[i], 1))</p>
+                </article>
+            }
+        </div>
+        <div class="cta-row" style="margin-top: 32px">
+            <p style="margin: 0">@t.Str("summary")</p>
+            <a class="btn" href="@Model.Cta">@Model.Fill(Model.Copy.Str("cta"))</a>
+        </div>
+    </div>
+</section>
+
+@if (Model.Shop is not null)
+{
+    @section Scripts {
+        <script src="~/js/shop.js" asp-append-version="true"></script>
+    }
+}

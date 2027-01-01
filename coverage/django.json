@@ -1,0 +1,86 @@
+{
+  "stack": "django",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "82a8dd8",
+      "tree": "a030a8a709d303e6",
+      "dirty": false,
+      "date": "2026-12-31T05:37:01.334Z"
+    },
+    "overflow": {
+      "value": 0,
+      "commit": "3aa8ed1",
+      "tree": "a030a8a709d303e6",
+      "dirty": false,
+      "date": "2026-12-31T09:41:43.134Z",
+      "note": "Docker kit (clinic) on the committed stack, light and dark at 390/768/1024/1280/1440/1920: /, /book, /host signed out, /visit/<id>/waiting?t=, /visit/<id>?t=, and /host?tab=today|settings|webhooks|contacts|recordings signed in (+orders for live-shopping), for telehealth, classroom, webinar, support, paid-sessions, live-shopping, quality-review: TOTAL 0 each (demo tokens from the stand-in)"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "3aa8ed1",
+      "tree": "a030a8a709d303e6",
+      "dirty": false,
+      "date": "2026-12-31T09:41:43.235Z",
+      "note": "Looked at, light and dark: home, booking, waiting room (demo note from copy.demo.booked), visit, host Today and Meeting settings (telehealth, support); paid-sessions payment step; live-shopping shop on home and visit, host Orders tab with the Webinar plan badge; quality-review host dashboard with Observe silently and the observer view with its demo notice. Same kit.css and markup as the Next.js and Laravel kits"
+    },
+    "useCases": {
+      "value": {
+        "telehealth": true,
+        "booking": true,
+        "classroom": true,
+        "webinar": true,
+        "support": true,
+        "interviews": true,
+        "paid-sessions": true,
+        "sales-demos": true,
+        "town-hall": true,
+        "virtual-tours": true,
+        "field-help": true,
+        "live-shopping": true,
+        "marketplace": true,
+        "citizen-services": true,
+        "team-meetings": true,
+        "fundraising": true,
+        "white-label": true,
+        "quality-review": true
+      },
+      "commit": "563c609",
+      "tree": "a030a8a709d303e6",
+      "dirty": false,
+      "date": "2026-12-31T06:29:47.686Z"
+    },
+    "themes": {
+      "value": {
+        "education": true,
+        "elearning": true,
+        "hospital": true,
+        "clinic": true,
+        "dental": true,
+        "therapy": true,
+        "yoga": true,
+        "fitness": true,
+        "corporate": true,
+        "coaching": true,
+        "legal": true,
+        "nonprofit": true,
+        "faith": true,
+        "events": true,
+        "restaurant": true,
+        "realestate": true,
+        "salon": true,
+        "travel": true,
+        "petcare": true,
+        "music": true,
+        "kids": true,
+        "tech": true,
+        "my-brand": true
+      },
+      "commit": "563c609",
+      "tree": "a030a8a709d303e6",
+      "dirty": false,
+      "date": "2026-12-31T06:52:41.055Z"
+    }
+  },
+  "kind": "web"
+}

@@ -1,0 +1,86 @@
+{
+  "stack": "react-node",
+  "checks": {
+    "themes": {
+      "value": {
+        "education": true,
+        "elearning": true,
+        "hospital": true,
+        "clinic": true,
+        "dental": true,
+        "therapy": true,
+        "yoga": true,
+        "fitness": true,
+        "corporate": true,
+        "coaching": true,
+        "legal": true,
+        "nonprofit": true,
+        "faith": true,
+        "events": true,
+        "restaurant": true,
+        "realestate": true,
+        "salon": true,
+        "travel": true,
+        "petcare": true,
+        "music": true,
+        "kids": true,
+        "tech": true,
+        "my-brand": true
+      },
+      "commit": "563c609",
+      "tree": "c076ec2d02ff57b4",
+      "dirty": false,
+      "date": "2026-12-31T06:37:39.344Z"
+    },
+    "ci": {
+      "value": true,
+      "commit": "563c609",
+      "tree": "c076ec2d02ff57b4",
+      "dirty": false,
+      "date": "2026-12-31T06:39:12.942Z"
+    },
+    "useCases": {
+      "value": {
+        "telehealth": true,
+        "booking": true,
+        "classroom": true,
+        "webinar": true,
+        "support": true,
+        "interviews": true,
+        "paid-sessions": true,
+        "sales-demos": true,
+        "town-hall": true,
+        "virtual-tours": true,
+        "field-help": true,
+        "live-shopping": true,
+        "marketplace": true,
+        "citizen-services": true,
+        "team-meetings": true,
+        "fundraising": true,
+        "white-label": true,
+        "quality-review": true
+      },
+      "commit": "563c609",
+      "tree": "c076ec2d02ff57b4",
+      "dirty": false,
+      "date": "2026-12-31T06:40:26.587Z"
+    },
+    "overflow": {
+      "value": 0,
+      "commit": "d206fc2",
+      "tree": "c076ec2d02ff57b4",
+      "dirty": false,
+      "date": "2026-12-31T12:37:39.362Z",
+      "note": "TOTAL 0 at 390/768/1024/1280/1440/1920 px, light and dark, for telehealth, classroom, webinar, support, paid-sessions, live-shopping and quality-review: /, /book, /host signed out, the waiting room and video page of a booking, every host tab signed in (orders for live shopping), the host session page and Observe silently (quality review); demo tokens from the stand-in"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "d206fc2",
+      "tree": "c076ec2d02ff57b4",
+      "dirty": false,
+      "date": "2026-12-31T12:37:39.599Z",
+      "note": "looked at the overflow screenshots (all widths, light and dark) of the seven use cases and compared paid-sessions, live-shopping, quality-review and telehealth pages side by side with the Next.js kit: same layout, texts and colours; dark mode readable"
+    }
+  },
+  "kind": "web"
+}

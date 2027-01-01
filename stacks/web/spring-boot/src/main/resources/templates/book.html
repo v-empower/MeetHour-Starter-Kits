@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!--/* Booking: free times (one-to-one), a timetable (classes), registration (webinars) or the queue (support).
+       static/js/book.js loads the times or sessions and sends the booking. */-->
+<html th:replace="~{layout :: page(~{::content})}">
+<body>
+<th:block th:fragment="content">
+    <div class="page"><div class="wrap">
+        <div class="page-head"><div><h1 th:text="${heading}"></h1><p class="muted" style="margin: 8px 0 0" th:text="${intro}"></p></div></div>
+        <form id="book-form" th:class="${picker ? 'layout-2' : ''}" novalidate>
+            <section class="card" aria-labelledby="slots-title" th:if="${flow == 'one_to_one'}">
+                <h2 id="slots-title" style="font-size: 20px" th:text="${slotsTitle}"></h2>
+                <div class="days" role="group" aria-label="Day" data-days></div>
+                <div data-slots><p class="muted">Loading…</p></div>
+                <p class="muted" style="margin-top: 12px; font-size: 14px" th:text="${'Times in ' + timezone + '.'}"></p>
+            </section>
+            <section class="card" aria-labelledby="sessions-title" th:if="${flow == 'group' or flow == 'webinar'}">
+                <h2 id="sessions-title" style="font-size: 20px" th:text="${sessionsTitle}"></h2>
+                <div data-sessions><p class="muted">Loading…</p></div>
+            </section>
+            <section class="card" aria-label="Your details" data-details th:style="${picker ? null : 'max-width: 560px'}">
+                <div class="field"><label for="name" th:text="${nameLabel}"></label><input class="input" id="name" name="name" autocomplete="name" required maxlength="60"></div>
+                <div class="field"><label for="email" th:text="${emailLabel}"></label><input class="input" id="email" name="email" type="email" autocomplete="email" th:required="${flow != 'queue'}"></div>
+                <div class="field" th:if="${notesLabel != null}"><label for="notes" th:text="${notesLabel}"></label><textarea class="input" id="notes" name="notes" maxlength="500"></textarea></div>
+                <button class="btn" type="submit" style="width: 100%" th:text="${submitLabel}"></button>
+            </section>
+        </form>
+    </div></div>
+</th:block>
+</body>
+</html>
