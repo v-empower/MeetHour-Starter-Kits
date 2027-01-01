@@ -82,7 +82,7 @@ class KitTest {
     @Test
     fun readsTheThemeAndUseCaseFromKitConfigWithTheThemesDefaultUseCase() {
         assertEquals("telehealth", resolveKit(catalog, KitConfig(theme = "clinic", useCase = "telehealth")).useCase.key)
-        assertEquals("classroom", resolveKit(catalog, KitConfig(theme = "yoga")).useCase.key)
+        assertEquals("paid-sessions", resolveKit(catalog, KitConfig(theme = "yoga")).useCase.key)
         assertEquals("clinic", resolveKit(catalog, KitConfig(theme = "nope")).theme.key)
         assertEquals("Bright Smiles", resolveKit(catalog, KitConfig(theme = "dental", appName = "Bright Smiles")).appName)
         assertEquals("Clinic", resolveKit(catalog, parseKitConfig("""{"theme":"clinic","useCase":"telehealth","stacks":{},"apiPort":3000}""")).appName)
@@ -139,7 +139,7 @@ class KitTest {
         val u = catalog.useCases
         assertTrue(hasBooking(u.getValue("telehealth")))
         assertTrue(hasBooking(u.getValue("support")))
-        assertFalse(hasBooking(u.getValue("live-shopping")))
+        assertTrue(hasBooking(u.getValue("live-shopping"))) // viewers register before the show
         assertTrue(paidBookings(u.getValue("paid-sessions")))
         assertTrue(paidBookings(u.getValue("marketplace")))
         assertFalse(paidBookings(u.getValue("telehealth")))

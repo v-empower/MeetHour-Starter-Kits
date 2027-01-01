@@ -135,7 +135,7 @@ describe('the kit: theme, use case, name', () => {
     expect(kit.theme.colors.primary).toBe('#1f6feb');
     expect(kit.theme.colors.accent).toBe(catalog.themes.find((t) => t.key === 'corporate').colors.accent);
     expect(resolveKit(catalog, {}).theme.key).toBe('clinic');
-    expect(resolveKit(catalog, { theme: 'yoga' }).useCase.key).toBe('classroom');
+    expect(resolveKit(catalog, { theme: 'yoga' }).useCase.key).toBe('paid-sessions');
     expect(resolveKit(catalog, { theme: 'nope', useCase: 'nope' }).useCase.key).toBe('telehealth');
     expect(appNameFrom({ appName: 'My clinic' }, catalog)).toBe('My clinic');
     expect(appNameFrom({ theme: 'dental' }, catalog)).toBe('Dental care');

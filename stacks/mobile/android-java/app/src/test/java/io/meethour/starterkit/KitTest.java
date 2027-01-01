@@ -38,7 +38,7 @@ public class KitTest {
     @Test
     public void resolvesThemeUseCaseAndName() {
         assertEquals("telehealth", Kit.resolve(catalog, KitConfig.parse("{\"theme\":\"clinic\",\"useCase\":\"telehealth\"}")).useCase.key);
-        assertEquals("classroom", Kit.resolve(catalog, KitConfig.parse("{\"theme\":\"yoga\"}")).useCase.key);
+        assertEquals("paid-sessions", Kit.resolve(catalog, KitConfig.parse("{\"theme\":\"yoga\"}")).useCase.key);
         assertEquals("clinic", Kit.resolve(catalog, KitConfig.parse("{\"theme\":\"nope\"}")).theme.key);
         assertEquals("Bright Smiles", Kit.resolve(catalog, KitConfig.parse("{\"theme\":\"dental\",\"appName\":\"Bright Smiles\"}")).appName);
         Kit k = Kit.resolve(catalog, KitConfig.parse("{\"theme\":\"clinic\",\"useCase\":\"telehealth\",\"stacks\":{},\"apiPort\":3270}"));

@@ -37,7 +37,7 @@ describe('use case texts', () => {
 describe('the kit', () => {
   it('reads the theme and use case from kit.config.json, with the theme default use case', () => {
     expect(resolveKit(catalog, { theme: 'clinic', useCase: 'telehealth' }).useCase.key).toBe('telehealth');
-    expect(resolveKit(catalog, { theme: 'yoga' }).useCase.key).toBe('classroom');
+    expect(resolveKit(catalog, { theme: 'yoga' }).useCase.key).toBe('paid-sessions');
     expect(resolveKit(catalog, { theme: 'nope' }).theme.key).toBe('clinic');
     expect(resolveKit(catalog, { theme: 'dental', appName: 'Bright Smiles' }).appName).toBe('Bright Smiles');
   });

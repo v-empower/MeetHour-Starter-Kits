@@ -69,7 +69,7 @@ final class KitResolutionTests: XCTestCase {
 
     func testReadsThemeAndUseCaseFromKitConfig() {
         XCTAssertEqual(KitResolver.kit(catalog, KitConfig(theme: "clinic", useCase: "telehealth")).useCase.key, "telehealth")
-        XCTAssertEqual(KitResolver.kit(catalog, KitConfig(theme: "yoga")).useCase.key, "classroom")
+        XCTAssertEqual(KitResolver.kit(catalog, KitConfig(theme: "yoga")).useCase.key, "paid-sessions")
         XCTAssertEqual(KitResolver.kit(catalog, KitConfig(theme: "nope")).theme.key, "clinic")
         XCTAssertEqual(KitResolver.kit(catalog, KitConfig(theme: "dental", appName: "Bright Smiles")).appName, "Bright Smiles")
         XCTAssertEqual(KitResolver.kit(catalog, KitConfig(theme: "clinic", useCase: "unknown")).useCase.key, "telehealth")
@@ -121,7 +121,7 @@ final class KitResolutionTests: XCTestCase {
     func testKnowsWhichKitsHavePublicBookingAndWhatTheySell() {
         XCTAssertTrue(hasBooking(catalog.useCases["telehealth"]!))
         XCTAssertTrue(hasBooking(catalog.useCases["support"]!))
-        XCTAssertFalse(hasBooking(catalog.useCases["live-shopping"]!))
+        XCTAssertTrue(hasBooking(catalog.useCases["live-shopping"]!)) // viewers register before the show
         XCTAssertEqual(catalog.useCases["paid-sessions"]?.payment?.mode, "booking")
         XCTAssertEqual(catalog.useCases["paid-sessions"]?.payment?.price, 2500)
         XCTAssertEqual(catalog.useCases["live-shopping"]?.payment?.mode, "products")
