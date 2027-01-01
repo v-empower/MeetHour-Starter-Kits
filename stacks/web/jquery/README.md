@@ -49,7 +49,7 @@ adds text nodes), never as HTML.
 | `src/kit.js`, `src/theme.js` | Theme and use case from `kit.config.json` / `.env`; theme colours as CSS variables (light and dark) |
 | `src/store.js` | The JSON file store (`data/kit-store.json`, or `KIT_STORE_PATH`); swap it for your database here |
 | `pages/*.html` | The pages: home, book, waiting room, meeting, host dashboard, host / observer meeting, 404 |
-| `public/js/vendor/jquery-3.8.0.min.js` | jQuery, served by the kit (no CDN) |
+| `public/js/lib/jquery-3.8.0.min.js` | jQuery, served by the kit (no CDN) |
 | `public/js/kit.js` | Shared by every page: the kit API call, the config, texts, times and amounts, icons, the light / dark switch, the payment step, the meeting embed |
 | `public/js/*.js` | One script per page (`home`, `book`, `waiting`, `visit`, `host`) and the shop (`shop.js`); `feather.js` holds the Feather icons |
 | `public/css/kit.css` | The styles, the same as the other kit stacks (Laravel's `kit.css`) |

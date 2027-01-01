@@ -50,7 +50,7 @@ describe('pages', () => {
       r.has('data-theme-toggle aria-label="Use dark mode"');
       assert.ok(!r.text.includes('<!-- kit:head -->'), path);
       // jQuery (vendored), the icons and the shared helpers, then the page's own scripts: every one of them is served.
-      assert.deepEqual(scripts(r.text), ['/js/vendor/jquery-3.8.0.min.js', '/js/feather.js', '/js/kit.js', ...own], path);
+      assert.deepEqual(scripts(r.text), ['/js/lib/jquery-3.8.0.min.js', '/js/feather.js', '/js/kit.js', ...own], path);
       for (const src of scripts(r.text)) assert.ok(existsSync(join(root, 'public', src)), src);
     }
   });
@@ -112,12 +112,12 @@ describe('pages', () => {
   it('serve the theme photos, the styles, jQuery and the scripts', async () => {
     const photo = await app.request('GET', '/themes/clinic.jpg');
     assert.deepEqual([photo.status, photo.headers.get('content-type')], [200, 'image/jpeg']);
-    for (const file of ['css/kit.css', 'js/vendor/jquery-3.8.0.min.js', 'js/feather.js', 'js/kit.js', 'js/home.js', 'js/book.js', 'js/waiting.js', 'js/visit.js', 'js/shop.js', 'js/host.js']) {
+    for (const file of ['css/kit.css', 'js/lib/jquery-3.8.0.min.js', 'js/feather.js', 'js/kit.js', 'js/home.js', 'js/book.js', 'js/waiting.js', 'js/visit.js', 'js/shop.js', 'js/host.js']) {
       const r = await app.request('GET', `/${file}`);
       assert.equal(r.status, 200, file);
       assert.match(String(r.headers.get('content-type')), file.endsWith('.css') ? /text\/css/ : /javascript/, file);
     }
-    assert.ok((await app.request('GET', '/js/vendor/jquery-3.8.0.min.js')).text.startsWith('/*! jQuery v3.8.0'));
+    assert.ok((await app.request('GET', '/js/lib/jquery-3.8.0.min.js')).text.startsWith('/*! jQuery v3.8.0'));
   });
 
   it('escape what goes into the head', async () => {
