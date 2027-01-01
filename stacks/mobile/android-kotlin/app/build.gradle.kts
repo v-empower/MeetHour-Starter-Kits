@@ -133,18 +133,10 @@ android {
         resValues = true
     }
 
-    signingConfigs {
-        // The standard Android debug keystore. Use your own key for the Play Store.
-        getByName("debug") {
-            storeFile = file("debug.keystore")
-            storePassword = "android"
-            keyAlias = "androiddebugkey"
-            keyPassword = "android"
-        }
-    }
-
     buildTypes {
         release {
+            // Signed with this computer's own Android debug key (~/.android/debug.keystore, made by the Android tools),
+            // so a release build installs for testing. Sign with your own upload key for the Play Store.
             signingConfig = signingConfigs.getByName("debug")
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

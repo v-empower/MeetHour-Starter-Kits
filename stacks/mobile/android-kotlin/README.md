@@ -74,6 +74,9 @@ The SDK (`go.meethour.io.react:meet-hour-sdk`) comes from https://repo.meethour.
 react-native-webrtc build it depends on lacks that field. Remove the `resolutionStrategy.force` in
 `app/build.gradle.kts` once a newer SDK ships with a matching WebRTC build.
 
+Release builds are signed with your computer's own Android debug key (`~/.android/debug.keystore`, which the
+Android tools create), so they install for testing. Sign with your own upload key before publishing on Google Play.
+
 ## Payments, shop and observer (kit API 1.1)
 - Paid bookings (paid sessions, marketplace): the waiting room shows the price and a Pay button. With Stripe on the kit
   server, the Checkout page opens in the system browser and the booking is checked again when you come back; with test

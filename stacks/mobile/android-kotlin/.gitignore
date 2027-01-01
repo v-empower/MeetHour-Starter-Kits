@@ -9,8 +9,7 @@ local.properties
 *.hprof
 captures/
 .externalNativeBuild/
-# Signing keys (the standard Android debug keystore in app/ is fine to keep)
+# Signing keys
 *.jks
 *.keystore
-!app/debug.keystore
 .DS_Store

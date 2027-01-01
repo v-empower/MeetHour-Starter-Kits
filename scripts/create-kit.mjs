@@ -218,7 +218,7 @@ ${m?.kind === 'desktop'
     ? `The desktop app finds the backend at \`http://localhost:${port}\` (\`apiPort\` in \`desktop/kit.config.json\`); for a deployed backend, set \`apiUrl\` there. The app name comes from \`desktop/kit.config.json\`; the screens follow the server's theme.`
     : `The mobile app finds the backend at ${m?.os === 'android' ? `\`http://10.0.2.2:${port}\` on the Android emulator` : m?.os === 'ios' ? `\`http://localhost:${port}\` on the iOS Simulator` : `\`http://localhost:${port}\` (iOS Simulator) or \`http://10.0.2.2:${port}\` (Android emulator)`}
 (\`apiPort\` in \`mobile/kit.config.json\`).
-On a phone, set \`apiUrl\` in \`mobile/kit.config.json\` to your computer's address (for example \`http://192.168.1.20:${port}\`). The app name and icon colour on the phone come from \`mobile/kit.config.json\` when the app is built; the screens follow the server's theme.`}
+On a phone, set \`apiUrl\` in \`mobile/kit.config.json\` to your computer's address (for example \`http://192.168.1.20:${port}\`). The app name and icon colour on the phone come from \`mobile/kit.config.json\` when the app is built; the screens follow the server's theme.${m?.os === 'ios' ? '' : '\nAndroid release builds are signed with a debug key so they install for testing; sign with your own upload key before you publish on Google Play.'}`}
 
 ## What's inside
 | Folder | What |
