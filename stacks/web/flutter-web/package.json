@@ -1,0 +1,21 @@
+{
+  "name": "meethour-starter-kit-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Meet Hour starter kit: Flutter Web pages (app/) served by a Node.js (Express) kit API server (booking, waiting room, embedded meeting, host dashboard, payments, webhooks).",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "build": "cd app && flutter pub get && flutter build web --release --no-web-resources-cdn",
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "check": "for f in server.js src/*.js; do node --check \"$f\" || exit 1; done",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
