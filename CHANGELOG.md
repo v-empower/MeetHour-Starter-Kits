@@ -7,7 +7,7 @@
 - Kit API 1.1 (`contract/kit-api.md`): paid bookings and a shop with Stripe Checkout (or test payments without a key),
   orders, the Stripe webhook, the silent observer (Ghost mode in live mode), the white-label preset, Webinar plan
   checks, and join tokens by role (host moderator, guest participant, no host token without the host code).
-- 31 web stacks proven for every theme × use case (CI, smoke test of all 18 use cases, all themes, no overflow from
+- 32 web stacks proven for every theme × use case (CI, smoke test of all 18 use cases, all themes, no overflow from
   390 to 1920 px in light and dark): see the Technologies list in the README and `coverage/`.
 - New apps: Android (Java), Android (Kotlin), iOS (Objective-C), iOS (Swift), Ionic + Capacitor, Kotlin Multiplatform,
   .NET MAUI, Electron and Tauri.
