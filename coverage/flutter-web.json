@@ -1,0 +1,86 @@
+{
+  "stack": "flutter-web",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "33bb8f2",
+      "tree": "c816ef89edba6810",
+      "dirty": false,
+      "date": "2027-01-02T08:12:33.081Z"
+    },
+    "useCases": {
+      "value": {
+        "telehealth": true,
+        "booking": true,
+        "classroom": true,
+        "webinar": true,
+        "support": true,
+        "interviews": true,
+        "paid-sessions": true,
+        "sales-demos": true,
+        "town-hall": true,
+        "virtual-tours": true,
+        "field-help": true,
+        "live-shopping": true,
+        "marketplace": true,
+        "citizen-services": true,
+        "team-meetings": true,
+        "fundraising": true,
+        "white-label": true,
+        "quality-review": true
+      },
+      "commit": "33bb8f2",
+      "tree": "c816ef89edba6810",
+      "dirty": false,
+      "date": "2027-01-02T08:14:12.804Z"
+    },
+    "themes": {
+      "value": {
+        "education": true,
+        "elearning": true,
+        "hospital": true,
+        "clinic": true,
+        "dental": true,
+        "therapy": true,
+        "yoga": true,
+        "fitness": true,
+        "corporate": true,
+        "coaching": true,
+        "legal": true,
+        "nonprofit": true,
+        "faith": true,
+        "events": true,
+        "restaurant": true,
+        "realestate": true,
+        "salon": true,
+        "travel": true,
+        "petcare": true,
+        "music": true,
+        "kids": true,
+        "tech": true,
+        "my-brand": true
+      },
+      "commit": "33bb8f2",
+      "tree": "c816ef89edba6810",
+      "dirty": false,
+      "date": "2027-01-02T08:14:53.221Z"
+    },
+    "overflow": {
+      "value": 0,
+      "commit": "33bb8f2",
+      "tree": "c816ef89edba6810",
+      "dirty": false,
+      "date": "2027-01-02T09:27:59.939Z",
+      "note": "Stand-in run (demo tokens from scripts/verify/mock-demo-token.mjs; the live demo service is not deployed yet) on a kit made by create-kit from 33bb8f2, pages built with flutter build web. scripts/verify/overflow.mjs TOTAL 0 at 390/768/1024/1280/1440/1920 px, light and dark (600 page views), for telehealth, classroom, webinar, support, paid-sessions, live-shopping, fundraising, quality-review: /, /book, /host, /host?tab=orders (shops), the waiting room, the meeting, the host's meeting or the observer page (quality review). Flutter draws on a canvas, so this DOM check measures Flutter's accessibility DOM (semantics on from the start; button, link and heading text as their own nodes), not the drawn layout. The layout proof is the Flutter widget tests (app/test/overflow_test.dart: those 8 use cases, clinic and My brand, every page, the same 6 widths, light and dark; app/test/matrix: all 414 cells at 390 and 1280 px, light and dark; any Flutter overflow fails a test) plus the screenshots at every width."
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "33bb8f2",
+      "tree": "c816ef89edba6810",
+      "dirty": false,
+      "date": "2027-01-02T09:28:00.021Z",
+      "note": "Looked at full-page screenshots of the 600 page views above (every width, light and dark), closely paid-sessions (payment step, paid meeting), live-shopping (shop, orders tab, plan badge) and quality-review (Observe silently, observer page) at 390 and 1280 in both schemes, plus My brand and the events theme: clinic/events/My brand colours as the dashboard themes, header wraps like the other kits, nothing broken or cut off, dark mode readable, the meeting embeds the meethour.io conference (stand-in tokens). 30 full-page captures are wider or taller than the viewport only because Flutter's hidden typography probe (a fixed, visibility:hidden <p>) widens body.scrollWidth, which the full-page capture uses; the page itself does not scroll (content size = viewport, overflow check 0)."
+    }
+  },
+  "kind": "web"
+}

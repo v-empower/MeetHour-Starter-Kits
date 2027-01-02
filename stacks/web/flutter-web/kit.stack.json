@@ -5,7 +5,7 @@
   "label": "Flutter Web",
   "language": "Dart",
   "version": "3",
-  "status": "building",
+  "status": "available",
   "port": 8080,
   "kitDir": "kit",
   "photos": "public/themes",
