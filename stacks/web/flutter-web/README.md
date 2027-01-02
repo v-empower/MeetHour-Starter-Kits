@@ -72,9 +72,11 @@ server (an httpOnly cookie set by `POST /api/kit/host/login`), so the page never
 Flutter draws the pages on a canvas (CanvasKit, served by the kit itself). It loads the Roboto font, and fallback
 fonts for other scripts, from Google Fonts (`fonts.gstatic.com`) the first time; to host them yourself, add the fonts to
 `app/` and set `fontFallbackBaseUrl` in a custom `web/flutter_bootstrap.js`. The page's text, headings, links and
-buttons are also in the DOM (Flutter's semantics tree, on from the start) for screen readers. Because the layout is not
-HTML, `scripts/verify/overflow.mjs` cannot see text or boxes sticking out; the layout is checked by the widget tests
-(any Flutter overflow fails them) at 390 to 1920 px, light and dark, and by screenshots.
+buttons are also in the DOM (Flutter's semantics tree, on from the start) for screen readers; the text of buttons,
+links and headings is a node of its own there (`ownNode` in `app/lib/widgets/ui.dart`), so Flutter does not clip it to
+the button's box. `scripts/verify/overflow.mjs` measures that DOM, not the canvas: it cannot see drawn text or boxes
+sticking out. The layout itself is checked by the widget tests (any Flutter overflow fails them) at 390 to 1920 px,
+light and dark, and by screenshots.
 
 ## Docker
 `docker compose up` in the kit folder builds the `Dockerfile` here: Flutter (from its git tag, 3.50.1) builds the pages,

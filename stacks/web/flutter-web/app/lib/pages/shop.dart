@@ -273,18 +273,22 @@ class _ProductCard extends StatelessWidget {
             ),
             if (product.description.isNotEmpty) Para(product.description, style: KitText.muted(context), bottom: 12),
             const Spacer(),
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 10,
-              runSpacing: 10,
-              children: [
-                Text(browser.formatMoney(product.price, product.currency), style: KitText.body(context).copyWith(fontWeight: FontWeight.w700)),
-                Semantics(
-                  selected: picked,
-                  child: KitButton(kit.fill(kit.copy.shop['buy']), small: true, onPressed: onBuy, buttonKey: ValueKey('buy-${product.id}')),
-                ),
-              ],
+            // .product-foot: the price at the left, the button at the right.
+            SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 10,
+                runSpacing: 10,
+                children: [
+                  Text(browser.formatMoney(product.price, product.currency), style: KitText.body(context).copyWith(fontWeight: FontWeight.w700)),
+                  Semantics(
+                    selected: picked,
+                    child: KitButton(kit.fill(kit.copy.shop['buy']), small: true, onPressed: onBuy, buttonKey: ValueKey('buy-${product.id}')),
+                  ),
+                ],
+              ),
             ),
           ],
         ),

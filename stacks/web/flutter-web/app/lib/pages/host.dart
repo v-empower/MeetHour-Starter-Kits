@@ -532,7 +532,7 @@ class _AddSessionState extends State<_AddSession> {
             child: Row(
               children: [
                 Expanded(
-                  child: KitInput(controller: _starts, label: 'Starts (YYYY-MM-DD HH:MM)', keyboardType: TextInputType.datetime),
+                  child: KitInput(controller: _starts, label: 'Starts (YYYY-MM-DD HH:MM)', hint: 'YYYY-MM-DD HH:MM', keyboardType: TextInputType.datetime),
                 ),
                 const SizedBox(width: 8),
                 KitButton('Pick', kind: BtnKind.ghost, onPressed: _pickTime),

@@ -25,7 +25,11 @@ class PageWrap extends StatelessWidget {
   Widget build(BuildContext context) => Center(
     child: ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 1160),
-      child: Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: child),
+      // The full width of the wrap (a block), so rows spread out and text starts at the left.
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: SizedBox(width: double.infinity, child: child),
+      ),
     ),
   );
 }
@@ -320,6 +324,7 @@ class KitInput extends StatelessWidget {
     this.autofill,
     this.onSubmitted,
     this.digitsOnly = false,
+    this.hint,
   });
 
   final TextEditingController controller;
@@ -334,6 +339,9 @@ class KitInput extends StatelessWidget {
   final ValueChanged<String>? onSubmitted;
   final bool digitsOnly;
 
+  /// Shown while the field is empty (the format to type).
+  final String? hint;
+
   @override
   Widget build(BuildContext context) => Semantics(
     label: label,
@@ -347,7 +355,10 @@ class KitInput extends StatelessWidget {
       onSubmitted: onSubmitted,
       inputFormatters: [if (maxLength != null) LengthLimitingTextInputFormatter(maxLength), if (digitsOnly) FilteringTextInputFormatter.digitsOnly],
       style: KitText.body(context),
-      decoration: InputDecoration(constraints: BoxConstraints(minHeight: lines > 1 ? 90 : 44)),
+      decoration: InputDecoration(
+        hintText: hint,
+        constraints: BoxConstraints(minHeight: lines > 1 ? 90 : 44),
+      ),
     ),
   );
 }

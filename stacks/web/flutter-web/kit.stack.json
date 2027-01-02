@@ -52,7 +52,7 @@
     ]
   },
   "limits": [
-    "The pages are drawn by Flutter on a canvas (CanvasKit, served by the kit), so the DOM overflow check cannot measure them: the layout is checked by Flutter widget tests (any overflow fails) at 390 to 1920 px, light and dark, and by screenshots.",
+    "The pages are drawn by Flutter on a canvas (CanvasKit, served by the kit): the DOM overflow check measures only Flutter's accessibility DOM, not the drawn layout, so the layout is checked by Flutter widget tests (any overflow fails) at 390 to 1920 px, light and dark, and by screenshots.",
     "Flutter Web loads the Roboto font (and fallback fonts for other scripts) from Google Fonts (fonts.gstatic.com); add your own fonts to the app to host them yourself.",
     "The meeting embed is the Meet Hour External API script in an HtmlElementView, not the meet_hour Flutter package: its web plugin needs the script in index.html before the app starts, so it cannot use the join answer's scriptUrl."
   ]
