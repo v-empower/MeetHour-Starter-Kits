@@ -1,0 +1,86 @@
+{
+  "stack": "javascript",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "83a5096",
+      "tree": "7d2c847de0e12c26",
+      "dirty": false,
+      "date": "2027-01-01T13:45:51.049Z"
+    },
+    "useCases": {
+      "value": {
+        "telehealth": true,
+        "booking": true,
+        "classroom": true,
+        "webinar": true,
+        "support": true,
+        "interviews": true,
+        "paid-sessions": true,
+        "sales-demos": true,
+        "town-hall": true,
+        "virtual-tours": true,
+        "field-help": true,
+        "live-shopping": true,
+        "marketplace": true,
+        "citizen-services": true,
+        "team-meetings": true,
+        "fundraising": true,
+        "white-label": true,
+        "quality-review": true
+      },
+      "commit": "83a5096",
+      "tree": "7d2c847de0e12c26",
+      "dirty": false,
+      "date": "2027-01-01T13:48:25.220Z"
+    },
+    "themes": {
+      "value": {
+        "education": true,
+        "elearning": true,
+        "hospital": true,
+        "clinic": true,
+        "dental": true,
+        "therapy": true,
+        "yoga": true,
+        "fitness": true,
+        "corporate": true,
+        "coaching": true,
+        "legal": true,
+        "nonprofit": true,
+        "faith": true,
+        "events": true,
+        "restaurant": true,
+        "realestate": true,
+        "salon": true,
+        "travel": true,
+        "petcare": true,
+        "music": true,
+        "kids": true,
+        "tech": true,
+        "my-brand": true
+      },
+      "commit": "83a5096",
+      "tree": "7d2c847de0e12c26",
+      "dirty": false,
+      "date": "2027-01-01T13:57:55.580Z"
+    },
+    "overflow": {
+      "value": 0,
+      "commit": "83a5096",
+      "tree": "7d2c847de0e12c26",
+      "dirty": false,
+      "date": "2027-01-02T07:21:23.042Z",
+      "note": "TOTAL 0 at 390/768/1024/1280/1440/1920 px, light and dark, on a kit from scripts/create-kit.mjs (commit 83a5096), demo tokens from the stand-in (scripts/verify/mock-demo-token.mjs): /, /book, /host, /host?tab=orders, /host?tab=settings, /host?tab=webhooks, the waiting room (payment step, paid, checked in), the visit page (meeting embed; payment step while unpaid), /host/session/<id>, /host/session/<id>/observe and the 404 page, for telehealth, classroom, webinar, support, paid-sessions, live-shopping, fundraising and quality-review"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "83a5096",
+      "tree": "7d2c847de0e12c26",
+      "dirty": false,
+      "date": "2027-01-02T07:21:23.125Z",
+      "note": "Looked at paid-sessions, live-shopping and quality-review at 390 and 1280 px, light and dark (home, book, waiting room with the payment step and demo note, visit with the meeting embed, the shop on home and visit, host dashboard with Orders, Meeting settings and Webhooks tabs, the host meeting, the observer page): the Clinic theme as the dashboard theme, the same pages and look as the Laravel kit, nothing cut off, dark mode readable. The meeting area stays dark: stand-in tokens are not valid on meethour.io."
+    }
+  },
+  "kind": "web"
+}
