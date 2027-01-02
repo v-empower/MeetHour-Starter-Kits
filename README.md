@@ -20,15 +20,15 @@ use case**, themed for your industry, running in one command. Pick them in the M
   Ghost mode). White-label shows no Meet Hour branding. See [Use case features](contract/kit-api.md#use-case-features).
 - **Technologies**: a kit is one web stack (with its own backend) plus one mobile or desktop app. Every stack's state
   is in its `kit.stack.json`, and what is proven for every theme × use case is in [coverage/](coverage/README.md).
-  - **Web, available**: Next.js, Laravel, Laravel + Inertia (Vue), Core PHP, CodeIgniter, Symfony, WordPress, Drupal,
-    Python / Flask, FastAPI, Java (Servlets / JSP), Blazor (.NET), NestJS, Sails.js, htmx (Node.js), Nuxt, SvelteKit,
-    Remix, Astro, Go, Ruby on Rails, Phoenix (Elixir), Rust (Axum).
+  - **Web, available**: Next.js, React + Node.js, Angular, Vue.js, Node.js (Express), NestJS, Sails.js, htmx
+    (Node.js), jQuery (Node.js), Nuxt, SvelteKit, Remix, Astro, Laravel, Laravel + Inertia (Vue), Core PHP, CodeIgniter,
+    Symfony, WordPress, Drupal, Django, Python / Flask, FastAPI, Java (Servlets / JSP), Spring Boot, ASP.NET Core, Blazor
+    (.NET), Go, Ruby on Rails, Phoenix (Elixir), Rust (Axum).
   - **Mobile, available**: React Native 0.84 and Flutter.
-  - **Built, proven on devices before they are marked available**: Android (Java), iOS (Objective-C), Ionic +
-    Capacitor, Kotlin Multiplatform, .NET MAUI; Electron and Tauri (desktop).
-  - **Coming**: React + Node.js, Angular, Vue.js, Node.js (Express), Django, ASP.NET Core, Spring Boot, Android
-    (Kotlin), iOS (Swift), jQuery, JavaScript / HTML, Flutter Web. ASP.NET MVC 5 (Windows only) and the Shopify app
-    (needs a Shopify Partner store) are parked; their folders say why.
+  - **Built, proven on devices before they are marked available**: Android (Java), Android (Kotlin), iOS
+    (Objective-C), iOS (Swift), Ionic + Capacitor, Kotlin Multiplatform, .NET MAUI; Electron and Tauri (desktop).
+  - **Coming**: JavaScript / HTML and Flutter Web. ASP.NET MVC 5 (Windows only) and the Shopify app (needs a Shopify
+    Partner store) are parked; their folders say why.
 - **Meet Hour settings built in**: every meeting follows your **Conference UI Settings** (toolbar buttons, colours,
   logo, tours) and **Config Settings** (pre-join page, e-mail field, video quality, start muted). Each use case starts
   from a sensible preset, the theme colours flow into the meeting, and the kit's host dashboard has a **Meeting
