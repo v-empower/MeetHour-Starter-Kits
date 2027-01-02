@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Video call</title>
+    <!-- kit:head -->
+    <script>try{var s=localStorage.getItem('kit-scheme');if(s)document.documentElement.dataset.scheme=s}catch(e){}</script>
+    <link rel="stylesheet" href="/css/kit.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+    <div class="wrap">
+        <a href="/" class="brand">
+            <span class="brand-mark"></span>
+            <span class="brand-name"></span>
+        </a>
+        <nav class="nav" aria-label="Main">
+            <a href="/#how" class="hide-sm">How it works</a>
+            <a href="/book" data-book-link hidden></a>
+            <a href="/host" data-host-link>Host</a>
+            <button type="button" class="icon-btn" data-theme-toggle aria-label="Use dark mode" title="Use dark mode"><span aria-hidden="true">☾</span></button>
+        </nav>
+    </div>
+</header>
+<!-- The guest's meeting: a join token from the kit API and the embedded Meet Hour meeting, or the payment step while a
+     paid booking is unpaid; use cases that sell show the shop under it (public/js/visit.js, public/js/shop.js). -->
+<main id="main">
+    <div class="page"><div class="wrap">
+        <div id="visit"><p class="muted">Loading…</p></div>
+    </div></div>
+</main>
+<footer class="footer">
+    <div class="wrap">
+        <span data-copyright></span>
+        <span data-credit></span>
+    </div>
+</footer>
+<script src="/js/lib/jquery-3.8.0.min.js"></script>
+<script src="/js/feather.js"></script>
+<script src="/js/kit.js"></script>
+<script src="/js/shop.js"></script>
+<script src="/js/visit.js"></script>
+</body>
+</html>

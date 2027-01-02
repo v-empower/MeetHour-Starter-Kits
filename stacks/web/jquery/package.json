@@ -1,0 +1,23 @@
+{
+  "name": "meethour-starter-kit-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Meet Hour starter kit: jQuery pages rendered in the browser and the kit API on a Node.js (Express) server (booking, waiting room, embedded meeting, host dashboard, payments, webhooks).",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "check": "for f in server.js src/*.js test/*.js public/js/*.js; do node --check \"$f\" || exit 1; done",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

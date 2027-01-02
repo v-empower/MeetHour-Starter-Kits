@@ -1,0 +1,86 @@
+{
+  "stack": "jquery",
+  "checks": {
+    "ci": {
+      "value": true,
+      "commit": "35fa0f0",
+      "tree": "c215fdba34327d64",
+      "dirty": false,
+      "date": "2027-01-01T13:46:09.721Z"
+    },
+    "useCases": {
+      "value": {
+        "telehealth": true,
+        "booking": true,
+        "classroom": true,
+        "webinar": true,
+        "support": true,
+        "interviews": true,
+        "paid-sessions": true,
+        "sales-demos": true,
+        "town-hall": true,
+        "virtual-tours": true,
+        "field-help": true,
+        "live-shopping": true,
+        "marketplace": true,
+        "citizen-services": true,
+        "team-meetings": true,
+        "fundraising": true,
+        "white-label": true,
+        "quality-review": true
+      },
+      "commit": "35fa0f0",
+      "tree": "c215fdba34327d64",
+      "dirty": false,
+      "date": "2027-01-01T13:49:02.838Z"
+    },
+    "themes": {
+      "value": {
+        "education": true,
+        "elearning": true,
+        "hospital": true,
+        "clinic": true,
+        "dental": true,
+        "therapy": true,
+        "yoga": true,
+        "fitness": true,
+        "corporate": true,
+        "coaching": true,
+        "legal": true,
+        "nonprofit": true,
+        "faith": true,
+        "events": true,
+        "restaurant": true,
+        "realestate": true,
+        "salon": true,
+        "travel": true,
+        "petcare": true,
+        "music": true,
+        "kids": true,
+        "tech": true,
+        "my-brand": true
+      },
+      "commit": "35fa0f0",
+      "tree": "c215fdba34327d64",
+      "dirty": false,
+      "date": "2027-01-01T13:56:28.498Z"
+    },
+    "overflow": {
+      "value": 0,
+      "commit": "35fa0f0",
+      "tree": "c215fdba34327d64",
+      "dirty": false,
+      "date": "2027-01-01T14:15:59.784Z",
+      "note": "TOTAL 0 at 390/768/1024/1280/1440/1920 px, light and dark, on a kit from create-kit (stand-in demo tokens): / /book /host /host?tab=orders (live-shopping, fundraising), waiting room, meeting page, observer page (quality-review); use cases telehealth, classroom, webinar, support, paid-sessions, live-shopping, fundraising, quality-review"
+    },
+    "screenshots": {
+      "value": true,
+      "commit": "35fa0f0",
+      "tree": "c215fdba34327d64",
+      "dirty": false,
+      "date": "2027-01-02T07:13:04.237Z",
+      "note": "Looked at paid-sessions, live-shopping and quality-review (clinic theme) at 390 and 1280 px, light and dark, on a kit from create-kit with stand-in demo tokens: home with shop panel, booking, waiting room with the payment step and demo note, meeting page with the compact shop, host dashboard with plan badge, Orders tab and Observe silently buttons, observer page with the ghost view note. Theme colours as the dashboard theme, nothing cut off, dark mode readable; the meeting frame stays dark because stand-in tokens are not valid on meethour.io"
+    }
+  },
+  "kind": "web"
+}
