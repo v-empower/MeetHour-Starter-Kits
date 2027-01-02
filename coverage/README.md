@@ -14,6 +14,10 @@ until re-checked):
 | `overflow`: TOTAL 0 at 390–1920 px, light and dark, every page | `node scripts/coverage.mjs record <id> overflow 0 --note "<pages, use cases>"` |
 | `screenshots`: looked at | `node scripts/coverage.mjs record <id> screenshots --note "<what was looked at>"` |
 
+A web stack that draws its pages on a canvas (Flutter Web) shows the DOM check only its accessibility layer, so its
+`overflow` record also rests on the stack's widget tests (any overflow fails them) and on the screenshots; its note
+says so.
+
 | Mobile stack | How it is recorded |
 |---|---|
 | `ci`: tests, iOS Simulator build (and `ciAndroid`: Android build) | `node scripts/stack.mjs ci <id> [--android] --record` |

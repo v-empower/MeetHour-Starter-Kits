@@ -7,8 +7,9 @@
 - Kit API 1.1 (`contract/kit-api.md`): paid bookings and a shop with Stripe Checkout (or test payments without a key),
   orders, the Stripe webhook, the silent observer (Ghost mode in live mode), the white-label preset, Webinar plan
   checks, and join tokens by role (host moderator, guest participant, no host token without the host code).
-- 32 web stacks proven for every theme × use case (CI, smoke test of all 18 use cases, all themes, no overflow from
-  390 to 1920 px in light and dark): see the Technologies list in the README and `coverage/`.
+- 33 web stacks proven for every theme × use case (CI, smoke test of all 18 use cases, all themes, no overflow from
+  390 to 1920 px in light and dark): see the Technologies list in the README and `coverage/`. Flutter Web draws its
+  pages on a canvas, so its layout is proven by Flutter widget tests and screenshots as well as the DOM check.
 - New apps: Android (Java), Android (Kotlin), iOS (Objective-C), iOS (Swift), Ionic + Capacitor, Kotlin Multiplatform,
   .NET MAUI, Electron and Tauri.
 - One archive per stack (`web-<stack>.zip`, `mobile-<stack>.zip`) plus `manifest.json` with the coverage matrix; the
