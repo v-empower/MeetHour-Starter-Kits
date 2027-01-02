@@ -1,5 +1,6 @@
 // The page frame, as the other web kits have it: the header (brand, "How it works", the booking link, the host link, the
 // light / dark switch) stays at the top; the page and the footer (credits, demo mode) scroll under it.
+import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
@@ -179,47 +180,74 @@ class KitHeader extends StatelessWidget {
         ),
       ),
     );
-    // flex-wrap: the links go under the brand when both do not fit on one line.
-    double textWidth(String s, TextStyle style) => (TextPainter(
-      text: TextSpan(text: s, style: style),
-      textDirection: TextDirection.ltr,
-      textScaler: MediaQuery.textScalerOf(context),
-    )..layout()).width;
-    final inner = (width.clamp(0, 1160) - 40).toDouble();
-    final brandWidth = 46 + textWidth(kit.appName, const TextStyle(fontWeight: FontWeight.w700, fontSize: 16));
-    final navWidth = links.fold<double>(0, (w, l) => w + textWidth(l.$1, _navStyle) + 20 + 4) + 38;
-    final oneLine = brandWidth + 16 + navWidth <= inner;
     return Container(
       decoration: BoxDecoration(
         color: p.bg,
         border: Border(bottom: BorderSide(color: p.border)),
       ),
       child: PageWrap(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 64),
-          child: oneLine
-              ? Row(
-                  children: [
-                    Expanded(
-                      child: Align(alignment: Alignment.centerLeft, child: brand),
-                    ),
-                    const SizedBox(width: 16),
-                    nav,
-                  ],
-                )
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Align(alignment: Alignment.centerLeft, child: brand),
-                    const SizedBox(height: 2), // 16 px under the 36 px brand mark, as in the other kits
-                    Align(alignment: Alignment.centerRight, child: nav),
-                  ],
-                ),
-        ),
+        child: _HeaderLayout(brand: brand, nav: nav),
       ),
     );
   }
+}
+
+/// The header's flex-wrap: brand at the left and links at the right on one line (64 px tall at least), or the links
+/// under the brand, at the right, when both do not fit. Decided at layout time, so it follows the real font widths.
+class _HeaderLayout extends MultiChildRenderObjectWidget {
+  _HeaderLayout({required Widget brand, required Widget nav}) : super(children: [brand, nav]);
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderHeaderLayout();
+}
+
+class _HeaderParentData extends ContainerBoxParentData<RenderBox> {}
+
+class _RenderHeaderLayout extends RenderBox
+    with ContainerRenderObjectMixin<RenderBox, _HeaderParentData>, RenderBoxContainerDefaultsMixin<RenderBox, _HeaderParentData> {
+  static const _gap = 16.0;
+  static const _minHeight = 64.0;
+
+  /// Under the brand when wrapped: 16 px below its 36 px mark (the brand box is 50 px tall).
+  static const _rowGap = 2.0;
+
+  @override
+  void setupParentData(RenderBox child) {
+    if (child.parentData is! _HeaderParentData) child.parentData = _HeaderParentData();
+  }
+
+  @override
+  void performLayout() {
+    final brand = firstChild!;
+    final nav = childAfter(brand)!;
+    final width = constraints.maxWidth;
+    // The links on one line: a real layout without a width limit (a Wrap's intrinsic width leaves out some children).
+    nav.layout(const BoxConstraints(), parentUsesSize: true);
+    final navWidth = nav.size.width;
+    final oneLine = brand.getMaxIntrinsicWidth(double.infinity) + _gap + navWidth <= width;
+    final brandData = brand.parentData! as _HeaderParentData;
+    final navData = nav.parentData! as _HeaderParentData;
+    if (oneLine) {
+      brand.layout(BoxConstraints(maxWidth: width - _gap - nav.size.width), parentUsesSize: true);
+      final height = [_minHeight, brand.size.height, nav.size.height].reduce((a, b) => a > b ? a : b);
+      brandData.offset = Offset(0, (height - brand.size.height) / 2);
+      navData.offset = Offset(width - nav.size.width, (height - nav.size.height) / 2);
+      size = constraints.constrain(Size(width, height));
+    } else {
+      brand.layout(BoxConstraints(maxWidth: width), parentUsesSize: true);
+      nav.layout(BoxConstraints(maxWidth: width), parentUsesSize: true);
+      brandData.offset = Offset.zero;
+      navData.offset = Offset(width - nav.size.width, brand.size.height + _rowGap);
+      final height = brand.size.height + _rowGap + nav.size.height;
+      size = constraints.constrain(Size(width, height < _minHeight ? _minHeight : height));
+    }
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) => defaultPaint(context, offset);
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) => defaultHitTestChildren(result, position: position);
 }
 
 /// The brand's square: its logo (My brand kits) or the theme's icon on the primary colour.

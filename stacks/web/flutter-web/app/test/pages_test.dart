@@ -39,6 +39,19 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
+    testWidgets('the header links go under the brand when both do not fit on one line', (tester) async {
+      final server = kitServer(catalog, configFor(catalog, useCase: 'classroom'));
+      for (final (width, oneLine) in [(390.0, false), (1280.0, true)]) {
+        await pumpPage(tester, server, '/', size: Size(width, 900));
+        final brand = tester.getRect(find.text('Clinic').first);
+        final link = tester.getRect(find.text('Teacher').first);
+        expect(link.top < brand.bottom, oneLine, reason: '$width px');
+        expect(link.right, lessThanOrEqualTo(width - 20 + 0.5));
+        expect(tester.takeException(), isNull);
+      }
+      await tester.pumpWidget(const SizedBox());
+    });
+
     testWidgets('the switch picks dark or light and keeps the choice', (tester) async {
       await pumpPage(tester, kitServer(catalog, configFor(catalog)), '/');
       expect(Theme.of(tester.element(find.byKey(const ValueKey('hero-cta')))).brightness, Brightness.light);
