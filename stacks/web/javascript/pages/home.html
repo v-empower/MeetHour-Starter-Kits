@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!-- Home: the theme's banner photo and texts, the use case's call to action, the shop (use cases that sell or take gifts),
+     the theme's two feature sections and "How it works". -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The server puts this kit's title, theme colours and settings (GET /api/kit/config) here: src/pages.js -->
+  <!--kit-head-->
+  <!-- The light / dark choice kept on this device, before the first paint (the switch in the header sets it). -->
+  <script>try{var s=localStorage.getItem('kit-scheme');if(s)document.documentElement.dataset.scheme=s}catch(e){}</script>
+  <link rel="stylesheet" href="/css/kit.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="wrap" data-kit-header></div></header>
+<main id="main"></main>
+<footer class="footer"><div class="wrap" data-kit-footer></div></footer>
+<noscript><div class="wrap"><p class="alert">This page needs JavaScript.</p></div></noscript>
+<script type="module">
+  // This page's script: public/js/pages/home.js
+  import { start } from '/js/pages/home.js';
+  start();
+</script>
+</body>
+</html>
